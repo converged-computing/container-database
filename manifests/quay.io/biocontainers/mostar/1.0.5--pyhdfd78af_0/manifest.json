@@ -1,0 +1,224 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mostar (pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/mostar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "/usr/local/conda-meta/mostar-1.0.5-pyhdfd78af_0.json; bin/mostar is a bash orchestrator (#!/usr/bin/env bash, MOSTAR v1.0.5), requires CONDA_PREFIX and shells out to flye/medaka/samtools/bwa/amrfinder/bakta/kraken2/genomad/macsyfinder/integron_finder",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Flye (MOSTAR assembly engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/flye-modules",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0-18",
+          "compiler_version": "",
+          "evidence": "scan_strings on flye-modules: 'GCC: (conda-forge gcc 14.3.0-18)', -O3, -march=x86-64-v3; conda-meta present; rpath $ORIGIN/../lib (relocatable conda prefix)",
+          "flags": [
+            "-O3",
+            "-march=x86-64-v3",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MMseqs2 (geNomad/Bakta search engine, CUDA-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf shows embedded CUDA fatbin sections (.nv_fatbin/.nvFatBinSegment/__nv_relfatbin) with NO libcudart in NEEDED => statically linked CUDA runtime; scan_strings: sm_90, 'cudart', 'nvcc', 'GPU'; conda-meta/mmseqs2-18.8cc5c-hd6d6fdc_0.json",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Medaka / PyTorch backend (MOSTAR ONT polishing)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libblas.so.3",
+          "libsleef.so.3",
+          "libgomp.so.1",
+          "libprotobuf.so.25.3.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "conda-meta/pytorch-2.3.1-cpu_generic_py311h8ca351a_0.json ('cpu_generic' variant); torch/lib contains only libtorch.so, libtorch_cpu.so, libtorch_python.so, libtorch_global_deps.so - no libtorch_cuda.so; libtorch_cpu NEEDED has no libcudart/libcudnn; libmedaka.abi3.so present",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPAdes (circlator dependency, MPI-linked variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-hpc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf: NEEDED libmpi.so.40 -> /usr/local/lib/libmpi.so.40.30.6 (OpenMPI 4.1.x, SONAME libmpi.so.40, NEEDED libopen-rte/libopen-pal only); bin/.openmpi-post-link.sh, mpirun/ompi_info present; no libfabric and no UCX/libuct found under /usr/local/lib",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mostar@sha256:aa076dcac3a0ac9af7012882f2dc4318b332521aca4d51c5b5527be2051e9d2f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mostar:1.0.5--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

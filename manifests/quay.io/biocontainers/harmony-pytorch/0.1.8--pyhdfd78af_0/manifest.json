@@ -1,0 +1,82 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "harmony-pytorch 0.1.8 (PyTorch 2.1.0 CPU/MKL backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libgomp.so.1",
+          "libprotobuf.so.24.4.0",
+          "libabsl_*.so.2308.0.0 (many)",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/harmony-pytorch-0.1.8-pyhdfd78af_0.json: noarch_python, depends=[numpy,pandas,psutil,python>=3.7,pytorch,scikit-learn>=0.23,threadpoolctl]; only .py/.pyc files -> no native code of its own",
+            "conda build string 'cpu_mkl' explicitly marks the CPU/MKL PyTorch variant",
+            "torch/lib contains libtorch_cpu.so but NO libtorch_cuda.so / libtorch_hip.so",
+            "find libcudart* under /usr/local -> [] ; find libamdhip64* -> []",
+            "inspect_elf libtorch_cpu.so NEEDED has no libcudart/libamdhip64/libnccl; device_code = [] (no fatbin/CUBIN)",
+            "torch/version.py: cuda = None, hip = None -> built with USE_CUDA=OFF, USE_ROCM=OFF",
+            "scan_strings: no cudaMalloc/hipMalloc/nccl symbols in libtorch_cpu.so",
+            "math/threading: libmkl_intel_lp64 + libmkl_gnu_thread + libmkl_core + libgomp (OpenMP), libsleef SIMD; AVX512 code paths present",
+            "no MPI: no libmpi/libmpich anywhere (only MKL BLACS stub libs libmkl_blacs_*intelmpi/openmpi*, which are not linked by torch)",
+            "no interconnect: find libfabric* -> [] (no libefa/UCX)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/harmony-pytorch@sha256:e251ef320f71b91b13fed5b9972cb26ca76b5fd6b49e22d3f43376212178a288",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/harmony-pytorch:0.1.8--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

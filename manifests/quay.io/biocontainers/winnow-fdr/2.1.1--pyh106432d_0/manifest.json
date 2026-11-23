@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Kaldi 5.5.1172 (CPU build, bundled ASR toolkit)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nnet3-latgen-faster",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libfst.so.26",
+          "libkaldi-nnet3.so",
+          "libkaldi-chain.so",
+          "libkaldi-cudamatrix.so",
+          "libkaldi-decoder.so",
+          "libkaldi-lat.so",
+          "libkaldi-fstext.so",
+          "libkaldi-hmm.so",
+          "libkaldi-transform.so",
+          "libkaldi-gmm.so",
+          "libkaldi-tree.so",
+          "libkaldi-util.so",
+          "libkaldi-matrix.so",
+          "libkaldi-base.so",
+          "libpthread.so.0",
+          "libblas.so.3",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kaldi-5.5.1172-cpu_h5f874f2_5.json (build string 'cpu_')",
+            "inspect_elf /usr/local/bin/nnet3-latgen-faster links libkaldi-cudamatrix.so but NO libcudart - name is misleading",
+            "inspect_elf /usr/local/lib/libkaldi-cudamatrix.so NEEDED is BLAS/LAPACK/CBLAS only, no libcudart/libcublas; device_code empty",
+            "/usr/local/bin/cuda-gpu-available and cuda-compiled link no CUDA runtime (CPU stubs that report 'not compiled with CUDA')",
+            "generic libblas/liblapack/libcblas (not MKL) for this stack"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN",
+          "$ORIGIN/../../tools/openfst/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "winnow-fdr (winnow 2.1.1 \u2014 PyTorch CPU/MKL backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/winnow",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.31.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/winnow-fdr-2.1.1-pyh106432d_0.json (noarch: python, depends pytorch >=2.6,<2.9)",
+            "/usr/local/bin/winnow is a Python console entry point (#!/usr/local/bin/python3.13)",
+            "inspect_elf /usr/local/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so NEEDED has libmkl_* + libomp/libgomp and NO libcudart/libamdhip64; device_code empty (no fatbin)",
+            "inspect_elf libtorch.so -> only libtorch_cpu.so; libtorch_python.so -> libtorch_cpu.so/libc10.so only",
+            "find libcudart* and libamdhip64* under /usr/local returned zero hits",
+            "conda-meta build strings are explicitly cpu_mkl / cpu_py313"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/winnow-fdr@sha256:de1f908e0bf55359d9849c0403c57b0419a608c57ebc876e07778d7b96039e16",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/winnow-fdr:2.1.1--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

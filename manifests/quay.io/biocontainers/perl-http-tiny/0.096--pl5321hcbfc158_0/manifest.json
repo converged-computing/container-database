@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perl-http-tiny",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "15.3.0 (conda-forge gcc 15.3.0-7)",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "conda-meta/history: conda create -c conda-forge -c bioconda --strict-channel-priority perl-http-tiny=0.096=pl5321hcbfc158_0 -p /usr/local --copy",
+            "perl-http-tiny json: subdir=noarch, package_type=noarch_generic, files = lib/perl5/site_perl/HTTP/Tiny.pm + .packlist only (no ELF)",
+            "inspect_elf /usr/local/bin/perl -> NEEDED libperl.so, libc.so.6; no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf libperl.so -> NEEDED libpthread, libdl, libm, libc only; rpath leaks conda feedstock _build_env",
+            "inspect_elf site_perl Socket.so (XS) -> NEEDED libc.so.6 only",
+            "device_code empty on all inspected ELFs -> no embedded fatbin/PTX",
+            "scan_strings libperl.so -> 'GCC: (conda-forge gcc 15.3.0-7) 15.3.0', '-O2'; no cuda/libfabric matches"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/perl-http-tiny@sha256:735c715cb34cb7620c610436497d30ee8154b9d4e0e2e8ddc2dbe3799d551952",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/perl-http-tiny:0.096--pl5321hcbfc158_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

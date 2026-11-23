@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r2r (bundled RNA structure drawing tool)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/r2r",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc/g++ 13 toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rscape-2.0.4.a-h503566f_1.json lists bin/r2r",
+            "inspect_elf shows C++ runtime libstdc++.so.6 (distinct from the C-only R-scape binaries)",
+            "no GPU, MPI or libfabric in NEEDED",
+            "no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rnaview (bundled base-pair annotation tool)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/rnaview",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13 toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rscape-2.0.4.a-h503566f_1.json lists bin/rnaview",
+            "inspect_elf: only libm/libc, not even pthread -> distinct minimal linkage",
+            "no GPU/MPI/fabric libraries",
+            "no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "R-scape",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/R-scape",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-4 (plus GCC 4.8.5 objects from vendored code)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rscape-2.0.4.a-h503566f_1.json",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "no fatbin/device code sections",
+            "strings: GCC: (conda-forge gcc 13.4.0-4)",
+            "embedded Easel/HMMER library strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rscape@sha256:c9c34fb2c95faf30ea5439437c3b05543d5b023a61826009616b71af19962174",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rscape:2.0.4.a--h503566f_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

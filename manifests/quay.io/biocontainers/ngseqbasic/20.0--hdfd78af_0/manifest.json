@@ -1,0 +1,316 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NGseqBasic (pipeline driver, noarch shell/Perl)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/NGseqBasic",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ngseqbasic-20.0-hdfd78af_0.json: \"noarch\":\"generic\", package_type noarch_generic",
+            "/usr/local/bin/NGseqBasic is a 116-byte bash wrapper exec'ing ../share/ngseqbasic-20.0-0/NGseqBasic.sh",
+            "declared depends: bedtools, bowtie, bowtie2, fastqc, flash2, perl, samtools, trim-galore, ucsc-* tools"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie2 (NGseqBasic mapping engine, small+large index: bowtie2-align-s/-l, bowtie2-build-s/-l)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libzstd.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart/libamdhip64, no libmpi, no libfabric -> CPU-only, single-node",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0', '-march=nocona', '-mtune=haswell', '-O3', 'TBB'",
+            "scan_strings: sse2/avx2/popcnt runtime dispatch strings present",
+            "rpath $ORIGIN/../lib = relocatable conda prefix /usr/local"
+          ],
+          "flags": [
+            "-O3",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie1 (NGseqBasic mapping engine, bowtie-align-s/-l)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-1",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: CPU-only linkage (no CUDA/HIP/MPI/libfabric)",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0', '-march=nocona', '-mtune=haswell'",
+            "rpath $ORIGIN/../lib"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (NGseqBasic SAM/BAM backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: links libhts.so.3 (htslib) only; no GPU/MPI/fabric libraries",
+            "rpath $ORIGIN/../lib -> conda prefix /usr/local",
+            "declared dependency samtools >=1.18 in ngseqbasic conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "UCSC Genome Browser utilities (bedGraphToBigWig, bedToBigBed, bedClip, bigBedToBed, bedGraphPack) for NGseqBasic data hubs",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedGraphToBigWig",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmysqlclient.so.18",
+          "libstdc++.so.6",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libpng16.so.16",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: links libmysqlclient/libssl/libpng (UCSC kent tree); no GPU/MPI/fabric libraries",
+            "rpath $ORIGIN/../lib",
+            "conda-meta depends: ucsc-bedgraphtobigwig >=357, ucsc-bedtobigbed >=357, ucsc-bedclip, ucsc-bigbedtobed, ucsc-bedgraphpack"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (NGseqBasic interval backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: compression + libstdc++ only; no libcudart/libamdhip64/libmpi/libfabric",
+            "rpath $ORIGIN/../lib",
+            "conda-meta depends: bedtools >=2.31.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FLASH2 (NGseqBasic read merging)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/flash2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: minimal C linkage (libz/pthread/libc), no accelerator or MPI libraries",
+            "rpath $ORIGIN/../lib",
+            "conda-meta depends: flash2 >=2.2.00"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ngseqbasic@sha256:4af071515985fa6d6492798eb58cfd56cbcd7ccaa14de6d43c34b75dab493ef6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ngseqbasic:20.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

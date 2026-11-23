@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ai_structuring",
+        "arch": "amd64",
+        "binary": "/opt/ai_structuring/build/ai_structuring",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/build logs retained; single binary in build/ dir)",
+          "compiler": "GCC (Ubuntu 9.4.0-1ubuntu1~20.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED = libstdc++.so.6, libgcc_s.so.1, libpthread.so.0, libc.so.6 only; no RPATH/RUNPATH",
+            "inspect_elf: device_code empty - no embedded CUDA fatbin or HIP offload bundle",
+            "scan_strings: 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)' comment -> Ubuntu 20.04 system GCC toolchain",
+            "scan_strings: no libcudart/libamdhip64/sycl/oneAPI/MKL/libfabric matches; 'mpi'/'hip'/'omp' hits are substrings only, no libmpi* present anywhere on image (find returned none)",
+            "find: only one ELF under /opt and only one ai_structuring binary image-wide -> single build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "intel/ai-structuring@sha256:0b7ae236a2e71e8eb9691bb9d44ee119fb10a867e27df30ec8a2a2a825bef2c6",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/ai-structuring:evi-2.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

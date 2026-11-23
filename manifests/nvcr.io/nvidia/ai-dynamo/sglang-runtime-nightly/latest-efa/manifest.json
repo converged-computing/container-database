@@ -1,0 +1,264 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sglang (sgl_kernel CUDA kernels, SM90/Hopper variant)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm90/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core 1.1.1 wheel (sglang-kernel 0.4.9), Tag cp310-abi3-manylinux2014_x86_64",
+          "compiler": "nvcc + GCC",
+          "compiler_version": "GCC (GNU) 13.3.1 20240611 (Red Hat 13.3.1-2); also GCC 8.5.0 20210514 objects",
+          "evidence": [
+            "inspect_elf NEEDED list shows libcudart.so.13/libcuda.so.1/libtorch_cuda.so",
+            "device_code sections .nv_fatbin present",
+            "/opt/sglang/lib/python3.12/site-packages/sglang_kernel-0.4.9.dist-info/WHEEL",
+            "scan_strings sm_90a/sm_100 gencode targets",
+            "read_text load_utils.py arch dispatch logic"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sglang (sgl_kernel CUDA kernels, SM100/Blackwell + generic variant)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm100/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core 1.1.1 wheel (sglang-kernel 0.4.9), Tag cp310-abi3-manylinux2014_x86_64",
+          "compiler": "nvcc + GCC",
+          "compiler_version": "GCC (GNU) 13.3.1 20240611 (Red Hat 13.3.1-2)",
+          "evidence": [
+            "inspect_elf NEEDED list shows libcudart.so.13/libcuda.so.1/libtorch_cuda.so",
+            "device_code sections .nv_fatbin present",
+            "read_text load_utils.py arch dispatch logic",
+            "separate sm90/ and sm100/ subdirectories each holding a distinct common_ops.abi3.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sgl-model-gateway (SGLang router/gateway)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/bin/sgl-model-gateway",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Rust/cargo static-linked executable (PIE)",
+          "compiler": "rustc, Linker: LLD 20.1.8",
+          "compiler_version": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 for C bits",
+          "evidence": [
+            "inspect_elf: interpreter /lib64/ld-linux-x86-64.so.2, only libgcc_s/libm/libc NEEDED",
+            "no .nv_fatbin, no CUDA/HIP libraries -> CPU-only",
+            "scan_strings: rustc, cargo, /rustc/, Linker: LLD 20.1.8"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ai-dynamo-runtime (dynamo._core native serving runtime)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/dynamo/_core.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libavutil_dynamo.so.61",
+          "libavformat_dynamo.so.63",
+          "libswscale_dynamo.so.10",
+          "libavcodec_dynamo.so.63",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Rust/cargo + PyO3 abi3 wheel (maturin-style), ai_dynamo_runtime-1.7.0.dev20261103-cp311-abi3-manylinux_2_28_x86_64.whl",
+          "compiler": "rustc (LLD linker)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart/libamdhip64, no .nv_fatbin -> CPU-only control plane",
+            "scan_strings found rustc/cargo/'/rustc/' paths and version 1.7.0",
+            "/opt/dynamo/wheelhouse/ai_dynamo_runtime-1.7.0.dev20261103-cp311-abi3-manylinux_2_28_x86_64.whl"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NIXL KV-transfer backend \u2014 LIBFABRIC/EFA plugin",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/nixl_cu13.libs/nixl/libplugin_LIBFABRIC.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_common.so",
+          "libserdes.so",
+          "libfabric.so.1",
+          "libdl.so.2",
+          "libcuda.so.1",
+          "libcudart.so.13",
+          "libhwloc.so.15",
+          "libnuma-3387f5e3.so.1.0.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson-python wheel (nixl_cu13), auditwheel-mangled bundled deps (.nixl_cu13.mesonpy.libs / nixl_cu13.libs)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libfabric.so.1 -> OFI/libfabric interconnect",
+            "/opt/amazon/efa/lib/libfabric.so.1.32.0 NEEDED libefa.so.1 + libibverbs.so.1 -> AWS EFA provider",
+            "/opt/amazon/efa_installed_packages: EFA installer 1.50.0, libfabric1-aws 2.6.0, libnccl-ofi-ngc-v3 1.21.1, openmpi40-aws 4.1.7, openmpi50-aws 5.0.9, libpmix-aws 4.2.8",
+            "sibling UCX transport /opt/sglang/.../nixl_cu13.libs/ucx/libuct_ib_efa.so.0.0.0 NEEDED libefa.so.1",
+            "/opt/amazon/ofi-nccl/lib/libnccl-net-ofi.so NEEDED libfabric.so.1 (NCCL over EFA)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/ai-dynamo/sglang-runtime-nightly@sha256:1972e6e51e1060d92349aeb5b1631f8622ede4d5fb54bb07ebcf0e60274fab3c",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/ai-dynamo/sglang-runtime-nightly:latest-efa",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

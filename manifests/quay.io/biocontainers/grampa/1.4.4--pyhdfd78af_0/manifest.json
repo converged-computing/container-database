@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "grampa",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/grampa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/grampa-1.4.4-pyhdfd78af_0.json declares noarch_python with only .py/.pyc files - no compiled extensions",
+            "/usr/local/bin/grampa is a text script with shebang #!/usr/local/bin/python",
+            "inspect_elf on /usr/local/bin/python3.13 shows only libc/libm/libpthread/libdl/libutil - no libcudart, libamdhip64, libmpi, libfabric",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* across / returned no results",
+            "grampa.py imports multiprocessing/functools.partial and uses pool.imap_unordered"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/grampa@sha256:a9f1cf7106a8d3190a2502b1f21a1fd03db3b50e00ed8ecf589f031f14e60869",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/grampa:1.4.4--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

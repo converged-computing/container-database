@@ -1,0 +1,119 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MPICH (MPI runtime / launcher stack)",
+        "arch": "amd64 (x86_64_v3 / built on zen5)",
+        "binary": "/opt/mpi/pkgs/mpich-5.0.1/bin/mpichversion",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libfabric.so.1",
+          "libatomic.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.1 (external, /opt/rh/gcc-toolset-13)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/mpi/pkgs/mpich-5.0.1/.spack/spack-configure-args.txt",
+            "/opt/mpi/pkgs/mpich-5.0.1/.spack/install_environment.json",
+            "/opt/mpi/spack.yaml",
+            "spack build residue in /opt/mpi/pkgs/mpich-5.0.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.1/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib",
+          "/opt/rh/gcc-toolset-13/root/usr/lib/gcc/x86_64-redhat-linux/13"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA 12.9 demo suite (deviceQuery / bandwidthTest / vectorAdd / busGrind)",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-12.9/extras/demo_suite/deviceQuery",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (NVIDIA CUDA toolkit runfile/rpm install, not spack)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/cuda-12.9 toolkit tree with /usr/local/cuda symlink, bin/nvcc, bin/cuda-uninstaller",
+            "no spack .spack metadata or CMake cache near binaries (detect_provenance: unknown)",
+            "image tag v12.9.1 matches CUDA 12.9 toolkit"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rocky",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-mpi-cuda-rocky9-x86_64@sha256:8232756941c278b9f2d9bd0a73778225d47149d915fd33e57717506a12f6599c",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-mpi-cuda-rocky9-x86_64:v5.0.1-v12.9.1-1791496935",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

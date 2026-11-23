@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "document-ingestion - bundled JAX/XLA numerics backend (jaxlib 0.10.2)",
+        "arch": "amd64",
+        "binary": "/opt/projsetup/.venv/lib/python3.11/site-packages/jaxlib/_jax.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjax_common.so",
+          "librt.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Bazel (upstream jaxlib manylinux wheel, installed by Poetry via docarray[full])",
+          "compiler": "clang (strings: 'clang version')",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH contains Bazel _solib_x86_64 / .runfiles paths => Bazel-built wheel",
+            "NEEDED has no libcudart/libcublas/libamdhip64; inspect_elf device_code empty (no embedded fatbin/PTX)",
+            "no jax_cuda/jax-cuda-plugin or nvidia-* packages in site-packages listing",
+            "jaxlib/cpu/_lapack.so, _sparse.so and cpu_feature_guard.so (AVX check) present => CPU PJRT backend only",
+            "numpy 2.4.6 / scipy 1.17.1 use bundled libscipy_openblas (threaded OpenBLAS, rpath $ORIGIN)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_x86_64/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/lib_jax_1_shared_object.so.runfiles/__main__/_solib_x86_64/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "document-ingestion (dataprep-pgvector FastAPI microservice)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Dockerfile + Poetry/virtualenv (CPython built from source)",
+          "compiler": "GCC (Debian 14.2.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/python3.11 ELF, runpath $ORIGIN/../lib -> /usr/local/lib/libpython3.11.so.1.0",
+            "libpython3.11.so.1.0 strings: 'GCC: (Debian 14.2.0-19)', 'configure' => python:3.11-slim style source build",
+            "/opt/projsetup/pyproject.toml name=dataprep-pgvector, poetry-core build backend",
+            "/opt/projsetup/.venv/pyvenv.cfg: command=/opt/poetry/venv/bin/python -m virtualenv, python 3.11.18, include-system-site-packages=false",
+            "application code at /app/app/main.py (FastAPI), /app/run.sh, README: 'Document Ingestion Microservice' using PGVector + minIO",
+            "no libcudart/libamdhip64/libmpi/libfabric/libefa anywhere in image (image-wide find returned empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/document-ingestion@sha256:8e4311592c6dfe8d27b53a6a200ce941baa1dcdf4464f7591772beb9c25b6f17",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/document-ingestion:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perl-vcftools-vcf",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 12.3.0-3 (libperl.so)",
+          "evidence": [
+            "/usr/local/conda-meta/perl-vcftools-vcf-0.1.17-pl5321hdfd78af_0.json declares noarch:generic, package_type noarch_generic",
+            "all 26 bin/ entries (vcf-annotate, vcf-merge, vcf-sort, ...) are pure Perl text scripts with shebang #!/usr/bin/env perl",
+            "package ships only lib/perl5/site_perl/Vcf.pm, VcfStats.pm, FaSlice.pm - no compiled XS objects",
+            "inspect_elf /usr/local/bin/perl: ET_DYN amd64, NEEDED libperl.so, libc.so.6",
+            "scan_strings libperl.so: GCC: (conda-forge gcc 12.3.0-3)",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere in image (find returned empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "htslib (tabix/bgzip - runtime dependency of perl-vcftools-vcf)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tabix",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.3.0-1",
+          "evidence": [
+            "/usr/local/conda-meta/htslib-1.21-h566b1c6_1.json",
+            "inspect_elf /usr/local/bin/tabix: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib",
+            "scan_strings tabix: GCC: (conda-forge gcc 13.3.0-1), -O2, -march=nocona, -mtune=haswell",
+            "libhts.so.1.21 SONAME libhts.so.3, same compression-only NEEDED set, no GPU/MPI",
+            "bgzip/htsfile/annot-tsv share identical linkage - same build"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/perl-vcftools-vcf@sha256:079c5da92fd917a3e108735bf3d4ec39c2a2106c6053c4d3f45d181b618172e5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/perl-vcftools-vcf:0.1.17--pl5321hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

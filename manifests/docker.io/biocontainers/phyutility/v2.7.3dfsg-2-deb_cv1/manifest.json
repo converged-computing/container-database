@@ -1,0 +1,56 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "phyutility",
+        "arch": "noarch (JVM bytecode; host image is amd64)",
+        "binary": "/usr/bin/phyutility",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - prebuilt java archive, no native compilation",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/phyutility.list lists only the wrapper, jar, man page and copyright - no ELF binaries",
+            "/var/lib/dpkg/status contains package 'phyutility'",
+            "read_text(/usr/bin/phyutility) shows shell wrapper invoking 'java -jar'",
+            "find for java/libjvm* across / returned nothing: NO JRE/JVM present in the image",
+            "inspect_elf(/usr/bin/dpkg) confirms image arch amd64, glibc interpreter /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/phyutility@sha256:c56f361696b65623c5b5d526763de60f82b66816515dd2c7fed0dff95e0a8862",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/phyutility:v2.7.3dfsg-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

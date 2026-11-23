@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG Enhanced Dataprep (EDP) microservice v3.0.0",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CPython configure/make (official python:3.11 base layer) + uv/pip manylinux wheels",
+          "compiler": "GCC",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/python3.11 -> NEEDED [libpython3.11.so.1.0, libc.so.6], RUNPATH $ORIGIN/../lib, device_code []",
+            "inspect_elf libpython3.11.so.1.0 -> NEEDED [libm.so.6, libc.so.6], device_code []",
+            "find / for libcudart*, lib*mpi*, libfabric*, libamdhip64* -> all empty",
+            "scan_strings libpython -> GCC, configure, CFLAGS (source-built interpreter)",
+            "site-packages contains no torch/numpy/mpi4py/ipex"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-enhanced-dataprep@sha256:e532a67df4cd7bba4247ca818864752827da4f0af4c23e63f88ca405fdd03070",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-enhanced-dataprep:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

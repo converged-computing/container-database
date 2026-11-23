@@ -1,0 +1,287 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER hmmsearch (heliano Rep/Hel transposase domain search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/hmmsearch NEEDED includes libmpi.so.40",
+            "/usr/local/lib/libmpi.so.40.30.6 -> SONAME libmpi.so.40, NEEDED libopen-rte.so.40/libopen-pal.so.40 (Open MPI)",
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json",
+            "strings: HMMER, --mpi, sse, GCC:"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "heliano (Helitron-like element annotator, driver)",
+        "arch": "noarch (python script; interpreter /usr/local/bin/python3.12 is amd64)",
+        "binary": "/usr/local/bin/heliano",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/heliano-1.3.1-hdfd78af_1.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/heliano is a symlink to /usr/local/share/heliano-1.3.1-1/heliano.py (conda_build.sh: ln -sf heliano.py heliano)",
+            "shebang #!/usr/bin/env python; parallelism via multiprocessing.pool.ThreadPool, -n/--process flag"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ / rmblast blastn+makeblastdb (heliano homology search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamically linked against NCBI C++ toolkit .so set, rpath $ORIGIN/../lib64/ncbi-blast+",
+            "heliano conda dependency rmblast>=2.17.0; /usr/local/bin/rmblastn also present",
+            "heliano.py invokes: blastn -num_threads <process_num> ... and makeblastdb"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib64/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CD-HIT cd-hit-est (heliano terminal-sequence clustering engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cd-hit-est",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libgomp.so.1 (GNU OpenMP runtime)",
+            "no libmpi/libcudart in NEEDED",
+            "heliano.py invokes: cd-hit-est ... -T <process_num> -M 0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "heliano CPU helper engines (bedtools, rnabob, EMBOSS getorf, MAFFT, dialign2-2, Rscript)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "bedtools NEEDED: libz/libbz2/liblzma/libpthread/libstdc++ - no MPI, no GPU",
+            "rnabob NEEDED: libm, libc only (ET_EXEC, fully serial)",
+            "_getorf (EMBOSS) NEEDED: libpthread, libhpdf, libgd, libm, libc",
+            "/usr/local/libexec/mafft/mafft-profile NEEDED: libm, libpthread, libc",
+            "dialign2-2 NEEDED: libm, libc",
+            "Rscript NEEDED: libc only, rpath $ORIGIN/../lib/R/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GenomeTools gt (heliano suffixerator/tirvish TIR-detection engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gt",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libdl.so.2",
+          "libpango-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libcairo.so.2",
+          "libpangocairo-1.0.so.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: pango/cairo (graphics-enabled build), libpthread; no libmpi, no libgomp, no CUDA/HIP",
+            "heliano.py invokes: gt suffixerator ... and gt tirvish ..."
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/heliano@sha256:30ffcce6a352ed73a4e1521a94cea8b55a9314eaac90b2620e589cbe4720daed",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/heliano:1.3.1--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

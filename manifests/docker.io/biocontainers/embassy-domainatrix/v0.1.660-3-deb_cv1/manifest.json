@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "EMBASSY DOMAINATRIX (EMBOSS add-on suite: cathparse, scopparse, domainnr, domainreso, domainseqs, domainsse, ssematch)",
+        "arch": "amd64",
+        "binary": "/usr/bin/cathparse",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnucleus.so.6",
+          "libacd.so.6",
+          "libajaxdb.so.6",
+          "libensembl.so.6",
+          "libajaxg.so.6",
+          "libajax.so.6",
+          "libepcre.so.7",
+          "libeplplot.so.3",
+          "libX11.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - debhelper/autotools upstream DOMAINATRIX tarball",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/embassy-domainatrix/{copyright,changelog.Debian.gz} -> Upstream-Name: DOMAINATRIX, Source: ftp://emboss.open-bio.org/pub/EMBOSS/DOMAINATRIX-0.1.0.tar.gz, Debian maintainers Plessy/Tille",
+            "/usr/share/lintian/overrides/embassy-domainatrix: 'binary-or-shlib-defines-rpath *' - documents the private EMBOSS RUNPATH",
+            "inspect_elf on all 7 tools: identical NEEDED list and RUNPATH=/usr/lib/emboss/lib, interpreter /lib64/ld-linux-x86-64.so.2, ET_DYN (PIE)",
+            "/usr/lib/emboss/lib contains private EMBOSS 6.0.5 libs (libajax.so.6.0.5, libacd.so.6.0.5, libnucleus, libensembl, libeplplot.so.3.2.7, libepcre.so.7.0.9)",
+            "scan_strings /usr/bin/cathparse: version strings '0.1.650', '2.2.5'; no GCC comment, no -O/-march flags retained, no CUDA/HIP strings",
+            "libajax.so.6 NEEDED: libexpat, libmariadb, libssl/libcrypto 1.1, libpq, libhpdf, libgd, libpng16, libz - CPU-only I/O stack",
+            "no /opt content; /usr/local/bin empty - single packaged build only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/emboss/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/embassy-domainatrix@sha256:5a12bfb0b60a356625aad3f352c5d7184deb3c708d1083bcabc3740d91407b67",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/embassy-domainatrix:v0.1.660-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

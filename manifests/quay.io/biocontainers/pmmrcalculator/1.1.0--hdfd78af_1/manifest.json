@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pmmrcalculator",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pmmrcalculator",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pmmrcalculator-1.1.0-hdfd78af_1.json declares noarch:python, package_type noarch_python, files=bin/pmmrcalculator + share/pmmrcalculator-1.1.0-1/pMMRCalculator.py",
+            "/usr/local/bin/pmmrcalculator is a 6596-byte text file with shebang #!/usr/bin/env python3 (softlink to pMMRCalculator.py)",
+            "script imports only stdlib: sys, argparse, json, os, operator, collections",
+            "detect_provenance /usr/local -> conda (/usr/local/conda-meta)",
+            "inspect_elf /usr/local/bin/python3.14 -> amd64, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, no device_code",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr -> [] (no GPU/MPI/fabric libraries in image)",
+            "scan_strings python3.14 -> GCC (conda-forge gcc 14.3.0-6), -march=nocona -mtune=haswell"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pmmrcalculator@sha256:799ee51e126f43f23ad404e017a76ee860ed4ec2a5f981ed9daa7cbb5b8e1fb9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pmmrcalculator:1.1.0--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mhcflurry 2.3.16 (PyTorch CPU/MKL backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mhcflurry-predict",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libtorch_python.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda prefix install",
+            "/usr/local/conda-meta/mhcflurry-2.3.16-pyhdfd78af_0.json: noarch:python, package_type noarch_python, depends pytorch>=2.0.0; file list is all .py/.pyc + unix_python_entry_point scripts (no .so)",
+            "/usr/local/bin/mhcflurry-predict is a #!/usr/local/bin/python3.12 text script calling mhcflurry.cli.predict_command",
+            "conda pkg build string 'cpu_mkl_py312' = explicit CPU/MKL pytorch variant",
+            "torch/lib contains only libtorch_cpu.so, libc10.so, libtorch.so, libtorch_python.so, libshm.so - no libtorch_cuda.so / libc10_cuda.so",
+            "inspect_elf libtorch_cpu.so NEEDED has libmkl_intel_lp64/gnu_thread/core, libomp, libgomp, libsleef - no libcudart/libamdhip64/libmpi/libfabric",
+            "torch/version.py: cuda=None, hip=None, rocm=None, debug=False",
+            "find libcudart* and *amdhip* under /usr/local -> no results",
+            "find libmpi* and libfabric* under /usr/local/lib -> no results",
+            "libtorch_cpu.so device_code (fatbin) empty",
+            "strings show AVX512 kernels present (runtime CPU dispatch)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../..",
+          "$ORIGIN/lib",
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mhcflurry@sha256:e60bcdc3d125c63ac1778c6d835cbddc1ba0666f1043a6b597b14faad4162746",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mhcflurry:2.3.16--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

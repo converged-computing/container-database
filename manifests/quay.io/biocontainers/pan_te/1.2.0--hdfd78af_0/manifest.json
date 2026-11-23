@@ -1,0 +1,228 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER (nhmmer/hmmsearch, MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nhmmer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libgsl.so.25",
+          "libopenblas.so.0",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/nhmmer NEEDED libmpi.so.40",
+            "inspect_elf /usr/local/bin/hmmsearch NEEDED libmpi.so.40",
+            "scan_strings hmmsearch: 'GCC: (conda-forge gcc 13.3.0-2)', '--mpi'",
+            "libmpi.so.40.30.6 NEEDED libopen-rte/libopen-pal (Open MPI, not MPICH)",
+            "find libfabric* under /usr/local/lib -> empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pan_te (pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/Pan_TE",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pan_te-1.2.0-hdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/Pan_TE is a bash shim exec'ing share/pan_te/Pan_TE",
+            "no compiled objects shipped in package file list (Python/Perl/shell only)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "IQ-TREE 3 (phylogenetics engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/iqtree3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0-20",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libmpi/libcudart/libamdhip64 in NEEDED",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-20)', '-O3', 'AVX', 'omp'"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ / rmblast (blastn homology search)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libxblast.so",
+          "libseqdb.so",
+          "libxobjmgr.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/blastn: NEEDED are NCBI C++ Toolkit shared libs only; no libmpi, no libcudart/libamdhip64",
+            "RPATH $ORIGIN/../lib64/ncbi-blast+ (conda relocatable layout)",
+            "/usr/local/conda-meta present (conda install)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib64/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Pan_TE serial compute helpers (abpoa/spoa/samtools/trf/te-discover/te-refine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/abpoa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf abpoa: libm/libz/libpthread/libc only",
+            "inspect_elf spoa: libz/libstdc++/libgcc_s/libc",
+            "inspect_elf samtools: libhts.so.3/libncursesw/libz",
+            "inspect_elf trf: libm/libc",
+            "inspect_elf te-discover and te-refine: libgcc_s/librt/libpthread/libc",
+            "no libmpi, libfabric, libcudart or libamdhip64 in any of these"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pan_te@sha256:6434ebd6ecb3a4fecd78506be55d454fccbd0dc656b2a43c50e1badac267f6fc",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pan_te:1.2.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,450 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "chroma",
+        "arch": "amd64",
+        "binary": "/usr/local/chroma/sm70/bin/chroma",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libchromalib.so",
+          "libqdp_lapack.so",
+          "libqdp.so",
+          "libjit.so",
+          "libLTO.so.20.1",
+          "libRemarks.so.20.1",
+          "libqio.so",
+          "liblime.so",
+          "libXPathReader.so",
+          "libxmlWriter.so",
+          "libxml2.so.2",
+          "libfiledb.so",
+          "libfilehash.so",
+          "libquda.so",
+          "libcuda.so.1",
+          "libnvidia-ml.so.1",
+          "libcublas.so.12",
+          "libcufft.so.11",
+          "libqmp.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libnvomp.so",
+          "libnvhpcatm.so",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "libm.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "nvc++ (NVIDIA HPC SDK 25.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/chroma/sm70/lib/cmake/Chroma/ChromaConfig.cmake: QUDADependency ON, Chroma_ENABLE_JIT_CLOVER ON, QDPXX dependency",
+            "/usr/local/chroma/sm70/lib/cmake/QUDA/QUDAConfig.cmake: QUDA_GITVERSION 1.1.0-6afef3468-sm_70, QUDA_TARGET_CUDA ON, QUDA_QDPJIT ON, QUDA_QMP ON, QUDA_MPI OFF, QUDA_NVSHMEM OFF, QUDA_PRECISION 14, QUDA_RECONSTRUCT 7",
+            "inspect_elf /usr/local/chroma/sm70/lib/libquda.so: device_code [.nv_fatbin] -> sm_70 device code in co-installed QUDA",
+            "chroma executable NEEDED libcuda.so.1 + libnvidia-ml.so.1 + libcublas.so.12 + libcufft.so.11 (GPU required at runtime)",
+            "RUNPATH pins NVIDIA HPC SDK 25.7 + HPC-X 2.22.1 Open MPI (libmpi.so.40.30.7)",
+            "GPU offload path is qdp-jit LLVM JIT (libjit.so, libLTO.so.20.1 = LLVM 20.1) so the executable itself carries no fatbin",
+            "scan_strings chroma: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0' and nvc/__pgi_* symbols -> NVHPC nvc++ driver"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/comm_libs/12.9/hpcx/hpcx-2.22.1/ompi/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/compilers/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "chroma",
+        "arch": "amd64",
+        "binary": "/usr/local/chroma/sm100/bin/chroma",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libchromalib.so",
+          "libqdp_lapack.so",
+          "libqdp.so",
+          "libjit.so",
+          "libLTO.so.20.1",
+          "libRemarks.so.20.1",
+          "libqio.so",
+          "liblime.so",
+          "libXPathReader.so",
+          "libxmlWriter.so",
+          "libxml2.so.2",
+          "libfiledb.so",
+          "libfilehash.so",
+          "libquda.so",
+          "libcuda.so.1",
+          "libnvidia-ml.so.1",
+          "libcublas.so.12",
+          "libcufft.so.11",
+          "libqmp.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libnvomp.so",
+          "libnvhpcatm.so",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "libm.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "nvc++ (NVIDIA HPC SDK 25.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/chroma/sm100/lib/cmake/QUDA/QUDAConfig.cmake: QUDA 1.1.0-6afef3468-sm_100 pattern, QUDA_TARGET_CUDA ON, QUDA_QDPJIT ON, QUDA_QMP ON",
+            "inspect_elf /usr/local/chroma/sm100/lib/libquda.so: device_code [.nv_fatbin], RUNPATH includes /usr/local/chroma/sm100/lib",
+            "chroma executable NEEDED libcuda.so.1 + libnvidia-ml.so.1 + libcublas.so.12 + libcufft.so.11 (GPU required)",
+            "RUNPATH pins NVIDIA HPC SDK 25.7 + HPC-X 2.22.1 Open MPI",
+            "qdp-jit LLVM JIT offload (libjit.so, libLTO.so.20.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/comm_libs/12.9/hpcx/hpcx-2.22.1/ompi/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/compilers/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "chroma",
+        "arch": "amd64",
+        "binary": "/usr/local/chroma/sm86/bin/chroma",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libchromalib.so",
+          "libqdp_lapack.so",
+          "libqdp.so",
+          "libjit.so",
+          "libLTO.so.20.1",
+          "libRemarks.so.20.1",
+          "libqio.so",
+          "liblime.so",
+          "libXPathReader.so",
+          "libxmlWriter.so",
+          "libxml2.so.2",
+          "libfiledb.so",
+          "libfilehash.so",
+          "libquda.so",
+          "libcuda.so.1",
+          "libnvidia-ml.so.1",
+          "libcublas.so.12",
+          "libcufft.so.11",
+          "libqmp.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libnvomp.so",
+          "libnvhpcatm.so",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "libm.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "nvc++ (NVIDIA HPC SDK 25.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/chroma/sm86/lib/cmake/QUDA/QUDAConfig.cmake: QUDA 1.1.0-6afef3468-sm_86 pattern, QUDA_TARGET_CUDA ON, QUDA_QDPJIT ON, QUDA_QMP ON",
+            "inspect_elf /usr/local/chroma/sm86/lib/libquda.so: device_code [.nv_fatbin], RUNPATH includes /usr/local/chroma/sm86/lib",
+            "chroma executable NEEDED libcuda.so.1 + libnvidia-ml.so.1 + libcublas.so.12 + libcufft.so.11 (GPU required)",
+            "RUNPATH pins NVIDIA HPC SDK 25.7 + HPC-X 2.22.1 Open MPI",
+            "qdp-jit LLVM JIT offload (libjit.so, libLTO.so.20.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/comm_libs/12.9/hpcx/hpcx-2.22.1/ompi/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/compilers/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "chroma",
+        "arch": "amd64",
+        "binary": "/usr/local/chroma/sm103/bin/chroma",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libchromalib.so",
+          "libqdp_lapack.so",
+          "libqdp.so",
+          "libjit.so",
+          "libLTO.so.20.1",
+          "libRemarks.so.20.1",
+          "libqio.so",
+          "liblime.so",
+          "libXPathReader.so",
+          "libxmlWriter.so",
+          "libxml2.so.2",
+          "libfiledb.so",
+          "libfilehash.so",
+          "libquda.so",
+          "libcuda.so.1",
+          "libnvidia-ml.so.1",
+          "libcublas.so.12",
+          "libcufft.so.11",
+          "libqmp.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libnvomp.so",
+          "libnvhpcatm.so",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "libm.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "nvc++ (NVIDIA HPC SDK 25.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/chroma/sm103/lib/cmake/QUDA/QUDAConfig.cmake: QUDA_GITVERSION 1.1.0-6afef3468-sm_103, QUDA_TARGET_CUDA ON, QUDA_QDPJIT ON, QUDA_QMP ON, QUDA_MPI OFF, QUDA_NVSHMEM OFF",
+            "inspect_elf /usr/local/chroma/sm103/lib/libquda.so: device_code [.nv_fatbin], RUNPATH includes /usr/local/chroma/sm103/lib",
+            "chroma executable NEEDED libcuda.so.1 + libnvidia-ml.so.1 + libcublas.so.12 + libcufft.so.11 (GPU required)",
+            "RUNPATH pins NVIDIA HPC SDK 25.7 + HPC-X 2.22.1 Open MPI (libmpi.so.40.30.7)",
+            "qdp-jit LLVM JIT offload (libjit.so, libLTO.so.20.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/comm_libs/12.9/hpcx/hpcx-2.22.1/ompi/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/compilers/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "chroma",
+        "arch": "amd64",
+        "binary": "/usr/local/chroma/sm80/bin/chroma",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libchromalib.so",
+          "libqdp_lapack.so",
+          "libqdp.so",
+          "libjit.so",
+          "libLTO.so.20.1",
+          "libRemarks.so.20.1",
+          "libqio.so",
+          "liblime.so",
+          "libXPathReader.so",
+          "libxmlWriter.so",
+          "libxml2.so.2",
+          "libfiledb.so",
+          "libfilehash.so",
+          "libquda.so",
+          "libcuda.so.1",
+          "libnvidia-ml.so.1",
+          "libcublas.so.12",
+          "libcufft.so.11",
+          "libqmp.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libnvomp.so",
+          "libnvhpcatm.so",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "libm.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "nvc++ (NVIDIA HPC SDK 25.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/chroma/sm80/lib/cmake/QUDA/QUDAConfig.cmake: QUDA_GITVERSION 1.1.0-6afef3468-sm_80 (read per-tree), QUDA_TARGET_CUDA ON, QUDA_QDPJIT ON, QUDA_QMP ON",
+            "inspect_elf /usr/local/chroma/sm80/lib/libquda.so: device_code [.nv_fatbin], RUNPATH includes /usr/local/chroma/sm80/lib",
+            "chroma executable NEEDED libcuda.so.1 + libnvidia-ml.so.1 + libcublas.so.12 + libcufft.so.11 (GPU required)",
+            "RUNPATH pins NVIDIA HPC SDK 25.7 + HPC-X 2.22.1 Open MPI",
+            "qdp-jit LLVM JIT offload (libjit.so, libLTO.so.20.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/comm_libs/12.9/hpcx/hpcx-2.22.1/ompi/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/compilers/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "chroma",
+        "arch": "amd64",
+        "binary": "/usr/local/chroma/sm90/bin/chroma",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libchromalib.so",
+          "libqdp_lapack.so",
+          "libqdp.so",
+          "libjit.so",
+          "libLTO.so.20.1",
+          "libRemarks.so.20.1",
+          "libqio.so",
+          "liblime.so",
+          "libXPathReader.so",
+          "libxmlWriter.so",
+          "libxml2.so.2",
+          "libfiledb.so",
+          "libfilehash.so",
+          "libquda.so",
+          "libcuda.so.1",
+          "libnvidia-ml.so.1",
+          "libcublas.so.12",
+          "libcufft.so.11",
+          "libqmp.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libnvomp.so",
+          "libnvhpcatm.so",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "libm.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "nvc++ (NVIDIA HPC SDK 25.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/chroma/sm90/lib/cmake/QUDA/QUDAConfig.cmake: QUDA 1.1.0-6afef3468-sm_90 pattern, QUDA_TARGET_CUDA ON, QUDA_QDPJIT ON, QUDA_QMP ON",
+            "inspect_elf /usr/local/chroma/sm90/lib/libquda.so: device_code [.nv_fatbin], RUNPATH includes /usr/local/chroma/sm90/lib",
+            "chroma executable NEEDED libcuda.so.1 + libnvidia-ml.so.1 + libcublas.so.12 + libcufft.so.11 (GPU required)",
+            "RUNPATH pins NVIDIA HPC SDK 25.7 + HPC-X 2.22.1 Open MPI",
+            "qdp-jit LLVM JIT offload (libjit.so, libLTO.so.20.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/comm_libs/12.9/hpcx/hpcx-2.22.1/ompi/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/25.7/compilers/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/chroma@sha256:e1b227157c77275d665abe30c0d31edbe53425262800a1bfdf2f17f1171c0ed0",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/chroma:2025.11",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

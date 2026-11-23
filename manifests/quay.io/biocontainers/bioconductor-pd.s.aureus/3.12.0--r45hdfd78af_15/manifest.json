@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R / Bioconductor (bioconductor-pd.s.aureus 3.12.0 platform-design data package on R 4.5.2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, BioContainers image)",
+          "compiler": "gcc (x86_64-conda-linux-gnu / conda-forge gcc, libR built strings report conda-forge gcc 10.4.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> detect_provenance: build_system=conda",
+            "/usr/local/conda-meta/bioconductor-pd.s.aureus-3.12.0-r45hdfd78af_15.json: name=bioconductor-pd.s.aureus, version=3.12.0, build=r45hdfd78af_15, noarch=generic, package_type=noarch_generic, files=[bin/.bioconductor-pd.s.aureus-post-link.sh, bin/.bioconductor-pd.s.aureus-pre-unlink.sh] -> the target package itself ships NO compiled code; it is a pure-R annotation/platform-design data package installed at runtime",
+            "package depends: r-base >=4.5,<4.6.0a0, bioconductor-oligo, bioconductor-oligoclasses, bioconductor-biostrings, bioconductor-iranges, bioconductor-s4vectors, r-rsqlite, r-dbi, curl",
+            "/usr/local/conda-meta/r-base-4.5.2-h1fbe982_4.json -> the executing runtime is conda-forge R 4.5.2 build h1fbe982_4",
+            "/usr/local/lib/R/etc/Makeconf configure line: --prefix=/usr/local --host=x86_64-conda-linux-gnu --enable-shared --enable-R-shlib --with-blas=-lblas --with-lapack=-llapack --with-cairo --with-readline --with-x --with-recommended-packages=no",
+            "Makeconf CC=x86_64-conda-linux-gnu-cc, CXX=x86_64-conda-linux-gnu-c++ -std=gnu++17, FC=x86_64-conda-linux-gnu-gfortran",
+            "Makeconf CFLAGS=-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe (generic x86-64 baseline, no AVX-512/arch-specific tuning)",
+            "Makeconf MAIN_LDFLAGS=-Wl,--export-dynamic -fopenmp; SHLIB_OPENMP_CFLAGS=-fopenmp -> OpenMP enabled",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', '-mtune=generic', '-O2'",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libm, libreadline.so.8, libpcre2-8, libdeflate, libzstd, liblzma, libbz2, libz, librt, libdl, libiconv, libicuuc.so.78, libicui18n.so.78, libgomp.so.1, libpthread, libc -> shared-memory OpenMP (libgomp), no MPI",
+            "/usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, NEEDED libgfortran.so.5) -> pthreaded OpenBLAS provides BLAS/LAPACK",
+            "inspect_elf /usr/local/bin/Rscript: ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libc.so.6, RPATH $ORIGIN/../lib:$ORIGIN/../lib/R/lib (front-end launcher of the same build)",
+            "inspect_elf /usr/local/lib/R/library/oligo/libs/oligo.so NEEDED: libz.so.1, libR.so, libc.so.6 -> dependency R extension modules are plain CPU shared objects linked only against libR",
+            "find for lib{cudart,amdhip64,mpi,fabric}* under /usr/local returned [] -> no CUDA runtime, no HIP/ROCm, no MPI, no libfabric/EFA anywhere in the image",
+            "find libR.so over / returned exactly one hit -> only a single R build in the image; no CPU/GPU dual variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-pd.s.aureus@sha256:f1b43693b75807f516b41a294eb6960dd43d02b5746fada2d4cae3964210d19c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-pd.s.aureus:3.12.0--r45hdfd78af_15",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

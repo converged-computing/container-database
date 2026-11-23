@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "evi KPI test harness (kpi_image_test, kpi_video_test, kpi_video_threads_test, object_process)",
+        "arch": "amd64",
+        "binary": "/opt/evi_test_tool/kpi_video_threads_test",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmedia_storage.so",
+          "libutility.so",
+          "libaws-cpp-sdk-core.so",
+          "libaws-cpp-sdk-s3.so",
+          "libboost_program_options.so.1.81.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (same tree/toolchain as evi_test_tool)",
+          "compiler": "gcc/g++",
+          "compiler_version": "Debian 12.2.0-14 (GCC 12.2.0)",
+          "evidence": [
+            "inspect_elf on all four binaries returned identical dynamic linkage",
+            "no libcudart/libamdhip64/libfabric present anywhere in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/evi_test_tool/libs",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "evi_test_tool (Intel Edge Video Infrastructure test tool)",
+        "arch": "amd64",
+        "binary": "/opt/evi_test_tool/evi_test_tool",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_program_options.so.1.81.0",
+          "libmedia_storage.so",
+          "libutility.so",
+          "libaws-cpp-sdk-core.so",
+          "libaws-cpp-sdk-s3.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (inferred: /usr/local/lib/cmake + objects-Release artifacts, 'Release' build strings)",
+          "compiler": "gcc/g++",
+          "compiler_version": "Debian 12.2.0-14 (GCC 12.2.0)",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH read directly from dynamic section",
+            "find for lib{mpi,cudart,amdhip64,fabric,efa,ze_loader,sycl}* under /usr returned empty",
+            "scan_strings: 'GCC: (Debian 12.2.0-14) 12.2.0'",
+            "reset_demo_data.sh: Intel Corporation 2022, Kubernetes/HBase/PostgreSQL/MinIO orchestration -> cloud-native media pipeline test tool, not an MPI HPC solver"
+          ],
+          "flags": [
+            "-march=x86 (generic x86-64, no ISA specialization observed)"
+          ]
+        },
+        "rpath": [
+          "/opt/evi_test_tool/libs",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/evi-test-tool@sha256:1b9301eac6de3a7f8326aff4307a630bd409db220bdbf29d7cc93cb16cb7cd1f",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/evi-test-tool:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

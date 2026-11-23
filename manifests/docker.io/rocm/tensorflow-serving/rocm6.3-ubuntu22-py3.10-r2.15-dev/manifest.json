@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tensorflow (python wheel, upstream PyPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (upstream Google release), installed via pip wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info WHEEL: Tag cp310-cp310-manylinux_2_17_x86_64, Generator bdist_wheel 0.38.4 -> prebuilt PyPI wheel, not rebuilt in image",
+            "METADATA: tensorflow 2.15.1, 'Environment :: GPU :: NVIDIA CUDA :: 11.8', extra 'and-cuda' pulling nvidia-*-cu12 wheels",
+            "RUNPATH entries point at $ORIGIN/../../nvidia/{cublas,cudnn,cufft,cusolver,cusparse,cuda_runtime}/lib and tensorrt -> CUDA build expecting pip NVIDIA libs",
+            "ELF sections .nv_fatbin/.nvFatBinSegment + string 'compute_5' -> embedded NVIDIA PTX/SASS device code",
+            "No libcudart/libcublas in DT_NEEDED: CUDA libs are dlopen'ed at runtime, so GPU capability evidenced only by nv_fatbin",
+            "bazel _solib_local/ and libtensorflow_cc.so.2.15.1.runfiles/org_tensorflow/ runpaths"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_local/",
+          "$ORIGIN/libtensorflow_cc.so.2.15.1.runfiles/org_tensorflow/_solib_local/",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../tensorrt"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tensorflow-serving (tensorflow_model_server)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tensorflow_model_server",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libhipsparse.so.1",
+          "libhipsolver.so.0",
+          "librocsolver.so.0",
+          "librccl.so.1",
+          "libMIOpen.so.1",
+          "libhipfft.so.0",
+          "librocblas.so.4",
+          "libhsa-runtime64.so.1",
+          "libamdhip64.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH contains bazel _solib_local/ and tensorflow_model_server.runfiles/tf_serving/ entries -> built from tf_serving bazel workspace",
+            "RUNPATH ../local_config_rocm/rocm/rocm/lib and /opt/rocm-6.3.0/lib -> configured with --config=rocm against ROCm 6.3.0 toolchain in image",
+            "strings contain 'rocm'/'ROCM'",
+            "ELF sections .hip_fatbin/.hipFatBinSegment -> embedded AMD GPU device code (hipcc/clang amdgcn)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/...hipsparse...",
+          "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/...",
+          "../local_config_rocm/rocm/rocm/lib",
+          "/opt/rocm-6.3.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/tensorflow-serving@sha256:95f41774f06b8c622ce7396387f2d0b441d7c40ca6fb5a2989f2cd4d8bf1b689",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/tensorflow-serving:rocm6.3-ubuntu22-py3.10-r2.15-dev",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

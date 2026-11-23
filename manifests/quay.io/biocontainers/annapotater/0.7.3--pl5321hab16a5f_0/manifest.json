@@ -1,0 +1,216 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER 3.4 (co-packaged dependency; MPI-enabled build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch (same build: hmmscan, nhmmer, jackhmmer, phmmer, hmmbuild, hmmpgmd)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/hmmsearch -> NEEDED libmpi.so.40",
+            "inspect_elf /usr/local/bin/hmmpgmd -> NEEDED libmpi.so.40, libgsl.so.25, libopenblas.so.0",
+            "libmpi.so.40 resolves to /usr/local/lib/libmpi.so.40.30.6 (OpenMPI 4.1.6, conda-meta/openmpi-4.1.6-hc5af2df_101.json; mpi-1.0-openmpi.json)",
+            "OpenMPI MCA BTLs present: tcp, vader, sm, self, openib, smcuda; no libfabric/EFA provider library in /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "annapotater 0.7.3 (Perl VCF annotator)",
+        "arch": "amd64 (x86_64, via perl interpreter ELF)",
+        "binary": "/usr/local/bin/annapotater (Perl script; executed by /usr/local/bin/perl 5.32.1)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/annapotater-0.7.3-pl5321hab16a5f_0.json lists only files: [bin/annapotater]",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64",
+            "depends: __glibc>=2.17, libgcc>=14, perl 5.32.1 *_perl5, perl-array-intspan, perl-bioperl",
+            "script shebang #!/usr/bin/env perl, uses Bio::SeqIO + Array::IntSpan",
+            "inspect_elf /usr/local/bin/perl -> NEEDED libperl.so, libc.so.6; no MPI/GPU libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML 8.2.13 (co-packaged dependency; serial SIMD builds)",
+        "arch": "amd64 (SSE3 and AVX2 ISA variants)",
+        "binary": "/usr/local/bin/raxmlHPC (also raxmlHPC-SSE3, raxmlHPC-AVX2, raxml)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf raxmlHPC / raxmlHPC-SSE3 -> NEEDED libm.so.6, libc.so.6 only (no libpthread, no libmpi, no GPU runtime)",
+            "scan_strings raxmlHPC-AVX2 -> GCC comment string, '-O5' optimization flag",
+            "conda-meta/raxml-8.2.13-h7b50bb2_3.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree (co-packaged dependency; OpenMP build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTreeMP (serial counterpart: /usr/local/bin/FastTree, fasttree)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf FastTreeMP -> NEEDED libgomp.so.1 (OpenMP) + libpthread",
+            "inspect_elf FastTree -> NEEDED libm.so.6, libc.so.6 only (serial variant of same tool)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML 8.2.13 (co-packaged dependency; PTHREADS builds)",
+        "arch": "amd64 (SSE3 and AVX2 ISA variants)",
+        "binary": "/usr/local/bin/raxmlHPC-PTHREADS-AVX2 (also raxmlHPC-PTHREADS, raxmlHPC-PTHREADS-SSE3)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf raxmlHPC-PTHREADS-AVX2 -> NEEDED libm.so.6, libpthread.so.0, libc.so.6",
+            "no libmpi.so.40 and no libcudart/libamdhip64 in linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/annapotater@sha256:17e1d9065215116a25c0debe3fb52d13e6ccf034bbcac9c4bff190399a4c7f3e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/annapotater:0.7.3--pl5321hab16a5f_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

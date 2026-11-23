@@ -1,0 +1,195 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "LoFreq (somaticseq caller dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/lofreq",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libgsl.so.25",
+          "libopenblas.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/lofreq-2.1.5-py312ha5e83ca_15.json",
+            "inspect_elf NEEDED: libhts.so.3, libgsl.so.25, libopenblas.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "XGBoost classifier backend (somaticseq ML engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libxgboost.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/libxgboost-3.2.0-cpu_h2ebb00f_1.json",
+            "no libcudart/libnccl in NEEDED",
+            "no fatbin/device_code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "somaticseq",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/somaticseq",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/somaticseq-3.12.0-pyhdfd78af_0.json",
+            "noarch: python, package_type noarch_python",
+            "depends: gatk4, lofreq, muse, numpy, pandas, pybedtools, pydantic, pysam, r-ada, scalpel, vardict, varscan, xgboost>=1.4",
+            "build prefix /opt/conda/conda-bld/somaticseq_1777108465696"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MuSE (somaticseq caller dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/MuSE",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libbz2.so.1.0",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "liblzma.so.5",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/muse-2.1.2-h3b3e331_3.json",
+            "strings: 'GCC: (conda-forge gcc 13.3.0-1)', '-O3', '-march=x86-64', 'conda-bld', 'openmp'"
+          ],
+          "flags": [
+            "-O3",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/somaticseq@sha256:2608e5303a7b326ddaf694bf25e26112d4d9738150a034a5c313dbe19545ba9a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/somaticseq:3.12.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

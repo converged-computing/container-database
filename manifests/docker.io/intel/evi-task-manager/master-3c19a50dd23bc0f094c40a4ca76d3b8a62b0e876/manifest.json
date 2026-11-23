@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel EVI Task Manager (REST API service, uWSGI/Flask)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/uwsgi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libexpat.so.1",
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip source build (setup.py/uwsgiconfig) from PyPI sdist",
+          "compiler": "gcc (Debian 12.2.0-14)",
+          "compiler_version": "12.2.0",
+          "evidence": [
+            "DWARF producer string: 'GNU C17 12.2.0 -mtune=generic -march=x86-64 -g -O2 -fasynchronous-unwind-tables'",
+            "Build path '/tmp/pip-install-zc93f0sj/uwsgi_9fc1ce9b0e994db2a81781428ed52074' proves pip-compiled from source, not a distro package",
+            "NEEDED read from dynamic section: no libcudart/libamdhip64/libze_loader, no libmpi*/libfabric",
+            "No libcuda*/libmpi*/libfabric/libefa/libze_loader present anywhere in image (find over /)",
+            "App payload is pure Python: /home/rest_api/{webapp.py,TaskManager.py,ai_grpc_clients_manager.py}, launched via /home/rest_api/uwsgi.ini (processes=1, threads=4, http :9900)",
+            "Entrypoint /home/task-manager-rest/entrypoint.sh runs 'uwsgi /home/rest_api/uwsgi.ini'",
+            "detect_provenance reported 'autotools' on /home/rest_api -- FALSE POSITIVE: 'configure' there is a directory of app config, not a configure script"
+          ],
+          "flags": [
+            "-mtune=generic",
+            "-march=x86-64",
+            "-g",
+            "-O2",
+            "-fasynchronous-unwind-tables"
+          ]
+        },
+        "rpath": [
+          "/usr/lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/evi-task-manager@sha256:422ae078f23fa96f80b8b1098f661545e408f7f23ee2870c76b507b94525ab8b",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/evi-task-manager:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

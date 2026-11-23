@@ -1,0 +1,150 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PCAsuite (pcazip \u2014 PCA compression, LAPACK path)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pcazip",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libgfortran.so.5",
+          "libnetcdf.so.22",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc/gfortran",
+          "compiler_version": "conda-forge gcc 14.4.0-7",
+          "evidence": [
+            "/usr/local/conda-meta/pcasuite-1.0.0-hae8eb93_8.json lists bin/pcazip with conda-bld prefix_placeholder",
+            "GCC: (conda-forge gcc 14.4.0-7) in .comment",
+            "dynamic LAPACK/BLAS (reference netlib from conda, not MKL/OpenBLAS-threaded by NEEDED)",
+            "no GPU or MPI libraries in NEEDED"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PCAsuite (pczdump/genpcz/pcaunzip \u2014 NetCDF-only analysis tools)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pczdump",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnetcdf.so.22",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.4.0-7",
+          "evidence": [
+            "same conda package as pcazip but distinct linkage: no LAPACK/BLAS/libgfortran, only libnetcdf",
+            "siblings /usr/local/bin/genpcz and /usr/local/bin/pcaunzip have identical NEEDED set",
+            "no GPU or MPI libraries in NEEDED"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlexServ (bd \u2014 Brownian Dynamics engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libquadmath.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc/gfortran",
+          "compiler_version": "conda-forge gcc 14.4.0-7",
+          "evidence": [
+            "/usr/local/conda-meta/flexserv-1.0.2-h9406089_4.json lists bin/bd, bin/diaghess, bin/dmdgoopt, bin/lorellnma",
+            "GCC: (conda-forge gcc 14.4.0-7) in .comment",
+            "libquadmath NEEDED => gfortran-compiled Fortran",
+            "no libmpi/libcudart/libfabric in NEEDED"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/biobb_flexserv@sha256:4ecf07a1753bb40f55861a168e94028a97a1ccb7f8b445c29806dc046c73e894",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/biobb_flexserv:5.3.0--py310pl5321ha6fa2df_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,148 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "profile_util (OpenMP-only example)",
+        "arch": "amd64",
+        "binary": "/opt/profile_util/examples/openmp/bin/openmpvec_cpp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libprofile_util_omp.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "g++ 13 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf linkage (no libmpi)",
+            "build_cpu.sh buildnames _omp",
+            "dockerfile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/profile_util/examples/openmp/../../lib/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OSU Micro-Benchmarks 7.3",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make)",
+          "compiler": "gcc 13 via mpicc",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf linkage",
+            "dockerfile OSU_CONFIGURE_OPTIONS"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "profile_util (MPI+OpenMP examples/benchmarks)",
+        "arch": "amd64",
+        "binary": "/opt/profile_util/examples/mpi/bin/mpi-compute",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libprofile_util_mpi_omp.so",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) via mpic++",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf linkage",
+            "dockerfile RUN block",
+            "build_cpu.sh",
+            "GCC version string in libprofile_util_mpi_omp.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/profile_util/examples/mpi/../../lib/",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/spack@sha256:cb7477e7e83baa4c6dc8ab61e32f37ce521706115e82c9514f36ee0ecf89ef6d",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/spack:0.23-mpich-lustre_python3.11",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

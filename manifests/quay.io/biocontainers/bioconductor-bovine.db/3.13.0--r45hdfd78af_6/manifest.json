@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (bioconductor-bovine.db 3.13.0 annotation stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "gcc",
+          "compiler_version": "10.4.0 (conda-forge gcc 10.4.0-19)",
+          "evidence": [
+            "/usr/local/conda-meta present -> detect_provenance reports build_system=conda",
+            "/usr/local/conda-meta/bioconductor-bovine.db-3.13.0-r45hdfd78af_6.json: noarch=generic, package_type=noarch_generic, files=[bin/.bioconductor-bovine.db-post-link.sh, bin/.bioconductor-bovine.db-pre-unlink.sh] -> the named package ships NO compiled code; depends on r-base >=4.5,<4.6.0a0",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', '-O2', '-march=x86-64', '-mtune=generic' -> generic x86-64 baseline, no CPU micro-arch tuning",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libm, libreadline.so.8, libpcre2-8, libdeflate, libzstd, liblzma, libbz2, libz, librt, libdl, libiconv, libicuuc.so.78, libicui18n.so.78, libgomp.so.1, libpthread, libc",
+            "libgomp.so.1 -> OpenMP threading available (shared-memory only)",
+            "libblas.so.3 resolves to /usr/local/lib/libopenblasp-r0.3.30.so (soname libopenblas.so.0) -> OpenBLAS 0.3.30 pthread-parallel ('p') build; NEEDED libgfortran.so.5",
+            "inspect_elf /usr/local/bin/Rscript: ET_DYN, NEEDED libc.so.6 only, rpath $ORIGIN/../lib and $ORIGIN/../lib/R/lib -> conda-relocatable launcher",
+            "inspect_elf /usr/local/lib/R/library/RSQLite/libs/RSQLite.so NEEDED: libR.so, libstdc++.so.6, libm, libgcc_s, libc -> CPU-only R extension, no accelerator linkage",
+            "find libcudart*/libamdhip64*/libfabric*/libefa*/libmpi*/libmpich*/libopen-pal* under /usr returned [] -> no GPU runtime, no MPI, no high-speed fabric provider in image",
+            "device_code empty on exec/R, libR.so, libblas, RSQLite.so -> no CUDA fatbin / HIP bundle embedded"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-bovine.db@sha256:6108ef5a3b92686c84605b3234487e0517f1706230975adb84b71bdcf9795741",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-bovine.db:3.13.0--r45hdfd78af_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

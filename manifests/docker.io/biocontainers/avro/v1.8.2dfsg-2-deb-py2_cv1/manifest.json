@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "avro (python-avro 1.8.2, Apache Avro Python library)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg package (python-avro, deb version 1.8.2dfsg-2), BioContainers image",
+          "compiler": "gcc 8.3.0 (Debian)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/python-avro.list lists only pure-Python files under /usr/lib/python2.7/dist-packages/avro (no .so extension modules)",
+            "avro-1.8.2.egg-info/PKG-INFO: Name: avro, Version: 1.8.2, Apache License 2.0",
+            "find for *.so* under /usr/lib/python2.7/dist-packages returned no ELF objects -> no compiled extension",
+            "inspect_elf /usr/bin/python2.7: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED = libpthread/libdl/libutil/libz/libm/libc only, no RPATH/RUNPATH, no device_code",
+            "scan_strings /usr/bin/python2.7: GCC 8.3.0, x86_64-linux-gnu, Python 2.7.16 (Debian 10 buster)",
+            "image-wide find for libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* returned nothing -> no GPU, no MPI, no high-speed interconnect libraries present",
+            "/opt empty, /usr/local/bin empty -> no second (e.g. CUDA or C++ avrocat) build in the image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/avro@sha256:e040d4bf3e25f8be38c2a10b0c9a0bb0d9be684ea5510a98b28adab08df53bf4",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/avro:v1.8.2dfsg-2-deb-py2_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kcounter",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/kcounter/kcounter.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda) + cargo/maturin wheel",
+          "compiler": "rustc (Rust/pyo3 extension module); conda-forge gcc 14.3.0 for C glue",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kcounter-0.1.2-py310hce5ca29_0.json: name=kcounter version=0.1.2 build=py310hce5ca29_0, license GPL-3, depends=[__glibc >=2.17,<3.0.a0, libgcc >=14, python >=3.10,<3.11.0a0, python_abi 3.10 cp310]",
+            "inspect_elf NEEDED = libgcc_s.so.1, libpthread.so.0, libc.so.6, ld-linux-x86-64.so.2 -> no libcudart, no libamdhip64, no MPI, no libfabric/libefa",
+            "inspect_elf device_code = [] (no CUDA/HIP fatbin sections)",
+            "scan_strings matched: rustc, cargo, pyo3, cargo/registry, rustc/59807616 -> Rust pyo3 native extension",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-19) 14.3.0' -> conda-forge toolchain",
+            "RPATH $ORIGIN/../../.. -> resolves to conda env /usr/local/lib (relocatable conda layout)",
+            "find libcudart*/lib*mpi*/libamdhip64*/libfabric*/libefa* under / and /usr returned no results",
+            "no CLI entrypoint in /usr/local/bin; importable Python module only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/kcounter@sha256:2d0826b39c1ce153511728d7f911fc2986349e57283abb0b9ae87e5ed8b3b366",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/kcounter:0.1.2--py310hce5ca29_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

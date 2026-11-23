@@ -1,0 +1,142 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "RSAT (Regulatory Sequence Analysis Tools) - C++ compiled tools",
+        "arch": "amd64",
+        "binary": "/packages/rsat/bin/matrix-scan-quick",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) from GCC note in binary",
+          "compiler_version": "",
+          "evidence": [
+            "/packages/rsat/contrib/matrix-scan-quick/Makefile: CXX=g++, CXXFLAGS=-O3 -Wall",
+            "/packages/rsat/makefiles/init_rsat.mk target compile_all -> compile_matrix_scan_quick / compile_info_gibbs",
+            "object files left in /packages/rsat/contrib/matrix-scan-quick/*.o (in-tree build)",
+            "install log /packages/rsat/install_logs/df_2025-03-27_14-37-31_rsat_app_compiled.txt",
+            "/packages/rsat/install_logs/install_g++_log.txt (g++ installed via apt)"
+          ],
+          "flags": [
+            "-O3",
+            "-Wall"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RSAT (Regulatory Sequence Analysis Tools) - C compiled tools",
+        "arch": "amd64",
+        "binary": "/packages/rsat/bin/variation-scan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2)",
+          "compiler_version": "",
+          "evidence": [
+            "/packages/rsat/contrib/variation-scan/Makefile: CC=gcc, CFLAGS=-g -std=gnu11, links main.c only",
+            "/packages/rsat/makefiles/init_rsat.mk compile_variation_scan / compile_retrieve_variation_seq / compile_count_words",
+            "GCC note in binary: GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2)"
+          ],
+          "flags": [
+            "-g",
+            "-std=gnu11"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (bundled third-party binary in RSAT bin)",
+        "arch": "amd64",
+        "binary": "/packages/rsat/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pre-built binary fetched by RSAT installer (install_software.mk / install_rsat_extapp step)",
+          "compiler": "gcc/g++ toolchain (not built in image)",
+          "compiler_version": "",
+          "evidence": [
+            "no source tree or object files for bedtools under /packages/rsat/contrib",
+            "install log /packages/rsat/install_logs/df_2025-03-27_14-44-34_rsat_extapp_installed.txt marks external-app install phase",
+            "dynamic linkage read from ELF: zlib/bz2/lzma + pthread, no GPU or MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/rsat@sha256:56b44e29b2644acaf9bdbd9726eb7a0c5e88ce687448b967145ecec13e9acd3c",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/rsat:2025-03-26_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

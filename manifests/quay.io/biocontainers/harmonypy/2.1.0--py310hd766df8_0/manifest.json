@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "harmonypy",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/harmonypy/_harmony_cpp.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.4.0-7",
+          "evidence": [
+            "/usr/local/conda-meta/harmonypy-2.1.0-py310hd766df8_0.json: name=harmonypy version=2.1.0 build=py310hd766df8_0, depends=[__glibc >=2.17, armadillo >=15.6,<16.0a0, libgcc >=14, libopenblas >=0.3.34,<1.0a0, libstdcxx >=14, numpy, python >=3.10,<3.11.0a0, python_abi 3.10 cp310]",
+            "scan_strings on _harmony_cpp .so: 'GCC: (conda-forge gcc 14.4.0-7)'",
+            "scan_strings on _harmony_cpp .so: 'nanobind' (C++ Python bindings), 'arma'/'kmeans' (Armadillo used header-only; libarmadillo.so.15 present in /usr/local/lib but NOT in NEEDED)",
+            "inspect_elf: NEEDED has no libcudart/libamdhip64/libmpi/libfabric; device_code section empty -> CPU-only, single-node",
+            "numpy 2.2.6 compute stack: /usr/local/lib/python3.10/site-packages/numpy/_core/_multiarray_umath...so NEEDED libcblas.so.3 -> /usr/local/lib/libcblas.so.3 (OpenBLAS 0.3.34, libopenblasp-r0.3.34.so = pthread-threaded build)",
+            "entrypoint interpreter /usr/local/bin/python3.10 (CPython 3.10, ELF amd64, rpath $ORIGIN/../lib); /opt empty, only one conda env under /usr/local -> no second (e.g. GPU) build in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/harmonypy@sha256:cfa57b0d51287a89ae49cacdd32d3d9ed50a3fde8bd8d5ef2ccafbfc0a6244b9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/harmonypy:2.1.0--py310hd766df8_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

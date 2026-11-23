@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "eido",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/eido (Python console script; executes ELF /usr/bin/python3.10)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip / bdist_wheel (manylinux2014 wheels into /usr/local/lib/python3.10/dist-packages)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/eido is a 212-byte python3 shebang script calling eido.__main__:main",
+            "/usr/local/lib/python3.10/dist-packages/eido-0.1.9.dist-info/WHEEL: Root-Is-Purelib: true, Tag: py3-none-any -> eido itself is pure Python, no compiled objects",
+            "interpreter /usr/bin/python3.10 (Debian system CPython) NEEDED = libm, libexpat, libz, libc only",
+            "compiled dependency stack: numpy-1.23.3 and pandas-1.4.4 manylinux_2_17_x86_64 cp310 wheels (WHEEL: Root-Is-Purelib: false)",
+            "numpy/core/_multiarray_umath...so NEEDED libopenblas64_p-r0-742d56dc.3.20.so with RPATH $ORIGIN/../../numpy.libs (vendored OpenBLAS 0.3.20 + libgfortran5 + libquadmath)",
+            "numpy ext built with GCC (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11); runtime-dispatched SIMD incl. avx512",
+            "pandas/_libs/algos...so NEEDED only libpthread, libc",
+            "find for lib{cudart,amdhip64,mpi,fabric}* over / returned [] -> no CUDA/ROCm/MPI/libfabric anywhere in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/eido@sha256:ea2d61356663ecd43678629cefcc7be1f096f3168d08f5c4b8e6520693e9f855",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/eido:0.1.9_cv2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,222 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bwa (proact dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libmpi/libcudart/libamdhip64, only libc/libm/libz/pthread",
+            "conda-meta present; rpath $ORIGIN/../lib typical of bioconda relocatable build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "proact",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/proact (python entry point -> /usr/local/bin/python3.13)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/proact-1.0-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, build=pyhdfd78af_0",
+            "/usr/local/bin/proact is a /bin/sh+python shim exec'ing /usr/local/bin/python",
+            "depends: bbmap, biopython, bwa, hmmer, pandas, prodigal, pysam, python>=3.6, samtools"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "prodigal (proact dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: minimal libc/libm/libz linkage, no MPI/GPU, not even pthreads -> serial single-core",
+            "rpath $ORIGIN/../lib (conda)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (proact dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: links libhts.so.3 (htslib), no MPI/GPU libraries",
+            "rpath $ORIGIN/../lib (conda prefix-relative)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hmmer (proact dependency, MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/hmmsearch NEEDED libmpi.so.40",
+            "scan_strings libmpi.so.40.30.6 -> 4.1.6, ompi_version",
+            "/usr/local/bin/mpirun, ompi_info, .openmpi-post-link.sh present",
+            "mca btls present: tcp, vader, sm, self, openib, smcuda",
+            "no libfabric/libefa/libibverbs/librdmacm shipped in /usr/local/lib -> openib btl unusable unless host provides verbs libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/proact@sha256:7e37aedfd4da8f2d8572e1d63834a45ca762baaa107ecd51adb41ce4c54fb7f1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/proact:1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

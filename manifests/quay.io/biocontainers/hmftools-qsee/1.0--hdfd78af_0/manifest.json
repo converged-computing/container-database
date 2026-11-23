@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hmftools-qsee",
+        "arch": "amd64",
+        "binary": "/usr/local/share/hmftools-qsee-1.0-0/qsee.jar (launched via /usr/local/bin/qsee -> JVM /usr/local/lib/jvm/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmftools-qsee-1.0-hdfd78af_0.json lists only bin/qsee, share/hmftools-qsee-1.0-0/qsee, share/hmftools-qsee-1.0-0/qsee.jar; noarch=generic",
+            "/usr/local/bin/qsee is a bash launcher that execs $ENV_PREFIX/bin/java -jar $JAR_DIR/qsee.jar",
+            "inspect_elf(/usr/local/bin/java) -> NEEDED libjli.so, libc.so.6; no device code",
+            "inspect_elf(libjvm.so) -> NEEDED libdl/libpthread/librt/libstdc++/libm/libc only; no libcudart, libamdhip64, libmpi, libfabric",
+            "find for lib{mpi,cudart,amdhip64,fabric}* under /usr/local/lib returned nothing",
+            "scan_strings(libjvm.so) -> 'GCC: (conda-forge gcc 12.3.0-2) 12.3.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hmftools-qsee@sha256:a744f8104f768f1b83c11d331bdf2fc7fb90a97fcbd411a47a0237ecee16653e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hmftools-qsee:1.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

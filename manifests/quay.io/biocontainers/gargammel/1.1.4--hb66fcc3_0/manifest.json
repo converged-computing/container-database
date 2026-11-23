@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "art (art_illumina, pipeline dependency of gargammel)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/art_illumina",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.25",
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-1)",
+          "evidence": [
+            "/usr/local/conda-meta/art-2016.06.05-h0704011_13.json",
+            "scan_strings art_illumina .comment: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0'",
+            "inspect_elf: links libgsl/libcblas (CPU BLAS), no GPU/MPI/fabric libs, no device code",
+            "invoked as the sequencing step by /usr/local/bin/gargammel ($artprog = art_illumina)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gargammel",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fragSim",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "13.4.0 (conda-forge gcc 13.4.0-4)",
+          "evidence": [
+            "/usr/local/conda-meta/gargammel-1.1.4-hb66fcc3_0.json lists bin/fragSim, bin/deamSim, bin/adptSim, bin/gargammel, bin/fasta2fastas, bin/mapDamage2prof, bin/damage_patterns2prof",
+            "detect_provenance on /usr/local -> conda (/usr/local/conda-meta)",
+            "scan_strings fragSim .comment: 'GCC: (conda-forge gcc 13.4.0-4) 13.4.0'",
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric in NEEDED; no fatbin device code",
+            "no -march=/openmp strings found -> generic x86-64, serial"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gargammel@sha256:b0975a41756dfb9700eb44629020524c606845dba5934551281f405d771b5049",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gargammel:1.1.4--hb66fcc3_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,185 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Stanford-Megatron-LM (PyTorch ROCm backend)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.12/lib/python3.12/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libamdhip64.so.6",
+          "libMIOpen.so.1",
+          "libhiprtc.so.6",
+          "libroctx64.so.4",
+          "libhsa-runtime64.so.1",
+          "libhipblas.so.2",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.1",
+          "libhipsolver.so.0",
+          "libaotriton_v2.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libhipblaslt.so.0",
+          "librccl.so.1",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (PyTorch setup.py/Makefile) built from source in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/jenkins/pytorch/build/custom_test_artifacts/custom-op-build/CMakeCache.txt: USE_ROCM=ON, HIP_PLATFORM=amd, HIP_COMPILER=clang, HIP_VERSION=6.3.42131-fa1d09cbd, HIP_HIPCC_EXECUTABLE=/opt/rocm/bin/hipcc, PYTORCH_HIP_LIBRARIES=/opt/rocm/lib/libamdhip64.so, PYTORCH_RCCL_LIBRARIES=/opt/rocm/lib/librccl.so",
+            "torch/version.py: __version__=2.4.0a0+gitb4b81bd, cuda=None, hip='6.3.42131-fa1d09cbd', git_version=b4b81bd458ae9c3ac532284707ede4ff8cb06178",
+            "/root/Stanford-Megatron-LM/Dockerfile: FROM rocm/pytorch:rocm6.3_ubuntu24.04_py3.12_pytorch_release_2.4.0",
+            "CMakeCache: cmake 3.26.4 from /opt/conda/envs/py_3.12, host compiler /usr/bin/c++ (gcc-13)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/opt/rocm/lib",
+          "/opt/rocm-6.3.0/lib",
+          "/opt/conda/envs/py_3.12/lib",
+          "/opt/rocm/magma/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Stanford-Megatron-LM (NVIDIA Apex fused kernels, HIP build)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.12/lib/python3.12/site-packages/fused_layer_norm_cuda.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libamdhip64.so.6",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "python setuptools (torch cpp_extension / hipify) built from source in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "site-packages/apex-1.4.0.dist-info present alongside in-tree build dir /var/lib/jenkins/apex",
+            "embedded strings: 'clang version 18.0.0' (ROCm hipcc/LLVM), target triple amdgcn-amd-amdhsa",
+            "sibling extensions from same build: amp_C, apex_C, fused_adam_cuda, fused_lamb_cuda, scaled_masked_softmax_cuda, scaled_upper_triang_masked_softmax_cuda, fast_multihead_attn, mlp_cuda, syncbn, xentropy_cuda, nccl_p2p_cuda, peer_memory_cuda (all .hip_fatbin, link libamdhip64.so.6)",
+            "no libcudart anywhere in image -> CUDA-named modules are hipified ROCm builds"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/envs/py_3.12/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Stanford-Megatron-LM (torchvision HIP extension, used by pretrain_vision_*)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.12/lib/python3.12/site-packages/torchvision-0.19.0a0+fab8488-py3.12-linux-x86_64.egg/torchvision/_C.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libamdhip64.so.6",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python setuptools egg (torch cpp_extension, hipified) built from source in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "installed as egg torchvision-0.19.0a0+fab8488-py3.12-linux-x86_64.egg (source build, not a wheel from PyPI)",
+            "source tree /var/lib/jenkins/vision present in image",
+            "links libamdhip64.so.6 + libtorch_hip.so and carries .hip_fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/envs/py_3.12/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/stanford-megatron-lm@sha256:070556f078be10888a1421a2cb4f48c29f28b02bfeddae02588d1f7fc02a96a6",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/stanford-megatron-lm:stanford-megatron-lm85f95ae_rocm6.3.0_ubuntu24.04_py3.12_pytorch2.4.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

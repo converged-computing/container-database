@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cistrome_beta (BETA 1.0.7) - misp motif scanner (MACH-O / macOS, non-runnable on Linux)",
+        "arch": "x86_64-darwin (Mach-O, NOT ELF)",
+        "binary": "/usr/local/bin/misp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "/usr/lib/libz.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binary vendored into conda package (not compiled at build time)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: is_elf=false (no ELF header)",
+            "Mach-O load commands in strings: __PAGEZERO, __TEXT, __LINKEDIT, dyld_stub_binder",
+            "dynamic loader /usr/lib/dyld; links /usr/lib/libz.1.dylib and /usr/lib/libSystem.B.dylib",
+            "Darwin-only symbols: ___stack_chk_guard, ___stderrp, ___maskrune, __DefaultRuneLocale",
+            "embedded build path /Users/suwang/Desktop/BETA/BETA_1.0.7/BETA/misp/ with /tmp/misp-z0gEjG.o, /tmp/motif-9knY4z.o",
+            "conda-meta lists bin/misp with sha256_in_prefix == sha256 (no prefix/relink, shipped verbatim)",
+            "conda package subdir is linux-64, so this macOS binary cannot execute in the container"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "cistrome_beta (BETA 1.0.7) - Python driver",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/BETA",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libcblas.so.3 (via numpy _multiarray_umath.so)"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/cistrome_beta-1.0.7-py27h7b50bb2_6.json",
+            "detect_provenance: build_system=conda via /usr/local/conda-meta",
+            "conda-meta depends: libgcc >=13, numpy, python >=2.7,<2.8.0a0, python_abi 2.7.* *_cp27mu, r-base",
+            "bin/BETA is a #!/usr/local/bin/python script (prefix_placeholder rewritten by conda)",
+            "interpreter /usr/local/bin/python2.7 is ELF amd64, interp /lib64/ld-linux-x86-64.so.2",
+            "numpy/core/_multiarray_umath.so NEEDED libcblas.so.3 -> serial/threaded CPU BLAS, no GPU",
+            "no libcudart*/libmpi* anywhere in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cistrome_beta@sha256:a2de3da8fe2e3a61090cb7fc771ab9fb645564eeaa6b0b8b0dfe449e9349cc04",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cistrome_beta:1.0.7--py27h7b50bb2_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

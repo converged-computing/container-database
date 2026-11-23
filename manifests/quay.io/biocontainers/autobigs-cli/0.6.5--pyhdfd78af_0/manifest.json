@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "autobigs-cli",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/autoBIGS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/autobigs-cli-0.6.5-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, subdir=noarch",
+            "/usr/local/bin/autoBIGS is a #!/usr/local/bin/python3.13 entry-point script calling autobigs.cli.program:run",
+            "package file list contains only .py/.pyc + dist-info: no compiled extension modules",
+            "inspect_elf(/usr/local/bin/python3.13): amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, device_code empty",
+            "find *.so under site-packages/autobigs -> [] (pure Python package)",
+            "find *cudart*, *mpi*, *fabric* under /usr/local/lib -> [] (no GPU/MPI/interconnect libs in image)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/autobigs-cli@sha256:3002fc6f6275ecd1bce4485a073b29e5d6522794e3d919b39c6db84c7bb47f0a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/autobigs-cli:0.6.5--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

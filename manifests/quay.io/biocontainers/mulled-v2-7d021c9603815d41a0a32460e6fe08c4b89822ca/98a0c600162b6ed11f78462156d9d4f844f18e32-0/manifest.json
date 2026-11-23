@@ -1,0 +1,211 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Rfast (compiled numeric kernel for spacexr)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/Rfast/libs/Rfast.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-0",
+          "compiler_version": "",
+          "evidence": [
+            "strings Rfast.so: GCC: (conda-forge gcc 13.3.0-0)",
+            "NEEDED libgomp.so.1, liblapack.so.3, libblas.so.3",
+            "spacexr DESCRIPTION Imports: ... Rfast ...",
+            "/usr/local/conda-meta/r-rfast-2.1.0-r43hb79369c_1.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "spacexr (R 4.3.3 runtime / libR)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/lib/libR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblas.so.3",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.75",
+          "libicui18n.so.75",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 10.4.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: conda install -c conda-forge -c bioconda r-spacexr=2.2.1 r-ggplot2=3.5.1 -p /usr/local --copy",
+            "strings libR.so: GCC: (conda-forge gcc 10.4.0-19), -march=x86-64 -mtune=generic",
+            "entrypoint /usr/local/bin/Rscript (rpath $ORIGIN/../lib/R/lib)",
+            "/usr/local/lib/R/library/spacexr has no libs/ dir"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rgl (useNULL headless build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/rgl/useNULL/rgl.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpng16.so.16",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "second copy of rgl.so under useNULL/ with no libGL/libX11 in NEEDED",
+            "selected via RGL_USE_NULL / options(rgl.useNULL=TRUE)",
+            "/usr/local/conda-meta/r-rgl-1.3.14-r43h090d86d_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rgl (OpenGL/X11 build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/rgl/libs/rgl.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libGLU.so.1",
+          "libGL.so.1",
+          "libpng16.so.16",
+          "libX11.so.6",
+          "libfreetype.so.6",
+          "libm.so.6",
+          "libR.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libGL.so.1, libGLU.so.1, libX11.so.6 -> requires GL/X11 (or libglvnd stub) at runtime",
+            "image also ships a second, GL-free build at /usr/local/lib/R/library/rgl/useNULL/rgl.so",
+            "/usr/local/conda-meta/r-rgl-1.3.14-r43h090d86d_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-7d021c9603815d41a0a32460e6fe08c4b89822ca@sha256:c47d6a64cf204695796d0c7c43903913b23505d24e216a5e837b43d0a5a06197",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-7d021c9603815d41a0a32460e6fe08c4b89822ca:98a0c600162b6ed11f78462156d9d4f844f18e32-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

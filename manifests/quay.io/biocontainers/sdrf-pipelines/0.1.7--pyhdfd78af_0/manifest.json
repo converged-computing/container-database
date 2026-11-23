@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sdrf-pipelines",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/parse_sdrf (pure-Python entry point; executed by ELF interpreter /usr/local/bin/python3.14)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda-managed prefix",
+            "/usr/local/conda-meta/sdrf-pipelines-0.1.7-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, build=pyhdfd78af_0",
+            "package file list contains only .py/.pyc/.yaml/.xml/.tsv data files - no .so extension modules",
+            "/usr/local/bin/parse_sdrf is a #!/usr/local/bin/python3.14 shebang script calling sdrf_pipelines.parse_sdrf:main",
+            "inspect_elf on /usr/local/bin/python3.14: needed = libpthread/libdl/libutil/libm/libc only; rpath $ORIGIN/../lib; device_code empty",
+            "find for lib{cudart,amdhip64,fabric,efa,mpi}* under /usr/local returned no results",
+            "scan_strings on python3.14 shows 'conda-linux-gnu' toolchain, no cuda match",
+            "only one sdrf_pipelines install found image-wide (/usr/local/lib/python3.14/site-packages/sdrf_pipelines)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sdrf-pipelines@sha256:b259135d4bf03dd76461eec481b755f745acb51c1f9d23a4709fbcfa0c999977",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sdrf-pipelines:0.1.7--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

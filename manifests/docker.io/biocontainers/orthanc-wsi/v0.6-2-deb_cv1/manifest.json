@@ -1,0 +1,247 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Orthanc DICOM server (host application for the WSI plugin)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/Orthanc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjsoncpp.so.1",
+          "libboost_filesystem.so.1.67.0",
+          "libboost_thread.so.1.67.0",
+          "libboost_system.so.1.67.0",
+          "libdcmjpeg.so.14",
+          "libdcmjpls.so.14",
+          "librt.so.1",
+          "libsqlite3.so.0",
+          "libcurl.so.4",
+          "liblua5.1.so.0",
+          "libm.so.6",
+          "libpugixml.so.1",
+          "libuuid.so.1",
+          "libboost_locale.so.1.67.0",
+          "libboost_regex.so.1.67.0",
+          "libjpeg.so.62",
+          "libpng16.so.16",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libdl.so.2",
+          "libdcmnet.so.14",
+          "libdcmdata.so.14",
+          "libz.so.1",
+          "libofstd.so.14",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: orthanc",
+            "/usr/share/doc/orthanc/, man page /usr/share/man/man1/Orthanc.1.gz",
+            "separate binary/package from orthanc-wsi -> distinct build",
+            "PIE, no RPATH/RUNPATH; GNU toolchain; SQLite/Lua/DCMTK net stack"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "orthanc-wsi (Orthanc server plugin libOrthancWSI)",
+        "arch": "amd64",
+        "binary": "/usr/lib/orthanc/libOrthancWSI.so.0.6",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libjpeg.so.62",
+          "libz.so.1",
+          "libpng16.so.16",
+          "libjsoncpp.so.1",
+          "libuuid.so.1",
+          "libboost_filesystem.so.1.67.0",
+          "libboost_thread.so.1.67.0",
+          "libboost_system.so.1.67.0",
+          "libboost_regex.so.1.67.0",
+          "libopenjp2.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "shared object SONAME libOrthancWSI.so.0.6, exposed to server via /usr/share/orthanc/plugins/libOrthancWSI.so",
+            "dpkg status: orthanc-wsi 0.6-2",
+            "no RPATH/RUNPATH; GNU toolchain"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "orthanc-wsi (OrthancWSIDicomToTiff)",
+        "arch": "amd64",
+        "binary": "/usr/bin/OrthancWSIDicomToTiff",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libboost_filesystem.so.1.67.0",
+          "libboost_thread.so.1.67.0",
+          "libboost_system.so.1.67.0",
+          "libboost_regex.so.1.67.0",
+          "libboost_program_options.so.1.67.0",
+          "libcurl.so.4",
+          "libjsoncpp.so.1",
+          "libuuid.so.1",
+          "libboost_locale.so.1.67.0",
+          "libopenjp2.so.7",
+          "libtiff.so.5",
+          "libjpeg.so.62",
+          "libpng16.so.16",
+          "libdl.so.2",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libdcmdata.so.14",
+          "libofstd.so.14",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "same package/build as OrthancWSIDicomizer (dpkg status: orthanc-wsi 0.6-2)",
+            "PIE, no RPATH/RUNPATH",
+            "GNU toolchain (libstdc++/libgcc_s), Boost 1.67, DCMTK 14, OpenJPEG 2, libtiff 5"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "orthanc-wsi (OrthancWSIDicomizer)",
+        "arch": "amd64",
+        "binary": "/usr/bin/OrthancWSIDicomizer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libjsoncpp.so.1",
+          "libboost_filesystem.so.1.67.0",
+          "libboost_thread.so.1.67.0",
+          "libboost_system.so.1.67.0",
+          "libboost_regex.so.1.67.0",
+          "libboost_program_options.so.1.67.0",
+          "libcurl.so.4",
+          "libuuid.so.1",
+          "libboost_locale.so.1.67.0",
+          "libopenjp2.so.7",
+          "libtiff.so.5",
+          "libjpeg.so.62",
+          "libpng16.so.16",
+          "libdl.so.2",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libdcmdata.so.14",
+          "libofstd.so.14",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: orthanc-wsi, Version: 0.6-2",
+            "/usr/share/doc/orthanc-wsi/{copyright,changelog.Debian.gz,README.Debian}",
+            "embedded string 'orthanc-wsi-0.6' in binary",
+            "PIE (ET_DYN) with interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH -> distro-managed library paths",
+            "toolchain: GNU/GCC (libstdc++.so.6, libgcc_s.so.1), Debian buster-era Boost 1.67 / OpenSSL 1.1"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/orthanc-wsi@sha256:9efd0a2cf80ae5b2a173ad1e1786aab2435039783aa36eeb6832adabe5cd9bda",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/orthanc-wsi:v0.6-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

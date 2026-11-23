@@ -1,0 +1,451 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CUDA-Q (NVQIR nvidia/cuStateVec single-GPU backend, fp64+fp32)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/lib/libnvqir-custatevec-fp64.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudaq-common.so",
+          "libcustatevec.so.1",
+          "libcublas.so.13",
+          "libcudaq-operator.so",
+          "libcudaq-logger.so",
+          "libcurand.so.10",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release)",
+          "compiler": "GCC 12.4.0 host compiler; CUDA device objects compiled with nvcc/GCC 8.5.0 (Red Hat) strings present",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED contains libcustatevec.so.1/libcublas.so.13/libcurand.so.10; targets/nvidia.yml sets gpu-requirements: true. No fatbin device_code reported - GPU work is delegated to cuQuantum libs; statically linked CUDA runtime (no libcudart in NEEDED)",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/lib",
+          "$ORIGIN/lib/plugins",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/plugins",
+          "$ORIGIN/../cudaq/mlir/_mlir_libs",
+          "$ORIGIN/../python/cudaq/mlir/_mlir_libs",
+          "/usr/local/lib/python3.12/dist-packages/cuquantum/lib",
+          "/usr/local/cuda-13.0/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA-Q (NVQIR nvidia-mgpu multi-GPU distributed state-vector backend)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/lib/libnvqir-nvidia-mgpu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcustatevec.so.1",
+          "libcublas.so.13",
+          "libcudaq.so",
+          "libcurand.so.10",
+          "libcudaq-common.so",
+          "libcudaq-logger.so",
+          "libcudaq-operator.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "NEEDED has libcustatevec.so.1 + libcublas.so.13 + libcurand.so.10 -> GPU. MPI is NOT directly linked: scan_strings finds 'libmpi' string, meaning the distributed interface is dlopen'd via the comm plugin (lib/plugins/libcudaq-comm-plugin.so). targets/nvidia-mgpu.yml selects this backend",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/lib",
+          "$ORIGIN/lib/plugins",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/plugins",
+          "$ORIGIN/../cudaq/mlir/_mlir_libs",
+          "$ORIGIN/../python/cudaq/mlir/_mlir_libs",
+          "/usr/local/lib/python3.12/dist-packages/cuquantum/lib",
+          "/usr/local/cuda-13.0/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA-Q (NVQIR qpp-cpu state-vector backend)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/lib/libnvqir-qpp.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudaq-common.so",
+          "libcudaq-operator.so",
+          "libcudaq-logger.so",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release; lib/objects-Release present)",
+          "compiler": "GCC 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04.1)",
+          "compiler_version": "",
+          "evidence": "inspect_elf shows NO CUDA/cuQuantum libraries; links libgomp.so.1 (OpenMP) only; targets/qpp-cpu.yml declares no gpu-requirements",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/lib",
+          "$ORIGIN/lib/plugins",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/plugins",
+          "$ORIGIN/../cudaq/mlir/_mlir_libs",
+          "$ORIGIN/../python/cudaq/mlir/_mlir_libs",
+          "/usr/local/llvm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA-Q (NVQIR density-matrix-cpu backend)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/lib/libnvqir-dm.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudaq-common.so",
+          "libcudaq-operator.so",
+          "libcudaq-logger.so",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release)",
+          "compiler": "GCC 12.4.0 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": "No CUDA runtime or cuQuantum in NEEDED; OpenMP (libgomp) only -> CPU-only density matrix simulator (targets/density-matrix-cpu.yml)",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/lib",
+          "$ORIGIN/lib/plugins",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/plugins",
+          "$ORIGIN/../cudaq/mlir/_mlir_libs",
+          "$ORIGIN/../python/cudaq/mlir/_mlir_libs",
+          "/usr/local/llvm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA-Q (NVQIR dynamics backend, cuDensityMat)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/lib/libnvqir-dynamics.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudaq-common.so",
+          "libcudensitymat.so.0",
+          "libcutensor.so.2",
+          "libcudaq-operator.so",
+          "libcudaq-logger.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "NEEDED contains libcudensitymat.so.0 and libcutensor.so.2 -> GPU-only open-system dynamics solver; targets/dynamics.yml",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/lib",
+          "$ORIGIN/lib/plugins",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/plugins",
+          "$ORIGIN/../cudaq/mlir/_mlir_libs",
+          "$ORIGIN/../python/cudaq/mlir/_mlir_libs",
+          "/usr/local/lib/python3.12/dist-packages/cuquantum/lib",
+          "/usr/local/lib/python3.12/dist-packages/cutensor/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA-Q (NVQIR tensornet / tensornet-mps backend, cuTensorNet)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/lib/libnvqir-tensornet.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudaq.so",
+          "libcutensornet.so.2",
+          "libcudaq-common.so",
+          "libcudaq-operator.so",
+          "libcudaq-logger.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release)",
+          "compiler": "GCC 12.4.0 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": "NEEDED contains libcutensornet.so.2 -> requires NVIDIA GPU; targets/tensornet.yml and tensornet-mps.yml",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/lib",
+          "$ORIGIN/lib/plugins",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/plugins",
+          "$ORIGIN/../cudaq/mlir/_mlir_libs",
+          "$ORIGIN/../python/cudaq/mlir/_mlir_libs",
+          "/usr/local/lib/python3.12/dist-packages/cuquantum/lib",
+          "/usr/local/lib/python3.12/dist-packages/cutensor/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA-Q compiler toolchain (nvq++ / cudaq-quake MLIR front end)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/bin/cudaq-quake",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release); LLVM/MLIR statically linked (137 MB binary, libOpt*.a / libQuakeDialect.a in lib)",
+          "compiler": "GCC 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04.1)",
+          "compiler_version": "",
+          "evidence": "ET_DYN PIE executable with interpreter /lib64/ld-linux-x86-64.so.2; NEEDED only libstdc++/libc -> host CPU-only compiler driver, no GPU or MPI linkage",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/lib",
+          "$ORIGIN/lib/plugins",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/plugins",
+          "$ORIGIN/../cudaq/mlir/_mlir_libs",
+          "$ORIGIN/../python/cudaq/mlir/_mlir_libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA-Q MPI distributed communication plugin (Open MPI)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/lib/plugins/libcudaq-comm-plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release); rebuildable from distributed_interfaces/mpi_comm_impl.cpp via activate_custom_mpi.sh",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "NEEDED libmpi.so.40 with RUNPATH /usr/local/openmpi/lib -> Open MPI 4.x ABI (libmpi.so.40), the MPI flavor shipped in /usr/local/openmpi",
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/openmpi/lib",
+          "$ORIGIN",
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA-Q Python runtime extension (cudaq Python bindings)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/cudaq/cudaq/mlir/_mlir_libs/_quakeDialects.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudaqMLIR.so",
+          "libcudaq-mlir-runtime.so",
+          "libcudaq-python-interop.so",
+          "libcudaq-platform-default.so",
+          "libcudaq-em-default.so",
+          "libcudaq.so",
+          "libcudaq-nlopt.so",
+          "libcudaq-ensmallen.so",
+          "libcudaq-common.so",
+          "libcudaq-logger.so",
+          "libcudaq-operator.so",
+          "libnanobind-cudaq.so",
+          "libcudaqMLIRCAPI.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release) + nanobind, CPython 3.12 ABI tag cpython-312-x86_64-linux-gnu",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "No CUDA/cuQuantum/MPI in NEEDED: the Python layer itself is CPU-only and dlopen's the selected NVQIR backend at runtime from $ORIGIN/../../../lib",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../lib",
+          "$ORIGIN/../../../lib/plugins"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/quantum/cuda-quantum@sha256:10764a9a7bfbe8d201967e493cfe238a9c599ef03efd183367163ff6092e4bd7",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/quantum/cuda-quantum:cu13-0.16.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

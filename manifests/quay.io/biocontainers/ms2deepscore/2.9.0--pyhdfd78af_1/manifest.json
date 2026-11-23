@@ -1,0 +1,82 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ms2deepscore",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.33.5.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env",
+            "/usr/local/conda-meta/ms2deepscore-2.9.0-pyhdfd78af_1.json: noarch=python, package_type=noarch_python, file list contains only .py/.pyc -> no compiled code in the app itself",
+            "/usr/local/conda-meta/pytorch-2.10.0-cpu_mkl_py312_hb9cd79e_105.json: conda build string 'cpu_mkl' identifies the CPU/MKL PyTorch variant",
+            "inspect_elf libtorch_cpu.so NEEDED has libmkl_intel_lp64/libmkl_gnu_thread/libmkl_core + libomp/libgomp + libsleef -> Intel MKL BLAS with OpenMP threading",
+            "find libcudart* under /usr/local -> [] (no CUDA runtime)",
+            "find libamdhip64* under /usr/local -> [] (no HIP runtime)",
+            "no libtorch_cuda.so / libtorch_hip.so present in torch/lib",
+            "inspect_elf device_code empty for libtorch.so, libtorch_cpu.so, torch/_C...so, torchvision/_C.so -> no embedded fatbin/CUDA kernels",
+            "scan_strings libtorch_cpu.so: no USE_CUDA/USE_ROCM/CUDA_VERSION matches; only AVX2/AVX512 (runtime CPU dispatch)",
+            "find lib{mpi,fabric,efa}* under /usr/local -> [] (no MPI, no libfabric/EFA interconnect)",
+            "torchvision/_C.so NEEDED only libc10.so + libtorch_cpu.so -> CPU-only vision ops"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ms2deepscore@sha256:341579063d26634026a73b5e6427b54bdd05cdace978d16ea2da8fd8cc401f65",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ms2deepscore:2.9.0--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,147 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "discoSnp++ (kissreads2)",
+        "arch": "amd64",
+        "binary": "/usr/bin/kissreads2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgatbcore.so.2",
+          "libhdf5_serial.so.103",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - discosnp v2.3.0-2-deb, same binary package as kissnp2",
+          "compiler": "system GCC toolchain (Debian buildd)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/discosnp.list contains /usr/bin/kissreads2",
+            "invoked as kissreads2_bin by /usr/bin/run_discoSnp++.sh (KISSREADS MODULE)",
+            "identical NEEDED set and no RPATH/RUNPATH, consistent with distro build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "discoSnp++ (kissnp2)",
+        "arch": "amd64",
+        "binary": "/usr/bin/kissnp2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgatbcore.so.2",
+          "libhdf5_serial.so.103",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - discosnp v2.3.0-2-deb from Debian Med, repackaged by BioContainers",
+          "compiler": "system GCC toolchain (Debian buildd); no explicit -march/-mavx strings found in binary",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/discosnp.list lists /usr/bin/kissnp2, /usr/bin/kissreads2, /usr/lib/discosnp/bin/*",
+            "/usr/share/doc/discosnp/README.Debian signed by Andreas Tille <tille@debian.org> (Debian Med)",
+            "/usr/share/lintian/overrides/discosnp present (Debian QA artifact)",
+            "no /opt or /usr/local build tree; EDIR=/usr 'VERSION BINARY' branch in /usr/bin/run_discoSnp++.sh",
+            "image tag v2.3.0-2-deb_cv1; wrapper reports version=2.3.X"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GATB-core dbgh5 (de Bruijn graph builder used by discoSnp++ pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/bin/dbgh5",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libhdf5_serial.so.103",
+          "libsz.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - gatb-core tool shipped alongside discosnp (not in discosnp.list)",
+          "compiler": "system GCC toolchain (Debian buildd)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/dbgh5 and /usr/bin/dbginfo are NOT in /var/lib/dpkg/info/discosnp.list -> separate gatb-core package",
+            "run_discoSnp++.sh sets dbgh5_bin=$EDIR/bin/dbgh5 (i.e. /usr/bin/dbgh5) for the GRAPH CREATION stage",
+            "GATB-core strings present; statically links gatb-core (no libgatbcore.so.2 in NEEDED) unlike kissnp2",
+            "libpthread NEEDED + 'omp' strings -> thread-parallel (-nb-cores), shared-memory only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/discosnp@sha256:3bcc9dcce996bb001368c601b58b9a0476b8baf25aa2169cdc4846cb0c9ede92",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/discosnp:v2.3.0-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

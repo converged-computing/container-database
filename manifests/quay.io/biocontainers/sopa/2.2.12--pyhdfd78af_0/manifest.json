@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sopa",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/sopa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "x86_64-conda-linux-gnu GCC (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda build system)",
+            "/usr/local/conda-meta/sopa-2.2.12-pyhdfd78af_0.json: noarch python, pure-Python, depends on scanpy/spatialdata/dask/typer",
+            "/usr/local/conda-meta/pytorch-2.14.1-cpu_mkl_py312_hd8394b6_101.json: build string 'cpu_mkl' = CPU-only PyTorch",
+            "inspect_elf libtorch.so NEEDED=[libtorch_cpu.so] only - no libtorch_cuda.so",
+            "inspect_elf libtorch_cpu.so NEEDED includes MKL+libomp, device_code=[]",
+            "find libcudart* under /usr/local => [] ; find *hip64* => []",
+            "find libmpi*/libfabric* under /usr/local => []",
+            "scan_strings libtorch_cpu.so: no USE_CUDA/USE_ROCM/USE_MPI; 'cpu_mkl' and 'AVX512' present",
+            "/usr/local/bin/sopa is a /bin/sh+python shim calling sopa.main:app"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/.",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../..",
+          "$ORIGIN/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sopa@sha256:f6fa4229c7bf0fc27124dce8205f6f5ea9aa61e600e5a0a511a6a8d1cdbd3421",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sopa:2.2.12--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

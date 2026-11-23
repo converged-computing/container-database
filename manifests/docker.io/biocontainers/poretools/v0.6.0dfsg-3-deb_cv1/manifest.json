@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "poretools",
+        "arch": "amd64",
+        "binary": "/usr/bin/poretools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libhdf5_serial.so.103",
+          "libhdf5_serial_hl.so.100",
+          "libblas.so.3"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dh-python / setuptools easy-install entry script)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/poretools is an EASY-INSTALL-ENTRY-SCRIPT shebang '#! /usr/bin/python2' for poretools==0.6.0",
+            "/usr/lib/python2.7/dist-packages/poretools/ contains only .py/.pyc - no .so, no compiled extension",
+            "/usr/share/doc/poretools/copyright: Debian packaging by Afif Elghraoui, upstream github.com/arq5x/poretools, GPL-1+",
+            "inspect_elf h5py/h5.so + defs.so NEEDED = libhdf5_serial.so.103, libhdf5_serial_hl.so.100 -> serial HDF5",
+            "inspect_elf numpy/_multiarray_umath.so NEEDED = libblas.so.3",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned ZERO matches -> no GPU, no MPI, no high-speed fabric"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/poretools@sha256:66c5cbc77afc1d65aaf32d1489c4e67958eb0d020aac38e1d6a7dc5a5f20df2e",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/poretools:v0.6.0dfsg-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

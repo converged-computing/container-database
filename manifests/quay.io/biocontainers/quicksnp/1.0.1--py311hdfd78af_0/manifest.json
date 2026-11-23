@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "quicksnp 1.0.1 (QuickSNP.py, CPU-only Python/NumPy build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/quicksnp-1.0.1-py311hdfd78af_0.json: name=quicksnp, version=1.0.1, build=py311hdfd78af_0, noarch=generic, package_type=noarch_generic, files=['bin/QuickSNP.py'], channel=file:///opt/miniconda/envs/bioconda/conda-bld/noarch, license GPL-3",
+            "depends: numpy>=1.22.4, pandas>=1.4.3, python>=3, scikit-bio 0.5.7, scipy 1.8.0",
+            "entry point /usr/local/bin/QuickSNP.py is a pure-Python script (#!/usr/bin/env python3) importing pandas, numpy, skbio.tree.nj, skbio.DistanceMatrix -> no compiled app binary of its own",
+            "executing ELF is /usr/local/bin/python3.10 (ET_DYN, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib) - conda-built CPython 3.10 despite the py311 build string in the tag",
+            "numpy/core/_multiarray_umath...so NEEDED=[libcblas.so.3] with RPATH $ORIGIN/../../../.. -> env-local BLAS",
+            "/usr/local/lib/libopenblasp-r0.3.21.so (SONAME libopenblas.so.0) NEEDED=[libm, libpthread, libgfortran.so.5, libc] -> pthread-threaded OpenBLAS 0.3.21, shared-memory parallel only",
+            "skbio/stats/distance/_cutils...so NEEDED=[libc.so.6] only -> no OpenMP/MPI in the hot Cython kernels",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] -> no CUDA/ROCm runtime, no MPI, no libfabric/EFA anywhere in the image",
+            "no fatbin/device_code sections in any inspected ELF",
+            "python strings show conda toolchain flags -march=x86-64 / -march=nocona, -O2/-O3 -> generic x86-64 baseline, no AVX-512 pinning"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/quicksnp@sha256:167989617174b79d85cb8a4b7751b27b0d506a8bdf3bdc8acb10961118c343d0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/quicksnp:1.0.1--py311hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

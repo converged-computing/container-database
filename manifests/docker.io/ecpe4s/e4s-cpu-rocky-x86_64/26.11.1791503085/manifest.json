@@ -1,0 +1,282 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CoMD (molecular dynamics proxy app, MPI)",
+        "arch": "amd64",
+        "binary": "/opt/demo/CoMD/bin/CoMD-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (CoMD src-mpi Makefile, mpicc wrapper)",
+          "compiler": "GCC",
+          "compiler_version": "11.4.0 (Ubuntu 11.4.0-2ubuntu1~20.04)",
+          "evidence": [
+            "inspect_elf: NEEDED libmpi.so.12, no GPU libs",
+            "scan_strings: 'GCC: (Ubuntu 11.4.0-2ubuntu1~20.04)', '-O3', 'mpicc'",
+            "/opt/mpi/spack.yaml: mpich@5.0.1~hwloc~wrapperrpath, libfabric fabrics=sockets,tcp,udp,rxm",
+            "DT_RUNPATH /usr/local/mpich/install/mpich/lib does not exist in image (stale prebuilt binary, ABI-resolved at runtime)"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "/usr/local/mpich/install/mpich/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NPB3.3-MZ-MPI LU-MZ class A (NAS Parallel Benchmarks, MPI+OpenMP)",
+        "arch": "ppc64le",
+        "binary": "/opt/demo/NPB3.3-MZ-MPI/bin/lu-mz.A.4",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libgfortran.so.4",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (NPB3.3-MZ-MPI Makefile + make.def)",
+          "compiler": "GNU Fortran (Spack GCC) 7.3.0",
+          "compiler_version": "7.3.0",
+          "evidence": [
+            "inspect_elf: ELF machine = ppc64le, interpreter /lib64/ld64.so.2",
+            "scan_strings: 'GNU Fortran2008 7.3.0 -ffixed-form -g -O3 -fopenmp', spack prefix linux-ubuntu18.04-ppc64le/gcc-7.3.0",
+            "embedded build dir /opt/demo/workshop/IBM_NPB3.3-MZ-MPI/LU-MZ"
+          ],
+          "flags": [
+            "-O3",
+            "-fopenmp",
+            "-ffixed-form",
+            "-g"
+          ]
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-yzxttnm3nf6us2ywcdtga5jwfbiovnm5/lib",
+          "/spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-yzxttnm3nf6us2ywcdtga5jwfbiovnm5/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Ginkgo validation examples (minimal-cuda-solver / par-ilu-convergence / preconditioner-export)",
+        "arch": "amd64",
+        "binary": "/opt/demo/testsuite/validation_tests/ginkgo/minimal-cuda-solver/minimal-cuda-solver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libginkgo.so.1.5.0",
+          "libginkgo_device.so.1.5.0",
+          "libginkgo_omp.so.1.5.0",
+          "libginkgo_dpcpp.so.1.5.0",
+          "libginkgo_cuda.so.1.5.0",
+          "libginkgo_reference.so.1.5.0",
+          "libginkgo_hip.so.1.5.0",
+          "libpthread.so.0",
+          "libcuda.so.1",
+          "libmpi_gtl_cuda.so.0",
+          "libdl.so.2",
+          "libxpmem.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake/make (Ginkgo 1.5.0 examples)",
+          "compiler": "GCC 11.2.0 (Cray PrgEnv-gnu)",
+          "compiler_version": "11.2.0",
+          "evidence": [
+            "inspect_elf: NEEDED libcuda.so.1 + libginkgo_cuda.so.1.5.0 + libginkgo_hip.so.1.5.0 (GPU backends)",
+            "inspect_elf: NEEDED libmpi_gtl_cuda.so.0 and libxpmem.so.0 (Cray MPICH GPU transport layer + XPMEM)",
+            "DT_RPATH /global/cfs/cdirs/m3896/shared/ParaTools/E4S/23.02/PrgEnv-gnu/spack/opt/spack/linux-sles15-zen3/gcc-11.2.0/ginkgo-1.5.0-...",
+            "DT_RPATH /opt/cray/pe/gcc-libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/global/cfs/cdirs/m3896/shared/ParaTools/E4S/23.02/PrgEnv-gnu/spack/opt/spack/linux-sles15-zen3/gcc-11.2.0/ginkgo-1.5.0-3qmwudnkji4pbcmuuail3u53qmqdtdje/lib64",
+          "/opt/cray/pe/gcc-libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Trilinos demo solvers (MatrixFree / METISCoarsening, MPI CPU)",
+        "arch": "amd64",
+        "binary": "/opt/demo/trilinos/MatrixFree/MatrixFree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtrilinoscouplings.so.12",
+          "libmuelu.so.12",
+          "libtpetra.so.12",
+          "libkokkoscore.so.12",
+          "libepetra.so.12",
+          "libteuchoscore.so.12",
+          "libHYPRE-2.13.0.so",
+          "libscalapack.so",
+          "libopenblas.so.0",
+          "libparmetis.so",
+          "libmetis.so",
+          "libnetcdf.so.11",
+          "libhdf5.so.101",
+          "libmpicxx.so.12",
+          "libmpi.so.12",
+          "libgfortran.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "/home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-7.3.0/mumps-5.1.1-2swkusnjqo2zjgryb6r5b5t43zguowqg/lib/libdmumps.so"
+        ],
+        "provenance": {
+          "build_system": "make (/opt/demo/trilinos/MatrixFree/Makefile)",
+          "compiler": "GCC 7.3.0 (spack, linux-centos7-x86_64)",
+          "compiler_version": "7.3.0",
+          "evidence": [
+            "inspect_elf: ~120 Trilinos 12.x sonames, libmpicxx.so.12/libmpi.so.12, no CUDA/HIP",
+            "DT_NEEDED absolute paths into /home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-7.3.0/mumps-5.1.1-...",
+            "DT_RPATH /home/packages/ecp/spack/.../gcc-7.3.0-xyzezhjmbiebkjfoakso464rhfshlkyq/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-4.8.5/gcc-7.3.0-xyzezhjmbiebkjfoakso464rhfshlkyq/lib",
+          "/home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-4.8.5/gcc-7.3.0-xyzezhjmbiebkjfoakso464rhfshlkyq/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mini-nbody (HIP n-body, nbody-block)",
+        "arch": "amd64",
+        "binary": "/opt/demo/hip/mini-nbody/hip/nbody-block",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libhc_am.so.3",
+          "libmcwamp.so.3",
+          "libhip_hcc.so",
+          "libhsa-runtime64.so.1",
+          "libCXLActivityLogger.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hipcc/make (mini-nbody hip)",
+          "compiler": "HCC clang (ROCm 3.0) with host GCC 7.4.0 (Ubuntu 18.04)",
+          "compiler_version": "clang 10.0.0 / HCC 3.0.19493",
+          "evidence": [
+            "inspect_elf: NEEDED libhip_hcc.so, libhsa-runtime64.so.1, libhc_am.so.3, libmcwamp.so.3 -> AMD ROCm/HIP runtime",
+            "inspect_elf: DT_RUNPATH /opt/rocm/hip/lib, /opt/rocm/hcc/lib, /opt/rocm/profiler/CXLActivityLogger/bin/x86_64",
+            "scan_strings: 'gfx906', 'amdgcn', kernel symbol _Z9bodyForceP15HIP_vector_typeIfLj4EES1_fi (embedded AMD device code)",
+            "scan_strings: 'HCC clang version 10.0.0 ... based on HCC 3.0.19493'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/hcc/bin/../lib",
+          "/opt/rocm/hip/lib",
+          "/opt/rocm/hcc/lib",
+          "/opt/rocm/profiler/CXLActivityLogger/bin/x86_64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rocky",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-cpu-rocky-x86_64@sha256:01a4bd44c818e8a1a473f3be97889e996350777ba0541dd7d64c0628e6c09b86",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-cpu-rocky-x86_64:26.11.1791503085",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

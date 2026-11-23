@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel PCM - shared-library variant (libpcm.so + example client)",
+        "arch": "amd64",
+        "binary": "/opt/intel/pcm-bin/bin/examples/c_example_shlib",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpcm.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (same tree, PCM_SHARED/shared-lib target)",
+          "compiler": "gcc/g++",
+          "compiler_version": "14.2.0 (Ubuntu 14.2.0-19ubuntu2)",
+          "evidence": [
+            "inspect_elf: NEEDED libpcm.so, libc.so.6; RUNPATH /opt/intel/pcm/build/lib (stale build-tree path, library actually installed at /opt/intel/pcm-bin/lib/libpcm.so)",
+            "inspect_elf /opt/intel/pcm-bin/lib/libpcm.so: SONAME libpcm.so, NEEDED libstdc++/libm/libgcc_s/libc, no GPU/MPI libs",
+            "scan_strings libpcm.so: 'GCC: (Ubuntu 14.2.0-19ubuntu2)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/intel/pcm/build/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "qmassa (DRM/GPU telemetry collector)",
+        "arch": "amd64",
+        "binary": "/root/.cargo/bin/qmassa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libudev.so.1",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo install (crates.io)",
+          "compiler": "rustc",
+          "compiler_version": "1.84.1 (e71f9a9a9 2025-01-27), Rust std from source tarball; C shims via GCC 14.2.0 (Ubuntu 14.2.0-19ubuntu2)",
+          "evidence": [
+            "inspect_elf: NEEDED libudev.so.1, libgcc_s, libm, libc - no libcudart/libamdhip64/libze_loader, no MPI, no libfabric",
+            "scan_strings: 'rustc version 1.84.1 (e71f9a9a9 2025-01-27) (built from a source tarball)' and 'GCC: (Ubuntu 14.2.0-19ubuntu2) 14.2.0'",
+            "scan_strings: crate paths ~/.cargo/registry/src/index.crates.io-6f17d22bba15001f/qmassa-1.0.1 plus ratatui, clap, serde, udev, plotters => cargo install qmassa 1.0.1",
+            "scan_strings: driver name strings 'i915', 'amdgpu'",
+            "/scripts/collect_gpu.sh runs $HOME/.cargo/bin/qmassa -d <pci> -g -x -t <json> for cards with driver i915/xe/amdgpu"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel PCM (Performance Counter Monitor) - CLI/daemon suite",
+        "arch": "amd64",
+        "binary": "/opt/intel/pcm-bin/bin/pcm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (source tree /opt/intel/pcm, build dir /opt/intel/pcm/build)",
+          "compiler": "gcc/g++",
+          "compiler_version": "14.2.0 (Ubuntu 14.2.0-19ubuntu2)",
+          "evidence": [
+            "inspect_elf /opt/intel/pcm-bin/bin/pcm: NEEDED only libstdc++/libm/libgcc_s/libc - no libcudart, no libamdhip64, no MPI, no libfabric",
+            "scan_strings: 'GCC: (Ubuntu 14.2.0-19ubuntu2) 14.2.0'",
+            "scan_strings pcm-sensor-server: embedded source paths /opt/intel/pcm/src/{cpucounters.cpp,msr.cpp,pci.cpp,pcm-sensor-server.cpp,pugixml/src/pugixml.cpp} => built from intel/pcm sources in-image",
+            "sibling example c_example_shlib has RUNPATH /opt/intel/pcm/build/lib => CMake out-of-tree build dir",
+            "scan_strings: 'Intel(r) Performance Counter Monitor'",
+            "/scripts/collect_platform.sh invokes /opt/intel/pcm-bin/bin/pcm, pcm-memory, pcm-power (gated on 'lscpu | grep -i xeon')"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "plucky",
+      "os_id": "ubuntu",
+      "os_version_id": "25.04"
+    },
+    "reproduce": {
+      "digest": "intel/hl-ai-patient-monitoring-metrics@sha256:241c14a5ee114776b0cde33b71e4525311030d7bd9ba3fef2f9b85975ef91e4e",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hl-ai-patient-monitoring-metrics:1.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

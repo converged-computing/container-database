@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vembrane (cyvcf2 backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/cyvcf2/cyvcf2.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libdeflate.so.0",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.4.0 (conda-forge gcc 13.4.0-15)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env at /usr/local",
+            "/usr/local/conda-meta/vembrane-2.6.2-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", channel conda-bld/noarch",
+            "vembrane dist-info lists only .py/.pyc -> no compiled code in vembrane itself",
+            "strings in cyvcf2 .so: 'GCC: (conda-forge gcc 13.4.0-15) 13.4.0', '-O2', 'conda-bld', 'htslib'",
+            "inspect_elf NEEDED shows htslib compression/TLS deps only; no libcudart/libamdhip64/libmpi/libfabric",
+            "device_code empty -> no fatbin/device sections"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vembrane (pysam backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/pysam/libcbcf.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libchtslib.cpython-312-x86_64-linux-gnu.so",
+          "libcutils.cpython-312-x86_64-linux-gnu.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RPATH leaks conda build prefix /opt/conda/conda-bld/pysam_1788773305640/_build_env/lib -> conda-bld built pysam",
+            "vembrane conda-meta depends list includes 'pysam >=0.23.3,<0.25' and 'cyvcf2 >=0.31.1,<0.32' -> two selectable VCF backends",
+            "inspect_elf NEEDED: bundled libchtslib/libcutils plus compression+TLS libs; no GPU/MPI/libfabric",
+            "device_code empty -> no embedded device code",
+            "no libcudart*/libmpi* found anywhere under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "$ORIGIN",
+          "/opt/conda/conda-bld/pysam_1788773305640/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/vembrane@sha256:4197cc3e42b80cc42749047746bb12b341b1b4d555a58494fd418a3512a8ae1c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/vembrane:2.6.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

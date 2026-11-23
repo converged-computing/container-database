@@ -1,0 +1,128 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "coreprofiler",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/coreprofiler",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/coreprofiler-2.0.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python",
+            "/usr/local/bin/coreprofiler is a 232-byte python entry-point script with shebang #!/usr/local/bin/python3.14",
+            "detect_provenance on /usr/local reports build_system=conda (evidence /usr/local/conda-meta)",
+            "needed/rpath read from inspect_elf on /usr/local/bin/python3.14 (CPython interpreter that executes it)",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned no results",
+            "find for *{cuda,hip,mpi,fabric}* ELF under /usr returned no results"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blast",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (conda toolchain, x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-h66d330f_0.json present",
+            "inspect_elf /usr/local/bin/blastn: amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, links shared NCBI C++ Toolkit libs only, device_code empty",
+            "inspect_elf blastp and makeblastdb show the same rpath set ($ORIGIN/../lib/ncbi-blast+) => single build of the suite",
+            "scan_strings blastn matched GCC and conda; no cuda/openmp/march matches (bare 'mpi' hit is a substring, no libmpi in NEEDED)",
+            "no libcudart/libamdhip64/libmpi/libfabric/libefa in NEEDED and none found under /usr"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/coreprofiler@sha256:f65cd27a45cc94d144601c5c749dd9997b027a1506dc8307d4e0a030eec7d069",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/coreprofiler:2.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

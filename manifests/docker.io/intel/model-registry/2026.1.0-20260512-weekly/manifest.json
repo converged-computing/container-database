@@ -1,0 +1,157 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OpenVINO Runtime (Intel GPU plugin / clDNN-oneDNN) 2025.4.1",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/openvino/libs/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2541",
+          "libOpenCL.so.1",
+          "libtbb.so.12",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt openvino-2025.4.1 manylinux2014 wheel, Build 20426)",
+          "compiler": "GCC 10.2.1 (Red Hat 10.2.1-11)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libOpenCL.so.1 -> GPU offload via OpenCL, not CUDA/HIP",
+            "scan_strings: 'cl_intel', 'OpenCL', 'level_zero', intel_gpu kernel sources '../repos/openvino/src/plugins/intel_gpu/...'",
+            "ICD loader present at /usr/lib/x86_64-linux-gnu/libOpenCL.so.1 but /etc/OpenCL/vendors is EMPTY and no libze_loader.so anywhere -> no in-image Intel GPU driver",
+            "GPU kernels are OpenCL/CM source+JIT strings; no fatbin/device_code section"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenVINO Runtime (CPU plugin) 2025.4.1",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/openvino/libs/libopenvino_intel_cpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2541",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 80.9.0), prebuilt binary wheel openvino-2025.4.1, Build tag 20426, Tag cp310-cp310-manylinux2014_x86_64",
+          "compiler": "GCC 10.2.1 20210130 (Red Hat 10.2.1-11) devtoolset, per .comment in libopenvino.so.2541",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/dist-packages/openvino-2025.4.1.dist-info/WHEEL",
+            "scan_strings libopenvino.so.2541 -> 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)', '2025.4.1', 'avx512'",
+            "embedded source paths ../../../repos/openvino/src/plugins/intel_cpu",
+            "INSTALLER=pip"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenVINO Runtime (Intel NPU plugin) 2025.4.1",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/openvino/libs/libopenvino_intel_npu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2541",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt openvino-2025.4.1 manylinux2014 wheel, Build 20426)",
+          "compiler": "GCC 10.2.1 (Red Hat 10.2.1-11)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libze_loader in NEEDED -> Level Zero is dlopen'd at runtime",
+            "scan_strings: 'level_zero', 'level zero' present",
+            "no libze_loader.so found under /usr -> NPU unusable unless host driver injected"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/model-registry@sha256:288df3a0cd1d085bf1479421e32b2365c6eb0c7120744c86bc850f8e833247bb",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/model-registry:2026.1.0-20260512-weekly",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

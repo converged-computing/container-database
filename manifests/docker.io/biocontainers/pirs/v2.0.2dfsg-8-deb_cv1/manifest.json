@@ -1,0 +1,104 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pIRS (read simulator) \u2014 pirs",
+        "arch": "amd64",
+        "binary": "/usr/bin/pirs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU autotools (configure strings present in binary)",
+          "compiler": "gcc/g++ (GCC strings; Debian buster toolchain, perl5.28.1 base)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/pirs.list lists /usr/bin/pirs and /usr/bin/gc_coverage_bias",
+            "/usr/share/doc/pirs/copyright: Upstream-Name pIRS, Debian maintainer Andreas Tille",
+            "inspect_elf NEEDED includes libgomp.so.1 -> OpenMP threaded",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED",
+            "version string 2.0.2 in binary"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pIRS GC/coverage-bias stator \u2014 gc_coverage_bias",
+        "arch": "amd64",
+        "binary": "/usr/bin/gc_coverage_bias",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgzstream.so.0",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU autotools / Debian dh build of pirs src/stator/gcContCvgBias",
+          "compiler": "gcc/g++ (Debian buster toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/pirs.list includes /usr/bin/gc_coverage_bias",
+            "/usr/share/doc/pirs/copyright lists src/stator/gcContCvgBias (Xuesong Hu)",
+            "inspect_elf: links system libgzstream.so.0 (Debian unbundled gzstream, per Files-Excluded */gzstream.*)",
+            "no libgomp -> serial; no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/pirs@sha256:4671f2680e8fcc25d2046316dde1f509042140649ee0db994e97cc6af49c647b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/pirs:v2.0.2dfsg-8-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

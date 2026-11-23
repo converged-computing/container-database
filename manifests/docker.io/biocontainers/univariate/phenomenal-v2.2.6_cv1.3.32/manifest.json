@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "univariate (Workflow4Metabolomics Galaxy tool v2.2.6, R scripts on Debian R 3.2)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/make (Debian dpkg-packaged R 3.2)",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf (configure call + CFLAGS/CXXFLAGS/FFLAGS)",
+            "/usr/lib/R/etc/Renviron: R_SYSTEM_ABI='linux,gcc,gxx,gfortran,?', R_LIBS_USER ~ library/3.2",
+            "libR.so NEEDED: libblas.so.3, libgomp.so.1 (no GPU/MPI libs)",
+            "/usr/lib/R/modules/lapack.so NEEDED liblapack.so.3",
+            "/usr/lib/libblas/libblas.so.3.6.0 = Debian reference BLAS (no OpenBLAS/MKL in image)",
+            "app payload: /files/univariate/{univariate_wrapper.R,univariate_script.R,univariate_config.xml}, Makefile; R deps batch+PMCMR in /usr/local/lib/R/site-library (pure R, no compiled .so)"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-Wformat",
+            "-Werror=format-security",
+            "-Wdate-time",
+            "-Wl,-Bsymbolic-functions",
+            "-Wl,-z,relro",
+            "-fopenmp (MAIN_LDFLAGS/DYLIB_LDFLAGS)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/univariate@sha256:9e1bf484b515dec5578f3640ae1542f95c54bafd4ecfca71c6dfe0ba3e22de46",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/univariate:phenomenal-v2.2.6_cv1.3.32",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

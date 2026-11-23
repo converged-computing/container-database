@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "diaTracer 2.2.1 - Bruker timsTOF native reader (libtimsdata, dlopened via LD_LIBRARY_PATH)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/msfragger-4.4.1-0/MSFragger-4.4.1/ext/bruker/libtimsdata-2-21-0-4.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (Bruker) binary redistributed inside the MSFragger conda package",
+          "compiler": "GCC 10.3.0 (crosstool-NG 1.24.0.323_83964b2) per .comment",
+          "compiler_version": "",
+          "evidence": [
+            "soname libtimsdata.so",
+            "/usr/local/bin/diatracer injects LD_LIBRARY_PATH=<prefix>/share/msfragger-*/MSFragger-*/ext/bruker before launching the JVM",
+            "scan_strings: 'GCC: (crosstool-NG 1.24.0.323_83964b2) 10.3.0'"
+          ],
+          "flags": [
+            "-O2",
+            "-O0"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "diaTracer 2.2.1 (Java application; JVM launcher is the native entry point)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/rattler-build (conda-forge openjdk feedstock) packaged into bioconda biocontainer",
+          "compiler": "gcc 15.3.0 (conda-forge) per libjvm.so .comment; legacy GCC 4.8.5 objects also present",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/diatracer-2.2.1-h9ee0642_0.json lists only bin/diatracer + share/diatracer-2.2.1-0/diaTracer.jar (no compiled ELF in the package)",
+            "/usr/local/bin/diatracer is a Python wrapper that execs java -jar .../diaTracer.jar",
+            "/usr/local/conda-meta/openjdk-25.0.2-h1602c4f_26.json prefix_placeholder /home/conda/feedstock_root/build_artifacts/bld/rattler-build_openjdk_1787924935/...",
+            "scan_strings libjvm.so: 'GCC: (conda-forge gcc 15.3.0-4) 15.3.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MSFragger 4.4.1 (second application present as a dependency; Thermo RAW reader native lib via Mono)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/msfragger-4.4.1-0/MSFragger-4.4.1/ext/thermo/libgrpc_csharp_ext.x64.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt gRPC C# extension redistributed in the MSFragger conda package (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/share/msfragger-4.4.1-0/MSFragger-4.4.1/MSFragger-4.4.1.jar (139 MB Java payload) + /usr/local/bin/msfragger wrapper script",
+            "soname libgrpc_csharp_ext.so.24",
+            "Mono runtime present at /usr/local/bin/mono (22 MB ELF) to host the Thermo RawFileReader C# assemblies"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/diatracer@sha256:3332033d5a435f95a5fb192bef5c6a15b79d890ae4468fb8faf814ba30cf0c3c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/diatracer:2.2.1--h9ee0642_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

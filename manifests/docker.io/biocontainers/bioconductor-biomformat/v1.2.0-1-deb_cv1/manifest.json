@@ -1,0 +1,130 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-biomformat (littler 'r' front-end for the same R runtime)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/site-library/littler/bin/r",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpcre.so.3",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libicuuc.so.57",
+          "libicui18n.so.57",
+          "libblas.so.3",
+          "liblapack.so.3",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg (r-cran-littler, built under fakeroot against r-base 3.3.3)",
+          "compiler": "gcc (Debian 6.x, Debian stretch toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC linking libR.so plus libblas.so.3 and liblapack.so.3 directly - distinct linkage from /usr/lib/R/bin/exec/R",
+            "RPATH contains /usr/lib/x86_64-linux-gnu/libfakeroot and /usr/lib64/libfakeroot -> built inside a dpkg/fakeroot buildd environment",
+            "installed as an R site-library package: /usr/lib/R/site-library/littler",
+            "no CUDA/HIP/MPI/libfabric libraries present in image"
+          ],
+          "flags": [
+            "-O2",
+            "-fstack-protector-strong",
+            "-Wl,-z,relro",
+            "-fopenmp (libgomp linked)"
+          ]
+        },
+        "rpath": [
+          "/usr/lib/R/lib",
+          "/usr/lib/x86_64-linux-gnu",
+          "/usr/lib/jvm/default-java/jre/lib/amd64/server",
+          "/usr/lib/x86_64-linux-gnu/libfakeroot",
+          "/usr/lib64/libfakeroot",
+          "/usr/lib32/libfakeroot"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bioconductor-biomformat (R 3.3.3 interpreter host for pure-R package biomformat 1.2.0)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg (r-base-core 3.3.3, debhelper autotools)",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf: configure --prefix=/usr --enable-R-shlib --with-blas --with-lapack, CFLAGS include -fdebug-prefix-map=/build/r-base-3.3.3=. (Debian buildd path)",
+            "inspect_elf /usr/lib/R/bin/exec/R: NEEDED libR.so,libgomp.so.1 ; no rpath/runpath",
+            "inspect_elf /usr/lib/R/lib/libR.so: NEEDED libblas.so.3, libgfortran.so.3, libgomp.so.1 (reference netlib BLAS, no MKL/OpenBLAS)",
+            "/usr/lib/R/site-library/biomformat/DESCRIPTION: NeedsCompilation: no; Built: R 3.3.2 -> package is pure R, no native objects",
+            "no libcudart/libamdhip64/libmpi/libfabric/libefa anywhere under /usr (find returned empty)"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-Wl,-z,relro",
+            "-fopenmp",
+            "-fdebug-prefix-map=/build/r-base-3.3.3=."
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bioconductor-biomformat@sha256:c86466ca2668d78e4fa1cf34dfeb442834356af1f23eed8e37436875a7de79ad",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bioconductor-biomformat:v1.2.0-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

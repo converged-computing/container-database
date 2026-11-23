@@ -1,0 +1,298 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM (ROCm/HIP build, torch stable-ABI extension variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C_stable_libtorch.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libhipblaslt.so.1",
+          "libhipsparselt.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools + CMake/ninja (same wheel, separate CMake target built against the libtorch stable ABI)",
+          "compiler": "AMD ROCm LLVM / hipcc, clang version 23.0.0",
+          "compiler_version": "",
+          "evidence": [
+            "second set of extension modules in the same wheel: _C_stable_libtorch.abi3.so, _moe_C_stable_libtorch.abi3.so alongside _C.abi3.so / _rocm_C.abi3.so",
+            "identical HIP/ROCm NEEDED set, own .hip_fatbin",
+            "/vllm-workspace/CMakeLists.txt + docker/Dockerfile.rocm_gfx1250 csrc-build stage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (ROCm/HIP build, main C extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libhipblaslt.so.1",
+          "libhipsparselt.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools + CMake/ninja (setup.py bdist_wheel, VLLM_TARGET_DEVICE=rocm)",
+          "compiler": "AMD ROCm LLVM / hipcc",
+          "compiler_version": "clang version 23.0.0 (strings)",
+          "evidence": [
+            "/usr/local/lib/python3.12/dist-packages/vllm-0.33.0rc1.dev441+gcfa9f96f5.rocm100.dist-info/{METADATA,WHEEL,direct_url.json} -> wheel file:///dist/vllm-...rocm100-cp312-cp312-linux_x86_64.whl",
+            "/app/versions.txt: ROCM_SDK_VERSION 10.0.0, TORCH_VERSION 2.13.0+rocm10.0.0, PYTHON_VERSION 3.12, AITER/MORI/TRITON branches",
+            "/vllm-workspace/docker/Dockerfile.rocm_gfx1250: csrc-build stage, ENV VLLM_TARGET_DEVICE=rocm, LDFLAGS=-fuse-ld=mold, ccache, setup.py bdist_wheel",
+            "image is rocm/vllm-ci 'test' stage: source hidden at /vllm-workspace/src/vllm, wheel installed with --no-deps"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DeepEP (ROCm MoE expert-parallel comms kernels for vLLM)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/deep_ep_cpp.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libamdhip64.so.7",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libhsa-runtime64.so.1",
+          "libibverbs.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setup.py bdist_wheel (--variant rocm --rocm-explicit-ctx --nic cx7), LDFLAGS=-fuse-ld=mold, linked against ROCShmem built with -DUSE_EXTERNAL_MPI=OFF",
+          "compiler": "AMD ROCm LLVM / hipcc, clang version 23.0.0",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: deep_ep-1.0.0+0f63d3e.dist-info",
+            "/vllm-workspace/docker/Dockerfile.rocm_gfx1250 stages build_rocshmem + build_deepep: PYTORCH_ROCM_ARCH=\"gfx942;gfx950\", DEEPEP_REPO=github.com/ROCm/DeepEP, DEEPEP_NIC=cx7",
+            "RUNPATH /usr/local/lib/python3.12/dist-packages/_rocm_sdk_devel/lib (rocm-sdk wheel layout)",
+            "strings contain 'rocshmem'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib/python3.12/dist-packages/_rocm_sdk_devel/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (ROCm 10.0 build, vLLM's compute backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libtorch_rocshmem.so",
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.13.0",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "manylinux wheel (PyTorch ROCm build via TheRock/rocm-sdk)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: torch-2.13.0+rocm10.0.0.dist-info",
+            "RUNPATH leaks manylinux build paths: /opt/_internal/cpython-3.12.10/.../_rocm_sdk_devel/lib and /opt/python/cp312-cp312/.../_rocm_sdk_devel/lib",
+            "strings: 'ROCm 7.12' HIP compiler/runtime line; /app/versions.txt TORCH_VERSION=2.13.0+rocm10.0.0",
+            "ROCm runtime shipped as wheels: /usr/local/lib/python3.12/dist-packages/_rocm_sdk_core|_rocm_sdk_devel/lib/libamdhip64.so.7 (7.15/7.16)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/_internal/cpython-3.12.10/lib/python3.12/site-packages/_rocm_sdk_devel/lib",
+          "/opt/python/cp312-cp312/lib/python3.12/site-packages/_rocm_sdk_devel/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AITER (AMD ROCm kernel library, prebuilt JIT modules used by vLLM)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/aiter/jit/module_attention_asm.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "aiter JIT/AOT prebuild (hipcc), ~140 prebuilt module_*.so under aiter/jit",
+          "compiler": "AMD ROCm LLVM / hipcc",
+          "compiler_version": "",
+          "evidence": [
+            "/app/versions.txt: AITER_BRANCH=v0.1.27, AITER_REPO=https://github.com/ROCm/aiter.git, AITER_ROCM_ARCH=gfx942;gfx950",
+            "strings in module_attention_asm.so: gfx942, gfx950, gfx1250 (hand-written .co assembly kernels loaded at runtime, hence no embedded .hip_fatbin in this module)",
+            "sibling module_custom_all_reduce_gfx1250.so shows per-arch module naming"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/vllm-ci@sha256:915a1f432ae0622444062959cefafb9b809f6de0fee6568d029e3b0a5c6f06c3",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/vllm-ci:build-01a193a6-647a-49cd-b5be-bcf05c0186d6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

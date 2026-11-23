@@ -1,0 +1,114 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPECFEM3D_GLOBE (mesher xmeshfem3D)",
+        "arch": "amd64",
+        "binary": "/opt/specfem3d_globe/bin/xmeshfem3D",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi_mpifh.so.40",
+          "libgfortran.so.4",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (same tree/configure as solver)",
+          "compiler": "GCC/gfortran 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/specfem3d_globe/config.log",
+            "ELF NEEDED list has no GPU runtime",
+            "no .hip_fatbin section"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPECFEM3D_GLOBE (solver xspecfem3D)",
+        "arch": "amd64",
+        "binary": "/opt/specfem3d_globe/bin/xspecfem3D",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.4"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libamdhip64.so.4",
+          "libgfortran.so.4",
+          "libmpi.so.40",
+          "libmpi_mpifh.so.40",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure 8.0.0 / GNU Autoconf 2.69)",
+          "compiler": "GCC/gfortran 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/specfem3d_globe/config.log",
+            "/opt/specfem3d_globe/Makefile",
+            "ELF NEEDED libamdhip64.so.4 + .hip_fatbin section",
+            "strings gfx906/gfx908/gfx90a, rocm-4.5.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-4.5.0/hip/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "amdih/specfem3d_globe@sha256:144ad914062f513356ed39d2df97c7d8893ce643441eb7515bc9b8f138318031",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/specfem3d_globe:1ee10977-20210321",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

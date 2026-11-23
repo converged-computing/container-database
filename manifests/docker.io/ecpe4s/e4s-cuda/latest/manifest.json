@@ -1,0 +1,220 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GROMACS",
+        "arch": "amd64 (x86_64_v3, AVX2_256 SIMD)",
+        "binary": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-btxcizwgwh5pxdeni64adq5gm4x5vrv2/bin/gmx_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgromacs_mpi.so.11",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libcufft.so.11",
+          "libmpi.so.12",
+          "libhwloc.so.15",
+          "libfftw3f.so.3",
+          "libopenblas.so.0",
+          "libmuparser.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance: spack build residue at /spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-btxcizwgwh5pxdeni64adq5gm4x5vrv2",
+            ".spack/spec.json: gromacs@2026.1 cuda_arch=[\"90\"], double=false, gmxapi=true, cufftmp=false, heffte=false",
+            "inspect_elf(bin/gmx_mpi): NEEDED libgromacs_mpi.so.11 (thin driver); rpath /usr/local/cuda-12.9/lib64 + /opt/mpi/pkgs/mpich-5.0.1/lib",
+            "inspect_elf(lib/libgromacs_mpi.so.11.0.0): NEEDED libcufft.so.11, libmpi.so.12, libfftw3f.so.3, libopenblas.so.0, libhwloc.so.15; device_code sections .nvFatBinSegment + .nv_fatbin (embedded CUDA device code; libcudart linked statically, only libcufft dynamic)",
+            "scan_strings(libgromacs_mpi.so.11): 'gcc GNU 13.3.0/g++ GNU 13.3', SIMD strings AVX2_256/AVX2_128, 'CUDA driver'",
+            "MPI flavor: libmpi.so.12 = MPICH ABI from /opt/mpi/pkgs/mpich-5.0.1 (mpich@5.0.1)",
+            "Interconnect: MPICH -> libfabric 2.5.1 with fabrics=sockets,tcp,udp,rxm only (no EFA/verbs/CXI)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-btxcizwgwh5pxdeni64adq5gm4x5vrv2/lib",
+          "$ORIGIN/../lib",
+          "/usr/local/cuda-12.9/lib64",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/spack/opt/spack/linux-x86_64_v3/hwloc-2.13.0-o6prfsq72a2ozpaguusqw3hic6i3a4ta/lib",
+          "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-ut7erpzxpqeukdoyllw4xi33vart5wwq/lib",
+          "/spack/opt/spack/linux-x86_64_v3/openblas-0.3.33-me4vq6w7z4ttpwbrjeo6adxorzqnfurq/lib",
+          "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.0-p4x6yaa2wxk27lwkp226et7b2mg2guye/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CP2K",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-lrn54wxn2xqywxgv2svftinbafkglx5e/bin/cp2k.psmp",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscalapack.so.2.2",
+          "libint2.so.2",
+          "libxcf03.so.15",
+          "libxc.so.15",
+          "libfftw3_omp.so.3",
+          "libfftw3.so.3",
+          "libopenblas.so.0",
+          "libmpi.so.12",
+          "libmpifort.so.12",
+          "libstdc++.so.6",
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libnvrtc.so.12",
+          "libcublas.so.12",
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance: spack build residue at /spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-lrn54wxn2xqywxgv2svftinbafkglx5e",
+            ".spack/spec.json: cp2k@2025.2 cuda_arch=[\"90\"], dbm_gpu=true, cuda_fft=false, elpa=false",
+            "inspect_elf(bin/cp2k.psmp): NEEDED libcuda.so.1 + libcudart.so.12 + libnvrtc.so.12 + libcublas.so.12 (dynamic CUDA runtime from /usr/local/cuda-12.9), libmpi.so.12 + libmpifort.so.12, libscalapack.so.2.2, libopenblas.so.0, libfftw3_omp.so.3, libgomp.so.1, libxc/libint; device_code sections .nvFatBinSegment + .nv_fatbin",
+            "scan_strings(cp2k.psmp): 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0', '-march=x86-64-v3', 'sm_90' (and sm_52)",
+            "cp2k.popt and cp2k_shell.psmp are the same 197 MB image (identical inode/size) -> single build, not separate variants",
+            "MPI flavor: libmpi.so.12/libmpifort.so.12 = MPICH ABI from /opt/mpi/pkgs/mpich-5.0.1",
+            "Interconnect: MPICH over libfabric 2.5.1, fabrics=sockets,tcp,udp,rxm (no EFA/verbs/CXI)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-lrn54wxn2xqywxgv2svftinbafkglx5e/lib",
+          "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.0-p4x6yaa2wxk27lwkp226et7b2mg2guye/lib",
+          "/spack/opt/spack/linux-x86_64_v3/openblas-0.3.33-me4vq6w7z4ttpwbrjeo6adxorzqnfurq/lib",
+          "/spack/opt/spack/linux-x86_64_v3/netlib-scalapack-2.2.3-3asqp72jzrys5a4td4tfm3hjhhx725zm/lib",
+          "/spack/opt/spack/linux-x86_64_v3/libxc-7.0.0-iydcmpyel4cjjgcw2oznpg2ejhhzvnfp/lib",
+          "/spack/opt/spack/linux-x86_64_v3/libint-2.11.2-roec5tynvvyntdiqtobbzqricicad67g/lib",
+          "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-yrpccknz2u6wph6avovmb6nppqfhh4tr/lib",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/python/pkgs/python-3.12.13/lib",
+          "/usr/local/cuda-12.9/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "LAMMPS",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-v4ysjlthyjpqxoi5o4kg3vvdotpspijz/bin/lmp",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblammps.so.0",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libcuda.so.1",
+          "libfftw3.so.3",
+          "libvoro++.so.0",
+          "libgomp.so.1",
+          "libz.so.1"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance: spack build residue at /spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-v4ysjlthyjpqxoi5o4kg3vvdotpspijz",
+            ".spack/spack-configure-args.txt: -DPKG_GPU=ON -DGPU_API=cuda -DGPU_PREC=mixed -DGPU_ARCH=sm_90 -DPKG_KOKKOS=OFF -DBUILD_MPI=ON -DBUILD_OMP=ON -DFFT=fftw3 -DCMAKE_TUNE_FLAGS='-march=x86-64-v3 -mtune=generic'",
+            ".spack/spec.json: lammps@20250722.3 cuda_arch=[\"90\"]",
+            "inspect_elf(bin/lmp): NEEDED liblammps.so.0, libmpi.so.12; ET_DYN PIE, amd64",
+            "inspect_elf(lib/liblammps.so.0): NEEDED libcuda.so.1 (CUDA *driver* API, no libcudart -> static/driver-API GPU build), libmpi.so.12, libgomp.so.1, libfftw3.so.3, libvoro++.so.0; rpath includes /usr/local/cuda-12.9/lib64 and .../stubs",
+            "scan_strings(liblammps.so.0): embedded PTX device code '.target sm_120', '.version 8.8', plus cuModuleLoadData/cuLaunchKernel -> GPU kernels shipped as JIT-able PTX rather than an ELF .nv_fatbin section (hence empty device_code sections)",
+            "MPI flavor: libmpi.so.12 = MPICH ABI, resolved via rpath /opt/mpi/pkgs/mpich-5.0.1/lib (mpich@5.0.1~hwloc~wrapperrpath per /opt/mpi/spack.yaml)",
+            "Interconnect: libmpi.so.12 -> libfabric.so.1 (/opt/mpi/pkgs/libfabric-2.5.1), libfabric variants fabrics=sockets,tcp,udp,rxm -> no verbs/EFA/CXI provider",
+            "compiler: gcc 13.3.0 (Ubuntu external) per gcc-runtime-13.3.0 rpath"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-v4ysjlthyjpqxoi5o4kg3vvdotpspijz/lib",
+          "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-v4ysjlthyjpqxoi5o4kg3vvdotpspijz/lib64",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.0-p4x6yaa2wxk27lwkp226et7b2mg2guye/lib",
+          "/spack/opt/spack/linux-x86_64_v3/voropp-0.4.6-a52gzt4z5wog3spdne4eu4e3qy7l6ckr/lib",
+          "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-ut7erpzxpqeukdoyllw4xi33vart5wwq/lib",
+          "/usr/local/cuda-12.9/lib64",
+          "/usr/local/cuda-12.9/lib64/stubs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-cuda@sha256:67e3855f5f507852a3ba841ccab563f0fd25f259b839adf663b39c8f17bbb6cd",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-cuda:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

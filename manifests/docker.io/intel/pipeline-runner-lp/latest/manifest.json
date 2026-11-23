@@ -1,0 +1,167 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel DL Streamer (GVA GStreamer plugin, 2026.2.0)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/lib/libgstvideoanalytics.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libgstva-1.0.so.0",
+          "libopenvino.so.2620",
+          "libopenvino_genai.so.2620",
+          "libOpenCL.so.1",
+          "libva.so.2",
+          "libopencv_core.so.413",
+          "libopencv_imgproc.so.413",
+          "libopencv_imgcodecs.so.413",
+          "libopencv_calib3d.so.413",
+          "libgstvideo-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libgstaudio-1.0.so.0",
+          "libgstallocators-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libdlstreamer_gst_meta.so",
+          "libcurl.so.4",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release, out-of-tree build at /home/dlstreamer/dlstreamer/build/intel64/Release)",
+          "compiler": "GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED of libgstvideoanalytics.so",
+            "DT_RUNPATH /home/dlstreamer/dlstreamer/build/intel64/Release/lib",
+            "scan_strings: GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; version string 26.2.0",
+            "/debs/intel-dlstreamer_2026.2.0.ubuntu24_amd64.deb",
+            "find: no libcudart*, no libfabric*, no lib*mpi* (only openvino_intel_npu_compiler matches)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib",
+          "/opt/intel/openvino_genai/runtime/lib/intel64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer sample: draw_face_attributes",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/bin/draw_face_attributes",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdlstreamer_gst_meta.so",
+          "libopencv_imgproc.so.413",
+          "libopencv_core.so.413",
+          "libgstreamer-1.0.so.0",
+          "libgstvideo-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (Release, /home/dlstreamer/dlstreamer/build/intel64/Release)",
+          "compiler": "GCC 13.3.0 (Ubuntu 24.04 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED + DT_RUNPATH",
+            "/opt/opencv libopencv_*.so.4.13.0 present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GStreamer gst-launch-1.0 (DL Streamer pipeline executor)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/gstreamer/bin/gst-launch-1.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Meson/Ninja (GStreamer monorepo bundled under /opt/intel/dlstreamer/gstreamer, src tree present)",
+          "compiler": "GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED (no OpenCL/VA/OpenVINO in the executable itself)",
+            "scan_strings: GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+            "read_text /scripts/run-pipeline.sh",
+            "list_dir /res (cpu/gpu/dgpu/npu env profiles)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/pipeline-runner-lp@sha256:8c0116a8f5a048586249b8b18635990d9c17416da5a9a224838c8f9b8d626076",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/pipeline-runner-lp:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

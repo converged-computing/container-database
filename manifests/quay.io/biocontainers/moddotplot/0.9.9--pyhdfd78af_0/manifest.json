@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "moddotplot",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/moddotplot",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libcblas.so.3 (-> libopenblasp-r0.3.34.so, pthread-threaded OpenBLAS, via numpy _multiarray_umath)",
+          "libstdc++.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "14.3.0",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda install root",
+            "/usr/local/conda-meta/moddotplot-0.9.9-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", requested_spec moddotplot==0.9.9=pyhdfd78af_0",
+            "/usr/local/bin/moddotplot is a 230-byte setuptools console entry point with shebang #!/usr/local/bin/python3.12 calling moddotplot.__main__:main",
+            "inspect_elf(python3.12): NEEDED libpthread/libdl/libutil/libm/libc only, RPATH $ORIGIN/../lib",
+            "inspect_elf(numpy _multiarray_umath): NEEDED libcblas.so.3 -> libopenblasp-r0.3.34.so (SONAME libopenblas.so.0)",
+            "inspect_elf(mmh3 ext): NEEDED libc.so.6 only, device_code []",
+            "find libcudart*/lib*mpi*/libfabric* under /usr/local -> all empty",
+            "scan_strings(python3.12): -march=nocona -mtune=haswell, conda-linux-gnu toolchain"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/moddotplot@sha256:5b1ebeeba95aecf41509daec7ad2cadc923bfc677e2699c533f5b597904f40f8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/moddotplot:0.9.9--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

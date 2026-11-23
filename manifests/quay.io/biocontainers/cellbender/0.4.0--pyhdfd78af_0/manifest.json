@@ -1,0 +1,83 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cellbender",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1",
+          "libabsl_* (~80 Abseil shared libs, 2605.0.0)",
+          "libutf8_validity.so.35.1.0"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda install root",
+            "/usr/local/conda-meta/pytorch-2.13.0-cpu_mkl_py314_hf0508d8_102.json build string encodes cpu_mkl (no CUDA/ROCm)",
+            "torch/version.py: cuda=None, hip=None, rocm=None, xpu=None",
+            "torch/lib contains only libtorch_cpu.so; no libtorch_cuda.so present",
+            "inspect_elf NEEDED of libtorch_cpu.so and libtorch_python.so show no libcudart/libamdhip64",
+            "find for libcudart*/libamdhip64*/libfabric* under /usr/local returned empty",
+            "no real MPI: only libmkl_blacs_{openmpi,intelmpi}_*.so MKL BLACS shims, not linked by torch",
+            "BLAS backend = Intel MKL (libmkl_intel_lp64/gnu_thread/core); threading via libomp/libgomp",
+            "scan_strings found AVX512 code paths in libtorch_cpu.so",
+            "device_code (fatbin) empty -> no embedded GPU kernels"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cellbender@sha256:35756359b41d1e46e808dda55e114954d251d68401638faa381961870b79fbbc",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cellbender:0.4.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

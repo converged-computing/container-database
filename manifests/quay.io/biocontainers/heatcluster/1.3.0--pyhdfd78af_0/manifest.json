@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "heatcluster",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/heatcluster",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance -> build_system=conda)",
+            "/usr/local/conda-meta/heatcluster-1.3.0-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", build pyhdfd78af_0",
+            "package files are only .py/.pyc + bin/heatcluster (unix_python_entry_point) -> no compiled code in the app itself",
+            "/usr/local/bin/heatcluster is a 226-byte python script with shebang /usr/local/bin/python3.14 calling heatcluster.cli:main",
+            "interpreter /usr/local/bin/python3.14 (conda python-3.14.3-h32b2ec7_100_cp314), inspect_elf: amd64, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib",
+            "compute substrate read via inspect_elf: numpy _multiarray_umath -> libcblas.so.3, libstdc++; scipy cluster/_hierarchy -> libm, libc; _fastcluster -> libstdc++, libpthread; all device_code=[]",
+            "BLAS = libopenblasp-r0.3.30.so (libblas/libcblas/liblapack 3.11.0 *_openblas), pthreads variant, NEEDED libgfortran.so.5, no libgomp",
+            "OpenBLAS is dynamic-arch (strings: Prescott, Haswell, SkylakeX, Zen) -> runtime CPU dispatch, generic x86-64 baseline",
+            "no GPU/MPI/fabric libs in image: find / for libcudart*, libamdhip64*, libmpi*, libfabric* all returned []",
+            "no CUDA/HIP/MPI entries in conda-meta package list"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/heatcluster@sha256:0d281e307e343ccce50f15ce1e50dac04b700ffbc4ae252e3464eb249d6bdc9f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/heatcluster:1.3.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

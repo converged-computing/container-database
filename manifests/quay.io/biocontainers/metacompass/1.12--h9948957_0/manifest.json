@@ -1,0 +1,230 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MetaCompass (buildcontig / extractSeq / formatFASTA \u2014 recipe-compiled C++ core)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/metacompass/bin/buildcontig",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, conda-build)",
+          "compiler": "gcc/g++ 13.3.0 (conda-forge), gxx_linux-64 13.*",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metacompass-1.12-h9948957_0.json",
+            "/usr/local/lib/metacompass/conda_build.sh ($CXX -Wall -W -O3 -o ./bin/buildcontig ...)",
+            "/usr/local/lib/metacompass/metadata_conda_debug.yaml (build: gxx_linux-64 13.*)",
+            "strings: 'GCC: (conda-forge gcc 13.3.0-2)'"
+          ],
+          "flags": [
+            "-Wall",
+            "-W",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MetaCompass (vendored prebuilt MetaPhyler classifier: metaphylerClassify / taxprof)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/metacompass/src/metaphyler/bin/metaphylerClassify",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pre-compiled binary shipped in upstream MetaCompass tarball (not rebuilt by recipe)",
+          "compiler": "GCC 4.1.2 20080704 (Red Hat 4.1.2-54)",
+          "compiler_version": "",
+          "evidence": [
+            "conda_build.sh compiles only extractSeq/formatFASTA/buildcontig",
+            "strings: 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-54)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MEGAHIT (assembly engine dependency of MetaCompass)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/megahit_core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda megahit package)",
+          "compiler": "conda-forge GCC toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta",
+            "three SIMD dispatch binaries present: megahit_core (BMI2/popcnt HW accel), megahit_core_popcnt, megahit_core_no_hw_accel",
+            "NEEDED includes libgomp.so.1 => OpenMP shared-memory parallelism"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MetaCompass (vendored prebuilt kmer-mask, Canu/meryl tool)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kmer-mask",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pre-compiled binary shipped in upstream tarball, only symlinked by the conda recipe",
+          "compiler": "GCC 4.8.5 20150623 (Red Hat 4.8.5-4)",
+          "compiler_version": "",
+          "evidence": [
+            "conda_build.sh: 'ln -sf $PREFIX/lib/metacompass/bin/kmer-mask $PREFIX/bin/kmer-mask' (no compile step)",
+            "conda-meta json lists bin/kmer-mask as softlink to lib/metacompass/bin/kmer-mask",
+            "strings: 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-4)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bowtie2 (read-mapping engine dependency of MetaCompass)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libzstd.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda bowtie2 package)",
+          "compiler": "conda-forge GCC toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta",
+            "paired -s/-l (small/large index) binaries plus perl/py wrappers bowtie2, bowtie2-build, bowtie2-inspect"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/metacompass@sha256:42054ac7f3fc2df10895e8504319e97a37fb88a8b81301e5a9c16280588c9e67",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/metacompass:1.12--h9948957_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

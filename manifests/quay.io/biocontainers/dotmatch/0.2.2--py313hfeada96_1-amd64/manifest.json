@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "dotmatch (native CLI)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/dotmatch/dotmatch-native",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.4.0-7",
+          "evidence": [
+            "inspect_elf NEEDED shows only libz/libpthread/libc - no libcudart, libamdhip64, libmpi, libfabric",
+            "scan_strings: 'GCC: (conda-forge gcc 14.4.0-7)', '-O2 -march=x86-64 -mtune=generic'",
+            "no fatbin/device code sections",
+            "conda-meta JSON lists this file in package payload"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dotmatch (libdotmatch shared library, 2 relocated copies)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/dotmatch/libdotmatch.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.4.0-7",
+          "evidence": [
+            "inspect_elf on both copies: NEEDED=[libc.so.6] only, no GPU/MPI libs",
+            "scan_strings identical on both copies: gcc 14.4.0, -O2, -march=x86-64, -mtune=generic",
+            "conda-meta lists differing sha256 for the two copies while sha256==sha256_in_prefix for each, i.e. same compile shipped twice with different baked RPATH, not two build configs"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/dotmatch@sha256:18807cb013e5e5c160f87f9811de478a6e5084c393f9c860e667a370e004de7f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/dotmatch:0.2.2--py313hfeada96_1-amd64",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

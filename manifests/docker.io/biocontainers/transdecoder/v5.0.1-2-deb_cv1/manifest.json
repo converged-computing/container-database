@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TransDecoder (v5.0.1-2, Debian/BioContainers)",
+        "arch": "amd64",
+        "binary": "/usr/bin/TransDecoder.LongOrfs (+ /usr/bin/TransDecoder.Predict) \u2014 Perl scripts executed by /usr/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - transdecoder v5.0.1-2, biocontainers deb_cv1 image",
+          "compiler": "none for the application itself (pure Perl); runtime interpreter perl 5.28.1 from Debian perl-base",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/transdecoder.list lists only .pl/.pm/.py/.Rscript files - no ELF objects",
+            "find -kind elf under /usr/lib/transdecoder returned [] ; /usr/lib/transdecoder/util/bin contains only an empty .hidden placeholder",
+            "/usr/bin/TransDecoder.LongOrfs starts with #!/usr/bin/perl and loads PerlLib modules via FindBin",
+            "/usr/share/doc/transdecoder/copyright: Upstream-Name TransDecoder, Broad Institute, BSD-3-clause, Debian packaging by Michigan State University",
+            "inspect_elf(/usr/bin/perl): amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libdl/libm/libpthread/libc/libcrypt, no RPATH/RUNPATH, no device code",
+            "No libcudart/libamdhip64/libmpi/libfabric present; no CUDA or HIP fatbin sections",
+            "No cd-hit, hmmer or blast ELF binaries in image (optional homology steps unavailable)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/transdecoder@sha256:ff8df8710b777dc06a7f254fee32ba4c4accccbc1d80f2ed2063ffff1a4cd9ef",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/transdecoder:v5.0.1-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

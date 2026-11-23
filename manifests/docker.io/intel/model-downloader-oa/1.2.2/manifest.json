@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel model-downloader-oa (OpenVINO/NNCF model download + quantization pipeline) \u2014 CPython 3.12 runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make) - CPython source build, upstream python:3.12-slim-trixie base image",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "/usr/local/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py: CC=gcc, CFLAGS='-fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall', CONFIG_ARGS contains --enable-shared/--enable-optimizations/--with-lto (PGO+LTO)",
+            "strings libpython3.12.so.1.0: '3.12.12', 'GCC: (Debian 14.2.0-19)'",
+            "/etc/os-release: Debian 13 trixie",
+            "inspect_elf /usr/local/bin/python3.12: RUNPATH $ORIGIN/../lib, NEEDED libpython3.12.so.1.0 + libc only",
+            "/opt is empty; only site-package present is pip 25.0.1 -> no framework wheels baked in",
+            "find / for libopenvino*/libmpi*/libcudart*/libamdhip64*/libfabric* returned nothing",
+            "/usr/bin contains only base Debian coreutils/apt/perl - no HPC solver binaries",
+            "/workspace/{downloadModels.sh,downloadAndQuantizeModel.sh,requirements.txt}: bash driver pinning openvino==2024.6.0, nncf==2.14.0, ultralytics==8.3.203, tensorflow-cpu==2.19.1 (installed at runtime, CPU-only TF wheel)"
+          ],
+          "flags": [
+            "-fno-strict-overflow",
+            "-Wsign-compare",
+            "-DNDEBUG",
+            "-g",
+            "-O3",
+            "-Wall",
+            "--enable-shared",
+            "--enable-optimizations",
+            "--with-lto",
+            "--build=x86_64-linux-gnu"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/model-downloader-oa@sha256:06102f389dbb00954e6976d5c1f33d9c66c9317fe1d9096cbe7fea8c2174df9c",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/model-downloader-oa:1.2.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

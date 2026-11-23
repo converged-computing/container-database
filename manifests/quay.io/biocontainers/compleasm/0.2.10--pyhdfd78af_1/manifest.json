@@ -1,0 +1,148 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "miniprot (compleasm alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/miniprot",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (GCC: string present in binary; depends libgcc >=13)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/miniprot-0.18-h577a1d6_0.json",
+            "inspect_elf: NEEDED libz/libm/libpthread/libc only, no MPI, no CUDA/HIP",
+            "scan_strings matched 'sse' (SSE SIMD), no AVX strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "compleasm",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/compleasm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/compleasm-0.2.10-pyhdfd78af_1.json",
+            "/usr/local/bin/compleasm is a 220-byte python entry point with shebang /usr/local/bin/python3.13",
+            "site-packages/compleasm.py (130KB pure python)",
+            "depends: hmmer, miniprot >=0.11, pandas, python >=3.9, sepp"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER hmmsearch (compleasm HMM-scoring engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (GCC: string in binary; depends libgcc >=14)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-h7d74f8d_5.json (depends: openmpi >=4.1.6,<5.0a0, gsl, libblas)",
+            "inspect_elf hmmsearch: NEEDED libmpi.so.40 -> MPI-enabled build",
+            "/usr/local/lib/libmpi.so.40 -> libmpi.so.40.30.6 (Open MPI 4.1.6, SONAME libmpi.so.40, needs libopen-rte/libopen-pal)",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json and /usr/local/conda-meta/mpi-1.0-openmpi.json",
+            "no libfabric/libefa anywhere under /usr/local/lib; no *ofi* MCA components",
+            "mca_btl_openib.so NEEDED librdmacm.so.1 + libibverbs.so.1 (verbs path requires host RDMA libs)",
+            "conda build prefix placeholder /opt/conda/conda-bld/hmmer_1784803219441/...",
+            "no CUDA/HIP: no libcudart/libamdhip64 in image, no fatbin device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/compleasm@sha256:9a5e9bf9e738cd82034d9753e660ee140e50d76c98be7e372be3a9aff112e71c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/compleasm:0.2.10--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

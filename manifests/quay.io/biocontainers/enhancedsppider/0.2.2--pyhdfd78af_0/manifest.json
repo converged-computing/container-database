@@ -1,0 +1,200 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "enhancedsppider",
+        "arch": "amd64",
+        "binary": "/usr/local/share/enhancedsppider/scripts/sppIDer.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/enhancedsppider-0.2.2-pyhdfd78af_0.json declares noarch:python, package_type noarch_python",
+            "bin/sppIDer is a bash wrapper: python $CONDA_PREFIX/share/enhancedsppider/scripts/sppIDer.py",
+            "sppIDer.py orchestrates bwa/minimap2 -> samtools view|sort -> genomeCoverageBed -> Rscript via subprocess",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere under /usr/local (find returned empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa (enhancedsppider read-mapping engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.3.0-2",
+          "evidence": [
+            "/usr/local/conda-meta/bwa-0.7.19-h577a1d6_1.json",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2)'",
+            "scan_strings: -march=nocona -mtune=haswell (conda-forge x86-64 baseline)",
+            "inspect_elf needed list has no libcudart/libamdhip64/libmpi",
+            "device_code empty: no fatbin/embedded GPU code"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (enhancedsppider coverage engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.3.0-1",
+          "evidence": [
+            "/usr/local/conda-meta/bedtools-2.31.1-h13024bc_3.json",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-1)'",
+            "scan_strings: -march=x86-64 -mtune=generic",
+            "no OpenMP/GOMP symbols matched",
+            "no GPU or MPI libraries in NEEDED; device_code empty"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (enhancedsppider BAM engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.22.1-h96c455f_0.json",
+            "inspect_elf: dynamically linked to libhts.so.3 (conda htslib) via $ORIGIN/../lib",
+            "no GPU or MPI libraries in NEEDED",
+            "device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/enhancedsppider@sha256:fa4207bf3cedeaf36defd1b0a60f8bd2c5a4b4a388bd40db828d5b7ceb1c1704",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/enhancedsppider:0.2.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

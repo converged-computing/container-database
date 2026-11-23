@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hmftools-lilac 2.0.1 (LILAC, HLA typing)",
+        "arch": "noarch (Java bytecode); JVM launcher is amd64/x86-64 ELF",
+        "binary": "/usr/local/share/hmftools-lilac-2.0.1-0/lilac.jar (launched via /usr/local/bin/lilac -> /usr/local/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmftools-lilac-2.0.1-hdfd78af_0.json declares noarch:generic with only bin/lilac, share/hmftools-lilac-2.0.1-0/lilac, share/hmftools-lilac-2.0.1-0/lilac.jar",
+            "/usr/local/bin/lilac bash wrapper execs $ENV_PREFIX/bin/java -jar $JAR_DIR/lilac.jar with -Xms512m -Xmx1g defaults",
+            "inspect_elf /usr/local/bin/java -> amd64 ET_DYN, NEEDED libjli.so, libc.so.6",
+            "inspect_elf /usr/local/lib/jvm/lib/server/libjvm.so -> amd64, NEEDED libstdc++/libpthread/librt/libm/libdl/libc only",
+            "no libcudart/libamdhip64/libmpi/libfabric/libefa found anywhere under /usr (find returned empty)",
+            "no device_code/fatbin sections in java or libjvm.so",
+            "only one .jar in image -> single build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hmftools-lilac@sha256:f2b40806862615dbfd8fba9597cd1c98cc7459fae27454a28f71990c341c791c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hmftools-lilac:2.0.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

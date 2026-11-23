@@ -1,0 +1,181 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SGLang (sglang 0.5.21+nv26.10 / sglang-kernel 0.4.7+nv26.10) \u2014 sgl_kernel SM90 variant",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/sgl_kernel/sm90/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake via scikit-build-core/uv build (NVIDIA nvbuild.sh)",
+          "compiler": "nvcc (CUDA 13.4) + GCC 13.3.1 host, LLD 21.1.8",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/sglang/nvbuild.sh: uv build --no-build-isolation --wheel with -Ccmake.define.CMAKE_BUILD_TYPE=Release, CMAKE_LINKER_TYPE=LLD, SGL_KERNEL_ENABLE_SM90A=1, SGL_KERNEL_ENABLE_BF16/FP8/FP4=1, SGL_KERNEL_ENABLE_FA3=1, ENABLE_BELOW_SM90=1",
+            "/opt/sglang/nv_patch_sgl_kernel_gpu_archs.py rewrites -gencode flags from TORCH_CUDA_ARCH_LIST (sm_90a arch-conditional)",
+            "sgl_kernel/load_utils.py: compute_capability == 90 -> loads sm90/common_ops (Hopper/H100, fast-math build)",
+            "strings: CUDA 'release 13.4', GCC: (GNU) 13.3.1 / 11.5.0, 'Linker: LLD 21.1.8'",
+            "embedded SASS/PTX arch strings: sm_75, sm_80, sm_86, sm_90a, sm_100, sm_120",
+            "dist-info: sglang_kernel-0.4.7+nv26.10.75709423, sglang-0.5.21+nv26.10.75709423",
+            "CXXFLAGS/CUDAFLAGS patched to -std=c++20 (-Wno-deprecated-declarations -Wno-narrowing)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (sglang 0.5.21+nv26.10 / sglang-kernel 0.4.7+nv26.10) \u2014 sgl_kernel SM100 variant",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/sgl_kernel/sm100/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake via scikit-build-core/uv build (NVIDIA nvbuild.sh)",
+          "compiler": "nvcc (CUDA 13.4) + GCC 13.3.1 host, LLD 21.1.8",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/sglang/nvbuild.sh: -Ccmake.define.SGL_KERNEL_ENABLE_SM100A=1 (plus SM90A, BF16/FP8/FP4, FA3, ENABLE_BELOW_SM90), CMAKE_BUILD_TYPE=Release, CMAKE_LINKER_TYPE=LLD",
+            "sgl_kernel/load_utils.py: any compute_capability != 90 (or no GPU) -> loads sm100/common_ops ('precise math for compatibility')",
+            "strings: CUDA 'release 13.4', GCC: (GNU) 13.3.1 / 11.5.0, 'Linker: LLD 21.1.8'",
+            "embedded SASS/PTX arch strings: sm_75, sm_80, sm_86, sm_90a, sm_100, sm_120",
+            "separate 14.30 MB binary vs 13.85 MB sm90 binary -> second distinct compilation of the same sources"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (sglang-kernel 0.4.7+nv26.10) \u2014 FlashAttention-3 kernel module (flash_ops)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/sgl_kernel/flash_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake via scikit-build-core/uv build (NVIDIA nvbuild.sh, SGL_FLASH_KERNEL_CUDA_FLAGS target)",
+          "compiler": "nvcc (CUDA 13.4) + GCC host, LLD",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/sglang/nvbuild.sh: -Ccmake.define.SGL_KERNEL_ENABLE_FA3=1; nv_patch_sgl_kernel_gpu_archs.py leaves SGL_FLASH_KERNEL_CUDA_FLAGS gencodes untouched",
+            "source tree present at /opt/sglang/flash-attention",
+            "strings: CUDA 'release 13.4'; device arch strings limited to sm_80, sm_86, sm_90a",
+            "1.12 GB fat binary of AOT-compiled FA3 kernels"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/sglang@sha256:6f182d6b60691f54b796cab0c38e8a9865342d2608b4d9436e44e24e480b3b23",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/sglang:26.10-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

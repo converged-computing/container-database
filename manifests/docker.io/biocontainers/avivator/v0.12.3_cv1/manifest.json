@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "avivator (Viv web viewer, served by nginx)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypt.so.1",
+          "libpcre2-8.so.0",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nginx autoconf configure (Debian/nginx.org official package)",
+          "compiler": "gcc",
+          "compiler_version": "10.2.1 20210110 (Debian 10.2.1-6)",
+          "evidence": [
+            "strings /usr/sbin/nginx: 'nginx/1.21.5', 'built by gcc 10.2.1 20210110 (Debian 10.2.1-6)', 'configure arguments ... --prefix=/etc/nginx'",
+            "/docker-entrypoint.sh + /docker-entrypoint.d => official nginx Docker base image",
+            "application payload is static JS/WebGL at /usr/share/nginx/html (index.html title AVIVATOR, assets/index.fe489bd6.js, vendor.13119523.js)"
+          ],
+          "flags": [
+            "-O2",
+            "--prefix=/etc/nginx",
+            "--with-compat",
+            "--with-threads",
+            "--with-http_ssl_module",
+            "--with-http_v2",
+            "--with-stream",
+            "--with-stream_ssl_module",
+            "--with-mail",
+            "--with-http_stub_status_module"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "avivator (Viv web viewer, served by nginx) - debug build",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nginx-debug",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypt.so.1",
+          "libpcre2-8.so.0",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nginx autoconf configure (Debian/nginx.org official package), second pass with --with-debug",
+          "compiler": "gcc",
+          "compiler_version": "10.2.1 20210110 (Debian 10.2.1-6)",
+          "evidence": [
+            "strings /usr/sbin/nginx-debug: 'nginx/1.21.5', '--with-debug', '--prefix=/etc/nginx', '-O2', 'gcc'",
+            "matching -debug dynamic modules in /usr/lib/nginx/modules/ (ngx_http_js_module-debug.so etc.)"
+          ],
+          "flags": [
+            "-O2",
+            "--prefix=/etc/nginx",
+            "--with-debug"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "biocontainers/avivator@sha256:1a783d4bb09eed8db082deaee7c9b921fae9dd8d0cc482555f0cab0874f7ae24",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/avivator:v0.12.3_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

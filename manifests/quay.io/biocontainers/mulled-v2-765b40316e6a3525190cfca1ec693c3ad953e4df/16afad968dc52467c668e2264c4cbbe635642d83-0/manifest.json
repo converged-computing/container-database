@@ -1,0 +1,240 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R runtime (r-base 4.0.5) - shared numeric runtime for DEXSeq/DRIMSeq",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/lib/libR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblas.so.3",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.70",
+          "libicui18n.so.70",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-forge (r-base 4.0.5-ha8c3e7c_7)",
+          "compiler": "conda-forge gcc 10.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-16) 10.4.0', '-O2 -march=x86-64 -mtune=generic'",
+            "NEEDED libblas.so.3 -> /usr/local/lib/libopenblasp-r0.3.21.so (soname libopenblas.so.0), conda libopenblas-0.3.21-pthreads_h78a6416_3",
+            "NEEDED libgomp.so.1 => OpenMP enabled",
+            "no CUDA/HIP/MPI/libfabric libraries in image"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Rhtslib 1.22.0 / Rsamtools 2.6.0 (htslib BAM I/O backend for DEXSeq counting)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/Rhtslib/usrlib/libhts.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda, bioconductor-rhtslib-1.22.0-r40hd029910_1, linux-64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "soname libhts.so.2; NEEDED libcurl.so.4 (network-capable htslib), libbz2/liblzma/libz for CRAM",
+            "/usr/local/lib/R/library/Rsamtools/libs/Rsamtools.so NEEDED libcurl.so.4 + libR.so",
+            "/usr/local/conda-meta/bioconductor-rhtslib-1.22.0-r40hd029910_1.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DRIMSeq 1.18.0 (Bioconductor, R package - noarch/pure R)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda mulled-v2)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history update specs: ['bioconductor-drimseq=1.18.0', 'bioconductor-dexseq=1.36.0']",
+            "/usr/local/conda-meta/bioconductor-drimseq-1.18.0-r40hdfd78af_1.json present (bioconda/noarch)",
+            "no DRIMSeq/libs/*.so under /usr/local/lib/R/library -> pure R, executes on Rscript/libR.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DESeq2 1.30.1 native kernel (statistical engine used by DEXSeq)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/DESeq2/libs/DESeq2.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda, bioconductor-deseq2-1.30.1-r40h399db7b_0, linux-64)",
+          "compiler": "gcc 9.3.0 (crosstool-NG 1.24.0) - bioconda toolchain, distinct from the conda-forge gcc 10.4 used for libR.so",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings DESeq2.so: 'GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty) 9.3.0'",
+            "linked against liblapack.so.3/libblas.so.3 (OpenBLAS) via RcppArmadillo",
+            "/usr/local/conda-meta/bioconductor-deseq2-1.30.1-r40h399db7b_0.json",
+            "no device code / no libcudart"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DEXSeq 1.36.0 (Bioconductor, R package - noarch/pure R)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda mulled-v2)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: conda install -c conda-forge -c bioconda bioconductor-dexseq=1.36.0 bioconductor-drimseq=1.18.0 --strict-channel-priority -p /usr/local --copy",
+            "/usr/local/conda-meta/bioconductor-dexseq-1.36.0-r40hdfd78af_1.json: noarch generic, requested_spec bioconductor-dexseq=1.36.0, files are only lib/R/library/DEXSeq/* R code + python_scripts/dexseq_count.py",
+            "entry point is the R interpreter: /usr/local/bin/Rscript (rpath $ORIGIN/../lib/R/lib -> libR.so)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-765b40316e6a3525190cfca1ec693c3ad953e4df@sha256:772560a74fe1050c2f6d4de6061f36d9aa09c3f4b36944be00a1a6fb56e4932a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-765b40316e6a3525190cfca1ec693c3ad953e4df:16afad968dc52467c668e2264c4cbbe635642d83-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "osu-micro-benchmarks",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make)",
+          "compiler": "gcc-12 via MPICH mpicc wrappers (GCC Ubuntu 12.4.0-2ubuntu1~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "dockerfile OSU_CONFIGURE_OPTIONS",
+            "inspect_elf NEEDED libmpi.so.12 only",
+            "strings in libmpi: --with-device=ch4:ofi, FI_PROVIDER, lustre"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "profile_util",
+        "arch": "amd64",
+        "binary": "/opt/profile_util/build/src/tests/test_mpi_comm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libprofile_util.so",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake 3.28.3 + Unix Makefiles",
+          "compiler": "mpic++ wrapper over g++-12",
+          "compiler_version": "",
+          "evidence": [
+            "CMakeCache.txt",
+            "inspect_elf on test_mpi_comm and libprofile_util.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/profile_util/build/src",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/mpich-lustre-base@sha256:326a1bf0a2ed381ab824523397ef77b2b0a213db36e75102226f56a0beb6d9df",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/mpich-lustre-base:mpich4.2.2-lustrerelease-ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

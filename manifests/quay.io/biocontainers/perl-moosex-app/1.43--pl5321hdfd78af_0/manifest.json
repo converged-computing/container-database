@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perl-moosex-app",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 12.3.0 (conda-forge) for libperl.so; perl binary links libperl.so",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda prefix)",
+            "/usr/local/conda-meta/perl-moosex-app-1.43-pl5321hdfd78af_0.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\" - all files are .pm/.pod/man pages, no compiled objects",
+            "inspect_elf /usr/local/bin/perl -> NEEDED [libperl.so, libc.so.6], no GPU/MPI/fabric libs",
+            "inspect_elf libperl.so -> NEEDED [libpthread, libdl, libm, libcrypt, libc]; RPATH /usr/local/lib + conda feedstock _build_env/lib",
+            "scan_strings libperl.so -> 'GCC: (conda-forge gcc 12.3.0-3)'",
+            "XS deps (Moose.so, ReadKey.so, Class::Load::XS, Package::Stash::XS) all NEEDED only libc.so.6",
+            "find / for *libcudart* -> [] (no CUDA)",
+            "find / for *mpi* -> [] (no MPI)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/perl-moosex-app@sha256:80762fef4eae7055622432f711164c153cc8fa0f48664dfd4b142ea25ef9f851",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/perl-moosex-app:1.43--pl5321hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

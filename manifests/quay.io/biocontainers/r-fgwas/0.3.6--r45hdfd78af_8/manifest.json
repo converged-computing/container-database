@@ -1,0 +1,89 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-fgwas (fGWAS 0.3.6 - Functional Genome-wide Association Study)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6",
+          "libblas.so.3",
+          "liblapack.so.3",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "libdeflate.so.0",
+          "libzstd.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.78",
+          "libicui18n.so.78",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 10.4.0 (R runtime); fGWAS itself is interpreted R",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-fgwas-0.3.6-r45hdfd78af_8.json: noarch=generic, package_type=noarch_generic, build=r45hdfd78af_8, channel=file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "fGWAS file manifest contains only DESCRIPTION/NAMESPACE/R/*.rdb/help/html - no libs/ dir and no .so, i.e. pure R, zero compiled code of its own",
+            "/usr/local/lib/R/library/fGWAS/DESCRIPTION: 'Built: R 4.5.2; ; 2026-03-03 ... unix' (empty arch field = no native code)",
+            "inspect_elf /usr/local/lib/R/bin/exec/R -> NEEDED libR.so, libc.so.6; RPATH $ORIGIN/../../..",
+            "inspect_elf /usr/local/lib/R/lib/libR.so -> NEEDED libblas.so.3, libgomp.so.1, libicuuc.so.78, libpcre2-8.so.0 ... no CUDA/HIP/MPI",
+            "scan_strings libR.so -> 'GCC: (conda-forge gcc 10.4.0-19)', '-march=x86(-64)', '-mtune=generic' => portable generic x86-64, no ISA pinning",
+            "compiled deps read: snpStats.so -> libz,libR,libc; minpack.lm.so -> libblas.so.3,libm,libR; mvtnorm.so -> liblapack.so.3,libblas.so.3,libm,libR",
+            "BLAS provider from conda-meta: libopenblas-0.3.30-pthreads_h94d23a6_4 (pthreads, not OpenMP) via libblas 3.11.0 *_openblas",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local -> zero hits",
+            "r-fgwas depends: bioconductor-snpstats, r-minpack.lm, r-mvtnorm, r-devtools, parallel (GNU parallel at /usr/local/bin/parallel, a Perl script)"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-fgwas@sha256:a7219e4cb5059c6e08af3e07c68c73a5a94df6b1b26a31e89be36e1aee87b3a3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-fgwas:0.3.6--r45hdfd78af_8",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

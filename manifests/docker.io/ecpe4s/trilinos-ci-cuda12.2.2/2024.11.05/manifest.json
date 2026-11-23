@@ -1,0 +1,119 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kokkos",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos-4.4.01/lib/libkokkoscore.so.4.4.1",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/ci/spack.yaml: spec trilinos@develop +cuda cuda_arch=80, install_tree root /usr/local/ci/pkgs",
+            "/usr/local/ci/pkgs/kokkos-4.4.01/.spack/spec.json: kokkos@4.4.01 cuda=true cuda_arch=80 serial=true openmp=false rocm=false cxxstd=17 build_type=Release wrapper=true",
+            "spec.json: external cuda@12.2.0 at /usr/local/cuda-12.2 (build+link dep)",
+            "spec.json: kokkos-nvcc-wrapper@4.4.01 build+link dep (nvcc_wrapper compile driver)",
+            "scan_strings libkokkoscore: sm_80, nvcc, 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)'",
+            "spack build residue in /usr/local/ci/pkgs/kokkos-4.4.01"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos-4.4.01/lib",
+          "/usr/local/ci/pkgs/gcc-runtime-11.4.0/lib",
+          "/usr/local/cuda-12.2/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "superlu-dist",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/superlu-dist-git.e7104a670281a5fba968b09c4f63eaf8b1e95786_develop/lib/EXAMPLE/pddrive3d",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsuperlu_dist.so.9",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/ci/spack.yaml: ^superlu-dist@git.e7104a670281a5fba968b09c4f63eaf8b1e95786=develop, require '%gcc target=x86_64_v3', blas->openblas, mpi->mpich",
+            "inspect_elf: NEEDED libmpi.so.12 -> MPICH ABI; no libcudart/libcuda; no .nv_fatbin section (CPU-only despite CUDA image)",
+            "libsuperlu_dist.so.9.0.0 NEEDED: libopenblas.so.0, libparmetis.so, libmetis.so, libmpi.so.12",
+            "RPATH resolves MPI to external /usr/local/mpich/install/mpich/lib (mpich@4.2.3 device=ch4 netmod=ofi, buildable:false external)",
+            "/usr/local/mpich/install/mpich/lib/libmpi.so.12.4.3 NEEDED: libfabric.so.1, libyaksa.so.0 -> OFI/libfabric interconnect path",
+            "spack build residue in install prefix"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/superlu-dist-git.e7104a670281a5fba968b09c4f63eaf8b1e95786_develop/lib",
+          "/usr/local/ci/pkgs/gcc-runtime-11.4.0/lib",
+          "/usr/local/ci/pkgs/metis-5.1.0/lib",
+          "/usr/local/ci/pkgs/openblas-0.3.28/lib",
+          "/usr/local/ci/pkgs/parmetis-4.0.3/lib",
+          "/usr/local/mpich/install/mpich/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/trilinos-ci-cuda12.2.2@sha256:2b8958199196470f16acaf88aca6ddd7484e50b9ddb45e31e65d40f48142cf80",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/trilinos-ci-cuda12.2.2:2024.11.05",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AutoDock-GPU",
+        "arch": "amd64",
+        "binary": "/opt/AutoDock-GPU/bin/autodock_gpu_128wi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.11.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (Makefile.Cuda) driven by HPCCM generic_build",
+          "compiler": "GCC 8.4.0 (Ubuntu 8.4.0-1ubuntu1~18.04), g++-8/gcc-8 via update-alternatives",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libcudart.so.11.0, RUNPATH /usr/local/cuda/lib64, device_code .nv_fatbin/.nvFatBinSegment",
+            "scan_strings: 'GCC: (Ubuntu 8.4.0-1ubuntu1~18.04)', 'sm_52', 'CUDA', 'AutoDock'",
+            "read_text /usr/src/Dockerfile and /usr/src/recipe.py"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/hpc/autodock@sha256:a968fa5391281f168e1daf5a4fccfbd0d8228d794ee693ba1a637e5147c3b798",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/hpc/autodock:2020.06",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NetCoMi 1.2.0 (R 4.5.3 / Rscript)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, BioContainers mulled image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix at /usr/local",
+            "/usr/local/conda-meta/r-netcomi-1.2.0-r45hdfd78af_0.json: name=r-netcomi, version=1.2.0, build=r45hdfd78af_0, noarch=generic (package_type noarch_generic -> pure R, no compiled code), channel conda-bld/noarch, depends r-base >=4.5,<4.6.0a0",
+            "/usr/local/lib/R/library/NetCoMi/DESCRIPTION: Version 1.2.0, Built: R 4.5.3; ; unix (no arch field -> no src/ compiled objects); Depends SpiecEasi, Imports mixedCCA, SPRING, WGCNA, huge, igraph, pulsar, phyloseq, mia",
+            "/usr/local/conda-meta/r-base-4.5.3-h15dba0b_1.json: r-base 4.5.3 build h15dba0b_1 from conda-forge/linux-64, deps include libblas/liblapack >=3.9.0, _openmp_mutex, gcc_impl_linux-64 >=10",
+            "strings(libR.so): 'GCC: (conda-forge gcc 10.4.0-19)', flags -O2 -march=x86-64 -mtune=generic (generic x86-64 baseline, no AVX-512 tuning)",
+            "inspect_elf(/usr/local/lib/R/lib/libR.so) NEEDED: libblas.so.3, libgomp.so.1, libpcre2-8, libicuuc.so.78, libreadline.so.8, libz/libzstd/liblzma/libbz2 -> OpenMP-enabled CPU build",
+            "/usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.32.so (SONAME libopenblas.so.0) -> OpenBLAS pthread ('p') variant, NEEDED libgfortran.so.5",
+            "inspect_elf(SpiecEasi.so) NEEDED: libopenblas.so.0, libR.so, libstdc++; strings: GCC (conda-forge gcc 14.3.0-18)",
+            "inspect_elf(mixedCCA.so) NEEDED: libblas.so.3, libR.so, libstdc++",
+            "inspect_elf(WGCNA.so) NEEDED: libpthread.so.0, libR.so, libstdc++ -> pthread-based threading",
+            "find libcudart*/libamdhip64*/*mpi*/libfabric* under /usr -> no matches: no GPU runtime, no MPI, no high-speed-fabric linkage",
+            "Rscript wrapper /usr/local/bin/Rscript (ELF, rpath $ORIGIN/../lib/R/lib) and /usr/local/bin/R shell script are the entry points for the same single build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-netcomi@sha256:aaa1068417809629188f7a7bd631e3cd33851337ccc3ce9b3146931d02d18c96",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-netcomi:1.2.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

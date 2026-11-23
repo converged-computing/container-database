@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hardklor",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hardklor",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmstoolkitlite.so.82",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.4.0-5",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda build system",
+            "/usr/local/conda-meta/hardklor-2.3.2-h503566f_6.json lists files bin/hardklor + lib/libmstoolkitlite.so*",
+            "scan_strings .comment: 'GCC: (conda-forge gcc 13.4.0-5)'",
+            "inspect_elf NEEDED has no libcudart/libamdhip64, no libmpi, no libfabric/libefa",
+            "inspect_elf device_code empty -> no embedded fatbin/CUDA/HIP code",
+            "no libgomp.so.1 in NEEDED and no omp_ symbols -> serial CPU build",
+            "find over /usr returned only one hardklor ELF -> single variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hardklor@sha256:e0dde80737478475661afff47b6f0d43ee0bcfb8be336f273aa1626165e8599b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hardklor:2.3.2--h503566f_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

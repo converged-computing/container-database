@@ -1,0 +1,243 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (NVIDIA NGC build, libtorch CUDA)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libmpi.so.40",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake/setup.py (make wrapper)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch/pytorch/Makefile",
+            "/opt/pytorch/pytorch/CMakeLists.txt",
+            "/usr/local/lib/python3.10/dist-packages/torch/version.py: __version__='2.5.0a0+872d972e41.nv24.08.02', cuda='12.6', hip=None",
+            "libtorch_cpu.so RUNPATH /opt/hpcx/ompi/lib",
+            "/opt/hpcx/VERSION: HPC-X v2.19, ompi, ucx 1.17.0, ucc 1.4.0, gcc 11.2.0, ubuntu22.04"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TorchVision (C++/CUDA ops library)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libtorchvision.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libc10_cuda.so",
+          "libpng16.so.16",
+          "libjpeg.so.8",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setup.py/cmake (source tree present)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch/vision source tree",
+            "links libtorch_cuda.so + libcudart.so.12",
+            "embedded .nv_fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib/python3.10/dist-packages/torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Torch-TensorRT",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch_tensorrt/lib/libtorchtrt.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin.so.10",
+          "libnvinfer.so.10",
+          "libcudart.so.12",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libtorch_global_deps.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Bazel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH contains Bazel _solib_k8 / libtorchtrt.so.runfiles/Torch-TensorRT paths",
+            "/opt/pytorch/torch_tensorrt source tree",
+            "/opt/tensorrt present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U@tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+          "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/...",
+          "$ORIGIN/../../_solib_k8/_U@cuda_S_S_Ccudart___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U@libtorch_S_S_Ctorch___Ulib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nvFuser (PyTorch JIT GPU fusion backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/nvfuser-0.2.6a0+1d02b13-py3.10-linux-x86_64.egg/nvfuser/_C.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcupti.so.12",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libcudart.so.12",
+          "libnvrtc.so.12",
+          "libnvToolsExt.so.1",
+          "libtorch_python.so",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake/setuptools egg",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "egg dir name nvfuser-0.2.6a0+1d02b13-py3.10-linux-x86_64",
+            "/opt/pytorch/fuser source tree",
+            "links libnvrtc.so.12 (runtime kernel JIT)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/lib",
+          "$ORIGIN/../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/clara/monai-toolkit@sha256:bf6edd441a55682b0ac3a4276af5f58e814e910b857b028f6ee0555570cbf6c5",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/clara/monai-toolkit:3.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

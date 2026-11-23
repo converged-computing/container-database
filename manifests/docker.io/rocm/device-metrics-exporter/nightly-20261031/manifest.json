@@ -1,0 +1,237 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "device-metrics-exporter (gpuagent)",
+        "arch": "amd64",
+        "binary": "/home/amd/bin/gpuagent",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libamd_smi.so.27",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "native C++ build (ROCm/gpu-agent tree)",
+          "compiler": "GCC",
+          "compiler_version": "11.5.0 20240719 (Red Hat 11.5.0-14)",
+          "evidence": [
+            "inspect_elf: NEEDED includes libamd_smi.so.27 (ROCm AMD SMI management library)",
+            "inspect_elf: RPATH /usr/src/github.com/ROCm/gpu-agent/sw/nic/build/x86_64/sim/lib (build-tree path)",
+            "strings: 'GCC: (GNU) 11.5.0 20240719 (Red Hat 11.5.0-14)', 'gpu-agent', 'amdsmi'",
+            "libamd_smi.so.27 present at /home/amd/lib and /opt/rocm-10.1.0/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/src/github.com/ROCm/gpu-agent/sw/nic/build/x86_64/sim/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "device-metrics-exporter (server)",
+        "arch": "amd64",
+        "binary": "/home/amd/bin/server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build (Go module github.com/ROCm/device-metrics-exporter)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.27.2",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interpreter='', needed=[], rpath=[]",
+            "strings: go1.27.2, GOARCH, GOAMD64, CGO_ENABLED, buildinfo 'mod github.com/ROCm/device-metrics-exporter'",
+            "strings: build -buildmode / -compiler / -ldflags"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "device-metrics-exporter (rocpctl / rocprofiler client)",
+        "arch": "amd64",
+        "binary": "/home/amd/bin/rocpctl",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocpclient.so",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake-style native build in device-metrics-exporter/rocprofilerclient/build",
+          "compiler": "AMD ROCm clang (LLVM 24.0git)",
+          "compiler_version": "clang (ROCm 10.1.0 llvm 24.0git)",
+          "evidence": [
+            "inspect_elf: NEEDED libamdhip64.so.7 (HIP runtime) and librocpclient.so",
+            "inspect_elf: RUNPATH /usr/src/github.com/ROCm/device-metrics-exporter/rocprofilerclient/build and /opt/rocm-10.1.0/lib",
+            "strings: 'clang version', 'rocprofiler'",
+            "no .hip_fatbin / embedded gfx device code found by inspect_elf (host-side profiling client, dynamically resolves HIP runtime)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/src/github.com/ROCm/device-metrics-exporter/rocprofilerclient/build",
+          "/opt/rocm-10.1.0/lib/llvm/lib/clang/24/lib/x86_64-unknown-linux-gnu",
+          "/opt/rocm-10.1.0/lib/llvm/lib/x86_64-unknown-linux-gnu",
+          "/opt/rocm-10.1.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "device-metrics-exporter (metricsclient)",
+        "arch": "amd64",
+        "binary": "/home/amd/bin/metricsclient",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build (github.com/ROCm/device-metrics-exporter)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.27.2",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED",
+            "strings: go1.27.2, device-metrics-exporter, GOAMD64, CGO_ENABLED"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "device-metrics-exporter (amdgpuhealth)",
+        "arch": "amd64",
+        "binary": "/home/amd/bin/amdgpuhealth",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build (github.com/ROCm/device-metrics-exporter)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.27.2",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED",
+            "strings: go1.27.2, device-metrics-exporter, GOAMD64, CGO_ENABLED"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "device-metrics-exporter (gpuctl)",
+        "arch": "amd64",
+        "binary": "/home/amd/bin/gpuctl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build (gpuagent CLI companion)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.27.2",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED",
+            "strings: go1.27.2, GOAMD64, CGO_ENABLED (no device-metrics-exporter module string)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "rocm/device-metrics-exporter@sha256:0f71d90e2c5cc1c1d697f6f33a27f90b403b49d28e1fc35e7b0d28a761dc01de",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/device-metrics-exporter:nightly-20261031",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

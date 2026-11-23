@@ -1,0 +1,85 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SigProfilerExtractor",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/SigProfilerExtractor",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_python.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env, detect_provenance -> build_system=conda)",
+            "/usr/local/conda-meta/sigprofilerextractor-1.4.1-pyhdfd78af_0.json: noarch=python, build=pyhdfd78af_0, channel=file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "entry point /usr/local/bin/SigProfilerExtractor is a #!/usr/local/bin/python3.14 script calling SigProfilerExtractor.sigprofilerextractor_cli:main_function",
+            "compute substrate: /usr/local/conda-meta/pytorch-2.13.0-cpu_mkl_py314_h2ec8912_101.json (build string 'cpu_mkl' => CPU-only MKL variant)",
+            "torch/version.py: cuda=None, hip=None, rocm=None, xpu=None",
+            "inspect_elf libtorch.so -> NEEDED libtorch_cpu.so only; libtorch_cpu.so -> MKL + libomp/libgomp, no CUDA/HIP",
+            "no libtorch_cuda.so present; find libcudart*/libamdhip64*/libcuda* over / returned empty",
+            "no libmpi* and no libfabric* anywhere under /usr/local => no MPI, no high-speed interconnect",
+            "single python env: only /usr/local/lib/python3.14/site-packages",
+            "device_code empty on libtorch.so, libtorch_cpu.so, libtorch_python.so, torch/_C.cpython-314-x86_64-linux-gnu.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/lib",
+          "$ORIGIN/../../..",
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sigprofilerextractor@sha256:9d17effdaa7a1419d64ae96fcece54d67ed45b8dc283033c10f028583c24c8aa",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sigprofilerextractor:1.4.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

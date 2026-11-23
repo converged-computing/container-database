@@ -1,0 +1,472 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HiLine (aligner helper extension _Aligner)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/_Aligner.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda/biocontainers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "listed in hiline conda package file list",
+            "C-only linkage (libc, libpthread), no libstdc++",
+            "no GPU/MPI libraries in NEEDED, no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HiLine (core C/C++ extension _HiLine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/_HiLine.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda/biocontainers)",
+          "compiler": "GCC 9.4.0 + clang 12.0.1 (conda-forge clangdev), crosstool-NG toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta json lists lib/python3.9/site-packages/_HiLine.cpython-39-x86_64-linux-gnu.so, depends on libgcc-ng>=9.4.0 / libstdcxx-ng>=9.4.0, python 3.9 cp39 ABI",
+            "scan_strings .comment: 'GCC: (GNU) 9.4.0', 'clang version 12.0.1 (conda-forge clangdev-feedstock)'",
+            "build dir placeholder /opt/conda/conda-bld/hiline_1634038392216",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED; no fatbin/device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (ISA dispatcher)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa-mem2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "GCC crosstool-NG 1.24.0 (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "strings contain 'avx512bw', 'avx2', 'sse4' => runtime CPUID dispatch to sibling binaries",
+            "tiny 22KB launcher, no libz (real work is in the ISA-specific binaries)",
+            "no GPU/MPI libs in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa (HiLine aligner backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "GCC crosstool-NG 1.24.0 (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "version string '0.7.17-r1188'",
+            ".comment 'GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty)'",
+            "strings show '-march=x86-64' => generic baseline x86-64, pthread-threaded only",
+            "no GPU/MPI libs in NEEDED"
+          ],
+          "flags": [
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (AVX2 build)",
+        "arch": "amd64 (x86-64 + AVX2 required)",
+        "binary": "/usr/local/bin/bwa-mem2.avx2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "GCC crosstool-NG 1.24.0 (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "filename suffix .avx2 matches dispatcher CPUID string 'avx2'",
+            "identical NEEDED set to other ISA variants; CPU-only",
+            "no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (AVX build)",
+        "arch": "amd64 (x86-64 + AVX required)",
+        "binary": "/usr/local/bin/bwa-mem2.avx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ISA-specific sibling binary of the bwa-mem2 dispatcher",
+            "CPU-only linkage read from ELF NEEDED",
+            "no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (SSE4.1 build)",
+        "arch": "amd64 (x86-64 + SSE4.1 required)",
+        "binary": "/usr/local/bin/bwa-mem2.sse41",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ISA-specific sibling binary; dispatcher strings include 'sse4'",
+            "CPU-only linkage read from ELF NEEDED",
+            "no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (AVX-512BW build)",
+        "arch": "amd64 (x86-64 + AVX512F/AVX512BW required)",
+        "binary": "/usr/local/bin/bwa-mem2.avx512bw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "GCC crosstool-NG 1.24.0 (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "filename suffix .avx512bw matches dispatcher CPUID strings",
+            "scan_strings found 'avx512', 'mavx', '-march=nocona' baseline plus per-file ISA flags, '-O3'",
+            "no GPU/MPI libs in NEEDED, no device code"
+          ],
+          "flags": [
+            "-O3",
+            "-march=nocona baseline",
+            "AVX512BW codepath"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (SSE4.2 build)",
+        "arch": "amd64 (x86-64 + SSE4.2 required)",
+        "binary": "/usr/local/bin/bwa-mem2.sse42",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ISA-specific sibling binary; dispatcher strings include 'sse4'",
+            "CPU-only linkage read from ELF NEEDED",
+            "no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (HiLine SAM/BAM backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "hiline conda package depends on samtools >=1.10; installed 1.13",
+            "dynamically linked against conda libhts.so.3 via $ORIGIN/../lib",
+            "no GPU/MPI libraries, no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (HiLine aligner backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "hiline conda package depends on minimap2 >=2.17; installed 2.22",
+            "ELF NEEDED is CPU-only (libm/libz/libpthread/libc)",
+            "no GPU/MPI libraries, no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hiline@sha256:e86dab9efbae9b4278a157f2d9eebf23b613080920eadc1166cb37a370552e9b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hiline:0.2.4--py39h8aee962_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

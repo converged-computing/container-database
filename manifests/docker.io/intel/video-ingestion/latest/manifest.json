@@ -1,0 +1,210 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel DL Streamer Pipeline Server (video-ingestion) \u2014 GStreamer pipeline runner",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/gstreamer/bin/gst-launch-1.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (intel-dlstreamer_2026.2.0.ubuntu24_amd64.deb in /debs)",
+          "compiler": "GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "/debs/intel-dlstreamer_2026.2.0.ubuntu24_amd64.deb",
+            "runpath /home/dlstreamer/dlstreamer/build/intel64/Release/lib on sibling libs",
+            "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 in .comment",
+            "entrypoint /home/pipeline-server/run.sh -> python3 -m src"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer GVA inference plugin (gvadetect/gvaclassify) \u2014 OpenVINO/Intel-GPU accelerated",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/lib/libgstvideoanalytics.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libgstva-1.0.so.0",
+          "libopenvino.so.2620",
+          "libopenvino_genai.so.2620",
+          "libOpenCL.so.1",
+          "libva.so.2",
+          "libopencv_imgproc.so.413",
+          "libopencv_core.so.413",
+          "libopencv_imgcodecs.so.413",
+          "libopencv_calib3d.so.413",
+          "libdlstreamer_gst_meta.so",
+          "libgstvideo-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libgstaudio-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libgstallocators-1.0.so.0",
+          "libcurl.so.4",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (intel-dlstreamer 2026.2.0 ubuntu24 amd64)",
+          "compiler": "GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /home/dlstreamer/dlstreamer/build/intel64/Release/lib (Release CMake build tree)",
+            "NEEDED libopenvino.so.2620 + libOpenCL.so.1 + libva.so.2 read from dynamic section",
+            "OpenVINO device plugins present: /usr/lib/openvino-2026.2.0/libopenvino_intel_gpu_plugin.so (-> libOpenCL.so.1, libtbb.so.12), libopenvino_intel_npu_plugin.so, libopenvino_intel_cpu_plugin.so",
+            "VA-API drivers in /usr/lib/x86_64-linux-gnu/dri (iHD_drv_video.so); run.sh exports LIBVA_DRIVER_NAME=iHD and cl_cache_dir"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib",
+          "/opt/intel/openvino_genai/runtime/lib/intel64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel EII UDF loader (legacy Edge Insights user-defined-function runtime)",
+        "arch": "amd64",
+        "binary": "/opt/intel/eii/lib/libeiiudfloader.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "udf.so",
+          "libpython3.12.so.1.0",
+          "libeiimsgenv.so",
+          "libeiiutils.so",
+          "libopencv_imgcodecs.so.406",
+          "libopencv_core.so.406",
+          "libsafestring.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "separate native build, CMake/pkgconfig install tree (/opt/intel/eii/lib/cmake, /opt/intel/eii/lib/pkgconfig)",
+          "compiler": "GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "distinct from DL Streamer build: links OpenCV soname .406 while image ships OpenCV 4.13.0 (.413) in /opt/opencv",
+            "no RPATH/RUNPATH; relies on /usr/lib libeiimsgenv.so, libeiiutils.so, libeiimsgbus.so",
+            "second identical copy staged into /opt/intel/dlstreamer/gstreamer/lib/libeiiudfloader.so",
+            "transport: libeiimsgbus.so -> libzmq.so.5 (ZeroMQ), no MPI/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer sample: draw_face_attributes",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/bin/draw_face_attributes",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdlstreamer_gst_meta.so",
+          "libopencv_imgproc.so.413",
+          "libopencv_core.so.413",
+          "libglib-2.0.so.0",
+          "libgstreamer-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libgstvideo-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (intel-dlstreamer 2026.2.0 ubuntu24 amd64), CMake Release",
+          "compiler": "GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /home/dlstreamer/dlstreamer/build/intel64/Release/lib",
+            "links OpenCV 4.13 sonames, no OpenVINO/OpenCL in its own dynamic section"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/video-ingestion@sha256:ad71f02a6e91fe8c41d52705af7f7e232f5c591a9b7649080f64840fe3501c37",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/video-ingestion:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

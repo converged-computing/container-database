@@ -1,0 +1,280 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER (hmmscan/hmmsearch engine used by get_homologues -D/Pfam step) - MPI-enabled build",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/hmmscan NEEDED libmpi.so.40",
+            "inspect_elf /usr/local/bin/hmmsearch NEEDED libmpi.so.40",
+            "/usr/local/lib/libmpi.so.40.30.6 SONAME libmpi.so.40",
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json",
+            "find libfabric* under /usr/local -> []",
+            "scan_strings hmmscan: GCC (conda-forge gcc 13.3.0-2)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "get_homologues (pipeline driver, Perl)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/get_homologues.pl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/get_homologues-3.8.1-hdfd78af_0.json",
+            "/usr/local/bin/conda_build.sh",
+            "/usr/local/bin/get_homologues.pl",
+            "/usr/local/bin/get_homologues-est.pl"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastp - default all-vs-all search engine of get_homologues)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) - declared dependency 'blast' of get_homologues",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/blastp: NEEDED NCBI C++ toolkit libs only, no libmpi/libcudart",
+            "rpath $ORIGIN/../lib/ncbi-blast+",
+            "/usr/local/conda-meta/get_homologues-3.8.1-hdfd78af_0.json depends: blast"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DIAMOND (alternative fast aligner used by get_homologues-est)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0 / 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/diamond-2.1.22-h13889ed_0.json",
+            "inspect_elf /usr/local/bin/diamond (no libmpi, no libcudart)",
+            "scan_strings diamond: avx2, AVX2, SSE4 runtime-dispatch strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "COGtriangles (COGS clustering algorithm)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/COGtriangles",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/cogtriangles-2012.04-h9948957_4.json",
+            "inspect_elf /usr/local/bin/COGtriangles: plain C++ runtime only",
+            "helpers COGmakehash/COGreadblast/COGlse/COGcognitor in /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MCL (Markov clustering - OMCL clustering step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mcl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) - declared dependency 'mcl'",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/mcl: only libm/libpthread/libc",
+            "/usr/local/conda-meta/get_homologues-3.8.1-hdfd78af_0.json depends: mcl",
+            "sibling tools clm/mcx/mcxload present in /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/get_homologues@sha256:5a4528e6272767a1b1910bf692471268b22dc4b6424c518139a6bbe9b5cfae1b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/get_homologues:3.8.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

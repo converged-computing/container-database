@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "metadata_conda_debug.yaml requirements.run includes samtools",
+            "scan_strings /usr/local/bin/samtools: 'GCC: (conda-forge gcc 13.3.0-1)', '-O2', '-march=nocona', 'conda-bld', 'x86_64-conda'",
+            "inspect_elf: links libhts.so.3 (shared htslib), no GPU/MPI libraries"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "screadcounts",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/pysam/libchtslib.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/screadcounts-1.4.2-hdfd78af_0.json: noarch=python, package_type=noarch_python, depends=[numpy, pysam, python>=3.7, samtools, scipy, wxpython]",
+            "metadata_conda_debug.yaml: build: noarch: generic, source=SCReadCounts-1.4.2.Python-3.7.tgz from HorvathLab/NGS",
+            "inspect_elf on libchtslib shows RPATH /opt/conda/conda-bld/pysam_1734304017830/_build_env/lib (conda-build leak)",
+            "scan_strings libchtslib: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0'",
+            "interpreter /usr/local/bin/python3.12 (amd64, ELF, rpath $ORIGIN/../lib, needed libpthread/libdl/libutil/libm/libc)",
+            "no libcudart/libamdhip64/libmpi/libfabric/libefa found under /usr/local/lib"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "$ORIGIN",
+          "/opt/conda/conda-bld/pysam_1734304017830/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/screadcounts@sha256:312c7bd87fed146e735506d033e1ab0afa878a816c6a8263b8765d22f991e9c8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/screadcounts:1.4.2--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

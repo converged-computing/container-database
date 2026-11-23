@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sawriter (blasr suite suffix-array index builder)",
+        "arch": "amd64",
+        "binary": "/usr/bin/sawriter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblasr.so",
+          "libpbdata.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - same blasr source package as /usr/bin/blasr",
+          "compiler": "gcc/g++ (Debian 8.x, inferred; binary stripped)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/blasr.list contains /usr/bin/sawriter",
+            "shares libblasr.so / libpbdata.so (/usr/lib/x86_64-linux-gnu) with blasr, no HDF5 linkage",
+            "no CMakeCache/spack spec found; binary stripped"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blasr (PacBio long-read aligner; compiled engine used by pbbanana/PBSuite)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blasr",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5_cpp.so.103",
+          "libpbbam.so.0.19.0",
+          "libblasr.so",
+          "libpbdata.so",
+          "libpbihdf.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - debhelper build, biocontainers deb image",
+          "compiler": "gcc/g++ (Debian 8.x, inferred from image toolchain; binary stripped)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/blasr.list lists /usr/bin/blasr and /usr/bin/sawriter",
+            "image tag v15.8.24dfsg-3-deb-py2_cv1 indicates Debian-packaged (dfsg) source",
+            "detect_provenance on /usr/bin found no CMake/Spack metadata; binary is stripped (no GCC version/flag strings recoverable)",
+            "toolchain in image: gcc/g++ 8 (/usr/bin/gcc-8), Debian buster"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/pbbanana@sha256:91c07746901fe270ad53b489a156565de230668f842ddff4de96aaed0bd1295a",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/pbbanana:v15.8.24dfsg-3-deb-py2_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

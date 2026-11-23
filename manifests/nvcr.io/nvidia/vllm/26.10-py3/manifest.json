@@ -1,0 +1,186 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nixlbench (NIXL transfer benchmark)",
+        "arch": "amd64",
+        "binary": "/usr/local/nixlbench/bin/nixlbench",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl.so",
+          "libnixl_build.so",
+          "libserdes.so",
+          "libgflags.so.2.2",
+          "libetcd-cpp-api-core.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libstdc++.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson/ninja (NIXL upstream convention); no build logs retained in image",
+          "compiler": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf on nixlbench: libcudart.so.13 + libcuda.so.1, no .nv_fatbin (host-side CUDA API only)",
+            "scan_strings: 'UCX'/'ucx' and GCC 13.3 Ubuntu 24.04 comment",
+            "inspect_elf on libplugin_LIBFABRIC.so shows libfabric.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C_stable_libtorch.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake via scikit-build-core / uv build (nvbuild.sh)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED shows libcudart.so.13 + libcuda.so.1 + libtorch_cuda.so",
+            ".nv_fatbin present (embedded device code)",
+            "nvbuild.sh documents CMAKE_BUILD_TYPE=Release and LLD linker"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch (NVIDIA build, vLLM runtime backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libnvrtc.so.13",
+          "libmpi.so.40",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED read directly from libtorch_cuda.so",
+            "scan_strings on /usr/local/mpi/lib/libmpi.so.40 confirms Open MPI/HPC-X"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64",
+          "/opt/python/v/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/vllm@sha256:0a0de9362545e3e062750bec4ad4f722422a04a81182b5258a7deda4325e9313",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/vllm:26.10-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

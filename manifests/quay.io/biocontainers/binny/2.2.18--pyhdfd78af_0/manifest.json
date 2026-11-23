@@ -1,0 +1,234 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "binny clustering core (openTSNE compiled extension, OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/openTSNE/_tsne.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf shows libgomp.so.1 => OpenMP shared-memory threading; companion hdbscan extensions (/usr/local/lib/python3.10/site-packages/hdbscan/_hdbscan_boruvka...so) link only libc.so.6 (joblib-based parallelism, no OpenMP)",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "binny (pipeline driver, Snakemake/CPython)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/binny",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "/usr/local/conda-meta/binny-2.2.18-pyhdfd78af_0.json ; entrypoint /usr/local/bin/binny is a #!/usr/local/bin/python3.10 script calling binny.__main__:main ; executed by ELF /usr/local/bin/python3.10",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools - binny coverage/interval engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc/g++",
+          "compiler_version": "12.2.0 (conda-forge gcc 12.2.0-19)",
+          "evidence": "scan_strings .comment: 'GCC: (conda-forge gcc 12.2.0-19) 12.2.0' ; no libgomp in NEEDED",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (hmmsearch) - binny marker-gene engine via mantis_pfa",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "12.2.0 (conda-forge gcc 12.2.0-19)",
+          "evidence": "scan_strings .comment: 'GCC: (conda-forge gcc 12.2.0-19) 12.2.0' ; inspect_elf needed = librt/libm/libpthread/libc only",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "seqkit - binny FASTA/FASTQ toolkit (static Go build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/seqkit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda) packaging of a statically linked Go binary",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf: type ET_EXEC, no interpreter, empty NEEDED/RPATH => fully static, no dynamic loader dependency",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DIAMOND - mantis_pfa annotation aligner",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf: dynamic C++ build, pthreads only; no libcudart/libamdhip64, no libmpi, no libfabric in NEEDED",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/binny@sha256:a135a64f7aeb54cead9f49c98ed1795c884128c846e9d05654a012aa87fd0ffb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/binny:2.2.18--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

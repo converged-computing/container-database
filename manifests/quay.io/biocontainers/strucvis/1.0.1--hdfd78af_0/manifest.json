@@ -1,0 +1,186 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "strucvis (strucVis driver script)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/strucVis",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_generic)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/strucvis-1.0.1-hdfd78af_0.json: noarch generic, files=[bin/strucVis]",
+            "script header: use strict/Getopt::Std, version 1.0.1",
+            "check_install() requires samtools, RNAfold, ps2pdf in PATH",
+            "/usr/local/conda-meta present -> conda prefix"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (strucVis runtime dependency: BAM/FASTA access)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.3.0-18",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libhts.so.3, no libcudart/libamdhip64/libmpi/libfabric",
+            "RPATH $ORIGIN/../lib (conda relocatable prefix)",
+            "scan_strings: GCC: (conda-forge gcc 14.3.0-18), -march=nocona -mtune=haswell -O2",
+            "/usr/local/conda-meta/samtools-1.23.1-ha83d96e_0.json"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ViennaRNA RNAfold (strucVis runtime dependency: RNA secondary structure folding)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/RNAfold",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libmpfr.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.3.0-18",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libgomp.so.1 (OpenMP), libmpfr.so.6, libstdc++.so.6; no libcudart/libamdhip64/libmpi/libfabric",
+            "RPATH $ORIGIN/../lib (conda relocatable prefix)",
+            "scan_strings: GCC: (conda-forge gcc 14.3.0-18)",
+            "/usr/local/conda-meta/viennarna-2.7.2-py313pl5321h1f5d440_1.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Ghostscript gs / ps2pdf (strucVis runtime dependency: PS->PDF rendering)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: only libc/libm/libdl/libpthread -> statically folded, no GPU/MPI/fabric libs",
+            "RPATH $ORIGIN/../lib (conda relocatable prefix)",
+            "/usr/local/conda-meta/ghostscript-10.07.1-hecca717_0.json",
+            "/usr/local/bin/ps2pdf -> ps2pdfwr wrapper calling gs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/strucvis@sha256:23da8a81b8cb56cdb2de42c98aa12fb92ffaa604cb94c842562a170e16ab1b78",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/strucvis:1.0.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "fiji-imagej-bundled-jre-zulu8",
+        "arch": "amd64",
+        "binary": "/usr/local/share/java/linux-amd64/zulu8.60.0.21-ca-fx-jdk8.0.322-linux_x64/jre/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendored prebuilt Azul Zulu JDK inside the Fiji zip (shipped by bioconda fiji package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "path encodes version: zulu8.60.0.21-ca-fx-jdk8.0.322-linux_x64",
+            "libjvm.so at jre/lib/amd64/server/libjvm.so NEEDED=[libm, libdl, libpthread, libc, ld-linux-x86-64.so.2], no GPU runtime",
+            "/usr/local/bin/ImageJ wrapper writes ImageJ.cfg pointing at relative 'jre/bin/java', i.e. this bundled JRE",
+            "distinct from conda-forge openjdk 22 in /usr/local/lib/jvm"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fiji-imagej",
+        "arch": "amd64",
+        "binary": "/usr/local/share/ImageJ-linux64",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) repackaging of upstream prebuilt binary",
+          "compiler": "GCC (Ubuntu/Linaro) 4.6.3-1ubuntu5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fiji-20231211-h9ee0642_0.json",
+            "/usr/local/conda-meta/history: mamba install -c conda-forge -c bioconda fiji-omero_ij=5.8.3 fiji-simple_omero_client=5.18.0 fiji=20231211 -p /usr/local --copy",
+            "/usr/local/share/metadata_conda_debug.yaml: source url https://downloads.imagej.net/fiji/archive/20231211-1317/fiji-linux64.zip (md5 9292db721a289c13de35dbb882a84c2a); no compilation, zip unpacked",
+            "scan_strings ImageJ-linux64 -> 'GCC: (Ubuntu/Linaro 4.6.3-1ubuntu5)' = ancient upstream prebuilt launcher, not conda-compiled",
+            "/usr/local/bin/ImageJ_bin is this ELF; /usr/local/bin/ImageJ is a bash wrapper generating share/ImageJ.cfg -> jre/bin/java -cp ij.jar ij.ImageJ"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bunwarpj",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/openjdk-22.0.1-hb622114_0.json",
+            "/usr/local/bin/java is this ELF (ET_DYN launcher, NEEDED libjli.so)",
+            "/usr/local/bin/bunwarpj bash wrapper: eval \"$java\" -Xms512m -Xmx1g -cp $JAR_DIR/ij-1.54f.jar:$PLUGINS_DIR/bUnwarpJ_-2.6.13.jar bunwarpj/bUnwarpJ_",
+            "libjvm.so NEEDED=[libdl, libpthread, librt, libstdc++, libm, libc, ld-linux] -> pure CPU, no libcudart/libamdhip64",
+            "fiji conda recipe requirements: openjdk >=8.0 (host+run)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-469c7d7f74453e490cafd2fe6fe793c11e15ebfe@sha256:81ab5e5b418110f80d8652c9860089bad5e00681e8ad341e5b33fe9ecc8a09ee",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-469c7d7f74453e490cafd2fe6fe793c11e15ebfe:a97666bc4cf1af71e576496cff2cb9898483ae29-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MELD 0.4.15 (CUDA / OpenMM CUDA platform)",
+        "arch": "amd64",
+        "binary": "/usr/local/openmm/lib/plugins/libMeldPluginCUDA.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenMM.so",
+          "libOpenMMCUDA.so",
+          "libMeldPlugin.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libcuda.so.1",
+          "libcufft.so.10",
+          "libnvrtc.so.11.0"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "GCC (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0 + CUDA 11.0 toolkit",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libMeldPluginCUDA.so -> NEEDED libOpenMMCUDA.so, libMeldPlugin.so",
+            "inspect_elf libOpenMMCUDA.so -> NEEDED libcuda.so.1, libcufft.so.10",
+            "inspect_elf libOpenMMCudaCompiler.so -> NEEDED libnvrtc.so.11.0 (confirms CUDA 11.0 toolkit)",
+            "/usr/local/cuda-11.0 present incl. compat/libnvidia-ptxjitcompiler.so.450.51.06",
+            "scan_strings libMeldPluginCUDA.so -> 'GCC: (Ubuntu 7.5.0-3ubuntu1~18.04)', 'CUDA'",
+            "no libamdhip64/HIP present -> NVIDIA-only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MELD 0.4.15 (CPU / OpenMM Reference-CPU platform)",
+        "arch": "amd64",
+        "binary": "/usr/local/openmm/lib/libMeldPlugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenMM.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "GCC (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings libMeldPlugin.so -> 'GCC: (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0'",
+            "inspect_elf: NEEDED libOpenMM.so only, no libcuda/libcudart/libcufft -> host-only core plugin",
+            "symbol 'MeldForce' present",
+            "MELD Python package: /usr/local/lib/python3.6/dist-packages/Meld-0.4.15-py3.6.egg (pure Python, no compiled ext) - version matches image tag 0.4.15",
+            "OpenMM at /usr/local/openmm built with same GCC 7.5.0; cmake present at /usr/local/bin/cmake",
+            "host CPU platform provided by sibling plugin libOpenMMCPU.so (no GPU libs)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/hpc/meld@sha256:a10436cdac69530044c9dd9eb46bdb80a72569218a3bfc11fdfee0630681ca8b",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/hpc/meld:200930-0.4.15",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Gviz dependency stack \u2014 Rsamtools native extension (HTSlib/samtools I/O kernel)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/site-library/Rsamtools/libs/Rsamtools.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "R CMD INSTALL inside Debian packaging (r-bioc-rsamtools), GNU toolchain",
+          "compiler": "GNU gcc/g++",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED read directly: libgomp.so.1 (OpenMP threading), libstdc++.so.6, libz.so.1; no libcudart/libamdhip64, no MPI, no libfabric",
+            "strings hits: 'samtools', 'omp_' -> bundled HTSlib with OpenMP symbols",
+            "installed under /usr/lib/R/site-library alongside Gviz, same Debian stretch R 3.3.2 stack"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Gviz (Bioconductor R package, v1.18.1) \u2014 R interpreter runtime",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) r-bioc-gviz, Debian Med team",
+          "compiler": "GNU (gcc/gfortran toolchain; libgfortran.so.3, libquadmath, libgomp in libR.so NEEDED)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/r-bioc-gviz/{changelog.Debian.gz,copyright,README.test} - maintainer Andreas Tille <tille@debian.org>, Debian Med SVN",
+            "image tag v1.18.1-1-deb_cv1 = biocontainers Debian-packaged build",
+            "Gviz/DESCRIPTION: Version 1.18.1, 'NeedsCompilation: no', Built: R 3.3.2 (pure-R package; compute delivered by R engine + native dep packages)",
+            "dynamic link read from ELF: libR.so + libgomp.so.1 (OpenMP), no CUDA/HIP/MPI/libfabric present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bioconductor-gviz@sha256:8fd7bbd1f88b396fcdfe1188c0eac93de9f1851cf81dba9aa3f1d576ce1c5d33",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bioconductor-gviz:v1.18.1-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

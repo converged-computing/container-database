@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FastTree",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.4.0-12",
+          "evidence": [
+            "/usr/local/conda-meta/fasttree-2.2.0-h7b50bb2_1.json",
+            "ELF NEEDED: libm.so.6, libc.so.6 only - no libgomp, no libcudart/libamdhip64, no libmpi/libfabric",
+            "no fatbin/device code sections",
+            "sha256 7389aabb... identical to /usr/local/bin/fasttree (hardlink alias, same build)"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree (OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTreeMP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.4.0-12",
+          "evidence": [
+            "/usr/local/conda-meta/fasttree-2.2.0-h7b50bb2_1.json",
+            "ELF NEEDED includes libgomp.so.1 + libpthread.so.0 -> OpenMP build",
+            "strings: omp_ symbols, OpenMP",
+            "no libcudart/libamdhip64 and no fatbin/device code -> CPU only",
+            "no libmpi/libfabric/libefa -> no multi-node interconnect"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/fasttree@sha256:42254db98f25a1d289aaa0e14a5c87f9fd5830f469acf2b6a7e24eb240a5a874",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/fasttree:2.2.0--h7b50bb2_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,166 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GStreamer pipeline executor (bundled with DL Streamer, used by ViPPET benchmarks)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/gstreamer/bin/gst-launch-1.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson/ninja (bundled private GStreamer prefix /opt/intel/dlstreamer/gstreamer)",
+          "compiler": "GCC",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "evidence": [
+            "inspect_elf on gst-launch-1.0, libgstcuda-1.0.so.0, libgstnvcodec.so, libgsthip.so.0",
+            "scan_strings libgstcuda -> 'libcuda.so.1' dlopen string only"
+          ],
+          "flags": [
+            "-O6 (string in libgstreamer-1.0)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer sample: draw_face_attributes",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/bin/draw_face_attributes",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdlstreamer_gst_meta.so",
+          "libopencv_imgproc.so.413",
+          "libopencv_core.so.413",
+          "libglib-2.0.so.0",
+          "libgstreamer-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libgstvideo-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (same DL Streamer 2026.2.0 release tree, RUNPATH /home/dlstreamer/dlstreamer/build/intel64/Release/lib)",
+          "compiler": "GCC 13.3.0 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH",
+            "PIE ET_DYN with interpreter /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer (ViPPET video-analytics inference plugins)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/lib/libgstvideoanalytics.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libgstva-1.0.so.0",
+          "libOpenCL.so.1",
+          "libopenvino.so.2631",
+          "libopenvino_genai.so.2631",
+          "libopencv_imgproc.so.413",
+          "libopencv_core.so.413",
+          "libopencv_imgcodecs.so.413",
+          "libopencv_calib3d.so.413",
+          "libva.so.2",
+          "libgstaudio-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libgstallocators-1.0.so.0",
+          "libdlstreamer_gst_meta.so",
+          "libgstvideo-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libglib-2.0.so.0",
+          "libcurl.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (vendor Intel DL Streamer release build; RUNPATH /home/dlstreamer/dlstreamer/build/intel64/Release/lib)",
+          "compiler": "GCC",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "evidence": [
+            "inspect_elf NEEDED list",
+            "dl-streamer.pc Version:2026.2.0",
+            "scan_strings GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+            "find libopenvino* -> /usr/lib/libopenvino.so.2026.3.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/intel/openvino_genai/runtime/lib/intel64",
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/vippet-app@sha256:11e90dfb31832bcdf0b71bd1d5439c24e263097d03301791ecada74101b9b9b4",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vippet-app:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

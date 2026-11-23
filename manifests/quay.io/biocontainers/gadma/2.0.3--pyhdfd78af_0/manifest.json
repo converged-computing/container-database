@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gadma",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gadma",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gadma-2.0.3-pyhdfd78af_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/conda-meta present (conda env rooted at /usr/local, biocontainers layout)",
+            "/usr/local/bin/gadma is a pure-Python console entry point with shebang #!/usr/local/bin/python3.10 importing gadma.core.main",
+            "interpreter /usr/local/bin/python3.10 (CPython 3.10, conda) links only libpthread/libdl/libutil/libm/libc",
+            "compiled engine kernel /usr/local/lib/python3.10/site-packages/dadi/integration_c.cpython-310-x86_64-linux-gnu.so NEEDED=[libc.so.6] only, rpath $ORIGIN/../../..",
+            "compiled moments kernels /usr/local/lib/python3.10/site-packages/LinearSystem_{1D,2D}.cpython-310-x86_64-linux-gnu.so NEEDED=[libc.so.6] only",
+            "no libcudart* anywhere under /usr/local (find returned empty) -> no CUDA",
+            "no libmpi* anywhere under /usr/local (find returned empty) and no mpi4py in site-packages -> no MPI",
+            "no libfabric* under /usr/local -> no high-speed interconnect offload",
+            "bundled PyTorch is CPU-only: torch/lib contains libtorch.so, libtorch_cpu.so, libtorch_python.so, libtorch_global_deps.so but NO libtorch_cuda; libtorch.so NEEDED=[libtorch_cpu.so]; libtorch_cpu.so NEEDED includes libgomp.so.1, libblas/libcblas/liblapack.so.3, no libcudart/libcudnn",
+            "threaded CPU BLAS present: /usr/local/lib/libopenblasp-r0.3.29.so (pthreads OpenBLAS) via libopenblas.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gadma@sha256:9dd79bd180f1488ca6ba83ce7b9aba6fc27f2f6dc97c56e0b601b83c512988ea",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gadma:2.0.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

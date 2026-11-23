@@ -1,0 +1,125 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (LLaMA2-7B LoRA fine-tuning, IntelAI models)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp-a34b3233.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.34.2, cp310-cp310-linux_x86_64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/dist-packages/torch/version.py: __version__='2.5.0+cpu', cuda=None, hip=None",
+            "torch/lib contains only libtorch_cpu.so (no libtorch_cuda.so, no libcudart)",
+            "image-wide find for libcudart* returned no results",
+            "bundled OpenMP runtime libgomp-a34b3233.so.1 (vendored GNU OpenMP)",
+            "entrypoint workload /workspace/pytorch-llama-training/{finetune.py,run_model.sh}"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Extension for PyTorch (IPEX) CPU - LLaMA2-7B LoRA fine-tuning",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/intel_extension_for_pytorch/lib/libintel-ext-pt-cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libccl.so.1",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libgomp.so.1",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.42.0, cp310-cp310-linux_x86_64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED lists libmpi.so.12 and libccl.so.1; RPATH $ORIGIN/../opt/mpi/lib",
+            "find libmpi.so* -> only ipex/opt/mpi/lib/libmpi.so.12 (Intel MPI ABI, no libmpich/libopen-pal)",
+            "find libfabric* -> ipex/opt/mpi/libfabric/lib/libfabric.so.1",
+            "prov/ dir: libpsm3-fi.so, libverbs-1.12-fi.so, libtcp-fi.so, libshm-fi.so (no libefa)",
+            "scan_strings libintel-ext-pt-cpu.so matched AVX2_VNNI and avx512_vnni (oneDNN ISA dispatch)",
+            "run_lora_finetune_ddp.sh sets FI_PROVIDER=psm3, CCL_ATL_TRANSPORT=ofi, CCL_WORKER_COUNT and sources oneccl_bindings_for_pytorch setvars",
+            "no device_code/fatbin sections; no libcudart or libamdhip64 in image; CONTAINER.md states Xeon CPU target"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../opt/mpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/generative-ai@sha256:3a03f1a5cbedd45821b38243bf0b63f0be66deb20e1fe71dd2cb0b0e22729616",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/generative-ai:pytorch-cpu-llama2-training",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

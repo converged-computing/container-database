@@ -1,0 +1,196 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SGLang (sgl-kernel HIP ops)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/sgl_kernel/common_ops.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.7",
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake (editable install of sglang 0.5.24.dev369+g8368f86fd from /sgl-workspace/sglang)",
+          "compiler": "AMD ROCm clang (hipcc)",
+          "compiler_version": "clang version 22.0.0",
+          "evidence": [
+            "NEEDED libamdhip64.so.7 -> HIP/ROCm GPU build, no CUDA linkage",
+            ".hip_fatbin / .hipFatBinSegment sections present = embedded AMD device code",
+            "strings: single target 'gfx1151' + 'amdgcn-amd-amdhsa' triple",
+            "strings: 'clang version 22.0.0' (ROCm 7.2 LLVM)",
+            "sglang_kernel-0.4.10 egg-info + sgl_kernel/version.py in site-packages",
+            "editable .pth points to /sgl-workspace/sglang"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "--offload-arch=gfx1151"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch ROCm runtime (libtorch_hip backend for SGLang)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5",
+            "librocm_smi64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.11.1",
+          "librccl.so.1",
+          "librocm_smi64.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libpthread.so.0",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "PyTorch CMake/setuptools wheel (AMD build)",
+          "compiler": "AMD ROCm clang (hipcc)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: torch-2.9.1+rocm7.2.4.lw.git39497456",
+            "torch/version.py: __version__='2.9.1+rocm7.2.4.git39497456', hip='7.2.53211-97f5574fe2', cuda=None",
+            "NEEDED libamdhip64.so.7 + librccl.so.1 + rocBLAS/hipBLASLt/MIOpen = ROCm GPU build",
+            ".hip_fatbin present = embedded AMD device code",
+            "NO libcudart / libamdhip64 CUDA equivalents; no libmpi/libfabric/libefa -> no MPI or OFI interconnect",
+            "collective comms via RCCL (librccl.so.1) from /opt/rocm-7.2.4/lib",
+            "companion rocBLAS Tensile kernels present for gfx1151 (Kernels.so-000-gfx1151.hsaco)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "petit_kernel (SGLang FP4 quant kernels) - stale ROCm 6.4.1 build",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/petit_kernel/ops.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_python.so",
+          "libtorch.so",
+          "libc10.so",
+          "libamdhip64.so.6",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblaslt.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt PyPI wheel (petit_kernel 0.0.2), not rebuilt in this image",
+          "compiler": "AMD ROCm clang (hipcc)",
+          "compiler_version": "clang version 19.0.0",
+          "evidence": [
+            "RUNPATH references /opt/rocm-6.4.1/lib/llvm/bin/../../../lib and /usr/local/lib/python3.12/dist-packages/torch/lib - paths that do not exist in this image",
+            "NEEDED libamdhip64.so.6 and libhipblaslt.so.0, but image only ships libamdhip64.so.7 and libhipblaslt.so.1 (/opt/rocm-7.2.4/lib) -> unresolvable soname",
+            "strings: device targets gfx90a and gfx942 only; NO gfx1151 -> no device code for this image's target GPU",
+            "strings: 'clang version 19.0.0' (ROCm 6.x LLVM) vs 22.0.0 used for sgl_kernel",
+            ".hip_fatbin present = HIP device code, but for wrong architectures"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib/python3.12/dist-packages/torch/lib",
+          "/opt/rocm-6.4.1/lib/llvm/bin/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/sgl-dev@sha256:0593b13e0c4c3796dfc2a89f2ba40958e70a0f2f6a5a7754930e523fb15d810e",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/sgl-dev:v0.5.23-rocm724-gfx1151-20261031",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

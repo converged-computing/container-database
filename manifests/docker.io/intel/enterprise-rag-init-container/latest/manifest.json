@@ -1,0 +1,56 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kubectl (Kubernetes CLI \u2014 RAG init container bootstrap tool)",
+        "arch": "amd64",
+        "binary": "/usr/bin/kubectl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go1.26.5)",
+          "compiler": "gc (Go)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: needed=[], rpath=[], interpreter='', device_code=[]",
+            "scan_strings: go1.26.5, k8s.io/kubernetes, v1.34.11, CGO_ENABLED, GOAMD64",
+            "/compliance/components-list.csv lists only debian bookworm-slim + apt pkgs (jq, curl, gnupg, openssl, ca-certificates)",
+            "find for *{cuda,hip,mpi,fabric,efa,ucx,omp,blas,sycl}* across / returned zero ELFs",
+            "/opt empty; /usr/local/{bin,lib} empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-init-container@sha256:10496250f71462204fa736dc19a629be06edb01e60dc8fe1ab4f8b51479e8fe6",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-init-container:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "demuxlet",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/demuxlet",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-2)",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env install",
+            "/usr/local/conda-meta/demuxlet-1.0-h5ca1c30_7.json lists files: bin/demuxlet, url file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64",
+            "inspect_elf /usr/local/bin/demuxlet: NEEDED has no libcudart/libamdhip64/libmpi/libfabric; device_code empty",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2)'; no cuda/MPI/omp_ symbols",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib -> none",
+            "dependency libhts.so.3 (htslib 1.10.2) is itself CPU-only: libdeflate/lzma/bz2/z"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/demuxlet@sha256:8c863d787a217cf90d9dc0a755cedbe88b7e75b82ce04c9b00dda8bd70917ca1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/demuxlet:1.0--h5ca1c30_7",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

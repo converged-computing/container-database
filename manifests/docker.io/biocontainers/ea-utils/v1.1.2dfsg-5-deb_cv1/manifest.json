@@ -1,0 +1,138 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ea-utils (sam-stats)",
+        "arch": "amd64",
+        "binary": "/usr/bin/sam-stats",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg-buildpackage (Debian package ea-utils 1.1.2+dfsg-5)",
+          "compiler": "gcc/g++ (Debian buster toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libz.so.1 + libpthread.so.0 (SAM/BAM via embedded samtools-derived code, zlib system lib)",
+            "no libcudart/libamdhip64, no libmpi*/libfabric -> no GPU, no MPI",
+            "/usr/share/doc/ea-utils/copyright lists bundled razf.c / samtools-derived sources"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ea-utils (varcall)",
+        "arch": "amd64",
+        "binary": "/usr/bin/varcall",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.23",
+          "libgslcblas.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg-buildpackage (Debian package ea-utils 1.1.2+dfsg-5)",
+          "compiler": "gcc/g++ (Debian buster toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libgsl.so.23 + libgslcblas.so.0 -> system GNU Scientific Library (Debian libgsl23), reference gslcblas not an optimized BLAS",
+            "no RPATH/RUNPATH -> resolved from system /usr/lib/x86_64-linux-gnu",
+            "no CUDA/HIP/MPI/libfabric linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ea-utils (fastq-mcf; fastq-* tools)",
+        "arch": "amd64",
+        "binary": "/usr/bin/fastq-mcf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg-buildpackage (Debian package ea-utils 1.1.2+dfsg-5)",
+          "compiler": "gcc/g++ (Debian buster toolchain, gcc-8)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: ea-utils, Version: 1.1.2+dfsg-5, Maintainer: Debian Med Packaging Team",
+            "/usr/share/doc/ea-utils/{copyright,README.Debian,changelog.Debian.gz} present -> distro package, not source build",
+            "ELF type ET_DYN (PIE) + GCC strings, no RPATH/RUNPATH -> standard Debian hardened build using system libs",
+            "identical linkage for /usr/bin/fastq-join, fastq-multx, fastq-stats, fastq-clipper"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ea-utils@sha256:e11fc2654d7484ddb25a2e7b8e82175c8e7806b553c650a90d1e2b47186dba24",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ea-utils:v1.1.2dfsg-5-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

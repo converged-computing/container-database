@@ -1,0 +1,57 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ncbi-data (NCBI C Toolkit reference data; no compiled executables)",
+        "arch": "noarch (POSIX shell script, not an ELF)",
+        "binary": "/usr/bin/vibrate",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - data-only arch:all package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/ncbi-data.list contains only /usr/share/ncbi/data/* matrices+BLAST DBs, docs, icons/pixmaps, man page and one shell script /usr/bin/vibrate - no ELF payload",
+            "detect_provenance on /usr/share/ncbi and /usr/share/doc/ncbi-data: build_system=unknown, no compiler/flags evidence (no compiled objects present)",
+            "/usr/share/doc/ncbi-data/copyright: Upstream-Name: ncbi, Upstream-Contact toolbox@ncbi.nlm.nih.gov, debian/* maintained by Aaron M. Ucko / Andreas Tille",
+            "find kind=elf over /usr returned only base-OS binaries (coreutils, apt, dpkg, perl, util-linux, iproute2) - no NCBI/BLAST executables",
+            "find *blast* under /usr matched only the data file /usr/share/ncbi/data/blast.prt",
+            "/usr/bin/vibrate is a #!/bin/sh wrapper that LD_PRELOADs /usr/lib/libvibrant.so.6, which is NOT present in the image (find libvibrant* -> empty), so even this entry point is non-functional here"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ncbi-data@sha256:4d8ddf5b40e53044bbbf5bb04168c54998e4ac211256b75152e7ef9b1efa41d9",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ncbi-data:v6.1.20170106-6-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "agent-quality-handler (Intel LangGraph multi-agent orchestrator, pure-Python service)",
+        "arch": "amd64",
+        "binary": "/app/.venv/bin/python3.12 -> /usr/local/bin/python3.12 (entrypoint /app/src/main.py)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "uv / pyproject.toml (package=false, uv.lock present); CPython from official python:3.12 Debian trixie base",
+          "compiler": "GCC (Debian 14.2.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/app/pyproject.toml: name=agent-quality-handler, version=1.0.0, deepagents/langgraph/fastapi/uvicorn/paho-mqtt deps",
+            "/app/uv.lock (156 KB) + /app/.venv => uv-managed virtualenv install, no compilation of app code",
+            "detect_provenance on /app and /usr/local: build_system=unknown, no CMake/Spack/Makefile artifacts",
+            "scan_strings libpython3.12.so.1.0: 'GCC: (Debian 14.2.0-19)', version 3.12.15, no -march/-O/CUDA/MPI build flags",
+            "inspect_elf /usr/local/bin/python3.12: NEEDED=[libpython3.12.so.1.0, libc.so.6], RUNPATH=$ORIGIN/../lib, device_code=[]",
+            "filesystem-wide ELF scan: no libcudart/libamdhip64/libmpi/libfabric/libefa/libibverbs/libmkl/libopenblas present; /opt empty",
+            "venv native modules are only wheel accelerators (pydantic_core, orjson, uvloop, cryptography, tiktoken); e.g. _pydantic_core NEEDED=[libgcc_s, librt, libpthread, libdl, libc, ld-linux] with no GPU/MPI linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/agent-quality-handler@sha256:1edd55001984177e5001ab70f54c947a4f1258b85492e93be5e8aaeb46737258",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/agent-quality-handler:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

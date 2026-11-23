@@ -1,0 +1,160 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "APM Detection Service \u2014 OpenVINO runtime (Intel NPU plugin, Level Zero)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_npu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2630",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 83.0.0)",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings libopenvino_intel_npu_plugin.so -> 'level_zero', 'NPU' (Level Zero loaded via dlopen, not in NEEDED)",
+            "find: /usr/lib/x86_64-linux-gnu/libze_loader.so.1 (oneAPI Level Zero loader) present in image",
+            "inspect_elf: no libcudart/libamdhip64; no fatbin sections",
+            "/app/src/utility/sensor_classifier.py reshapes model to static [1,n_features] with comment 'NPU requires static shapes'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "APM Detection Service \u2014 OpenVINO runtime (Intel CPU plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_cpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libopenvino.so.2630",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 83.0.0)",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/openvino-2026.3.0.dist-info/WHEEL: Tag cp312-cp312-manylinux_2_28_x86_64, Build 22451, Generator setuptools (83.0.0)",
+            "/app/requirements.txt pins openvino==2026.3.0, numpy==2.2.6, fastapi==0.136.3, uvicorn[standard]==0.49.0, paho-mqtt==2.1.0",
+            "scan_strings libopenvino.so.2630 -> .comment 'GCC: (GNU) 14.2.1 20250110 (Red Hat 14.2.1-10)'",
+            "inspect_elf: no libmpi/libfabric/libcudart/libamdhip64 in NEEDED; TBB threading only",
+            "app entrypoint /app/src/main.py, device selectable (CPU default in src/utility/sensor_classifier.py)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "APM Detection Service \u2014 OpenVINO runtime (Intel GPU plugin, OpenCL)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenCL.so.1",
+          "libopenvino.so.2630",
+          "libpthread.so.0",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 83.0.0)",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED includes libOpenCL.so.1 -> Intel GPU offload via OpenCL, NOT CUDA/ROCm",
+            "find: /usr/lib/x86_64-linux-gnu/libOpenCL.so.1 (ICD loader) present in image",
+            "read_text /etc/OpenCL/vendors/intel.icd -> /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so",
+            "find: /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so (Intel NEO compute runtime) present",
+            "no .nv_fatbin/.hip_fatbin sections (device_code empty) \u2014 kernels are OpenCL, JIT-compiled at runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/apm-detection-service@sha256:dbd6321c87646dc1ccd11424fe814d135e6416e9524bc1af781308cec50f005a",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/apm-detection-service:2026.3-ww44-rc1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

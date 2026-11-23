@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG TTS Microservice (v3.0.0, FastAPI/uvicorn gateway on CPython 3.11)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CPython source configure/make (python:3.11-slim base), app installed as pure-Python uv/virtualenv project",
+          "compiler": "gcc",
+          "compiler_version": "GCC (Debian 14.2.0-19)",
+          "evidence": [
+            "/usr/local/bin/python3.11 is ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libpython3.11.so.1.0, libc.so.6], RUNPATH=$ORIGIN/../lib",
+            "strings in /usr/local/lib/libpython3.11.so.1.0: 'GCC: (Debian 14.2.0-19)'",
+            "/usr/local/bin/python3.11-config: OPT=\"-DNDEBUG -g -fwrapv -O3 -Wall\", BASECFLAGS=\"-Wsign-compare\", PY_ENABLE_SHARED=1, prefix=/usr/local",
+            "/home/user/pyproject.toml: name=Intel-Enterprise-RAG-TTS_Microservice version=3.0.0, requires-python >=3.11,<3.12; deps fastapi/uvicorn/aiohttp/docarray/opentelemetry only",
+            "app code is pure Python: /home/user/comps/tts/erag_tts_microservice.py, comps/tts/utils/erag_tts.py (HTTP client that POSTs to external TTS model server /v1/audio/speech)",
+            "venv at /home/user/.venv (uv.lock present, _virtualenv.pth)",
+            "no GPU/MPI/fabric libraries anywhere in image: find for libcudart*/*amdhip*/*mpi*/*fabric* all returned []",
+            "heaviest native deps are wheel-bundled: numpy 2.4.6 _multiarray_umath (GCC 14.2.1 Red Hat, RPATH $ORIGIN/../../numpy.libs) -> libscipy_openblas64_ (RPATH $ORIGIN) + libgfortran; no device code"
+          ],
+          "flags": [
+            "-DNDEBUG",
+            "-g",
+            "-fwrapv",
+            "-O3",
+            "-Wall",
+            "-Wsign-compare",
+            "--enable-shared"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-tts@sha256:64d9e0d793aba1b614e67c7c6e4c5a173062c2ec756d294c1fcc93690f516290",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-tts:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

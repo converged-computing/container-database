@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "profile_util",
+        "arch": "amd64",
+        "binary": "/opt/profile_util/build/src/tests/test_gpu_mpi_comm",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libprofile_util.so",
+          "libmpicxx.so.12",
+          "libmpi.so.12",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "/usr/bin/hipcc",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/profile_util/build/CMakeCache.txt",
+            "/opt/profile_util/build/Makefile",
+            "detect_provenance on /opt/profile_util/build",
+            "build_hip.sh present in source tree"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/profile_util/build/src",
+          "/usr/local/lib",
+          "/opt/rocm-7.2.4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tensorflow",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1",
+            "librocm-core.so.1",
+            "librocm_smi64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libhipsparse.so.4",
+          "libhipsparselt.so.0",
+          "librccl.so.1",
+          "libamd_comgr.so.3",
+          "libamdhip64.so.7",
+          "libhiprtc-builtins.so.7",
+          "libhiprtc.so.7",
+          "librocprofiler-sdk-attach.so.1",
+          "librocprofiler-sdk-rocpd.so.1",
+          "librocprofiler-sdk-roctx.so.1",
+          "librocprofiler-sdk.so.1",
+          "librocm-core.so.1",
+          "libhsa-runtime64.so.1",
+          "librocm_smi64.so.1",
+          "librocprofiler-register.so.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "librt.so.1",
+          "libnuma.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (prebuilt AMD ROCm wheel, installed via pip)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/build-info-and-recipes/tensorflow-amd-gfx90a/tensorflow.dockerfile",
+            "bazel _solib_local/local_config_rocm runpaths in ELF",
+            "wheel: tf_nightly_rocm-2.21.0.dev0+selfbuilt-cp312-cp312-manylinux_2_28_x86_64.whl from repo.radeon.com/rocm/manylinux/rocm-rel-7.2.4"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../../_solib_local/... (bazel _solib_local runpaths)",
+          "/opt/rocm/lib (via libtensorflow_framework.so.2)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/tensorflow@sha256:a24e02ad251b69471e7a6b9a0f19cd0de96d016fc71b5411afdd8bb11c59dcb2",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/tensorflow:2.21.0-rocm7.2.4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

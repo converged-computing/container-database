@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NAMD",
+        "arch": "amd64",
+        "binary": "/usr/local/namd/namd3",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Charm++/NAMD config (upstream NGC build)",
+          "compiler": "gcc (Rocky 8 build host)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED list has no GPU/MPI/fabric libraries",
+            "device_code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present => GPU-capable despite static CUDA runtime",
+            "strings: 'multicore-linux-x86_64-gcc', 'charm-8.0.0', 'sm_90', '3.0.1'",
+            "strings path: /namd2/Programmers/dhardy/charm-v8.0.0-Rocky8",
+            "/usr/local/namd/charmrun is a bash wrapper for multicore-only launches"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/hpc/namd@sha256:701e4500cb7ffcf9d9c7d7198b1d04bfccfe26ef689a13fe1aea908f44c435d5",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/hpc/namd:3.0.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

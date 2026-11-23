@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ALTER (alter-sequence-alignment) 1.3.4",
+        "arch": "amd64",
+        "binary": "/usr/bin/alter-sequence-alignment",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/maven-debian-helper), BioContainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/alter-sequence-alignment is a 2-line POSIX shell script invoking java -jar",
+            "/var/lib/dpkg/info/alter-sequence-alignment.list shows only jars, man page, docs and maven-repo POMs - no native ELF shipped",
+            "/usr/share/maven-repo/.../alter-project-1.3.4.pom contains debian.package=alter-sequence-alignment, debian.originalVersion=1.3.4, debian.mavenRules",
+            "/usr/share/doc/alter-sequence-alignment/README.Debian signed by Debian Med packager Andreas Tille",
+            "inspect_elf on /usr/lib/jvm/java-11-openjdk-amd64/bin/java: amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, no GPU/MPI/fabric NEEDED, no fatbin/device code",
+            "find for lib*mpi* and libcudart* under /usr returned empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/alter-sequence-alignment@sha256:59c354a11929b35c628edf80b61a0b93cf12f83ebfb20ddd29862c3053393056",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/alter-sequence-alignment:v1.3.4-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

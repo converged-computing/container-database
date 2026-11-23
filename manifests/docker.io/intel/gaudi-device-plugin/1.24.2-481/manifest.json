@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "habanalabs-device-plugin (Intel Gaudi Kubernetes device plugin)",
+        "arch": "amd64",
+        "binary": "/usr/bin/habanalabs-device-plugin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhlml.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make + go build (CGO_ENABLED=1), multi-stage Dockerfile",
+          "compiler": "Go toolchain 1.26.7 with cgo/external linker (gcc)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/habanalabs/src/habanalabs-device-plugin/Dockerfile",
+            "/opt/habanalabs/src/habanalabs-device-plugin/Makefile",
+            "/opt/habanalabs/src/habanalabs-device-plugin/versions.mk",
+            "ELF DT_NEEDED: libhlml.so, libc.so.6",
+            "ET_DYN/PIE, no RPATH/RUNPATH, stripped (-s -w)",
+            "strings: go1.26.7, trimpath, spectre, hlml",
+            "/usr/lib/habanalabs/libhlml.so present in image (SONAME libhlml.so)",
+            "/etc/ld.so.conf.d/habanalabs.conf adds /usr/lib/habanalabs"
+          ],
+          "flags": [
+            "-trimpath",
+            "-mod=readonly",
+            "-buildmode=pie",
+            "-gcflags=all=-spectre=all -N -l",
+            "-ldflags=all=-linkmode=external -s -w",
+            "-a"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/gaudi-device-plugin@sha256:386e6bec28b3f25a0e4e1c0fb726f026e8ed199bd74e4aa0fb226631359f7daf",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/gaudi-device-plugin:1.24.2-481",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

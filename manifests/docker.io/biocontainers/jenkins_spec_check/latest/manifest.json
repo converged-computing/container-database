@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "jenkins_container_spec_check (BioContainers CI linter, Python)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (Debian buster python3.7)",
+          "compiler": "gcc 8 toolchain present in image (gcc-8/g++-8) but unused - nothing was compiled here",
+          "compiler_version": "",
+          "evidence": [
+            "/opt is empty; /usr/local contains only python3.7 dir + chardetect script - no application install tree",
+            "payload is pure Python: /root/jenkins_container_spec_check.py (8075 B) + /root/dockerparse_arg_fix.py, uses dockerfile_parse + requests to lint BioContainers Dockerfile labels",
+            "inspect_elf /usr/bin/python3.7: ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED = libcrypt/libpthread/libdl/libutil/libexpat/libz/libm/libc only; no RPATH/RUNPATH",
+            "no libcudart/libamdhip64/libOpenCL, no libmpi/libmpich/libopen-pal, no libfabric/libefa anywhere in linkage",
+            "no embedded device code (no .nv_fatbin/fatbin sections)",
+            "no compiled Python extension modules (.so) found under /usr/local/lib/python3.7; no site-packages tree",
+            "detect_provenance on /usr/local and /root: build_system unknown, no CMakeCache/spack/build logs",
+            "note: /tmp/pyroot, /tmp/elftools, /tmp/secretary are the analysis harness, not image payload"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/jenkins_spec_check@sha256:d2ef8251056981bbd1eafcd3e15d4bea120ed6f21ed9571555342b367460db1a",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/jenkins_spec_check:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

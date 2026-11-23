@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pysctransform",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pysctransform",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libcblas.so.3 (via numpy _multiarray_umath)",
+          "libR.so (via rpy2 _rinterface_cffi_api)",
+          "libopenblas.so.0 (via rpy2 _rinterface_cffi_api)",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pysctransform-0.1.1-pyhdfd78af_0.json declares \"noarch\": \"python\", package_type noarch_python -> pure-Python, no compiled extension in the package itself",
+            "/usr/local/bin/pysctransform is a sh/python launcher script execing /usr/local/bin/python, not an ELF",
+            "package files list contains only .py/.pyc + dist-info",
+            "compiled substrate: /usr/local/bin/python3.9 ELF amd64, interp /lib64/ld-linux-x86-64.so.2",
+            "numpy ext built by 'GCC: (conda-forge gcc 12.3.0-5)'; no -march/-mtune strings -> generic x86-64 baseline",
+            "BLAS backing is /usr/local/lib/libopenblasp-r0.3.29.so ('p' = pthreads, multi-threaded)",
+            "R integration via rpy2: _rinterface_cffi_api.abi3.so NEEDED libR.so + libopenblas.so.0; /usr/local/bin/Rscript present",
+            "declared deps include bioconductor-glmgampoi + rpy2 (R called at runtime)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../..",
+          "$ORIGIN/../../R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pysctransform@sha256:00e016dc49cf09000abcb687bd1d535e7a4fa60da556ce6fef7041dcab585b19",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pysctransform:0.1.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

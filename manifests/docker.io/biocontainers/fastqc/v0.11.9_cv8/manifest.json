@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "fastqc",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastqc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "prebuilt_java_bytecode_distribution",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance on /opt/fastqc: no build system, no compiler, no flags - distribution is precompiled .class files, not compiled from source in image",
+            "no fastqc ELF binary anywhere on filesystem (find / for *fastqc* returns only the Perl wrapper, class/resource files and icons)",
+            "inspect_elf /usr/lib/jvm/java-8-openjdk-amd64/bin/java: NEEDED libjli.so, libc.so.6; RPATH $ORIGIN/../lib/amd64/jli, $ORIGIN/../lib/amd64",
+            "inspect_elf libjvm.so: NEEDED libstdc++.so.6, libm.so.6, libdl.so.2, libpthread.so.0, libc.so.6",
+            "no libcudart/libcuda/libamdhip64 in any linkage; device_code empty on both java and libjvm.so -> no GPU capability",
+            "no libmpi/libmpich/libopen-pal in linkage -> serial/thread-parallel only (--threads flag spawns JVM threads, 250MB heap each)",
+            "no libfabric/libefa/libibverbs in linkage -> no high-performance interconnect",
+            "/opt/conda is the biocontainers Miniconda base layer (python 2.7) and contains no fastqc package - not a second variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/fastqc@sha256:82e5fa413d275a72c3de76e400a3d12a93ebdb4e1ef5391d7f7e9ce686671d8d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/fastqc:v0.11.9_cv8",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

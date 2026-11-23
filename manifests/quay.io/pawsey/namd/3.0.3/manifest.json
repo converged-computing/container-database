@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NAMD 3.0.3 (MPI-SMP, CPU)",
+        "arch": "amd64",
+        "binary": "/opt/namd/bin/namd3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libfftw3f.so.3",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NAMD config + gmake (Charm++ 8.0.0 build script)",
+          "compiler": "GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1), mpicxx wrapper",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /opt/namd/bin/namd3: needed=[libmpi.so.12, libfftw3f.so.3, ...], runpath=/usr/lib, device_code=[]",
+            "/opt/namd/bin/Make.config: CHARMARCH = mpi-linux-x86_64-smp, NAMD_PLATFORM = $(NAMD_ARCH)-MPI-smp, TCLDIR=.rootdir/tcl-threaded, FFTDIR=.rootdir/fftw",
+            "scan_strings: 'NAMD_3.0.3', 'mpi-linux-x86_64-smp', 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0'",
+            "dockerfile: ./config Linux-x86_64-g++ --charm-arch mpi-linux-x86_64-smp; charm ./build charm++ mpi-linux-x86_64 smp --with-production"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/namd@sha256:b085bdac8a92ed53e396152c0a4781be23352fc427569b9ae9a4fde23756cf1d",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/namd:3.0.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

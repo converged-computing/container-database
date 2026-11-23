@@ -1,0 +1,142 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vulcan (pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/vulcan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/vulcan-1.0.3-hdfd78af_0.json: noarch generic, files=[bin/vulcan]",
+            "shebang #!/usr/bin/env python; pure Python orchestrator (argparse/pysam/numpy/tqdm)",
+            "depends: bamtools, minimap2, ngmlr, numpy, pysam, python>=3.5, samtools 1.9, tqdm"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (vulcan alignment stage 1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 9.3.0 (crosstool-NG 1.24.0.133_b0863d8_dirty, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.21-h5bf99c6_0.json (prefix placeholder /opt/conda/conda-bld/minimap2_1625595324942)",
+            "strings: GCC 9.3.0 crosstool-NG, -O2, -march=x86-64, msse2/msse4",
+            "inspect_elf needed list contains no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-msse2",
+            "-msse4 (SSE2/SSE4.1 kernels)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ngmlr (vulcan alignment stage 2)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ngmlr",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 9.3.0 (crosstool-NG, conda toolchain), C++ (libstdc++ 9.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ngmlr-0.2.7-h9a82719_3.json; depends libgcc-ng>=9.3.0, libstdcxx-ng>=9.3.0",
+            "strings: GCC (crosstool-NG 1.24.0.133_b0863d8_dirty)",
+            "needed list has no OpenCL/libcudart/libamdhip64 -> CPU-only build of NGMLR",
+            "no libmpi/libfabric present anywhere under /usr (find returned empty)"
+          ],
+          "flags": [
+            "SSE SIMD alignment kernels (strings: SSE/sse)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/vulcan@sha256:fea76d01a46b9509866afe9a813236bab50d6e8014c6b44d7c1cedadd47d0011",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/vulcan:1.0.3--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

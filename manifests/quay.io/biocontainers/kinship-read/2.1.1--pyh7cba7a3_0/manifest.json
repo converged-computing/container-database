@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kinship-read (READv2 / Relationship Estimation from Ancient DNA v2.01)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kinship-read",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1",
+          "libcblas.so.3 (-> libopenblasp-r0.3.27.so, via numpy _multiarray_umath)",
+          "libgcc_s.so.1",
+          "libgfortran.so.5"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, noarch python package)",
+          "compiler": "conda-forge gcc 12.3.0 (CPython 3.10 interpreter and plinkio/numpy C extensions)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kinship-read-2.1.1-pyh7cba7a3_0.json declares noarch:python, package_type noarch_python",
+            "/usr/local/bin/kinship-read is a #!/usr/bin/env python text script (21503 B), identical sha256 to share/kinship-read-2.1.1-0/READ2.py",
+            "inspect_elf /usr/local/bin/python3.10: amd64 ET_DYN, NEEDED libpthread/libdl/libutil/libm/libc/librt, RPATH $ORIGIN/../lib, no device_code",
+            "inspect_elf plinkio/cplinkio.cpython-310-x86_64-linux-gnu.so: NEEDED libc.so.6 only",
+            "inspect_elf numpy/core/_multiarray_umath...so: NEEDED libcblas.so.3 -> libopenblasp-r0.3.27.so (SONAME libopenblas.so.0, pthread-threaded)",
+            "find libcudart*/libamdhip64*/libmpi*/libfabric* under /usr/local: no matches",
+            "scan_strings python3.10: GCC (conda-forge gcc 12.3.0-5), -march=nocona -mtune=haswell"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O2/generic x86-64 conda-forge baseline"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../.. (plinkio cplinkio)",
+          "$ORIGIN/../../../.. (numpy)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/kinship-read@sha256:d19730d850aa53fe8b609e8a372461bd6433a2f09a3525f4f1b9d07a12531f2b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/kinship-read:2.1.1--pyh7cba7a3_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

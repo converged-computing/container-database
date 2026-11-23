@@ -1,0 +1,59 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-ethernet-operator node_labeler",
+        "arch": "amd64",
+        "binary": "/labeler-workspace/node_labeler",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (go1.22.3), CGO_ENABLED=0 static link",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.22.3",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, NEEDED=[] -> fully static binary",
+            "detect_provenance on /labeler-workspace: build_system unknown (no CMake/Spack/autotools metadata)",
+            "scan_strings: go1.22.3, GOARCH, GOOS, GOAMD64, CGO_ENABLED, golang -> Go-built static executable",
+            "scan_strings: k8s.io/client-go, sigs.k8s.io/controller-runtime, sigs.k8s.io/kustomize, intel-ethernet-operator -> Kubernetes operator component",
+            "scan_strings: no cuda/libcudart, no hip/libamdhip64, no MPI, no libfabric matches",
+            "/etc/os-release: RHEL 9.3",
+            "find kind=elf under /usr: only base-OS glibc/ncurses/coreutils libs; no CUDA, ROCm, MPI or libfabric runtimes present",
+            "/opt and /usr/local/bin empty -> single application build in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.3"
+    },
+    "reproduce": {
+      "digest": "intel/intel-ethernet-operator-labeler@sha256:b0cb839158d1649b8dd55649321678b42149df6027674d201122ab7757527047",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-ethernet-operator-labeler:3.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

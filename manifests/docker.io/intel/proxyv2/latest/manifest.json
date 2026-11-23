@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pilot-agent (Istio proxyv2 control-plane agent)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pilot-agent",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "strings match 'go1.', 'istio.io', 'GOARCH', 'GOAMD64' in /usr/local/bin/pilot-agent",
+            "inspect_elf: ET_EXEC with empty interpreter and empty NEEDED => fully static Go build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "envoy (Istio proxyv2 sidecar)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/envoy",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "strings match 'bazel', 'BoringSSL', 'revision' in /usr/local/bin/envoy",
+            "detect_provenance on /usr/local/bin returned no CMake/Spack/autotools metadata"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/proxyv2@sha256:f97ebeed728a469f65b6a3c4dac96bbc6a0c7608dd2588a19a5c75303deb6263",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/proxyv2:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

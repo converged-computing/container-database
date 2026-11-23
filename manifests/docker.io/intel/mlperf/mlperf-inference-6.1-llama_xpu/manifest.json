@@ -1,0 +1,271 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch 2.9.0+xpu (libtorch XPU backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_xpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_xpu.so",
+          "libOpenCL.so.1",
+          "libsycl.so.8",
+          "libtorch_cpu.so",
+          "libccl.so.1",
+          "libmkl_sycl_blas.so.5",
+          "libmkl_sycl_dft.so.5",
+          "libmkl_sycl_lapack.so.5",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyTorch XPU wheel (dist-info torch-2.9.0+xpu)",
+          "compiler": "Intel oneAPI DPC++ (SYCL) toolchain, oneAPI 2025.2 runtime in image",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info torch-2.9.0+xpu, torchvision 0.24.0+xpu, torchaudio 2.9.0+xpu, pytorch_triton_xpu 3.5.0",
+            "linked to libsycl.so.8 + libOpenCL.so.1 (SYCL/Level-Zero XPU backend), no libtorch_cuda present",
+            "collectives: libccl.so.1 -> oneCCL 2021.16 at /opt/intel/oneapi/ccl/2021.16/lib",
+            "math: oneMKL SYCL (libmkl_sycl_blas/dft/lapack) + MKL CPU"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (XPU) \u2014 MLPerf Inference 6.1 Llama SUT engine",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm_xpu_kernels/_xpu_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgrouped_gemm_xe_default.so",
+          "libgrouped_gemm_xe_2.so",
+          "libtorch.so",
+          "libc10.so",
+          "libc10_xpu.so",
+          "libtorch_xpu.so",
+          "libOpenCL.so.1",
+          "libze_loader.so.1",
+          "libtorch_cpu.so",
+          "libsycl.so.8",
+          "libsvml.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools/CMake), vllm_xpu_kernels 0.0.1",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2025.2.2 (2025.2.2.20251210); host GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: vllm-0.1.dev11435+gfa77e1a63.xpu, vllm_xpu_kernels-0.0.1",
+            "strings in _C.abi3.so: 'Intel(R) oneAPI DPC++/C++ Compiler 2025.2.2', GCC 13.3.0 host",
+            "AOT SYCL device sections: 'sycl-spir64_gen-unknown-unknown._ZTSN4vllm...' (reshape_and_cache, rms_norm, rotary_embedding, fp8 quant kernels)",
+            "'xe2'/'spir64_gen' strings in libattn_kernels_xe_2.so and libgrouped_gemm_xe_2.so -> Xe2/Battlemage AOT target",
+            "GPU runtime linkage: libze_loader.so.1 (Level Zero) + libOpenCL.so.1 + libsycl.so.8",
+            "harness: /workspace/code/llama3_1-8b/configure_workload.sh IMPL=pytorch-xpu, SUPPORTED_HW=1-node-{4,8}x-BMG-B50/B60/B70",
+            "no libcudart/libamdhip64 anywhere in image (find / returned none)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Inference LoadGen (mlcommons_loadgen 6.0.17) Python module",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/mlperf_loadgen.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (pybind11 extension), dist-info mlcommons_loadgen-6.0.17",
+          "compiler": "GNU/libstdc++ toolchain (plain glibc/libstdc++ linkage only)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-packages/mlcommons_loadgen-6.0.17.dist-info",
+            "no GPU, MPI or fabric libraries in NEEDED -> pure host-side query scheduler",
+            "driven by /workspace/code/llama3_1-8b/{main.py,SUT.py}; harness scenario Offline/Server per /workspace/mlperf.conf"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Extension for PyTorch (IPEX) 2.9.10.post0+xpu \u2014 GPU backend",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/intel_extension_for_pytorch/lib/libintel-ext-pt-gpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libesimd_kernels.so",
+          "libintel-ext-pt-gpu-deepspeed.so",
+          "libintel-ext-pt-gpu-bitsandbytes.so",
+          "libmkl_sycl_blas.so.5",
+          "libmkl_sycl_dft.so.5",
+          "libmkl_sycl_lapack.so.5",
+          "libmkl_sycl_rng.so.5",
+          "libmkl_sycl_sparse.so.5",
+          "libxetla_gemm.so",
+          "libOpenCL.so.1",
+          "libze_loader.so.1",
+          "libsycl.so.8",
+          "libsvml.so",
+          "libirng.so",
+          "libimf.so",
+          "libintlc.so.5",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Intel nightly wheel (dist-info intel_extension_for_pytorch-2.9.10.post0+xpu)",
+          "compiler": "Intel oneAPI DPC++/C++ (SYCL + ESIMD/XeTLA kernels)",
+          "compiler_version": "",
+          "evidence": [
+            "wheel URL recorded in vllm METADATA: .../IPEX/nightly/PVC/UBUNTU/VLLM_nightly/20251113/1ec7b272e/intel_extension_for_pytorch-2.9.10.post0+xpu-cp312-cp312-linux_x86_64.whl",
+            "GPU linkage: libze_loader.so.1 (Level Zero), libOpenCL.so.1, libsycl.so.8",
+            "pre-built XeTLA GEMM kernel libs per Intel GPU family: libxetla_XeHpc_*, libxetla_XeHpg_*, libxetla_XeLpg_* (fp16/bf16, qmode0/1/2)",
+            "libesimd_kernels.so (Intel ESIMD device code)",
+            "separate CPU-only sibling present: libintel-ext-pt-cpu.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1) \u2014 bundled with Intel MPI 2021.16",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt Intel MPI runtime wheel (dist-info impi_rt-2021.16.1)",
+          "compiler": "Intel toolchain (vendor binary from Intel MPI distribution)",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC with interpreter /lib64/ld-linux-x86-64.so.2",
+            "MPI flavor = Intel MPI: libmpi.so.12 (MPICH ABI) at /usr/local/lib/libmpi.so.12.0.0, hydra launchers mpiexec.hydra/hydra_pmi_proxy present",
+            "interconnect providers via libfabric: /usr/local/lib/libfabric.so.1 with libefa-fi.so, libmlx-fi.so, libpsm3-fi.so, libverbs-fi.so, libtcp-fi.so, libshm-fi.so",
+            "GPU-aware siblings exist (IMB-MPI1-GPU, IMB-RMA-GPU) but this binary links no GPU runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/mlperf@sha256:10700940cd3a764105a040d6429ad472e0b9e11f86a6316c8f0c4cd28d573b8a",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/mlperf:mlperf-inference-6.1-llama_xpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

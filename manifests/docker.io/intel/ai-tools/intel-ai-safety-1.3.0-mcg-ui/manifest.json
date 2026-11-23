@@ -1,0 +1,120 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-ai-safety (model-card-gen UI) - PyTorch CPU backend",
+        "arch": "amd64",
+        "binary": "/intel-xai/.venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp-a34b3233.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "poetry venv + prebuilt manylinux wheel (bdist_wheel 0.34.2, Tag cp310-cp310-linux_x86_64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/intel-xai/pyproject.toml: torch = {version = \"2.5.1\", source = \"pytorch-cpu\"}",
+            "/intel-xai/.venv/lib/python3.10/site-packages/torch/version.py: __version__='2.5.1+cpu', cuda=None, hip=None",
+            "/intel-xai/.venv/lib/python3.10/site-packages/torch-2.5.1+cpu.dist-info/WHEEL",
+            "inspect_elf libtorch_cpu.so NEEDED has no libcudart/libamdhip64; device_code empty",
+            "no libcudart*/lib*fabric*/lib*sycl*/libze_* found anywhere under /"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "intel-ai-safety (model-card-gen UI) - TensorFlow CPU backend",
+        "arch": "amd64",
+        "binary": "/intel-xai/.venv/lib/python3.10/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_cc.so.2",
+          "libtensorflow_framework.so.2",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Bazel (upstream TF) packaged as manylinux2014 wheel (bdist_wheel 0.41.3, Tag cp310-cp310-manylinux_2_17_x86_64), installed into poetry venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/intel-xai/pyproject.toml: tensorflow-cpu = \"2.17.1\"",
+            "/intel-xai/.venv/lib/python3.10/site-packages/tensorflow_cpu-2.17.1.dist-info/WHEEL",
+            "Bazel _solib_local/runfiles RUNPATH entries prove Bazel build",
+            "inspect_elf libtensorflow_cc.so.2 + libtensorflow_framework.so.2 NEEDED: no libcudart/libcudnn/libamdhip64; device_code empty",
+            "no libcudart*/lib*fabric*/lib*sycl*/libze_* found anywhere under /"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so_Ucclib___Utensorflow",
+          "$ORIGIN/_pywrap_tensorflow_internal.so.runfiles/org_tensorflow/_solib_local/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so_Ucclib___Utensorflow",
+          "$ORIGIN/../../_solib_local/_Utensorflow",
+          "$ORIGIN/_pywrap_tensorflow_internal.so.runfiles/org_tensorflow/_solib_local/_Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../tensorflow/compiler/xla/tsl/python/lib/core"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/ai-tools@sha256:d0a6393f784965c540baf222e2d1eb54dc61a37fa49f745b18bb6710ef4f8375",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/ai-tools:intel-ai-safety-1.3.0-mcg-ui",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

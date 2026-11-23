@@ -1,0 +1,180 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "phu",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/phu",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/phu-0.8.0-pyhdfd78af_0.json",
+            "/usr/local/bin/phu is a python entry-point script with shebang #!/usr/local/bin/python3.13",
+            "interpreter ELF /usr/local/bin/python3.13 read for linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (phu search engine, MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/jackhmmer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libgsl.so.25",
+          "libopenblas.so.0",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge)",
+          "evidence": [
+            "inspect_elf: NEEDED libmpi.so.40 on /usr/local/bin/jackhmmer and /usr/local/bin/hmmsearch",
+            "scan_strings hmmsearch: 'GCC: (conda-forge gcc 13.3.0-2)', SSE codepath",
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pyhmmer (phu in-process HMMER engine, non-MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pyhmmer/plan7.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblibhmmer.so",
+          "liblibeasel.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pyhmmer-0.12.0-py313h8c92656_1.json",
+            "inspect_elf: NEEDED liblibhmmer.so, liblibeasel.so, libc.so.6 - no libmpi, no libcudart"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../pyhmmer.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pyrodigal (phu gene-prediction engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pyrodigal/lib.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf on lib.cpython-313-x86_64-linux-gnu.so: NEEDED libc.so.6 only",
+            "find: impl/{generic,swar64,sse2,avx2,avx512}.cpython-313-x86_64-linux-gnu.so present",
+            "inspect_elf on impl/avx512...so: NEEDED libc.so.6 only, no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/phu@sha256:e6a6035821c9f9174337ebf9b131f98b2799086b3dbd5d51dd71fc9a4ef8d642",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/phu:0.8.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

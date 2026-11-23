@@ -1,0 +1,104 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "QSR Store Agent (intel/qsr-agent) \u2014 MCP/agent service runtime",
+        "arch": "amd64",
+        "binary": "/opt/qsr/.venv/mcp/bin/python (-> /usr/local/bin/python3.12, ENTRYPOINT with /opt/qsr/entrypoint.py)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "docker multi-stage (Dockerfile) + pip/venv",
+          "compiler": "none in runtime stage (build-essential only in builder stage)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/qsr/Dockerfile: FROM python:3.12-slim runtime stage, 'no compilers, git, or install caches'",
+            "/opt/qsr/Dockerfile: python3 -m venv /opt/qsr/.venv/mcp && pip install -r autonomy/requirements.txt PyYAML",
+            "ENTRYPOINT [\"/opt/qsr/.venv/mcp/bin/python\", \"/opt/qsr/entrypoint.py\"]",
+            "/opt/qsr/Makefile (detect_provenance build_system=make, wrapper around docker compose)",
+            "native extensions limited to manylinux wheels: rpds, yaml/_yaml (NEEDED libpthread/libc only)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Hermes Agent CLI bundled runtime (vendored CPython 3.14 + Node 26 toolchain)",
+        "arch": "amd64",
+        "binary": "/home/qsr/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3.14 (+ /home/qsr/.hermes/tools/node-26.12.1-linux-x64/bin/node)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream tarballs downloaded by install.sh (uv-managed standalone CPython), not compiled in-image",
+          "compiler": "n/a - redistributed binaries",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/qsr/Dockerfile: curl -fsSL $HERMES_INSTALL_URL (hermes-agent.nousresearch.com/install.sh) | bash --skip-setup --non-interactive",
+            "/opt/qsr/Dockerfile: COPY --from=builder /home/qsr/.hermes and /home/qsr/.local into runtime stage",
+            "/home/qsr/.local/share/uv/python/cpython-3.14.9-linux-x86_64-gnu/ (uv standalone python distribution)",
+            "/home/qsr/.hermes/cache/uv/archive-v0/* manylinux wheel extensions (pydantic_core, cryptography, uvloop, pillow, watchfiles)",
+            "node NEEDED: libstdc++.so.6, libgcc_s.so.1, libatomic.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/qsr-agent@sha256:68d32db08b5eb61c6558f8d05dc339bf00d01c9b7b9a155a94014d0c05162635",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/qsr-agent:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

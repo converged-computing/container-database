@@ -1,0 +1,164 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "llvm-openmp-offload-runtime (LLVM 17 libomptarget, CUDA plugin)",
+        "arch": "amd64",
+        "binary": "/usr/lib/llvm-17/lib/libomptarget.rtl.cuda.so.17",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libLLVM-17.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (apt, LLVM 17 under /usr/lib/llvm-17)",
+          "compiler": "clang/LLVM",
+          "compiler_version": "17",
+          "evidence": [
+            "/usr/lib/llvm-17/lib/libomptarget.{so,rtl.cuda.so,rtl.amdgpu.so,rtl.x86_64.so}.17 present",
+            "strings in libomptarget.rtl.cuda.so.17: 'libcuda.so', 'cuInit' -> CUDA driver loaded via dlopen, not NEEDED",
+            "/usr/local/cuda-11.8 toolkit in image; /sollve-wip/env-nvidia.sh sets CUDA_ROOT=/usr/local/cuda",
+            "/sollve-wip/ci-nvidia-build-llvm.sh: LLVM_TARGETS=X86;NVPTX, LLVM_RUNTIMES=openmp (CI rebuilds LLVM for NVPTX offload)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/mpich-4.2.1-idrejjyebvq3pdlmjomzxsovi626vjsp/lib/libmpi.so.12.4.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhwloc.so.15",
+          "libyaksa.so.0",
+          "libfabric.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "clang",
+          "compiler_version": "17.0.6",
+          "evidence": [
+            "/spack/opt/spack/.../mpich-4.2.1-idrejjyebvq3pdlmjomzxsovi626vjsp (spack build residue)",
+            "/spack.yaml: specs: mpich ~wrapperrpath ~fortran; packages.all.require '%clang target=x86_64'",
+            "/concretize.log: mpich@4.2.1%clang@17.0.6~argobots~cuda~fortran+hwloc+hydra+libxml2+pci~rocm+romio~slurm~vci~verbs~wrapperrpath~xpmem device=ch4 netmod=ofi pmi=default arch=linux-ubuntu22.04-x86_64",
+            "/concretize.log: libfabric@1.21.0%clang@17.0.6 fabrics=sockets,tcp,udp",
+            "libfabric.so.1 NEEDED only libc.so.6 -> no libefa/libibverbs linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/mpich-4.2.1-idrejjyebvq3pdlmjomzxsovi626vjsp/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/yaksa-0.3-stfuserwg6lezynwf5gvkp76rwqbxs46/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/libfabric-1.21.0-3ev6xrphtbhdkcg2eversgyt3s6muxqj/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/hwloc-2.9.3-54zb6s7eliskq6vhzk2i3m75kt3adjmg/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/ncurses-6.5-6mdwtmb54eulsz45yh7w6b2hxmvbrxkn/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/libxml2-2.10.3-5wm6si6fyzpxf2ightw622tyvh6rlqnt/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/zlib-ng-2.1.6-w4cayt45do2huhchn72aq4o7wrquppvu/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/xz-5.4.6-g24mlxfac4gqvsxvhb2tuddesoemeu55/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/clang-17.0.6/libpciaccess-0.17-ok5nl2gs5ooic6rlawa455hha6hqberf/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocm-openmp-offload-runtime (ROCm 5.7.1 libomptarget, AMDGPU plugin)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-5.7.1/llvm/lib/libomptarget.rtl.amdgpu.so.17git",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdrm_amdgpu.so.1",
+          "libdrm.so.2",
+          "libnuma.so.1",
+          "libhsa-runtime64.so.1",
+          "libm.so.6",
+          "libz.so.1",
+          "libtinfo.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor package (AMD ROCm 5.7.1 LLVM/AOMP install at /opt/rocm-5.7.1/llvm)",
+          "compiler": "ROCm clang (17.0.0git)",
+          "compiler_version": "ROCm 5.7.1",
+          "evidence": [
+            "/opt/rocm-5.7.1 and /opt/rocm symlink present; llvm/lib contains libomptarget.rtl.amdgpu[.nextgen].so.17git",
+            "inspect_elf: NEEDED libhsa-runtime64.so.1, libdrm_amdgpu.so.1, libnuma.so.1 -> direct ROCm/HSA linkage",
+            "strings: gfx90a/gfx942/gfx1100 target list, 'clang version'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/sollve-ci-rocm-5.7.1-cuda-11.8-mpich@sha256:a308f7b716dc66303411943b8a9988ea3998e06c92a9f68b9e0f8c86136de099",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/sollve-ci-rocm-5.7.1-cuda-11.8-mpich:2024.06.25",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

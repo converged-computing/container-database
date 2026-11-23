@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.5.0/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "vendor binary distribution (Intel oneAPI HPC Toolkit installer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/intel/oneapi/mpi/2021.5.0 vendor layout, /opt/intel/oneapi/setvars.sh, /opt/intel/packagemanager",
+            "strings: 'Intel(R) MPI Benchmarks', 'IMB 3'",
+            "no spack/cmake residue (detect_provenance: unknown build_system)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MPICH 3.4.2 (ch4:ofi) + cpi MPI test program",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-ubuntu20.04-x86_64/clang-13.0.0/mpich-3.4.2-wapj7cdm33kr7itgvodew42qmedg7trn/.spack/test/examples/.libs/cpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libhwloc.so.15",
+          "libfabric.so.1",
+          "libatomic.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "clang (llvm-doe) 13.0.0 \u2014 spack compiler clang@13.0.0 from llvm-doe-13.0.0-56fgomxwayqvqq7l3kdsmoy4jweifepy, rpath into its lib",
+          "compiler_version": "",
+          "evidence": [
+            "/spack/opt/spack/.../mpich-3.4.2-.../.spack/spec.json, spack-configure-args.txt, install_environment.json (spack build residue)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "<spack-padded>/linux-ubuntu20.04-x86_64/clang-13.0.0/mpich-3.4.2-wapj7cdm33kr7itgvodew42qmedg7trn/lib",
+          "<spack-padded>/clang-13.0.0/libfabric-1.14.0-i7stq2c7ibyyyiae7trotop4r3ateqtg/lib",
+          "<spack-padded>/clang-13.0.0/hwloc-2.7.0-k2yoxq3oydnzzcvsd3j4kt5ezxq43ucy/lib",
+          "<spack-padded>/gcc-11.1.0/llvm-doe-13.0.0-56fgomxwayqvqq7l3kdsmoy4jweifepy/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, Level Zero / Intel GPU variant)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.5.0/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libze_loader.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "vendor binary distribution (Intel oneAPI HPC Toolkit installer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libze_loader.so.1 (oneAPI Level Zero loader)",
+            "strings: zeInit, zeMemAllocDevice, 'level_zero', 'Intel(R) MPI Benchmarks'",
+            "loader present in image: /usr/lib/x86_64-linux-gnu/libze_loader.so.1.6.2",
+            "no spack/cmake residue"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu20.04-oneapi-x86_64@sha256:0109e65bfc8dbbf9e9534ee6f0a018da79c562a4acefad50cc49ec997e29e6db",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu20.04-oneapi-x86_64:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

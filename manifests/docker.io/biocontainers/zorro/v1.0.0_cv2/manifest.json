@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FastTree",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/FastTree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt upstream binary, bundled as zorro's phylogeny dependency)",
+          "compiler": "GCC",
+          "compiler_version": "4.4.6 20110731 (Red Hat 4.4.6-3)",
+          "evidence": [
+            "ELF ET_EXEC, interp /lib64/ld-linux-x86-64.so.2",
+            ".comment: 'GCC: (GNU) 4.4.6 20110731 (Red Hat 4.4.6-3)'",
+            "strings contain 'OpenMP'/'omp' help text and 'USE_DOUBLE', but NEEDED lacks libgomp/libpthread -> serial (non -fopenmp) build",
+            "different compiler/distro toolchain than zorro -> distinct build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "zorro",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/zorro",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt upstream binary dropped into image; no Dockerfile, CMakeCache, or spack spec present)",
+          "compiler": "GCC",
+          "compiler_version": "4.5.1 20101208 (GCC: (SUSE Linux))",
+          "evidence": [
+            "ELF ET_EXEC, interp /lib64/ld-linux-x86-64.so.2",
+            ".comment: 'GCC: (SUSE Linux)'",
+            "DWARF producer string 'GNU C 4.5.1 20101208'",
+            "strings reference zorro_dist.pl, zorro.tre, FastTree (invokes bundled FastTree)",
+            "detect_provenance on /home/biodocker/bin returned no build-system evidence"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/zorro@sha256:98e3aceda95c490cb302f67bcd8b965a7984f1e7f2de4d67a94116fdc2e2c22e",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/zorro:v1.0.0_cv2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

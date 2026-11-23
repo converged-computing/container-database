@@ -1,0 +1,170 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich (MPI runtime + launcher)",
+        "arch": "amd64",
+        "binary": "/opt/mpi/pkgs/mpich-4.3.1/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "/opt/mpi/spack.yaml + spack.lock (spack env, view=/opt/mpi/view)",
+            "/opt/mpi/concretize.log: mpich@4.3.1~argobots~cuda+fortran~hwloc+hydra~level_zero+libxml2+pci~rocm+romio~slurm~vci~verbs~wrapperrpath device=ch4 netmod=ofi pmi=default arch=linux-ubuntu24.04-x86_64_v3 %gcc@13.3.0",
+            "libfabric@2.3.1~cuda~level_zero~rocm fabrics:=rxm,sockets,tcp,udp (no verbs/EFA provider)",
+            "/opt/mpi/pkgs/mpich-4.3.1 spack build residue (detect_provenance: spack)",
+            "/opt/mpi/build-and-install-mpich.sh: spack install --cache-only from S3 buildcache"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-4.3.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.2.4/lib",
+          "/opt/mpi/pkgs/xz-5.6.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/yaksa-0.4/lib",
+          "/opt/mpi/pkgs/libxml2-2.13.5/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.3.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocprofiler-systems (rocprof-sys, ROCm GPU profiler)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.4.3/bin/rocprof-sys-run",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "librocm_smi64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgotcha.so.2",
+          "libz.so.1",
+          "libpfm.so.4",
+          "libunwind.so.99",
+          "librocprofiler-sdk.so.0",
+          "librocm_smi64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor binary package (apt/dpkg, AMD ROCm repo)",
+          "compiler": "AMD LLVM/clang (ROCm 6.4.3 distribution build)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.4.3/.info/version = 6.4.3-128",
+            "dpkg file lists present: /var/lib/dpkg/info/rocm6.4.3.list, rocm-developer-tools6.4.3.list, rocm-hip-runtime6.4.3.list, rocm-llvm6.4.3.list",
+            "/opt/rocm -> /opt/rocm-6.4.3",
+            "RUNPATH $ORIGIN/../lib (relocatable vendor layout), no spack prefixes"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/rocprofiler-systems"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpenDriver (ROCm MIOpen HIP driver/benchmark)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.4.3/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.3",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor binary package (apt/dpkg, AMD ROCm repo)",
+          "compiler": "AMD LLVM/clang (hipcc) - ROCm 6.4.3 distribution build",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.4.3/.info/version = 6.4.3-128",
+            "dpkg lists: rocm-ml-libraries6.4.3.list, rocm-hip-libraries6.4.3.list",
+            "RUNPATH $ORIGIN/../lib",
+            "dependency libs carry HIP device code: libMIOpen.so.1.0.60403 and librocblas.so.4.4.60403 both have .hip_fatbin + .hipFatBinSegment",
+            "gfx targets embedded in librocblas fatbin: gfx900, gfx906, gfx908, gfx90a, gfx940, gfx941, gfx942, gfx1010-1012, gfx1030-1035, gfx1100-1102, gfx1151, gfx1200, gfx1201 (amdgcn-amd-amdhsa)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/tau-rocm-ci-x86_64@sha256:0a3f370f24aaf5e2329f97d1eb4305554e1559babb0d265420f991ace77b02e0",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/tau-rocm-ci-x86_64:1772663909",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,58 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-ethernet-operator-manager (Kubernetes operator controller-manager)",
+        "arch": "amd64",
+        "binary": "/manager",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go build), static link",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.22.3",
+          "evidence": [
+            "inspect_elf /manager: is_elf=true, type=ET_EXEC, arch=amd64, interpreter=\"\", needed=[], rpath=[], runpath=[], device_code=[]",
+            "scan_strings /manager: Go runtime version 'go1.22.3' (also vendored refs go1.21./go1.13.), 'golang', 'runtime.main', 'GOARCH', 'GOOS'",
+            "scan_strings /manager: Go buildinfo marker 'build\\t-compiler=' and 'CGO_ENABLED' present",
+            "scan_strings /manager: module/product identifier 'intel-ethernet-operator'",
+            "detect_provenance /: no CMakeCache.txt, no spack/easybuild specs, no build logs -> no HPC build system",
+            "find / (kind=elf): only application ELF is /manager; all other ELFs are base-OS glibc/coreutils/bash/ncurses in /usr/lib64,/usr/bin plus an unrelated /tmp/pyroot CPython 3.11 tree",
+            "Operator payload confirmed by /assets/100-labeler.yaml, /assets/200-daemon.yaml, /assets/flowconfig-daemon/daemon.yaml and /licenses/LICENSE.txt"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.3"
+    },
+    "reproduce": {
+      "digest": "intel/intel-ethernet-operator-manager@sha256:7b63e77c950fd1fee901669d59f1e70137d5411a66783193b623ddbb78625991",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-ethernet-operator-manager:3.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

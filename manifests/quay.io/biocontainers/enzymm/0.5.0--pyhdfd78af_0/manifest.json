@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gemmi",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gemmi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgemmi_cpp.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta -> conda env",
+            "/usr/local/conda-meta/enzymm-0.5.0-pyhdfd78af_0.json depends: 'gemmi >=0.7.0'",
+            "inspect_elf: NEEDED=[libgemmi_cpp.so, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6], RPATH=$ORIGIN/../lib, device_code=[]"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "enzymm",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/pyjess/_jess.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.4.0 (conda-forge gcc 13.4.0-16)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env install",
+            "/usr/local/conda-meta/enzymm-0.5.0-pyhdfd78af_0.json: build pyhdfd78af_0, noarch, file list is only .py/.json/.pdb data -> no compiled code in enzymm itself",
+            "/usr/local/bin/enzymm is a 222-byte python shim importing enzymm._cli",
+            "no .so found under site-packages/enzymm",
+            "compiled core is pyjess: /usr/local/conda-meta/pyjess-0.9.1-py312h0fa9677_0.json",
+            "inspect_elf on _jess.abi3.so: NEEDED=[libc.so.6] only, RPATH=$ORIGIN/../../.., device_code=[]",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-16)', 'cython'; no cuda/hip/omp_/libfabric matches"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/enzymm@sha256:9dba1aaf7177f08aee58da0265584c3e22841a1cc699f8b16684aeee00e0e43c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/enzymm:0.5.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

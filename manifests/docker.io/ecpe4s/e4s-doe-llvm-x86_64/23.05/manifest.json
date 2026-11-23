@@ -1,0 +1,269 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "h5bench",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-ubuntu20.04-x86_64/clang-16.0.2/h5bench-1.3-xlmlt4izjzp2zrmht7ydmewpfe3h2w2g/bin/h5bench_write",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5.so.310",
+          "libz.so.1",
+          "libdl.so.2",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack (E4S 23.05 environment, /spack.yaml + /spack.lock + /concretize.log)",
+          "compiler": "clang 16.0.2 (llvm-doe); rpath references llvm-doe-16.0.2 runtime dir",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance: spack build residue in prefix",
+            "spack hash prefix linux-ubuntu20.04-x86_64/clang-16.0.2",
+            "$ORIGIN-relative spack RPATHs resolve inside image",
+            "/spack.yaml spec list contains h5bench"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../mpich-4.1.1-rgd5f4ubxk7aj2jzijvgp5htkd65an6c/lib",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib64",
+          "$ORIGIN/../../../gcc-11.1.0/hdf5-1.14.1-2-yxuna4sywdzo76dlir3euicsggjvqraf/lib",
+          "$ORIGIN/../../libfabric-1.18.0-475rmulguuka745uhllcc2slldp2hse6/lib",
+          "$ORIGIN/../../yaksa-0.2-d2ij3lsmozw6t7tzzeqkt7pwb73dl2gr/lib",
+          "$ORIGIN/../../../gcc-11.1.0/llvm-doe-16.0.2-jv6cp2pk22kdnmhb7pnmbfmnjygn3p6d/lib/x86_64-unknown-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CoMD",
+        "arch": "amd64",
+        "binary": "/opt/demo/CoMD/bin/CoMD-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (demo Makefile, src-mpi)",
+          "compiler": "clang 16.0.2 (llvm-doe, E4S spack compiler)",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH points at in-image spack mpich-4.1.1 prefix",
+            "strings: clang, -O3, mpich",
+            "/spack.yaml: mpich require '@4.1.1 ~wrapperrpath ~hwloc %clang', all packages require %clang (clang@=16.0.2)",
+            "libmpi.so.12 NEEDED libfabric.so.1"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-ubuntu20.04-x86_64/clang-16.0.2/mpich-4.1.1-rgd5f4ubxk7aj2jzijvgp5htkd65an6c/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Trilinos examples (MatrixFree, METISCoarsening)",
+        "arch": "amd64",
+        "binary": "/opt/demo/trilinos/MatrixFree/MatrixFree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtrilinoscouplings.so.12",
+          "libmuelu.so.12",
+          "libtpetra.so.12",
+          "libkokkoscore.so.12",
+          "libteuchoscore.so.12",
+          "libhdf5.so.101",
+          "libnetcdf.so.11",
+          "libparmetis.so",
+          "libmetis.so",
+          "libopenblas.so.0",
+          "libmpicxx.so.12",
+          "libmpi.so.12",
+          "libgfortran.so.4",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "foreign prebuilt - older ECP spack install rooted at /home/packages/ecp/spack (linux-centos7-x86_64)",
+          "compiler": "gcc 7.3.0 (RPATH gcc-7.3.0 prefix; libgfortran.so.5 -> .so.4 era)",
+          "compiler_version": "",
+          "evidence": [
+            "absolute NEEDED entries /home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-7.3.0/mumps-5.1.1-.../lib/libdmumps.so",
+            "RPATH /home/packages/ecp/spack/.../gcc-4.8.5/gcc-7.3.0-.../lib64",
+            "image spack.yaml has trilinos commented out (boost@1.79.0 clang build failure) => no in-image Trilinos"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-4.8.5/gcc-7.3.0-xyzezhjmbiebkjfoakso464rhfshlkyq/lib",
+          "/home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-4.8.5/gcc-7.3.0-xyzezhjmbiebkjfoakso464rhfshlkyq/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Ginkgo validation examples (minimal-cuda-solver, par-ilu-convergence, preconditioner-export)",
+        "arch": "amd64",
+        "binary": "/opt/demo/testsuite/validation_tests/ginkgo/minimal-cuda-solver/minimal-cuda-solver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libginkgo.so.1.5.0",
+          "libginkgo_device.so.1.5.0",
+          "libginkgo_omp.so.1.5.0",
+          "libginkgo_dpcpp.so.1.5.0",
+          "libginkgo_cuda.so.1.5.0",
+          "libginkgo_reference.so.1.5.0",
+          "libginkgo_hip.so.1.5.0",
+          "libpthread.so.0",
+          "libcuda.so.1",
+          "libmpi_gtl_cuda.so.0",
+          "libdl.so.2",
+          "libxpmem.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "foreign prebuilt (not built in this image) - spack E4S 23.02 PrgEnv-gnu on NERSC Perlmutter",
+          "compiler": "gcc 11.2.0 (rpath: linux-sles15-zen3/gcc-11.2.0)",
+          "compiler_version": "",
+          "evidence": [
+            "RPATH /global/cfs/cdirs/m3896/shared/ParaTools/E4S/23.02/PrgEnv-gnu/.../ginkgo-1.5.0-.../lib64 and /opt/cray/pe/gcc-libs",
+            "linux-sles15-zen3 (Cray SLES) vs image ubuntu20.04",
+            "image spack.yaml lists ginkgo as DISABLED (build failure comment), so no in-image ginkgo",
+            "find libginkgo* -> none present in image",
+            "find libcuda.so* -> none present in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/global/cfs/cdirs/m3896/shared/ParaTools/E4S/23.02/PrgEnv-gnu/spack/opt/spack/linux-sles15-zen3/gcc-11.2.0/ginkgo-1.5.0-3qmwudnkji4pbcmuuail3u53qmqdtdje/lib64",
+          "/opt/cray/pe/gcc-libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NPB3.3-MZ-MPI LU-MZ (lu-mz.A.4)",
+        "arch": "ppc64le",
+        "binary": "/opt/demo/NPB3.3-MZ-MPI/bin/lu-mz.A.4",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libgfortran.so.4",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (NPB MZ-MPI, prebuilt leftover)",
+          "compiler": "gcc 7.3.0 (spack gcc-7.4.0 bootstrap tree, ubuntu18.04-ppc64le)",
+          "compiler_version": "",
+          "evidence": [
+            "ELF arch ppc64le, interpreter /lib64/ld64.so.2 - WRONG ARCH for this x86_64 image",
+            "RUNPATH /spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-.../lib64 (stale path from an older ppc64le E4S image)",
+            "libgomp.so.1 -> OpenMP; libmpifort/libmpi .so.12 -> MPICH ABI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-yzxttnm3nf6us2ywcdtga5jwfbiovnm5/lib",
+          "/spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-yzxttnm3nf6us2ywcdtga5jwfbiovnm5/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-doe-llvm-x86_64@sha256:58b491e6d7004425731cd35abceebe25a6ad1ef79fb7d985e9d9efb194fde2b1",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-doe-llvm-x86_64:23.05",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

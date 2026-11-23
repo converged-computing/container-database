@@ -1,0 +1,89 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cuna",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cuna",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libshm.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.31.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libutil.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env at /usr/local)",
+            "/usr/local/conda-meta/cuna-0.3.0-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, channel=bioconda conda-bld/noarch, license=MIT",
+            "/usr/local/bin/cuna is a 220-byte python console-script entry point (from cuna.CUNA import main), interpreter /usr/local/bin/python3.12",
+            "compute engine is PyTorch: /usr/local/conda-meta/pytorch-2.7.1-cpu_mkl_py312_h8abce0f_103.json -> build string 'cpu_mkl' = CPU-only MKL variant",
+            "inspect_elf libtorch_cpu.so NEEDED: libmkl_intel_lp64/libmkl_gnu_thread/libmkl_core, libsleef, libomp, libgomp -> MKL BLAS + OpenMP threading; NO libcudart/libcublas/libamdhip64",
+            "torch/lib contains only libc10.so, libtorch.so, libtorch_cpu.so, libtorch_python.so, libshm.so, libtorch_global_deps.so - no libtorch_cuda.so / libc10_cuda.so",
+            "device_code (fatbin/CUDA sections) empty on libtorch_cpu.so, libtorch.so, libtorch_python.so",
+            "find libcudart*/libamdhip64* under /usr/local -> no matches (no GPU runtime anywhere in image)",
+            "find libmpi*/libfabric* under /usr/local -> no matches (no MPI, no interconnect fabric)",
+            "/usr/local/etc/conda/activate.d/libblas_mkl_activate.sh confirms MKL BLAS backend",
+            "pysam/libchtslib.cpython-312-x86_64-linux-gnu.so + samtools/bgzip/tabix ELFs present for BAM/POD5 IO",
+            "cuna/CUNA.py exposes --device cpu|cuda|mps and falls back via torch.cuda.is_available(), but bundled CPU-only torch makes cuda unavailable"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/.",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cuna@sha256:5aa5284485154e67296975ceb19c5d43da3597a16f70b5ff89c50fa2920d932e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cuna:0.3.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

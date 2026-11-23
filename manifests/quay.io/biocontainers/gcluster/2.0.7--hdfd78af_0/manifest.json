@@ -1,0 +1,125 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gcluster (MCL 22.282 Markov-clustering engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mcl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-1",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mcl-22.282-pl5321h7b50bb2_3.json",
+            "detect_provenance on /usr/local -> conda (/usr/local/conda-meta)",
+            "scan_strings mcl .comment: 'GCC: (conda-forge gcc 13.3.0-1)'",
+            "mcl NEEDED includes libpthread.so.0 (shared-memory threads, mcl -te)",
+            "gcluster recipe meta.yaml lists mcl as run requirement"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gcluster (BLAST+ 2.16.0 homology-search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-2",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.16.0-h66d330f_5.json",
+            "detect_provenance on /usr/local -> conda (/usr/local/conda-meta)",
+            "scan_strings blastp .comment: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0'",
+            "gcluster recipe meta.yaml run-requirements: mcl, blast; tests run blastp -h / makeblastdb -h / mcl --help",
+            "gcluster driver /usr/local/bin/gcluster -> perl /usr/local/share/gcluster/gcluster.pl (noarch Perl)",
+            "lib/OrthoMCL_analysis.pm references makeblastdb, blastp, mcl, num_threads"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gcluster@sha256:9fba6d689fd41594b9eca37822622872565888c74c793e6835f2d25fecdca70a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gcluster:2.0.7--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

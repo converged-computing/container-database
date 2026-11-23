@@ -1,0 +1,144 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ssiamb (samtools/htslib component)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.23.1-ha83d96e_0.json",
+            "libhts.so.3 -> libdeflate/liblzma/libbz2/libz (read via inspect_elf)",
+            "GCC/conda strings in binary",
+            "called by ssiamb/pipeline.py as 'samtools sort -@ threads'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ssiamb (minimap2 aligner component)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.31-h118bc1c_0.json",
+            "GCC + -O2/-O3 + sse/march strings in binary",
+            "called by ssiamb/pipeline.py run_mapping()"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ssiamb (BBTools callvariants.sh / JVM component)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bbmap-39.81-h9b5c0a0_1.json",
+            "/usr/local/conda-meta/openjdk-25.0.2-ha668962_0.json",
+            "/usr/local/opt/bbmap-39.81-1/bbtools.jar (Java bytecode, arch-independent)",
+            "ssiamb/pipeline.py run_callvariants() invokes callvariants.sh with -Xmx and threads=, env JAVA_HOME=<prefix>/lib/jvm"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ssiamb@sha256:3bd6afd8429968b055544fc5b111d28c6ce450da49a1c55055eb9879d2e37266",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ssiamb:1.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

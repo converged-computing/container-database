@@ -1,0 +1,115 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "llama.cpp (llama-server) \u2014 CPU backend / host executable",
+        "arch": "amd64",
+        "binary": "/app/llama-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmtmd.so",
+          "libcurl.so.4",
+          "libllama.so",
+          "libggml.so",
+          "libggml-base.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (llama.cpp build b6652, build dir /app/build/bin per RUNPATH)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: host executable links only libllama/libggml/libstdc++/libcurl \u2014 no GPU runtime in NEEDED, no device_code",
+            "scan_strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0' and 'cmake'",
+            "RUNPATH /app/build/bin (in-image build tree)",
+            "CPU backend shipped as runtime-dispatched microarch libs: libggml-cpu-{x64,sse42,sandybridge,haswell,skylakex,icelake,sapphirerapids,alderlake}.so, each NEEDED libgomp.so.1 (OpenMP), no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "llama.cpp (llama-server) \u2014 ROCm/HIP GPU backend",
+        "arch": "amd64",
+        "binary": "/app/libggml-hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so",
+          "libhipblas.so.3",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (llama.cpp GGML_HIP backend, GGML_BACKEND_DL dynamic backend loading)",
+          "compiler": "AMD clang (hipcc) 20.0.0 \u2014 ROCm 7.0.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libamdhip64.so.7, libhipblas.so.3, librocblas.so.5",
+            "inspect_elf: device_code sections .hip_fatbin/.hipFatBinSegment present",
+            "scan_strings: 'AMD clang version 20.0.0', 'amdgcn-amd-amdhsa', gfx* target list",
+            "RUNPATH /opt/rocm-7.0.0/lib resolves to /opt/rocm-7.0.0/lib/libamdhip64.so.7",
+            "image tag: llama.cpp-b6652.amd0_rocm7.0.0_ubuntu24.04_server"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin",
+          "/opt/rocm-7.0.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/llama.cpp@sha256:be175932c3c96e882dfbc7e20e0e834f58c89c2925f48b222837ee929dfc47ee",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/llama.cpp:llama.cpp-b6652.amd0_rocm7.0.0_ubuntu24.04_server",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

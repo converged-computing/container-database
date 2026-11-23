@@ -1,0 +1,203 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "text-to-speech service (PyTorch CPU backend: SpeechT5/Parler/Qwen TTS)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel from download.pytorch.org/whl/cpu into /opt/venv",
+          "compiler": "not embedded (upstream manylinux GCC build)",
+          "compiler_version": "",
+          "evidence": [
+            "/app/text-to-speech/requirements.txt: '--extra-index-url https://download.pytorch.org/whl/cpu', torch==2.11.0+cpu, torchaudio==2.11.0+cpu",
+            "torch/lib contains only libtorch_cpu.so/libc10.so - no libtorch_cuda.so, libtorch_xpu.so, libc10_cuda.so",
+            "find libcudart* over / -> [] (no CUDA runtime in image)",
+            "scan_strings libtorch_cpu.so -> 'avx512','mkl' kernel dispatch strings, no CUDA runtime linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "text-to-speech service (OpenVINO GenAI backend, Intel CPU/GPU)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenCL.so.1",
+          "libopenvino.so.2610",
+          "libpthread.so.0",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (binary redistribution) into /opt/venv virtualenv",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "/app/text-to-speech/requirements.txt pins openvino==2026.1.0, openvino-genai==2026.1.0.0, optimum-intel[openvino]==2.1.0",
+            "/app/text-to-speech/Dockerfile: FROM intel/dlstreamer:2026.2.0-ubuntu24, pip install -r requirements.txt into /opt/venv",
+            "scan_strings libopenvino.so.2610 -> 'GCC: (GNU) 14.2.1', '2026.1.0-21367-63e31528c62-releases/2026/1'",
+            "config.yaml: models.tts.runtime: openvino|pytorch, device: CPU|GPU",
+            "/app/text-to-speech/components/tts/openvino/{parler_tts.py,qwen_tts.py}"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer (base image video-analytics GStreamer stack)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/lib/libdlstreamer_openvino.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2620",
+          "libOpenCL.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake/Release build baked into intel/dlstreamer:2026.2.0-ubuntu24 base image",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile: FROM intel/dlstreamer:2026.2.0-ubuntu24",
+            "RUNPATH /home/dlstreamer/dlstreamer/build/intel64/Release/lib (and /opt/intel/openvino_genai/runtime/lib/intel64) - original builder paths",
+            "scan_strings /opt/intel/dlstreamer/bin/draw_face_attributes -> 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1)', 'Release'",
+            "scan_strings /usr/lib/libopenvino.so.2026.2.0 -> '2026.2.0-21903-52ddc073857-releases/2026/2', GCC Ubuntu 13.3.0",
+            "system OpenVINO plugins at /usr/lib/openvino-2026.2.0 (intel_cpu, intel_gpu, intel_npu, auto, hetero)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib",
+          "/opt/intel/openvino_genai/runtime/lib/intel64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "text-to-speech service (Kokoro-82M, ONNX Runtime CPU backend)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime.so.1.20.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel into /opt/venv",
+          "compiler": "not embedded (upstream manylinux build)",
+          "compiler_version": "",
+          "evidence": [
+            "/app/text-to-speech/requirements.txt: kokoro-onnx==0.6.1, onnxruntime==1.20.1 with comment 'onnxruntime is CPU-only here'",
+            "only libonnxruntime_providers_shared.so present - no providers_cuda/rocm/openvino .so",
+            "/app/text-to-speech/components/tts/kokoro/kokoro_tts.py",
+            "config.yaml: default model name: kokoro, 'Kokoro always runs on onnxruntime (CPU)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/text-to-speech@sha256:309256463bfc58e4486f61aa28bc320071bd80fc2d6029b8c582a5fd2007f147",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/text-to-speech:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

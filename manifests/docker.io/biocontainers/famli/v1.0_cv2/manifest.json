@@ -1,0 +1,131 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "famli (DIAMOND aligner engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream prebuilt release binary (fully static ET_EXEC, no interpreter, no DT_NEEDED)",
+          "compiler": "GCC",
+          "compiler_version": "6.3.0 (Ubuntu 6.3.0-12ubuntu2) 20170406",
+          "evidence": [
+            "inspect_elf: type=ET_EXEC, interpreter empty, needed=[], rpath=[]",
+            "scan_strings: 'GCC: (Ubuntu 6.3.0-12ubuntu2) 6.3.0 20170406', statically embedded libpthread/libstdcxx stapsdt notes",
+            "scan_strings: version '0.9.10', 'sse4', 'SSE'",
+            "/usr/local/bin/famli -> famli.run_famli invokes run_cmds(['diamond','--version']) and align_reads()"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "sse4/SSE vectorization strings present"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sra-toolkit (fastq-dump, famli SRA input path)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/sratoolkit.2.8.2-ubuntu64/bin/fastq-dump.2.8.2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NCBI official prebuilt tarball sratoolkit.2.8.2-ubuntu64 unpacked into /usr/local/bin (versioned symlinks .2 / .2.8.2)",
+          "compiler": "GCC 4.8.1 (NCBI toolchain, per RPATH /opt/ncbi/gcc/4.8.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic ET_EXEC, needed libdl/libpthread/libm/libc, rpath /opt/ncbi/gcc/4.8.1/*",
+            "directory /usr/local/bin/sratoolkit.2.8.2-ubuntu64 with .2.8.2 suffixed binaries",
+            "famli/fastq_helpers imports set_up_sra_cache_folder / get_reads_from_url (sra:// inputs)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/ncbi/gcc/4.8.1/lib/gcc/x86_64-redhat-linux-gnu/4.8.1/",
+          "/opt/ncbi/gcc/4.8.1/lib64/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fastx-toolkit (quality trimming for famli)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastq_quality_trimmer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream prebuilt static binary tarball (fastx_toolkit 0.0.13 linux binaries)",
+          "compiler": "GCC",
+          "compiler_version": "4.3.2 (Debian 4.3.2-1.1)",
+          "evidence": [
+            "inspect_elf: type=ET_EXEC, interpreter empty, needed=[], rpath=[] -> fully static",
+            "scan_strings: repeated 'GCC: (Debian 4.3.2-1.1) 4.3.2' and version string '0.0.13'",
+            "sibling static tools fastq_quality_filter, fastx_trimmer, fastx_clipper in /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/famli@sha256:298c523a54ebba0545f054540be8f74d226fa9cc11bd3e5d0ccc0763d7b669ae",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/famli:v1.0_cv2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

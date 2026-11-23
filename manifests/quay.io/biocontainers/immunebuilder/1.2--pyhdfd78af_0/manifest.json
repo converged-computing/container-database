@@ -1,0 +1,246 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OpenMM (CPU platform plugin - default refinement path)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMCPU.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libOpenMM.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "no GPU runtime in NEEDED",
+            "ImmuneBuilder/refine.py references Platform.getPlatformByName with 'CPU'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMM (HIP/ROCm platform plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMHIP.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libOpenMM.so",
+          "libhiprtc.so.6",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libamdhip64.so.6 + libhiprtc.so.6 read from ELF",
+            "find for libamdhip64*/libhiprtc* under /usr/local returned no results"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMM (CUDA platform plugin, used by ImmuneBuilder refinement)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMCUDA.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libOpenMM.so",
+          "libcuda.so.1",
+          "libcufft.so.12",
+          "libnvrtc.so.13",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/openmm-8.6.1-py314hda29caf_0.json",
+            "NEEDED libcuda.so.1 (NVIDIA driver) read from ELF",
+            "libcufft.so.12 + libnvrtc.so.13 shipped at /usr/local/targets/x86_64-linux/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ImmuneBuilder (ABodyBuilder2/NanoBodyBuilder2/TCRBuilder2)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ABodyBuilder2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/immunebuilder-1.2-pyhdfd78af_0.json",
+            "/usr/local/conda-meta/pytorch-2.14.1-cpu_mkl_py314_h0071e89_100.json",
+            "torch/version.py: cuda=None, hip=None, rocm=None",
+            "no libtorch_cuda.so present in torch/lib",
+            "pure-python entry point via /usr/local/bin/python3.14"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER hmmscan (ANARCI numbering backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libmpi.so.40 read from ELF",
+            "/usr/local/lib/libmpi.so.40 -> libmpi.so.40.30.6 with libopen-rte/libopen-pal",
+            "/usr/local/bin/.openmpi-post-link.sh",
+            "no libfabric/libefa/libucp/libibverbs found under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/immunebuilder@sha256:8626289d48ffe3d153a5b9cf74a964e24f1df658ee74a94acdbe42435b757fb8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/immunebuilder:1.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nextstrain-cli",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nextstrain",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 15.3.0 (interpreter/extensions only; application itself is pure Python)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/nextstrain-cli-11.1.2-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", channel conda-bld/noarch",
+            "/usr/local/bin/nextstrain is a #!/usr/local/bin/python3.15 console-script (unix_python_entry_point), not an ELF",
+            "inspect_elf /usr/local/bin/python3.15: NEEDED = libpthread/libdl/libutil/libm/libgcc_s/libc only; RPATH $ORIGIN/../lib; device_code empty",
+            "find for lib{cudart,amdhip64,mpi*,fabric,efa,open-pal}*.so* over / returned no results -> no GPU runtime, no MPI, no interconnect libs",
+            "package file list contains only .py/.pyc + bin/nextstrain -> no compiled extension shipped by the app",
+            "scan_strings python3.15: -march=nocona -mtune=haswell = conda-forge generic x86-64 baseline"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O2/-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/nextstrain-cli@sha256:f044171e3fddbbf357f384f98291c58b95bf31b6a4d05ace253d2f91381dea3f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/nextstrain-cli:11.1.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

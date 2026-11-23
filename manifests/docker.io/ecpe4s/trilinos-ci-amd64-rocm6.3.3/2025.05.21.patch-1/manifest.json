@@ -1,0 +1,169 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kokkos",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos/lib/libkokkoscore.so.4.5.1",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@11.4.0 toolchain, device/C++ compiler /opt/rocm-6.3.3/bin/hipcc (ROCm 6.3.3 clang)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ci/spack.yaml spec: trilinos@develop +test +rocm amdgpu_target=gfx942 (CI dependency environment)",
+            "/usr/local/ci/pkgs/kokkos/.spack/binary_distribution: linux-ubuntu22.04-x86_64_v3/gcc-11.4.0/kokkos-4.5.01-g3vv4fmt2ijntwwmbuk3noylgiyhemhj",
+            "/usr/local/ci/pkgs/kokkos/.spack/spack-configure-args.txt: -DKokkos_ENABLE_HIP=ON -DKokkos_ARCH_AMD_GFX942=ON -DKokkos_ENABLE_SERIAL=ON -DKokkos_ENABLE_CUDA=OFF -DKokkos_ENABLE_OPENMP=OFF -DCMAKE_CXX_COMPILER=/opt/rocm-6.3.3/bin/hipcc -DKokkos_ENABLE_ROCTHRUST=ON",
+            "scan_strings: amdgcn-amd-amdhsa--gfx942 in .hip_fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos/lib",
+          "/opt/rocm-6.3.3/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kokkos-kernels",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos-kernels/lib/libkokkoskernels.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libkokkoscontainers.so.4.5",
+          "libkokkoscore.so.4.5",
+          "libamdhip64.so.6",
+          "libkokkossimd.so.4.5",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@11.4.0 toolchain + ROCm 6.3.3 hipcc",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ci/pkgs/kokkos-kernels/.spack/binary_distribution: linux-ubuntu22.04-x86_64_v3/gcc-11.4.0/kokkos-kernels-4.5.01-zi5enlp6rrde4qw4hwm4yg772qe3dodd",
+            "detect_provenance: spack build residue in /usr/local/ci/pkgs/kokkos-kernels",
+            "inspect_elf: NEEDED libamdhip64.so.6, RUNPATH /opt/rocm-6.3.3/lib, .hip_fatbin present",
+            "/usr/local/ci/spack.yaml spec: trilinos@develop +rocm amdgpu_target=gfx942"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos-kernels/lib",
+          "/usr/local/ci/pkgs/kokkos/lib",
+          "/opt/rocm-6.3.3/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "superlu-dist",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/superlu-dist/lib/EXAMPLE/pddrive",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsuperlu_dist.so.9",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ci/pkgs/superlu-dist/.spack/binary_distribution: superlu-dist-git.62694f0cc3664b04533a260f3320a0fa8770069a_develop, deps mpich-4.3.0, libfabric-1.22.0, openblas-0.3.29, parmetis/metis",
+            "/usr/local/ci/spack.yaml: mpi require mpich, ^superlu-dist@git.62694f0...=develop",
+            "inspect_elf libsuperlu_dist.so.9.1.0: NEEDED libmpi.so.12, libopenblas.so.0, libparmetis/libmetis; no HIP/CUDA runtime, no fatbin",
+            "inspect_elf libmpi.so.12.5.0: NEEDED libfabric.so.1 (MPICH 4.3.0 over OFI/libfabric)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/mpich/lib",
+          "/usr/local/ci/pkgs/superlu-dist/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/zlib-ng/lib",
+          "/usr/local/ci/pkgs/xz/lib",
+          "/usr/local/ci/pkgs/libiconv/lib",
+          "/usr/local/ci/pkgs/yaksa/lib",
+          "/usr/local/ci/pkgs/libxml2/lib",
+          "/usr/local/ci/pkgs/libpciaccess/lib",
+          "/usr/local/ci/pkgs/libfabric/lib",
+          "/usr/local/ci/pkgs/metis/lib",
+          "/usr/local/ci/pkgs/parmetis/lib",
+          "/usr/local/ci/pkgs/openblas/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/trilinos-ci-amd64-rocm6.3.3@sha256:60a9a92294b3b7350a779ebb00e46bac4f59dd60668053f11b1d92e79b09fb46",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/trilinos-ci-amd64-rocm6.3.3:2025.05.21.patch-1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

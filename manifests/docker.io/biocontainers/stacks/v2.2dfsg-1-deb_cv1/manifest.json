@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "stacks",
+        "arch": "amd64",
+        "binary": "/usr/lib/stacks/bin/gstacks",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libz.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg / Debian Med packaging (debhelper)",
+          "compiler": "gcc/g++ 8 (Debian buster toolchain present in image)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/stacks wrapper script sets PROGPATH=/usr/lib/stacks/bin and uses dpkg-query to report version",
+            "/usr/share/doc/stacks/{copyright,changelog.Debian.gz,README.Debian} = Debian package layout, debian/* (c) Tim Booth",
+            "inspect_elf on gstacks, ustacks, populations, process_radtags, clone_filter, tsv2bam all return the identical NEEDED list, empty RPATH/RUNPATH, empty device_code",
+            "/usr/lib/debian-med/bin/* duplicates /usr/lib/stacks/bin/* byte-for-byte (same sizes; inspect resolved to the same path) => one build exposed twice, not two variants",
+            "find for lib{mpi,cudart,amdhip64,fabric}* under /usr returned no results"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/stacks@sha256:2c1433e593474d77707559e4bbd709c296e6dc2d2510c0dc4b5397b8f0313c94",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/stacks:v2.2dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perl-parallel-iterator (Parallel::Iterator 1.002, executed via Perl interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 12.3.0 (conda-forge) for libperl.so; perl driver ELF amd64",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda build system",
+            "/usr/local/conda-meta/perl-parallel-iterator-1.002-pl5321hdfd78af_0.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\", files = lib/perl5/site_perl/Parallel/Iterator.pm, man3, .packlist",
+            "inspect_elf /usr/local/bin/perl: NEEDED = libperl.so, libc.so.6 only",
+            "libperl.so NEEDED = libpthread, libdl, libm, libcrypt, libc (no GPU/MPI/fabric)",
+            "scan_strings libperl.so: 'GCC: (conda-forge gcc 12.3.0-3)'",
+            "libperl.so RPATH leaks conda-forge feedstock path /home/conda/feedstock_root/build_artifacts/perl_1703310062586/_build_env/lib",
+            "find -kind elf over /usr/local: no libcudart/libamdhip64/libfabric/libefa/libmpi* anywhere",
+            "device_code empty on perl, libperl.so and Storable.so -> no embedded fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/perl-parallel-iterator@sha256:4a8e5287b2e3a25ee2a31965e3cd2609aefaec3684140df66d1bbcc8bba0b36e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/perl-parallel-iterator:1.002--pl5321hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

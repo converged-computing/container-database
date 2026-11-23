@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ShigaPass",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (libgcc_s/libstdc++ via libgcc-ng>=12, libstdcxx-ng>=12)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/shigapass-1.5.0-hdfd78af_0.json: noarch generic, depends=[blast], files=bin/ShigaPass.sh + share/shigapass-1.5.0/db/*",
+            "/usr/local/conda-meta/blast-2.15.0-pl5321h6f7f691_1.json: channel bioconda/linux-64, build prefix /opt/conda/conda-bld/blast_1699638441282",
+            "ShigaPass.sh calls 'blastn ... -num_threads ${THREADS}' and 'makeblastdb -dbtype nucl'",
+            "inspect_elf(blastn): no libcudart/libamdhip64/libmpi/libfabric in NEEDED; device_code empty",
+            "inspect_elf(libxblast.so): NEEDED includes libgomp.so.1 + libpthread.so.0 -> OpenMP/pthread shared-memory only",
+            "find libcudart*/libmpi*/libfabric*/libamdhip64* under /usr and /usr/local: no matches"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/shigapass@sha256:99f53b36fc61bc2fd0fd2b233314569aad0a24e6645c7bcfe9b27a606d2319f9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/shigapass:1.5.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

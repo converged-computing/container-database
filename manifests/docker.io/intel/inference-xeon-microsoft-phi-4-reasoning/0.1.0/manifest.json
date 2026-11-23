@@ -1,0 +1,154 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM 0.26.0+cpu (CPU kernels, AVX2 fallback tier)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 77.0.3 + CMake/ninja wheel (Tag cp38-abi3-linux_x86_64)",
+          "compiler": "GCC (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "vllm/platforms/cpu.py: imports vllm._C_AVX2 when torch.cpu._is_avx512_supported() is False",
+            "strings show '-march=x86-64' and avx2_vnni; no CPU_CAPABILITY AVX512 kernels for vLLM ops",
+            "strings: 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)'",
+            "CPU-only NEEDED set, no libcudart/libamdhip64"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM 0.26.0+cpu (CPU kernels, AVX512 non-BF16 tier)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX512.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 77.0.3 + CMake/ninja wheel (Tag cp38-abi3-linux_x86_64)",
+          "compiler": "GCC (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "separate ISA-dispatch shared object alongside _C.abi3.so and _C_AVX2.abi3.so",
+            "vllm/platforms/cpu.py: imports vllm._C_AVX512 when AVX512 supported but AVX512-BF16 is not",
+            "strings: 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)', avx512_core/avx512_core_vnni/avx512_core_bf16 oneDNN kernels",
+            "identical CPU-only NEEDED set; no CUDA/HIP runtime linked"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM 0.26.0+cpu (CPU kernels, AVX512+BF16/AMX tier)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 77.0.3 + CMake/ninja wheel (Tag cp38-abi3-linux_x86_64)",
+          "compiler": "GCC (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/venv/lib/python3.12/site-packages/vllm-0.26.0+cpu.dist-info/METADATA requires torch==2.11.0+cpu and intel-openmp==2024.2.1",
+            "WHEEL: Generator setuptools (77.0.3), Tag cp38-abi3-linux_x86_64",
+            "strings: 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)'",
+            "oneDNN kernel symbols incl. avx512_core_amx present",
+            "vllm/platforms/cpu.py import_kernels(): imports vllm._C when _is_avx512_supported() and _is_avx512_bf16_supported()",
+            "no libcudart/libamdhip64 anywhere in image; torch/lib has no GPU libs",
+            "dist_backend = 'gloo' (no MPI, no libfabric found image-wide)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/inference-xeon-microsoft-phi-4-reasoning@sha256:409baeae7bac056572be0a26880944fa9b0d13a0a55c5e2fd274fdf54c20a5c3",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/inference-xeon-microsoft-phi-4-reasoning:0.1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

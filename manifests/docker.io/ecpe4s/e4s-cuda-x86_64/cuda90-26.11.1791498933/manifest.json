@@ -1,0 +1,344 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GROMACS",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.3-xlo3c7dvqg6ssfsemry65iixbihctkiz/bin/gmx_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgromacs_mpi.so.11",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libcufft.so.11",
+          "libmpi.so.12",
+          "libhwloc.so.15",
+          "libfftw3f.so.3",
+          "libopenblas.so.0",
+          "libmuparser.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0 (external /usr)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings .spack/spec.json: 'gromacs','version':'2026.3'; 'cuda':true; 'cuda_arch':['90']; external cuda-12.9; mpich dep",
+            "spack env /etc/e4s/cuda/90/spack.yaml: 'gromacs +cuda cuda_arch=90'",
+            "inspect_elf bin/gmx_mpi -> libgromacs_mpi.so.11 (thin driver, ET_DYN PIE)",
+            "inspect_elf lib/libgromacs_mpi.so.11.0.0 -> libcufft.so.11, libmpi.so.12, libfftw3f, libopenblas, libgomp; device_code sections .nv_fatbin/.nvFatBinSegment present (embedded CUDA device code, static cudart)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.3-xlo3c7dvqg6ssfsemry65iixbihctkiz/lib",
+          "$ORIGIN/../lib",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/usr/local/cuda-12.9/lib64",
+          "/spack/opt/spack/linux-x86_64_v3/hwloc-2.13.0-l27ezzhv6n5vm4tksb27xtndemfplhsl/lib",
+          "/spack/opt/spack/linux-x86_64_v3/openblas-0.3.34-nfyve6oewrxfqhtizs5lu4h3m52v7vyo/lib",
+          "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-e7i4vgsbu7ia7kr3mvmywmrgkjqkxb65/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "LAMMPS",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/bin/lmp",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblammps.so.0",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libcuda.so.1",
+          "libfftw3.so.3",
+          "libvoro++.so.0",
+          "libgomp.so.1",
+          "libz.so.1"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0 (external /usr)",
+          "compiler_version": "",
+          "evidence": [
+            "/spack/opt/spack/.../lammps-20250722.6-.../.spack/spec.json: lammps@20250722.6 +cuda cuda_arch=['90'] +gpu gpu_precision=mixed +openmp +openmp-package kokkos=false +mpi fft=fftw3, build_type=Release, generator=make",
+            "spack env /etc/e4s/cuda/90/spack.yaml lists 'lammps ... +cuda cuda_arch=90 # lammps: needs NVIDIA driver'",
+            "inspect_elf bin/lmp -> liblammps.so.0, libmpi.so.12 (MPICH ABI)",
+            "inspect_elf lib/liblammps.so.0 -> libcuda.so.1 (CUDA driver API), RPATH /usr/local/cuda-12.9/lib64 and .../lib64/stubs",
+            "scan_strings liblammps.so.0: sm_100/sm_101/sm_103/sm_120/sm_121, 'Cuda', '-arch' (GPU package JIT/cubin strings); no .nv_fatbin section"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/lib",
+          "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/lib64",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.0-7gu2miwwmkoy2hgaieki2xgj6xnlggmw/lib",
+          "/spack/opt/spack/linux-x86_64_v3/voropp-0.4.6-gznqfgny76mh5bfao5ifvrz7y7m3b7m4/lib",
+          "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-e7i4vgsbu7ia7kr3mvmywmrgkjqkxb65/lib",
+          "/usr/local/cuda-12.9/lib64",
+          "/usr/local/cuda-12.9/lib64/stubs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CoMD (demo, OpenMP+MPI)",
+        "arch": "amd64",
+        "binary": "/opt/demo/CoMD/bin/CoMD-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hand-rolled Makefile (demo tree, pre-built object files in src-openmp/*.o)",
+          "compiler": "unknown (no CMakeCache/spack metadata in /opt/demo/CoMD)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, NEEDED libm/libmpi.so.12/libc only",
+            "RUNPATH /usr/local/mpich/install/mpich/lib does not exist in this image (stale path from an older E4S image); MPICH ABI libmpi.so.12 is satisfiable from /opt/mpi/pkgs/mpich-5.0.1/lib via LD_LIBRARY_PATH/module",
+            "/opt/demo/README describes these as E4S demo codes to be rebuilt in-container (compile.sh/run.sh)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpich/install/mpich/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CP2K",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-gumxgevmsko4pkgsefamb7na43phgwh3/bin/cp2k.psmp",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscalapack.so.2.2",
+          "libint2.so.2",
+          "libxcf03.so.15",
+          "libxc.so.15",
+          "libfftw3_omp.so.3",
+          "libfftw3.so.3",
+          "libopenblas.so.0",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libnvrtc.so.12",
+          "libcublas.so.12",
+          "libmpifort.so.12",
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0 (external /usr), gfortran (libgfortran.so.5)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings .spack/spec.json: 'cp2k','version':'2025.2'; 'cuda':true; 'cuda_arch':['90']; 'cuda_fft':false; external cuda-12.9; mpich dep",
+            "spack env /etc/e4s/cuda/90/spack.yaml: 'cp2k smm=blas +mpi +cuda cuda_arch=90'",
+            "inspect_elf bin/cp2k.psmp: NEEDED libcudart.so.12, libcublas.so.12, libnvrtc.so.12, libcuda.so.1; device_code .nv_fatbin/.nvFatBinSegment; MPI via libmpi.so.12/libmpifort.so.12; OpenMP via libgomp (psmp = MPI+OpenMP)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-gumxgevmsko4pkgsefamb7na43phgwh3/lib",
+          "/spack/opt/spack/linux-x86_64_v3/openblas-0.3.34-nfyve6oewrxfqhtizs5lu4h3m52v7vyo/lib",
+          "/spack/opt/spack/linux-x86_64_v3/netlib-scalapack-2.2.3-iewy6axphs52ips46iinenmzylk4jt5t/lib",
+          "/spack/opt/spack/linux-x86_64_v3/libxc-7.1.2-lg57k4zmiopxs2xojzf42vevb2dztgkd/lib",
+          "/spack/opt/spack/linux-x86_64_v3/libint-2.11.2-vullvnkby66zqn3wpp3wpsgkep2qmke2/lib",
+          "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-buvgdwbgicb7c4iauwlhva32spcwhlvx/lib",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/python/pkgs/python-3.12.13/lib",
+          "/usr/local/cuda-12.9/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mini-nbody (demo, HIP/ROCm - stale)",
+        "arch": "amd64",
+        "binary": "/opt/demo/hip/mini-nbody/hip/nbody-block",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libhc_am.so.3",
+          "libmcwamp.so.3",
+          "libhip_hcc.so",
+          "libhsa-runtime64.so.1",
+          "libCXLActivityLogger.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hipcc/Makefile in demo tree",
+          "compiler": "legacy ROCm HCC toolchain (libmcwamp/libhc_am, pre-libamdhip64)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libhip_hcc.so, libhc_am.so.3, libmcwamp.so.3, libhsa-runtime64.so.1",
+            "RUNPATH /opt/rocm/hcc/lib, /opt/rocm/hip/lib, /opt/rocm/profiler/... - /opt/rocm does not exist in this CUDA image",
+            "no .nv_fatbin / device sections visible"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/hcc/bin/../lib",
+          "/opt/rocm/hip/lib",
+          "/opt/rocm/hcc/lib",
+          "/opt/rocm/profiler/CXLActivityLogger/bin/x86_64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NPB3.3-MZ-MPI LU-MZ (demo, stale ppc64le)",
+        "arch": "ppc64le",
+        "binary": "/opt/demo/NPB3.3-MZ-MPI/bin/lu-mz.A.4",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libgfortran.so.4",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NPB Makefile + spack-provided gcc (older image)",
+          "compiler": "gcc-7.3.0 (RUNPATH points at spack gcc-7.3.0 built with gcc-7.4.0 on ubuntu18.04/ppc64le)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: arch ppc64le, interpreter /lib64/ld64.so.2 -> NOT executable on this x86_64 image",
+            "RUNPATH /spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-.../lib{,64} (paths absent here)",
+            "libgfortran.so.4 (gcc 7) vs image's gcc 13 runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-yzxttnm3nf6us2ywcdtga5jwfbiovnm5/lib",
+          "/spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-yzxttnm3nf6us2ywcdtga5jwfbiovnm5/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-cuda-x86_64@sha256:d2d007d37494f652b354113da574dc273ebb754d6157eae03c01be7905473448",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-cuda-x86_64:cuda90-26.11.1791498933",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

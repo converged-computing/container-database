@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "uv / uvx (Astral package manager, runtime dependency installer)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/uv",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo (prebuilt Rust static binary, vendored wheel uv-0.12.5)",
+          "compiler": "rustc",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/uv-0.12.5.dist-info present",
+            "inspect_elf /usr/local/bin/uv -> only libc/libgcc/libm/libdl/libpthread/librt, statically linked Rust",
+            "59 MB single-file binary typical of uv release artifact",
+            "/opt/pyproject.toml [tool.uv] conflicts/sources drive per-plugin venv creation"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "model-download (CPython 3.12 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf (CPython configure/make, source build into /usr/local)",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "scan_strings /usr/local/bin/python3.12 -> 'GCC: (Debian 14.2.0-19)'",
+            "scan_strings /usr/local/lib/libpython3.12.so.1.0 -> 'GCC: (Debian 14.2.0-19)', 'x86_64-linux-gnu'",
+            "RUNPATH $ORIGIN/../lib with libpython3.12.so.1.0 in /usr/local/lib = non-distro source install",
+            "/opt/pyproject.toml requires-python == 3.12.*",
+            "detect_provenance /usr/local -> no CMake/Spack metadata"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/model-download@sha256:a0c0634d0623c076d1e40424489e2aaac8646f1757a0d1bd4979435988c2dc46",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/model-download:geti-3-test",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

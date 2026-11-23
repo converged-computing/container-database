@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ia-mqtt-publisher (Intel Industrial AI MQTT data publisher, pure-Python app on CPython 3.14)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.14.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CPython autoconf/make (official python:3.14 Debian trixie base image)",
+          "compiler": "gcc",
+          "compiler_version": "GCC (Debian 14.2.0-19)",
+          "evidence": [
+            "/usr/local/bin/python3.14 ELF: NEEDED=[libpython3.14.so.1.0, libc.so.6], RUNPATH=$ORIGIN/../lib, interp=/lib64/ld-linux-x86-64.so.2",
+            "libpython3.14.so.1.0 NEEDED=[libm.so.6, libc.so.6] only; .comment='GCC: (Debian 14.2.0-19)'",
+            "/etc/os-release PRETTY_NAME=Debian GNU/Linux 13 (trixie)",
+            "Application payload is interpreted Python: /publisher.py (Apache-2.0, (C) 2025 Intel Corporation) + /requirements.txt (paho-mqtt==1.4.0, pandas==2.3.3)",
+            "no /opt tree, no compiled app binary present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "numpy 2.5.4 / pandas 2.3.3 native compute stack (bundled scipy-OpenBLAS 0.3.34, DYNAMIC_ARCH)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscipy_openblas64_-f48b354e.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson (manylinux PyPI wheel, installed by pip)",
+          "compiler": "gcc",
+          "compiler_version": "GCC (GNU) 14.2.1 20250110 (Red Hat 14.2.1-11); gfortran GCC 8.5.0 for OpenBLAS objects",
+          "evidence": [
+            "numpy-2.5.4.dist-info/WHEEL: Generator=meson, Root-Is-Purelib=false, Tag=cp314-cp314-manylinux_2_28_x86_64",
+            "_multiarray_umath.so ELF: NEEDED includes libscipy_openblas64_-f48b354e.so, RPATH=$ORIGIN/../../numpy.libs",
+            "libscipy_openblas64_-f48b354e.so: SONAME set, RPATH=$ORIGIN, NEEDED=[libm, libpthread, libgfortran-...so.5, libc]",
+            "OpenBLAS strings: 'OpenBLAS 0.3.34.106.0', DYNAMIC_ARCH, SkylakeX/Haswell/Zen kernels, USE_OPENMP/MAX_THREADS tokens",
+            "pandas/_libs/parsers...so NEEDED=[libc.so.6] only (pure C extension)",
+            "image-wide find for libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* returned nothing"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../numpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/ia-mqtt-publisher@sha256:c844c75a9f3267e366d6f5019b73a1a715475f4a02e979c6c79af0019defdc8a",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/ia-mqtt-publisher:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

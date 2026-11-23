@@ -1,0 +1,191 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "learnMSA (PyTorch CPU backend, protein language models)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libblas.so.3",
+          "libsleef.so.3",
+          "libgomp.so.1",
+          "libprotobuf.so.28.3.0",
+          "libabsl_log_internal_check_op.so.2407.0.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pytorch-2.6.0-cpu_generic_py312_h1c73833_0.json build string 'cpu_generic'",
+            "/usr/local/conda-meta/learnmsa-2.0.16-pyhdfd78af_0.json depends pytorch 2.6.*",
+            "libtorch_cuda.so absent; only libtorch.so/libtorch_cpu.so/libtorch_python.so/libtorch_global_deps.so present",
+            "no libcudart in NEEDED and no .nv_fatbin device code section"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MMseqs2 (bundled clustering/search engine required by learnMSA)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has no libcudart/libamdhip64; device_code sections .nvFatBinSegment/.nv_fatbin/__nv_relfatbin present",
+            "scan_strings matched 'sm_90' and 'nvcc'",
+            "/usr/local/conda-meta/mmseqs2-18.8cc5c-hd6d6fdc_0.json url conda.anaconda.org/bioconda/linux-64, bin/mmseqs 206201408 bytes (fatbin-inflated)",
+            "/usr/local/conda-meta/learnmsa-2.0.16-pyhdfd78af_0.json depends mmseqs2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "learnMSA (TensorFlow CPU backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libabsl_die_if_null.so.2407.0.0",
+          "libgrpc.so.44",
+          "libgrpc++.so.1.67",
+          "libprotobuf.so.28.3.0",
+          "libflatbuffers.so.24.12.23",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libsqlite3.so.0",
+          "libjpeg.so.8",
+          "libpng16.so.16",
+          "libgif.so.7",
+          "libsnappy.so.1",
+          "libicuuc.so.75",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0 (x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tensorflow-2.18.0-cpu_py312h69ecde4_52.json build string 'cpu_'",
+            "/usr/local/conda-meta/learnmsa-2.0.16-pyhdfd78af_0.json depends tensorflow 2.18.*",
+            "no libcudart/libcublas/libcudnn anywhere under /usr/local (find libcudart* returned empty)",
+            "no .nv_fatbin in libtensorflow_cc.so.2 or _pywrap_tensorflow_internal.so",
+            "strings: GCC: (conda-forge gcc 13.4.0-5), -march=x86-64, AVX2/AVX512/FMA runtime dispatch"
+          ],
+          "flags": [
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_k8/_Utensorflow",
+          "$ORIGIN/libtensorflow_cc.so.2.18.0.runfiles/org_tensorflow/_solib_k8/_Utensorflow",
+          "$ORIGIN/../../_solib_k8/_Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/learnmsa@sha256:812cbfca4f77b8a0c9f1bbf1a4de17840f1dca98dc5c68694ca60ac029bf4344",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/learnmsa:2.0.16--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

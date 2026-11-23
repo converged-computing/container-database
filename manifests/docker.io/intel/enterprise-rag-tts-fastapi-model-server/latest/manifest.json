@@ -1,0 +1,121 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG TTS FastAPI Model Server (PyTorch/torchaudio CPU runtime)",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/uv-installed upstream PyTorch wheel (not built in image)",
+          "compiler": "gcc/g++ (GNU libstdc++, OpenMP via bundled libgomp.so.1)",
+          "compiler_version": "",
+          "evidence": [
+            "torch-2.10.0+cpu.dist-info and torchaudio-2.10.0+cpu.dist-info in /home/user/.venv/lib/python3.11/site-packages",
+            "torch/version.py: __version__='2.10.0+cpu', cuda=None, hip=None, rocm=None, xpu=None, git_version=449b1768410104d3ed79d3bcfe4ba1d65c7f22c0",
+            "pyproject.toml pins torch==2.10.0/torchaudio==2.10.0 with [[tool.uv.index]] pytorch-cpu url=https://download.pytorch.org/whl/cpu (explicit CPU index)",
+            "uv.lock + /home/user/.venv virtualenv => uv-managed install",
+            "torch/lib contains no libtorch_cuda.so / libtorch_hip.so; only libtorch_cpu.so, libc10.so, bundled libgomp.so.1",
+            "image-wide find for *cud* and *hip* ELFs returned zero results",
+            "libtorchaudio.so NEEDED = libtorch.so, libtorch_cpu.so, libc10.so only",
+            "detect_provenance on torch dir: no in-image build system (no CMakeCache/spack) -> prebuilt wheel"
+          ],
+          "flags": [
+            "avx512 code paths present in libtorch_cpu.so strings",
+            "oneDNN/MKLDNN and fbgemm CPU backends embedded (onednn/oneDNN/mkl_/fbgemm strings)",
+            "app sets TORCH_MKLDNN_ENABLE=1 and torch.jit.enable_onednn_fusion(True)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ONNX Runtime (CPU execution provider) \u2014 bundled inference runtime",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime.so.1.29.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/uv-installed upstream onnxruntime wheel (not built in image)",
+          "compiler": "gcc/g++ (GNU libstdc++)",
+          "compiler_version": "",
+          "evidence": [
+            "onnxruntime-1.29.0.dist-info present; package name 'onnxruntime' (CPU wheel), not onnxruntime-gpu",
+            "libonnxruntime.so.1.29.0 NEEDED list contains no libcudart/libcublas/libamdhip64; only libc/libstdc++/pthread",
+            "onnxruntime_pybind11_state.cpython-311-x86_64-linux-gnu.so NEEDED likewise CPU-only, RUNPATH $ORIGIN",
+            "capi dir contains only libonnxruntime_providers_shared.so \u2014 no libonnxruntime_providers_cuda.so / _rocm / _tensorrt",
+            "no CUDA or HIP ELF anywhere in image (find *cud*, *hip* => empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-tts-fastapi-model-server@sha256:d3a202c815defb5ad43ada477bad0df02c3271236361fb5e55b6b4a345b0ba5e",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-tts-fastapi-model-server:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

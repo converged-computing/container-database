@@ -1,0 +1,205 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "diamond",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: +bioconda/linux-64::diamond-2.2.1-he361c42_0",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-19) 14.3.0'",
+            "scan_strings: runtime SIMD dispatch strings 'avx', 'sse4' present; no 'cuda' match",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi/libfabric -> CPU-only, pthread-threaded"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "uhgv",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/uhgv",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/uhgv-2.0.0-pyh106432d_0.json: noarch=python, package_type=noarch_python",
+            "/usr/local/bin/uhgv is a #!/usr/local/bin/python3.13 entry point calling uhgv.cli:cli",
+            "/usr/local/conda-meta/history: conda create -c conda-forge -c bioconda --strict-channel-priority uhgv=2.0.0=pyh106432d_0 -p /usr/local",
+            "depends: blast >=2.16,<3, diamond >=2.2,<3, pyrodigal-gv, psutil, taxopy, rich-click"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blast (NCBI BLAST+)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: +bioconda/linux-64::blast-2.17.0-h66d330f_0",
+            "inspect_elf blastn/blastp/makeblastdb: only NCBI C++ toolkit shared libs via $ORIGIN/../lib/ncbi-blast+; no libcudart/libamdhip64, no libmpi/libfabric",
+            "sibling binaries blastp, makeblastdb, tblastn, psiblast share identical linkage pattern (same package build)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pyrodigal (gene caller used by uhgv)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pyrodigal/lib.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: +bioconda/linux-64::pyrodigal-3.7.1-py313h8c92656_1 and +bioconda/noarch::pyrodigal-gv-0.3.2-pyh7e72e81_0",
+            "CPython 3.13 extension module (cp313 ABI), links only libc.so.6",
+            "SIMD dispatch variants shipped as separate ELF modules: impl/generic, impl/sse2, impl/avx2, impl/avx512, impl/swar64 (each amd64, needed=[libc.so.6]) -> runtime CPU feature selection",
+            "no libcudart/libamdhip64, no MPI/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/uhgv@sha256:9a745999d9271cd8b86202246d1ed4cd67635ac64d223fa1bc9502ac97fee932",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/uhgv:2.0.0--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

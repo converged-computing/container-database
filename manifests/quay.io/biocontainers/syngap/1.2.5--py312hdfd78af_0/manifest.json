@@ -1,0 +1,222 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "syngap",
+        "arch": "noarch (python entrypoint, CPython 3.12)",
+        "binary": "/usr/local/bin/syngap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/syngap-1.2.5-py312hdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/syngap shebang #!/usr/local/bin/python, imports SynGAP.main",
+            "prefix_placeholder /opt/conda/conda-bld/syngap_1719828184468/_h_env_placehold..."
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "syngap (bundled miniprot aligner)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bin/miniprot/miniprot",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary vendored inside conda package (Makefile + .o files shipped alongside)",
+          "compiler": "GCC 4.8.5 20150623 (Red Hat 4.8.5-16)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-16)', '-O3'",
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2",
+            "sibling nasw-sse.c/nasw-sse.o indicates SSE-based DP kernels"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "diamond (syngap runtime dependency aligner)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 12.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (conda-forge gcc 12.3.0-4) 12.3.0'",
+            "scan_strings matched 'avx2'",
+            "ET_DYN PIE, rpath $ORIGIN/../lib (conda relocatable)",
+            "/usr/local/conda-meta present; syngap depends on diamond >=2.1.8"
+          ],
+          "flags": [
+            "avx2 (runtime-dispatched kernel)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "syngap (bundled iTAK HMMER3 hmmscan)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bin/iTAK/bin/hmmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libdl.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt HMMER3 binary vendored in iTAK tree inside conda package",
+          "compiler": "GCC 4.1.2 20080704 (Red Hat 4.1.2-44), with Intel-compiler artifacts (-defaultlib:libirc, svml_disp)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-44)'",
+            "scan_strings: '-defaultlib:libirc -defaultlib:svml_disp' (Intel ICC/SVML)",
+            "scan_strings matched 'sse' (HMMER3 SSE/VMX impl selection)",
+            "pthread present, no MPI symbols/libmpi"
+          ],
+          "flags": [
+            "sse"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "syngap (bundled genBlast v138 / NCBI toolkit)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bin/genBlast_v138_linux_x86_64/genblast_v138_linux_x86_64",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "third-party prebuilt linux_x86_64 release vendored in conda package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "directory name genBlast_v138_linux_x86_64 (precompiled distribution)",
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2",
+            "no libcudart/libamdhip64/libmpi in NEEDED",
+            "ships legacy blastall/blastpgp/megablast binaries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/syngap@sha256:0ee7b034b5f9f4b4bd41d820c98c06a1ca23e098d28c9917723102928267d2b4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/syngap:1.2.5--py312hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,174 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "spclust (serial/threaded launcher binary mpispclust)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mpispclust",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "conda-forge gcc 13.3.0 (upstream objects GCC 4.8.5)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has no libmpi",
+            "scan_strings found no MPI_Init/mpiexec",
+            "GCC: (conda-forge gcc 13.3.0-1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "spclust (MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spclust",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "conda-forge gcc 13.3.0 (relinked upstream objects built with GCC 4.8.5 RedHat)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/spclust-28.5.19-h425c490_1.json",
+            "inspect_elf NEEDED libmpi.so.40",
+            "strings: MPI_Init, MPI_Comm_rank, GCC: (conda-forge gcc 13.3.0-1)",
+            "/usr/local/lib/openmpi/mca_*.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "spclustGMM (GMM clustering component)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spclustGMM",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt vendored binary shipped inside the conda package (not rebuilt in the recipe)",
+          "compiler": "GCC: (Debian 4.9.2-10+deb8u1) 4.9.2 / (Debian 4.8.4-1) 4.8.4 - older than the conda gcc 13.3.0 used for spclust",
+          "compiler_version": "",
+          "evidence": [
+            "47 MB ET_EXEC with only libdl/libz/libc NEEDED",
+            "strings: numpy, openblas, sklearn, python -> frozen Python bundle",
+            "strings: GCC (Debian 4.9.2/4.8.4)",
+            "listed in spclust-28.5.19-h425c490_1.json files"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MUSCLE (bundled aligner dependency of spclust)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/muscle",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "prebuilt static binary vendored in the spclust conda package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, empty NEEDED -> fully static",
+            "listed as bin/muscle in /usr/local/conda-meta/spclust-28.5.19-h425c490_1.json",
+            "spclust binary references 'muscle'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/spclust@sha256:d7e6e2ecc4a8764b94066caf555659c2fc4a144392b39b161e7bbac1450c44f5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/spclust:28.5.19--h425c490_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

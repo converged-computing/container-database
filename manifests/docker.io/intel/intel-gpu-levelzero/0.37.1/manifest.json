@@ -1,0 +1,58 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-device-plugins gpu_levelzero sidecar (intel_gpu_levelzero)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/intel_gpu_levelzero",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libze_loader.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go build), cgo-enabled",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED=[libze_loader.so.1, libc.so.6]; no RPATH/RUNPATH; no embedded device code/fatbin",
+            "scan_strings: Go buildinfo (go1.27.1, mod github.com/intel/intel-device-plugins-for-kubernetes, vcs.revision/time, CGO_ENABLED=1)",
+            "scan_strings: 'GCC: (Debian 14.2.0-19)' from cgo objects",
+            "find: only one application ELF in /usr/local/bin; no second (CPU-only/other) build present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.43",
+      "os_codename": "forky",
+      "os_id": "debian",
+      "os_version_id": ""
+    },
+    "reproduce": {
+      "digest": "intel/intel-gpu-levelzero@sha256:edf037861d5c6c8b15a76a595645564f5b53858c641345e7b630b31b05cf9c5c",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-gpu-levelzero:0.37.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ramid (RaMID GC/MS isotopomer correction, R package) \u2014 R interpreter engine",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/configure + make (Debian r-base-core package)",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran",
+          "compiler_version": "",
+          "evidence": "/usr/lib/R/etc/Makeconf records configure line: '--prefix=/usr --with-blas --with-lapack --enable-R-shlib --build x86_64-linux-gnu'; CFLAGS='-g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2'; LDFLAGS='-Wl,-Bsymbolic-functions -Wl,-z,relro' (Debian hardening). BLAS_LIBS=-lblas, LAPACK_LIBS=-llapack (reference netlib, not MKL/OpenBLAS).",
+          "flags": [
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-fopenmp (SHLIB_OPENMP_*, MAIN_LDFLAGS)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ramid \u2014 ncdf4 native extension (NetCDF/CDF mass-spec file reader, only compiled code on the ramid import path)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/site-library/ncdf4/libs/ncdf4.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnetcdf.so.11",
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "R CMD INSTALL (R SHLIB via /usr/lib/R/etc/Makeconf)",
+          "compiler": "gcc -std=gnu99",
+          "compiler_version": "",
+          "evidence": "ET_DYN R extension module, no RPATH/RUNPATH, resolves libnetcdf.so.11 from system /usr/lib/x86_64-linux-gnu; built with the Makeconf flags shown for r-base-core (-O2 -fstack-protector-strong -fpic, SHLIB_LD=gcc -shared).",
+          "flags": [
+            "-O2",
+            "-fpic",
+            "-shared"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ramid@sha256:228b2bc13643d442d4249ae18cb2ba8c6855362f60aed41f3e2a019acd67df78",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ramid:phenomenal-v1.0_cv1.0.18",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "liana",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 15.3.0 (x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/liana-2.0.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python; file list is .py/.pyc only",
+            "/usr/local/conda-meta/libtorch-2.7.1-cpu_generic_h1322af4_3.json and pytorch-2.7.1-cpu_generic_py313_h33fc178_3.json",
+            "inspect_elf /usr/local/lib/libtorch_cpu.so NEEDED has no libcudart/libamdhip64; device_code empty; links liblapack/libcblas/libblas + libomp",
+            "inspect_elf /usr/local/lib/libtorch_python.so NEEDED: libtorch, libshm, libtorch_cpu, libc10 only",
+            "torch/version.py: cuda = None, hip = None, xpu = None",
+            "find libcudart*/libamdhip64* under /usr/local returned [] (no GPU runtime present)",
+            "find lib*mpi*.so*/libfabric* under /usr/local returned [] (no MPI, no interconnect libs)",
+            "numpy _multiarray_umath NEEDED: libcblas.so.3 (OpenBLAS), no GPU libs",
+            "scan_strings libopenblasp-r0.3.34.so: DYNAMIC_ARCH with Prescott/Haswell/SkylakeX/Zen kernels"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/liana@sha256:894cc627f8f49c80ad6416f764172ea1e536a0a4f62f39f38a6f8476407b9bad",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/liana:2.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

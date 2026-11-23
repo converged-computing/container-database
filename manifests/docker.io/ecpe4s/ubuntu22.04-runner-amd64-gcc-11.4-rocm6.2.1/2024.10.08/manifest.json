@@ -1,0 +1,175 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MIOpen (MIOpenDriver benchmark/driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.2.1/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (apt/dpkg) - ROCm 6.2.1 repo packages",
+          "compiler": "ROCm clang (AMD LLVM)",
+          "compiler_version": "clang version 18.0.0",
+          "evidence": [
+            "/var/lib/dpkg/info/miopen-hip6.2.1.list present -> installed from ROCm apt package",
+            "scan_strings MIOpenDriver: 'clang version 18.0.0'",
+            "inspect_elf: NEEDED libamdhip64.so.6 (dynamic HIP runtime) + libMIOpen/librocblas/librocrand",
+            "RUNPATH $ORIGIN/../lib ties it to /opt/rocm-6.2.1/lib",
+            "no libmpi*/libfabric anywhere in image (find libmpi* -> empty): serial/single-node only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AMD MIGraphX (migraphx-driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.2.1/bin/migraphx-driver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmigraphx_onnx.so.2010000",
+          "libmigraphx_tf.so.2010000",
+          "libmigraphx_py.so",
+          "libmigraphx_ref.so.2010000",
+          "libmigraphx_gpu.so.2010000",
+          "libhiprtc.so.6",
+          "libMIOpen.so.1",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libmigraphx.so.2010000",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (apt/dpkg) - ROCm 6.2.1 repo packages",
+          "compiler": "ROCm clang (AMD LLVM)",
+          "compiler_version": "clang version 18.0.0",
+          "evidence": [
+            "installed under /opt/rocm-6.2.1 alongside dpkg-managed ROCm components",
+            "scan_strings: 'clang version 18.0.0'",
+            "inspect_elf: NEEDED libamdhip64.so.6, libhiprtc.so.6, libmigraphx_gpu -> HIP GPU backend plus runtime JIT",
+            "no MPI/libfabric in image: single-node"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/migraphx/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AMD MIVisionX runvx (OpenVX graph runner)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.2.1/bin/runvx",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvx.so.1",
+          "libopencv_highgui.so.406",
+          "libopencv_videoio.so.406",
+          "libcrypto.so.3",
+          "libamdhip64.so.6",
+          "libopencv_imgcodecs.so.406",
+          "libopencv_imgproc.so.406",
+          "libopencv_core.so.406",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (apt/dpkg) - ROCm 6.2.1 repo packages",
+          "compiler": "ROCm clang 18.0.0 for device/HIP, host objects show GCC (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+          "compiler_version": "clang 18.0.0 / gcc 11.4.0",
+          "evidence": [
+            "inspect_elf device_code: .hip_fatbin + .hipFatBinSegment -> embedded AMD GPU device code",
+            "scan_strings gfx targets list (CDNA gfx90a/gfx942 and RDNA gfx1030/gfx1100)",
+            "scan_strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0' and 'clang version 18.0.0'",
+            "NEEDED libamdhip64.so.6 -> dynamic HIP runtime required at run time"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm6.2.1@sha256:ffbd2172773609a1f4d9004f2bd20d01e2cd0d0063fef97688b296887d3f56fc",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm6.2.1:2024.10.08",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

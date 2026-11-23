@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PhyloCSF",
+        "arch": "amd64",
+        "binary": "/PhyloCSF/PhyloCSF.Linux.x86_64",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.0",
+          "libgslcblas.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make + ocamlbuild (ocamlfind/OPAM)",
+          "compiler": "OCaml 4.02.3 native (ocamlopt) with gcc 4.8.4 C stubs",
+          "compiler_version": "",
+          "evidence": [
+            "/PhyloCSF/Makefile builds src and copies src/_build/PhyloCSF.native -> PhyloCSF.$(uname).$(uname -m) = PhyloCSF.Linux.x86_64",
+            "/PhyloCSF/src/Makefile: ocamlbuild -use-ocamlfind PhyloCSF.native",
+            "/PhyloCSF/src/_tags: package(batteries), package(CamlPaml), pp(ocaml+twt)",
+            "README: OCaml sources, OPAM deps batteries/ocaml+twt/gsl, GSL from libgsl0-dev",
+            ".travis-ci.sh OPAM_DEPENDS includes forkwork",
+            "strings: ocaml-4.02.3/stdlib, otherlibs/{str,bigarray,num,unix}",
+            "strings: GCC: (Ubuntu 4.8.4-2ubuntu1~14.04.4) 4.8.4 (Ubuntu 14.04 base image)",
+            "strings: -O2, ForkWork/forkwork, batteries, gsl/gslcblas"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.19",
+      "os_codename": "",
+      "os_id": "ubuntu",
+      "os_version_id": "14.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/phylocsf@sha256:0461897e5e2689d1a56bbe8b13e6a759b6e513dca301c25d5d55f9ea86f34650",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/phylocsf:vlatest_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

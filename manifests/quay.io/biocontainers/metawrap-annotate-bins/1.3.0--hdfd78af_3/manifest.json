@@ -1,0 +1,276 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Infernal (cmscan/cmalign) \u2014 prokka ncRNA search",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/infernal-1.1.5-pl5321h7b50bb2_4.json",
+            "ELF NEEDED has no libmpi -> non-MPI build despite OpenMPI being in the env",
+            "cmalign shows identical linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (hmmsearch/hmmscan) \u2014 prokka/metaWRAP annotate_bins protein-domain search",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json",
+            "NEEDED libmpi.so.40 read from ELF",
+            "GCC: (conda-forge gcc 13.3.0-2) in .comment",
+            "OpenMPI MCA plugins present in /usr/local/lib/openmpi incl. mca_btl_openib.so, mca_pml_ucx.so, mca_plm_slurm.so",
+            "libibverbs/librdmacm/libucp/libfabric NOT present anywhere in image -> openib+ucx plugins cannot dlopen; usable transports are vader/sm/self + tcp"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastp) \u2014 prokka similarity annotation",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.16.0-hc155240_3.json",
+            "ELF rpath $ORIGIN/../lib/ncbi-blast+ with 20+ NCBI C++ Toolkit shared libs",
+            "no libmpi / no libcudart -> CPU thread-parallel only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Prodigal \u2014 prokka/metaWRAP annotate_bins gene prediction",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/prodigal-2.6.3-h7b50bb2_10.json",
+            "GCC: (conda-forge gcc 13.3.0-1) 13.3.0 in .comment",
+            "NEEDED only libm/libc -> single-threaded serial build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Clustal Omega \u2014 OpenMP-threaded alignment (bioperl-run/prokka toolchain)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/clustalo",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libargtable2.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/clustalo-1.2.4-h503566f_10.json",
+            "NEEDED libgomp.so.1 -> OpenMP (intra-node threads), no libmpi",
+            "_openmp_mutex-4.5-2_gnu in conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metaWRAP annotate_bins pipeline driver (bash + Perl prokka + Python 2.7 helpers)",
+        "arch": "noarch (script) on amd64 env",
+        "binary": "/usr/local/bin/metawrap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metawrap-annotate-bins-1.3.0-hdfd78af_3.json",
+            "/usr/local/conda-meta/metawrap-mg-1.3.0-hdfd78af_3.json",
+            "/usr/local/bin/metawrap is a bash script dispatching to /usr/local/bin/metawrap-modules/annotate_bins.sh",
+            "annotate_bins.sh invokes: prokka --cpus $threads (serial per-bin loop)",
+            "/usr/local/conda-meta/prokka-1.14.6-pl5321hdfd78af_5.json, python-2.7.15, perl-5.32.1"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/metawrap-annotate-bins@sha256:e285cd32cac9c242dd3a97ac58a9cf9d9ad265ea4e72f8f8cf90bb8369721456",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/metawrap-annotate-bins:1.3.0--hdfd78af_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,164 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Open3D (open3d-cpu 0.19.0) \u2014 3D processing backend",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/open3d/cpu/pybind.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libX11.so.6",
+          "libudev.so.1",
+          "libtbb.so.12",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libc++.so.1",
+          "libGL.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake -> manylinux PyPI wheel (upstream prebuilt, pip-installed)",
+          "compiler": "gcc/g++ with libc++ (LLVM 10) components",
+          "compiler_version": "GCC 9.4 (inferred from RPATH token gnu_9.4_cxx17_64_release)",
+          "evidence": [
+            "dist-info name open3d_cpu-0.19.0 and METADATA: 'This wheel only contains CPU functionality. Use the open3d wheel for full functionality.' -> CPU-only build of Open3D",
+            "inspect_elf: NEEDED contains no libcudart/libcublas/libamdhip64 -> CUDA/HIP disabled (BUILD_CUDA_MODULE=OFF)",
+            "inspect_elf: device_code=[] -> no embedded fatbin/PTX, cannot use a GPU",
+            "inspect_elf RPATH '$ORIGIN/../../../../gnu_9.4_cxx17_64_release' and '/usr/lib/llvm-10/lib' -> upstream Open3D CI wheel layout, GCC 9.4 cxx17 release",
+            "parallelism via libtbb.so.12 + libgomp.so.1 -> shared-memory threading only, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../../gnu_9.4_cxx17_64_release",
+          "/usr/lib/llvm-10/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel SceneScape (manager) \u2014 fast_geometry native extension",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/fast_geometry/fast_geometry.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/pip (pybind11 C++ extension, built from in-image source)",
+          "compiler": "gcc/g++",
+          "compiler_version": "12.2.0 (Debian 12.2.0-14+deb12u1)",
+          "evidence": [
+            "scan_strings: 'GCC: (Debian 12.2.0-14+deb12u1)' -> Debian 12 bookworm toolchain",
+            "scan_strings: 'pybind11' symbol strings present -> pybind11 CPython extension",
+            "manager-2026.3.0+dev.dist-info/direct_url.json: file:///home/scenescape/Scenescape/manager -> local source build, not a PyPI wheel",
+            "inspect_elf: NEEDED has only libstdc++/libm/libgcc_s/libc -> no CUDA, HIP, MPI, OpenMP or libfabric",
+            "find lib{cudart,amdhip64,fabric,efa,mpi}* over / returned [] -> no GPU/MPI runtime anywhere in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Open3D ML torch ops (open3d-cpu 0.19.0) \u2014 optional PyTorch bridge",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/open3d/cpu/open3d_torch_ops.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libtbb.so.12",
+          "libc10.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake -> manylinux PyPI wheel (shipped inside open3d-cpu wheel)",
+          "compiler": "gcc/g++ (GCC 9.4 cxx17 release toolchain)",
+          "compiler_version": "9.4 (inferred from RUNPATH token gnu_9.4_cxx17_64_release)",
+          "evidence": [
+            "inspect_elf: NEEDED libtorch_cpu.so + libc10.so -> built against the CPU-only PyTorch, not libtorch_cuda/c10_cuda",
+            "inspect_elf: device_code=[] -> no fatbin/PTX, no GPU kernels",
+            "inspect_elf RUNPATH '/root/miniconda3/envs/open3d/lib/python3.11/site-packages/torch/lib' -> leftover upstream Open3D CI build-host conda path",
+            "no torch package present in /usr/local/lib/python3.11/site-packages -> libtorch_cpu.so/libc10.so unresolvable, module is dormant/non-loadable in this image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/..",
+          "/root/miniconda3/envs/open3d/lib/python3.11/site-packages/torch/lib",
+          "$ORIGIN/../../../gnu_9.4_cxx17_64_release",
+          "/usr/lib/llvm-10/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/scenescape-manager@sha256:d33354f89880f40746c38ea5135ef37a1ce6833e67ae550f07b9130bf0303178",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/scenescape-manager:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

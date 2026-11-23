@@ -1,0 +1,321 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel FPGA AI Suite (CoreDLA) \u2014 dlac graph compiler",
+        "arch": "amd64",
+        "binary": "/opt/intel/fpga_ai_suite_2024.3/dla/bin/dlac",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libarchparam.so",
+          "libopenvino.so.2330",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor binary installer (Intel FPGA AI Suite 2024.3/52)",
+          "compiler": "GCC 9.4.0 (Ubuntu 9.4.0-1ubuntu1~20.04.2)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/intel/fpga_ai_suite_2024.3/dla/build_version.txt = 2024.3/52",
+            "/opt/intel/fpga_ai_suite_2024.3/dla/build_os.txt = ubuntu20",
+            "GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2) in dlac and libdla_compiler_core.so",
+            "dla_compiler wrapper requires $COREDLA_ROOT",
+            "accompanying FPGA plugins: lib/libcoreDLAAotPlugin.so, libcoreDLAHeteroPlugin.so, libdla_emulator.so registered as FPGA/HETERO in bin/plugins.xml"
+          ],
+          "flags": [
+            "-O5 string in libdla_compiler_core.so"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel OpenVINO Runtime 2023.3.0",
+        "arch": "amd64",
+        "binary": "/opt/intel/openvino_2023.3.0/runtime/lib/intel64/libopenvino.so.2330",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Intel prebuilt release package",
+          "compiler": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "runtime/version.txt = 2023.3.0-13775-ceeafaf64f3-releases/2023/3",
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0 in libopenvino.so.2330",
+            "plugins present: libopenvino_intel_cpu_plugin.so, libopenvino_intel_gpu_plugin.so (NEEDED libOpenCL.so.1), libopenvino_intel_gna_plugin.so, libopenvino_intel_npu_plugin.so"
+          ],
+          "flags": [
+            "Release",
+            "-O6 string"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.5.1+cu124 (CUDA build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-294d6944.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI manylinux wheel (bdist_wheel 0.34.2, cp310-cp310-linux_x86_64) installed via pip into /usr/local/lib/python3.10/dist-packages",
+          "compiler": "not embedded (prebuilt wheel)",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__ = '2.5.1+cu124', cuda = '12.4', hip = None",
+            "torch-2.5.1.dist-info present",
+            "NEEDED libcudart.so.12, libcublas.so.12, libcudnn.so.9, libnccl.so.2",
+            "RPATH $ORIGIN/../../nvidia/* -> bundled nvidia pip CUDA libs (/usr/local/lib/python3.10/dist-packages/nvidia/cuda_runtime/lib/libcudart.so.12)",
+            "device code sections .nv_fatbin/.nvFatBinSegment",
+            "embedded arch strings sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90 (+compute_* PTX)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Quartus Prime Pro 24.3 (FPGA synthesis/programming toolchain)",
+        "arch": "amd64",
+        "binary": "/opt/intel/intelFPGA_pro/24.3/quartus/linux64/quartus_sh",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libccl_mem.so",
+          "libccl_msg.so",
+          "libccl_gen.so",
+          "libccl_atcl.so",
+          "libccl_cfg_ini.so",
+          "libccl_fio.so",
+          "libccl_thr.so",
+          "libsys_cloud.so",
+          "libsys_cpt.so",
+          "libddb_dev.so",
+          "libddb_dmgr.so",
+          "libdb_acf.so",
+          "libsys_tb2.so",
+          "libcomp_qexe.so",
+          "libcomp_qcu.so",
+          "libboost_serialization-x64.so.1.81.0",
+          "libboost_filesystem-x64.so.1.81.0",
+          "libboost_system-x64.so.1.81.0",
+          "libboost_program_options-x64.so.1.81.0",
+          "libboost_unit_test_framework-x64.so.1.81.0",
+          "libboost_iostreams-x64.so.1.81.0",
+          "libSafeString.so",
+          "libtcl8.6.so",
+          "libedit.so.0",
+          "libtbbamalloc.so.2",
+          "libtbbmalloc.so.2",
+          "libtbb.so.12",
+          "libxerces-c-3.2.so",
+          "libicudata.so.69",
+          "libicuuc.so.69",
+          "libfmt.so.7",
+          "libzstd.so.1",
+          "liblzma.so.5",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libtcmalloc.so.9.9.5",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Intel/Altera vendor binary installer",
+          "compiler": "GCC 7.5.0 (SUSE Linux) with Intel-PSG internal toolchain tag Intel-PSG.20240118.12_58_55",
+          "compiler_version": "",
+          "evidence": [
+            "quartus/version.txt = Version=24.3.0.212",
+            "GCC: (SUSE Linux) 7.5.0 and GCC: (Intel-PSG.20240118.12_58_55) in quartus_sh",
+            "self-contained linux64/ dir with vendored Qt5/Qt6, Boost 1.81, TBB 12, libmkl_rt.so.2, libiomp5.so, libonnxruntime.so.1.9.1",
+            "RUNPATH $ORIGIN"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorFlow 2.14.1 (CUDA build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel built with Bazel (runpath contains _solib_local and libtensorflow_cc.so.2.14.1.runfiles/org_tensorflow)",
+          "compiler": "not embedded (prebuilt Bazel/wheel build)",
+          "compiler_version": "",
+          "evidence": [
+            "tensorflow-2.14.1.dist-info present; version string 2.14.1 in libtensorflow_cc.so.2",
+            "device code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin => CUDA kernels compiled in",
+            "RUNPATH entries $ORIGIN/../../nvidia/{cublas,cudnn,cufft,cusolver,cusparse,cuda_cupti,cuda_runtime}/lib and ../tensorrt",
+            "python/_pywrap_tensorflow_internal.so also carries .nv_fatbin and RUNPATH ../nvidia/nccl/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_local/",
+          "$ORIGIN/libtensorflow_cc.so.2.14.1.runfiles/org_tensorflow/_solib_local/",
+          "$ORIGIN/",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../tensorrt",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/fpga-ai-suite@sha256:0c44856e358b6b84f685fc0e77d8058143b8847aedbbbd748764a9265f944aaa",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/fpga-ai-suite:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

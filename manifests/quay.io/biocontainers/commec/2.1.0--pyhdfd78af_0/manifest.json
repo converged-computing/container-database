@@ -1,0 +1,197 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Infernal 1.1.5 (commec cmscan RNA/low-concern screen)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/infernal-1.1.5-pl5321h7b50bb2_4.json",
+            "inspect_elf cmscan + cmsearch: only libpthread/libm/libc",
+            "find libcudart* under /usr/local returned empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER 3.4 (commec biorisk/protein search engine, MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-h7d74f8d_5.json",
+            "inspect_elf hmmscan + hmmsearch both NEEDED libmpi.so.40",
+            "inspect_elf /usr/local/lib/libmpi.so.40 -> soname libmpi.so.40, OpenMPI RTE/PAL",
+            "find libfabric* under /usr/local returned empty",
+            "find libcudart* under /usr/local returned empty",
+            "strings: MPI, GCC, sse"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.17.0 (commec taxonomy/regulated-pathogen search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-hb02a186_1.json",
+            "inspect_elf blastx and blastn: NCBI C++ toolkit shared libs only, no libmpi",
+            "find libcudart* under /usr/local returned empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "commec (driver, noarch Python)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/commec",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/commec-2.1.0-pyhdfd78af_0.json",
+            "/usr/local/bin/commec is a /bin/sh+python shim importing commec.cli",
+            "package_type=noarch_python, subdir=noarch",
+            "depends: blast>=2.17, hmmer, infernal, biopython, numpy, pandas, flask"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/commec@sha256:f261e845ee34bfd52a4566818916e5cf61ccec9199cc1d8dc028dca9990ea148",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/commec:2.1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

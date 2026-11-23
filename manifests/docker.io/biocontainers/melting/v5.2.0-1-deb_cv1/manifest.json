@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MELTING",
+        "arch": "amd64",
+        "binary": "/usr/bin/melting (shell wrapper) -> /usr/share/java/melting5-5.2.0.jar, executed by /usr/lib/jvm/java-11-openjdk-amd64/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/melting is a POSIX shell script, inspect_elf reports is_elf=false",
+            "dpkg file list /var/lib/dpkg/info/melting.list contains only the wrapper, the JAR (/usr/share/java/melting5-5.2.0.jar + melting5.jar symlink), docs and man page - no ELF payload",
+            "find for ELF named *melt* across / returned zero results",
+            "scan_strings of the JAR for mpi/MPI/cuda/openmp matched nothing",
+            "Only JVM present is /usr/lib/jvm/java-11-openjdk-amd64/bin/java (OpenJDK 11, amd64)",
+            "java linkage read via inspect_elf: NEEDED libz/libpthread/libjli/libdl/libc; RUNPATH $ORIGIN/../lib/jli, $ORIGIN/../lib",
+            "/usr/share/doc/melting/README.Debian authored by Debian maintainer Charles Plessy"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/melting@sha256:d3c36380aaa24d17c96e03d9eb8d7a14381f11ac58cf538442eefcd56c4e9fbb",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/melting:v5.2.0-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

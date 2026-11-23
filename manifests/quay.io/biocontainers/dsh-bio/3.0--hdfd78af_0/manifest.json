@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "dsh-bio",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dsh-bio",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/dsh-bio-3.0-hdfd78af_0.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\"",
+            "/usr/local/share/dsh-bio-3.0-0/metadata_conda_debug.yaml: build.noarch=generic, requirements.run=[openjdk >=17, zlib]",
+            "read /usr/local/bin/dsh-bio: shell script, exec \"$JAVACMD\" ... org.dishevelled.bio.tools.Tools",
+            "inspect_elf /usr/local/lib/jvm/bin/java: NEEDED=[libjli.so, libc.so.6], RPATH=[$ORIGIN/../.., $ORIGIN, $ORIGIN/../lib], device_code=[]",
+            "inspect_elf libjvm.so: NEEDED=[libdl, libpthread, librt, libstdc++, libm, libc], device_code=[]",
+            "find lib{cudart,amdhip64,fabric,mpi}* under /usr -> []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/dsh-bio@sha256:838268e85cc4412677d7bb35db0175034aefb0e915cd6ecc5c4ad1b3c868f221",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/dsh-bio:3.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

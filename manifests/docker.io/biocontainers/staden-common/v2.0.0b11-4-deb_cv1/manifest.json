@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "staden (staden-common data package; GUI driven via Tcl/Tk wish interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/bin/wish8.6",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtk8.6.so",
+          "libtcl8.6.so",
+          "libpthread.so.0",
+          "libXft.so.2",
+          "libfontconfig.so.1",
+          "libfreetype.so.6",
+          "libX11.so.6",
+          "libXss.so.1",
+          "libXext.so.6",
+          "libdl.so.2",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg package (distro build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/staden-common.list lists only /usr/share/staden/{etc,tcl,scripts} data + docs - no executables, no libraries",
+            "find for ELF named *staden* over / returned nothing; /usr/lib/staden (STADLIB expected by /usr/share/staden/staden.profile) does not exist and /opt is empty",
+            "no gap4/gap5/trev/pregap4 binaries in /usr/bin, /usr/local/bin (empty)",
+            "/var/lib/dpkg/status contains 'staden' and 'Architecture: all'",
+            "inspect_elf(/usr/bin/wish8.6): dynamic amd64, interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH, linked to Tk/Tcl/X11 only",
+            "libtk8.6.so.0 present at /usr/lib/x86_64-linux-gnu",
+            "detect_provenance on /usr/share/staden and /usr/bin found no build system/compiler metadata (stripped distro binaries, no strings matched GCC/-O2)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/staden-common@sha256:3f51cef49f0bedcc48399b7228fedc14c5ac52f6b4c7d94c075f75a89192b904",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/staden-common:v2.0.0b11-4-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

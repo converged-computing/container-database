@@ -1,0 +1,335 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "STAR (RNA-seq aligner) 2.7.8a",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/STAR",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 4.8.5 (devtoolset-era, static link)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/star-2.7.8a-h9ee0642_1.json lists bin/STAR and bin/STARlong",
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED -> fully static",
+            "strings: 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-39)', '-O3', 'gomp' (OpenMP threading), no CUDA/HIP/MPI symbols"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STARlong (STAR long-read build) 2.7.8a",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/STARlong",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 4.8.5, static link",
+          "compiler_version": "",
+          "evidence": [
+            "separate binary/sha256 in star conda-meta paths_data (distinct compile of STAR with LONG_READS)",
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED -> fully static",
+            "no device code, no MPI/fabric libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GSNAP (GMAP suite) 2021.08.25 - no-SIMD variant",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gsnap.nosimd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.4.0 (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "second distinct ISA build shipped alongside gsnap.sse42 by gmap-2021.08.25-pl5262h36cd882_0",
+            "inspect_elf: dynamic, RPATH $ORIGIN/../lib, same NEEDED set as sse42 build",
+            "baseline x86-64 (no SIMD) fallback selected by the gsnap cpuid dispatcher",
+            "no GPU runtime, no MPI/interconnect libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GSNAP (GMAP suite) 2021.08.25 - SSE4.2 variant",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gsnap.sse42",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.4.0 (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gmap-2021.08.25-pl5262h36cd882_0.json",
+            "inspect_elf: dynamic, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib",
+            "strings: 'popcnt', GCC 9.4.0 -> SSE4.2/POPCNT codepath build",
+            "dispatcher /usr/local/bin/gsnap selects nosimd|sse42|avx2 via cpuid at runtime",
+            "no libcudart/libamdhip64, no libmpi/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GMAP aligner 2021.08.25 - no-SIMD variant",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gmap.nosimd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "baseline (no SIMD) sibling of gmap.sse42 from the same gmap conda package",
+            "inspect_elf: dynamic, RPATH $ORIGIN/../lib",
+            "no GPU runtime, no MPI/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GMAP aligner 2021.08.25 - SSE4.2 variant",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gmap.sse42",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gmap-2021.08.25-pl5262h36cd882_0.json",
+            "inspect_elf: dynamic, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib",
+            "SSE4.2 ISA-specific build; /usr/local/bin/gmap is the cpuid dispatcher wrapper",
+            "no CUDA/HIP device code, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.5.0 (blastn, OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libnsl.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.5.0-hc0b0e79_3.json (plus rmblast-2.10.0-h2d02072_0 providing /usr/local/bin/rmblastn)",
+            "inspect_elf: NEEDED includes libgomp.so.1 -> OpenMP threaded",
+            "no libcudart/libamdhip64 and no libmpi -> CPU-only, single-node"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER 3.3.2 (hmmsearch, non-MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.3.2-h1b792b2_1.json",
+            "inspect_elf: NEEDED has no libmpi* -> MPI support NOT compiled in (pthreads only)",
+            "no CUDA/HIP libraries or fatbin device code",
+            "RPATH $ORIGIN/../lib (conda relocatable prefix)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-57582e8bdbf51679bdcff9de91ae016a44e322de@sha256:fc5f9a3c8cae48a8b075c8f04a47b6d1bd88c681db30b8ae1852f7dc4b0a61a8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-57582e8bdbf51679bdcff9de91ae016a44e322de:b978a3a1e8715581329a267a2c9904574384180a-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

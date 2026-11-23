@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "baczy",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/baczy",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-1 (interpreter); app itself is not compiled",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/baczy-1.0.3-pyhdfd78af_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/baczy is a #!/usr/local/bin/python3.9 text entry point calling baczy.__main__:main, not an ELF",
+            "inspect_elf(/usr/local/bin/python3.9): amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc only, RPATH $ORIGIN/../lib",
+            "find libcudart* under /usr/local -> []",
+            "find libfabric* under /usr/local -> []",
+            "find *mpi* ELF under /usr/local/lib -> []",
+            "detect_provenance(/usr/local) -> conda, evidence /usr/local/conda-meta",
+            "scan_strings(python3.9) -> GCC (conda-forge gcc 13.3.0-1), -O3 -march=nocona -mtune=haswell"
+          ],
+          "flags": [
+            "-O3",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/baczy@sha256:a19356a20eb85f2ce51ff77b26d957ec7a37b32baeab4205a5dfc30cd5d1279c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/baczy:1.0.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

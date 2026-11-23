@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NCBI BLAST+ (blastn - compute engine for miru-hero)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (conda crosstool-NG toolchain)",
+          "compiler_version": "GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty); also GCC 4.4.7 20120313 (Red Hat 4.4.7-23) in .comment",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.12.0-pl5262h3289130_0.json",
+            "inspect_elf /usr/local/bin/blastn: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib and $ORIGIN/../lib/ncbi-blast+",
+            "NEEDED contains no libcudart/libamdhip64/libmpi*/libfabric/libefa",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,nccl,rccl}* under /usr/local returned []",
+            "device_code (fatbin/HIP) empty on blastn and on libxncbi.so",
+            "libxncbi.so NEEDED libpthread.so.0 -> pthreads-based intra-node threading (blastn -num_threads)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "miru-hero (MiruHero)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/MiruHero",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "none (interpreted CPython 3.9 script, #!/usr/bin/env python)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/miru-hero-0.10.0-pyh5e36f6f_0.json declares \"noarch\": \"python\", files: [bin/MiruHero]",
+            "/usr/local/bin/MiruHero is a text Python script, not an ELF",
+            "script shells out to blastn via Bio.Blast.Applications.NcbiblastnCommandline",
+            "detect_provenance on /usr/local -> conda (/usr/local/conda-meta)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/miru-hero@sha256:c35f4b9201ed8c15f389e902cac1ac0e4e872031518461c3214deb83e29a8aa5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/miru-hero:0.10.0--pyh5e36f6f_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

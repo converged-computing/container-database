@@ -1,0 +1,147 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FROGS 4.2.0 - R/phyloseq statistics runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/Rscript",
+            "inspect_elf /usr/local/lib/R/lib/libR.so shows libblas.so.3 + libgomp.so.1, no libcudart/libamdhip64/libmpi",
+            "/usr/local/conda-meta/libblas-3.9.0-20_linux64_openblas.json"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FROGS (Find Rapidly OTU with Galaxy Solution) 4.2.0 - Python pipeline runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.6",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 9.4.0 (conda x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/frogs-4.2.0-h9ee0642_0.json lists only bin/*.py, lib/*.py, libexec/*.py, *.R, *.pl - no ELF shipped by FROGS itself",
+            "frogs depends: pandas>=1.1.5, scipy>=1.1.0, python<=3.7.0, perl, rdptools 2.0.3",
+            "inspect_elf /usr/local/bin/python3.6: no libcudart/libamdhip64/libmpi/libfabric",
+            "detect_provenance /usr/local -> build_system conda, evidence /usr/local/conda-meta"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RDPTools 2.0.3 (RDP classifier / Clustering / FrameBot) - JVM runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rdptools-2.0.3-hdfd78af_1.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", files are *.jar only",
+            "depends: openjdk 8.0.*, python",
+            "inspect_elf /usr/local/bin/java: no libcudart/libamdhip64/libmpi/libfabric",
+            "/usr/local/bin/classifier.jar (573 MB trained model) + /usr/local/share/rdptools-2.0.3-1/lib/*.jar"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-a821c4bea66cea804ac87bc19faa8423889aba86@sha256:e4978d13514f72c4c533ff27055e9481ae88ba22b4ea5484e4f4a17628fb9ec4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-a821c4bea66cea804ac87bc19faa8423889aba86:a3a6ee248c9d2f2546e9df574d9a47022bfb2c25-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,265 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Prodigal - FeGenie ORF calling",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/prodigal-2.6.3-h7b50bb2_10.json",
+            "inspect_elf: NEEDED = libm, libc only - no threading library, no GPU, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MetaBAT2 (jgi_summarize_bam_contig_depths) - FeGenie BAM coverage",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/jgi_summarize_bam_contig_depths",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metabat2-2.12.1-1.json",
+            "inspect_elf: type ET_EXEC, no interpreter, NEEDED = [] => fully STATIC executable",
+            "no embedded device code (no fatbin section) => CPU-only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastp) - FeGenie Thermincola/Geobacter search",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.16.0-hc155240_3.json",
+            "inspect_elf: links only NCBI C++ toolkit shared libs + libgcc_s/libc - no libmpi, no libcudart, no libfabric",
+            "RPATH $ORIGIN-relative into ../lib/ncbi-blast+ => relocatable conda prefix build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FeGenie (driver)",
+        "arch": "noarch (python)",
+        "binary": "/usr/local/bin/FeGenie.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fegenie-1.2-py313r40hdfd78af_5.json: \"noarch\":\"python\", \"package_type\":\"noarch_python\", \"subdir\":\"noarch\"",
+            "/usr/local/bin/FeGenie.py shebang #!/usr/local/bin/python - pure-Python orchestrator, not an ELF",
+            "declared depends: blast, diamond, hmmer, metabat2, prodigal, r-base 4.0.*",
+            "shells out via os.system to hmmsearch, prodigal, blastp/makeblastdb, diamond, jgi_summarize_bam_contig_depths, Rscript",
+            "parallelism is -t/--cpu threads passed to hmmsearch/blastp/diamond; no MPI launcher"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (hmmsearch) - FeGenie HMM search engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-h503566f_3.json",
+            "inspect_elf: NEEDED = libpthread/libm/libc only - no libmpi, no libcudart, no libfabric",
+            "scan_strings found 'sse' and '--cpu'/'threads' => SSE/pthread CPU build",
+            "scan_strings found literal 'MPI' but NO MPI library in NEEDED => non-MPI build (help/option text only)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DIAMOND - FeGenie optional reference cross-validation",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/diamond-2.1.10-h5ca1c30_3.json",
+            "inspect_elf: NEEDED = libz/libpthread/libstdc++/libm/libgcc_s/libc - no libcudart, no libmpi, no libfabric",
+            "scan_strings: 'SSE4', 'AVX2', 'avx', 'sse' => runtime-dispatched x86-64 SIMD kernels (SSE4.1/AVX2 paths)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/fegenie@sha256:a62412bcf4fbaf1730876d70dc530a08c3194615b61cda74f244f883b2b5ec59",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/fegenie:1.2--py313r40hdfd78af_5",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

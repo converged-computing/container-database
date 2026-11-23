@@ -1,0 +1,235 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "eggnog-mapper (emapper.py driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/emapper.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/eggnog-mapper-2.1.15-pyhdfd78af_0.json",
+            "noarch: python; depends: biopython, diamond >=2.0.11,<2.1, easel, hmmer, mmseqs2, prodigal, psutil, wget, xlsxwriter",
+            "inspect_elf of /usr/local/bin/python3.11 shows no GPU/MPI linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DIAMOND (eggnog-mapper diamond search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/diamond-2.0.15-hb97b32f_1.json",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi, no libfabric",
+            "scan_strings: avx2/AVX2/ssse3 runtime SIMD dispatch strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MMseqs2 (eggnog-mapper mmseqs search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mmseqs2-16.747c6-pl5321h6a68c12_0.json - no cuda/cudatoolkit runtime dependency listed",
+            "inspect_elf: embedded device code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin with NO libcudart NEEDED => statically linked CUDA runtime",
+            "scan_strings: sm_90, cudart, GPU"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (eggnog-mapper hmmer search engine, MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json depends: 'openmpi >=4.1.6,<5.0a0'",
+            "inspect_elf hmmsearch: NEEDED libmpi.so.40",
+            "/usr/local/lib/libmpi.so.40 -> libmpi.so.40.30.6 (Open MPI 4.1.x), soname libmpi.so.40",
+            "sibling binaries hmmscan/nhmmer/jackhmmer/hmmpgmd same linkage; hmmpgmd additionally NEEDED libgsl.so.25, libopenblas.so.0",
+            "No libfabric/libefa anywhere under /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Prodigal (eggnog-mapper gene prediction)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "listed as a dependency in /usr/local/conda-meta/eggnog-mapper-2.1.15-pyhdfd78af_0.json",
+            "inspect_elf: only libm/libc - no MPI, no GPU, no threading library"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/eggnog-mapper@sha256:f70babaf681ff4b6b2fc8e8e76754bf989f01dd4910ca91f156c22aa88ea70d3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/eggnog-mapper:2.1.15--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

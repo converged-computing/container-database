@@ -1,0 +1,94 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "paml (codeml/baseml suite, pal2nal 'paml' output consumer)",
+        "arch": "amd64",
+        "binary": "/usr/lib/paml/bin/codeml",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg (Debian/debian-med package 'paml', Version: 4.9)",
+          "compiler": "gcc (Debian default toolchain); -O1 string present in binary",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf on codeml/baseml/evolver/chi2: NEEDED = libm.so.6, libc.so.6 only; no RPATH/RUNPATH",
+            "scan_strings codeml: '-O1', 'GLIBC_'; no openmp/mpi/cuda symbols",
+            "/var/lib/dpkg/info/paml.list -> /usr/lib/paml/bin/{baseml,basemlg,chi2,codeml,evolver,mcmctree,pamp,yn00} + /usr/bin wrappers",
+            "/var/lib/dpkg/status: 'Package: paml', 'Version: 4.9'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pal2nal",
+        "arch": "noarch",
+        "binary": "/usr/bin/pal2nal.pl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "/usr/bin/perl (interpreter, perl5.28.1)"
+        ],
+        "provenance": {
+          "build_system": "dpkg (Debian/debian-med package 'pal2nal', Version: 14.1-2)",
+          "compiler": "none - interpreted Perl script (#!/usr/bin/perl), not an ELF",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/pal2nal.list lists /usr/bin/pal2nal.pl only (no ELF shipped)",
+            "/var/lib/dpkg/status: 'Package: pal2nal', 'Version: 14'",
+            "script header: 'pal2nal.pl (v14.1) Mikita Suyama', GPL v2.0",
+            "/usr/share/doc/pal2nal/README.Debian by Steffen Moeller (debian-med)",
+            "/usr/share/lintian/overrides/pal2nal"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/pal2nal@sha256:154901da261b421f52111bf9bc5d9e891fda9f246223cea110c8a7e4b4b0c623",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/pal2nal:v14.1-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

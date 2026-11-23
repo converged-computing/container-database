@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-omicsGMF (compute kernel: sgdGMF)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/sgdGMF/libs/sgdGMF.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, conda-build)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-omicsgmf-1.0.0-r45hdfd78af_0.json: package_type=noarch_generic, subdir=noarch, build=r45hdfd78af_0, channel=file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "omicsGMF DESCRIPTION: 'NeedsCompilation: no' -> pure R, no ELF of its own; Bioconductor 3.22, git_branch RELEASE_3_22, commit 665af6c, Built: R 4.5.3",
+            "omicsGMF Depends/Imports pull compute into r-sgdgmf, beachmat, BiocSingular",
+            "/usr/local/conda-meta/r-sgdgmf-1.0.1-r45h3704496_0.json: subdir=linux-64, conda-forge, depends _openmp_mutex/libgomp, libblas>=3.9.0, liblapack>=3.9.0, r-rcpparmadillo",
+            "scan_strings sgdGMF.so: 'GCC: (conda-forge gcc 14.3.0-18)', 'Armadillo', 'ARMA_'",
+            "inspect_elf sgdGMF.so NEEDED includes libgomp.so.1 (OpenMP threading) + libblas.so.3/liblapack.so.3",
+            "BLAS provider is threaded OpenBLAS: /usr/local/lib/libopenblasp-r0.3.30.so (SONAME libopenblas.so.0) behind libblas.so.3",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] -> no GPU runtime, no MPI, no high-speed fabric libs in image",
+            "device_code empty on sgdGMF.so, beachmat.so, libR.so -> no embedded CUDA/HIP fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-omicsgmf@sha256:c345adaf197b23f9baaed4e3548b32345d74d9d979beab1df806b1247ce8c31a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-omicsgmf:1.0.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

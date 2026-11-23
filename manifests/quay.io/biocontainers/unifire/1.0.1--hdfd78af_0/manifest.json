@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "UniFIRE 1.0.1 (UniProt Functional annotation Inference Rule Engine, Java/JVM)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/unifire-1.0.1-hdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/unifire is a bash wrapper: exec bash /usr/local/share/unifire-1.0.1-0/distribution/bin/unifire.sh",
+            "Payload is Java bytecode: share/unifire-1.0.1-0/distribution/target/unifire-distribution-2.0-SNAPSHOT.jar + lib/*.jar (drools, hibernate, spring)",
+            "depends: openjdk >=17,<18, hmmer, ete4, lxml, grep",
+            "JVM launcher /usr/local/lib/jvm/bin/java linked only against libjli.so + libc.so.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER 3.4 (hmmalign/hmmsearch/hmmscan/jackhmmer; MPI-enabled compute engine used by UniFIRE PIRSR)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json: depends gsl>=2.7, libgcc>=13, openmpi >=4.1.6,<5.0a0",
+            "inspect_elf /usr/local/bin/hmmsearch: NEEDED libmpi.so.40 (OpenMPI ABI 40) -> MPI build",
+            "inspect_elf /usr/local/bin/hmmalign: same linkage (libmpi.so.40)",
+            "scan_strings hmmsearch: 'GCC: (conda-forge gcc 13.3.0-2)'",
+            "/usr/local/lib/libmpi.so.40 -> libmpi.so.40.30.6 = OpenMPI 4.1.6, SONAME libmpi.so.40",
+            "libopen-pal.so.40.30.3 NEEDED only libdl/libm/libutil/libpthread/libc; no libfabric found under /usr/local/lib",
+            "conda build prefix placeholder /opt/conda/conda-bld/hmmer_1746006087856/"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/unifire@sha256:f6079d473c3be643bfc5bc0ebaab7d7a020079e6b86c6979e92f4128efd20d0f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/unifire:1.0.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

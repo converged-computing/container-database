@@ -1,0 +1,187 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mtbseq (samtools component)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.6-h5fe306e_12.json",
+            "mtbseq depends: samtools 1.6",
+            "strings: GCC, htslib, 1.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mtbseq (bwa aligner component)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC (conda x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bwa-0.7.19-h577a1d6_0.json",
+            "mtbseq-1.1.0-hdfd78af_1.json depends: bwa >=0.7.17",
+            "strings: GCC, -O1, version 0.7.19"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mtbseq (Perl pipeline driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl (runs noarch /usr/local/bin/MTBseq 1.1.0)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC (conda toolchain) for perl interpreter; MTBseq itself is noarch Perl",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mtbseq-1.1.0-hdfd78af_1.json: \"noarch\": \"generic\", package_type noarch_generic",
+            "/usr/local/conda-meta/perl-5.32.1-7_hd590300_perl5.json",
+            "MTBseq script strings reference bwa, samtools, GenomeAnalysisTK, picard",
+            "depends: perl-mce (fork/thread based parallelism)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mtbseq (GATK3/Picard JVM component)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda prebuilt OpenJDK 8 + Java jars)",
+          "compiler": "n/a (prebuilt JDK; JVM runs GenomeAnalysisTK.jar / picard.jar)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/openjdk-8.0.412-h2b85faf_2.json",
+            "/usr/local/conda-meta/gatk-3.8-hdfd78af_12.json",
+            "/usr/local/conda-meta/picard-2.27.5-hdfd78af_0.json",
+            "/usr/local/bin/gatk3 python wrapper invokes $PREFIX/bin/java -jar GenomeAnalysisTK.jar",
+            "/usr/local/jre/lib/amd64/server/libjvm.so NEEDED: libm, libdl, libpthread, libc"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mtbseq@sha256:696f26d00302c5c4337b0ad23c0162eb2a4466e67d7a49a0d6696e7052f3f419",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mtbseq:1.1.0--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

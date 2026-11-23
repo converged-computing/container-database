@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "RapMap",
+        "arch": "amd64",
+        "binary": "/usr/bin/rapmap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libdivsufsort.so.3",
+          "libdivsufsort64.so.3",
+          "librt.so.1",
+          "libjemalloc.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper), upstream CMake project",
+          "compiler": "GCC (GCC string present in binary; no version string recoverable)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/rapmap.list lists /usr/bin/rapmap and rapmap_* front-ends",
+            "/usr/share/doc/rapmap/changelog.Debian.amd64.gz + copyright present (Debian Med packaging)",
+            "/usr/share/lintian/overrides/rapmap references 'rapmap [amd64]: ... usr/bin/rapmap'",
+            "scan_strings: 'GCC', '0.12.0', 'jemalloc', 'sse'",
+            "RUNPATH $ORIGIN/../../external/install/lib is upstream RapMap CMake bundled-deps layout"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/",
+          "$ORIGIN/../../external/install/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/rapmap@sha256:feef1539bdb9f47ed13f5b8a9353b244f39f697e25f5a9a8568b21c13b9d1153",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/rapmap:v0.12.0dfsg-3b1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,252 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MORI Python bindings (mori 1.2.3.dev0, ops/collective/cco/shmem/io + gRPC control plane)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/mori/libmori_pybinds.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmori_ops.so",
+          "libmori_collective.so",
+          "libmori_cco.so",
+          "libmori_shmem.so",
+          "libmori_io.so",
+          "libmori_application.so",
+          "libmori_metrics.so",
+          "libamdhip64.so.7",
+          "libhsa-runtime64.so.1",
+          "libdrm_amdgpu.so.1",
+          "libnuma.so.1",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libprotobuf.so.32",
+          "libgrpc++.so.1.51",
+          "libgrpc.so.29",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake + setuptools wheel (amd_mori-1.2.3.dev0), pip-installed into /opt/venv",
+          "compiler": "hipcc / AMD clang",
+          "compiler_version": "clang version 22.0.0 (ROCm 7.2.4)",
+          "evidence": [
+            "inspect_elf NEEDED list (HIP + OpenMPI + gRPC/protobuf/abseil)",
+            "scan_strings source paths /workspace/mori/src/pybind/pybind_ops.cpp, /workspace/mori/3rdparty/{spdlog,msgpack-c}",
+            "scan_strings clang version 22.0.0",
+            "entry_points.txt + mori/cli.py (console script)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MORI (AMD MORI 1.2.3.dev0) - collective/shmem core HIP library",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/mori/libmori_collective.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmori_shmem.so",
+          "libmori_application.so",
+          "libpci.so.3",
+          "libhsa-runtime64.so.1",
+          "libdrm.so.2",
+          "libdrm_amdgpu.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libnuma.so.1",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "CMake + setuptools (pip wheel amd_mori-1.2.3.dev0, built from file:///workspace/mori)",
+          "compiler": "hipcc / AMD clang",
+          "compiler_version": "clang version 22.0.0 (ROCm 7.2.4)",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.7 + libhsa-runtime64.so.1",
+            "inspect_elf device_code .hip_fatbin/.hipFatBinSegment",
+            "scan_strings: gfx950, amdgcn-amd-amdhsa, clang version 22.0.0, rocm-7.2.4",
+            "RUNPATH leaks build tree /workspace/mori/build/src/{shmem,application} and /opt/rocm-7.2.4/lib",
+            "dist-info/direct_url.json url=file:///workspace/mori; WHEEL Tag cp312-cp312-linux_x86_64, Root-Is-Purelib: false"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib",
+          "/workspace/mori/build/src/shmem",
+          "/workspace/mori/build/src/application",
+          "/usr/lib/x86_64-linux-gnu/openmpi/lib",
+          "/opt/rocm-7.2.4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MORI UMBP standalone server (umbp_standalone_server; umbp_master is the sibling build)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/mori/umbp_standalone_server",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmori_io.so",
+          "libmori_application.so",
+          "libmori_metrics.so",
+          "libamdhip64.so.7",
+          "libhsa-runtime64.so.1",
+          "libdrm_amdgpu.so.1",
+          "libnuma.so.1",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libprotobuf.so.32",
+          "libgrpc++.so.1.51",
+          "libgrpc.so.29",
+          "libcares.so.2",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (in-tree /workspace/mori/build), shipped inside the amd_mori wheel",
+          "compiler": "hipcc / AMD clang",
+          "compiler_version": "clang version 22.0.0 (ROCm 7.2.4)",
+          "evidence": [
+            "inspect_elf ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2, RUNPATH $ORIGIN",
+            "NEEDED libmori_io.so + libamdhip64.so.7 + libmpi.so.40 + gRPC stack",
+            "scan_strings: generated protobuf sources /workspace/mori/build/src/umbp/proto_gen/umbp*.pb.cc",
+            "image tag io-test-strided-fix matches mori.io transfer-engine focus"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MORI CCO example benchmarks (cco_gda_put; cco_lsa_put identical linkage)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/mori/examples/cco/cco_gda_put",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmori_cco.so",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (/workspace/mori/build/src/cco), installed into wheel examples/",
+          "compiler": "hipcc / AMD clang",
+          "compiler_version": "clang version 22.0.0 (ROCm 7.2.4)",
+          "evidence": [
+            "inspect_elf device_code .hip_fatbin/.hipFatBinSegment",
+            "scan_strings: gfx950, amdgcn-amd-amdhsa, clang version 22.0.0",
+            "RUNPATH /workspace/mori/build/src/cco, /usr/lib/x86_64-linux-gnu/openmpi/lib, /opt/rocm-7.2.4/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "/workspace/mori/build/src/cco",
+          "/usr/lib/x86_64-linux-gnu/openmpi/lib",
+          "/opt/rocm-7.2.4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/mori@sha256:b464dee8c8a40db4e25800c0428b60a6a4fada18344ab9f78c7ffbc78b22b4ba",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/mori:io-test-strided-fix",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

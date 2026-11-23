@@ -1,0 +1,202 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-visual-ai (AI Visual Inference Samples) native extension",
+        "arch": "amd64",
+        "binary": "/home/openvino/.local/lib/python3.10/site-packages/intel_visual_ai/libvisual_ai.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libavformat.so.60",
+          "libavcodec.so.60",
+          "libavutil.so.58",
+          "libze_loader.so.1",
+          "libopencv_imgproc.so.4.5d",
+          "libopencv_core.so.4.5d",
+          "libva.so.2",
+          "libva-drm.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (scikit-build style wheel; Requires-Dist: cmake)",
+          "compiler": "GCC",
+          "compiler_version": "11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "inspect_elf NEEDED: libze_loader.so.1 (Intel Level Zero), libva.so.2/libva-drm.so.2 (VA-API GPU video), FFmpeg 60/58, OpenCV 4.5d",
+            "runpath /usr/local/lib matches in-image FFmpeg 6.x + Intel IGC/igdfcl build",
+            "scan_strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0', 'VAAPI', 'openvino'",
+            "dist-info METADATA + direct_url.json",
+            "no libcudart/libamdhip64 in NEEDED; device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenVINO Runtime 2024.1 - Intel GPU plugin",
+        "arch": "amd64",
+        "binary": "/opt/intel/openvino_2024.1.0.15008/runtime/lib/intel64/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2410",
+          "libOpenCL.so.1",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Intel prebuilt OpenVINO distribution package (not built in image)",
+          "compiler": "GCC",
+          "compiler_version": "11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "inspect_elf NEEDED: libOpenCL.so.1 -> requires Intel GPU OpenCL runtime (NEO) at runtime",
+            "scan_strings libopenvino.so.2024.1.0: '2024.1.0-15008-f4afc983258-releases', 'Release', 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0'",
+            "install layout /opt/intel/openvino_2024.1.0.15008 with .distribution, setupvars.sh, licensing",
+            "in-image Intel graphics compiler libs /usr/local/lib/libigc.so.1.0.13700.14, libigdfcl, libopencl-clang"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.3.0 (CPU-only) - pytorch sample path",
+        "arch": "amd64",
+        "binary": "/home/openvino/.local/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp-a34b3233.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream manylinux PyPI wheel (+cpu index)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dirs: torch-2.3.0+cpu.dist-info, torchvision-0.18.0+cpu.dist-info",
+            "inspect_elf libtorch_cpu.so NEEDED has no libcudart/libamdhip64/libze; only bundled libgomp-a34b3233.so.1 (vendored OpenMP)",
+            "torch/lib contains no libtorch_cuda.so / libc10_cuda.so",
+            "libtorch_python.so links only libtorch_cpu/libc10; RUNPATH $ORIGIN",
+            "samples tree /home/openvino/ma/samples/pytorch (ResNet50, SwinTransformer)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenVINO Runtime 2024.1 - Intel CPU plugin",
+        "arch": "amd64",
+        "binary": "/opt/intel/openvino_2024.1.0.15008/runtime/lib/intel64/libopenvino_intel_cpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2410",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Intel prebuilt OpenVINO distribution package (not built in image)",
+          "compiler": "GCC",
+          "compiler_version": "11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "inspect_elf NEEDED: only libopenvino + libtbb (oneTBB threading), no OpenCL/Level Zero/CUDA -> pure CPU variant",
+            "x86-64 oneDNN JIT kernels inside 49 MB plugin; runtime ISA dispatch (AVX2/AVX-512/AMX) not a link-time dependency",
+            "scan_strings libopenvino.so.2024.1.0: '2024.1.0-15008-f4afc983258-releases'",
+            "python bindings /opt/intel/openvino_2024.1.0.15008/python/openvino/_pyopenvino.cpython-310-*.so link only libopenvino.so.2410"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/ai-visual-inference-samples@sha256:179abb8e4f1f5e776f7f452508cb3533ad98b0ba2d0407b5b19c022d4e2535db",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/ai-visual-inference-samples:latest-ov",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

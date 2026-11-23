@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-biochail 1.10.0 (BiocHail, noarch R package) on R 4.5.2 interpreter",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "gcc 10.4.0 (conda-forge x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> detect_provenance reports build_system=conda",
+            "/usr/local/conda-meta/bioconductor-biochail-1.10.0-r45hdfd78af_0.json: name=bioconductor-biochail, version=1.10.0, build=r45hdfd78af_0, noarch=generic, package_type=noarch_generic, channel=file:///opt/mambaforge/envs/bioconda/conda-bld/noarch, depends=[bioconductor-basilisk, bioconductor-biocfilecache, bioconductor-biocgenerics, r-base >=4.5,<4.6, r-dplyr, r-reticulate]",
+            "BiocHail/DESCRIPTION: NeedsCompilation: no; Built: R 4.5.2; Bioconductor 3.22 -> package ships only R code/data (no libs/ dir)",
+            "/usr/local/lib/R/etc/Makeconf: configure --host=x86_64-conda-linux-gnu --enable-R-shlib --with-blas=-lblas --with-lapack=-llapack; CC=x86_64-conda-linux-gnu-cc; CFLAGS=-march=nocona -mtune=haswell -ftree-vectorize -fPIC -O2; r-base-4.5.2 feedstock",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0', '-O2', '-march=x86...'",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.75, libpcre2-8, libreadline, libz/libbz2/liblzma/libzstd/libdeflate -> OpenMP-threaded CPU build; no CUDA/HIP/MPI/libfabric",
+            "libblas.so.3 -> libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread variant, needs libgfortran.so.5)",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local returned [] -> no GPU, no MPI, no high-speed fabric libraries in image",
+            "reticulate.so NEEDED: libR.so, libstdc++, libgcc_s, libc only -> Python/Hail bridge resolved at runtime (no hail/JVM env found in image; basilisk would provision it)"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-ftree-vectorize",
+            "-fPIC",
+            "-fstack-protector-strong",
+            "-DNDEBUG",
+            "-fopenmp (R shlib/main link)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-biochail@sha256:14ab0f0b8d62aac9f30e3a5fa0852827e64a2f7aba408c0722b661ecaabc931c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-biochail:1.10.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,157 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Rhtslib/Rsamtools native HTS I/O stack (VCF/BAM reading for MutationalPatterns)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/Rhtslib/usrlib/libhts.so.2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda bioconductor-rhtslib 1.24.0-r41hd029910_0, bioconductor-rsamtools 2.8.0-r41h399db7b_0)",
+          "compiler": "gcc/g++ 9.4.0 conda toolchain (libstdc++.so.6 linkage)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libhts.so.2: SONAME libhts.so.2, NEEDED libcurl/libz/libbz2/liblzma/libpthread - CPU only, no CUDA/HIP/MPI",
+            "inspect_elf /usr/local/lib/R/library/Rsamtools/libs/Rsamtools.so: NEEDED [libcurl.so.4, libR.so, libstdc++.so.6, libgcc_s.so.1, libc.so.6]",
+            "conda-meta entries bioconductor-rhtslib-1.24.0-r41hd029910_0.json and bioconductor-rsamtools-2.8.0-r41h399db7b_0.json (linux-64 compiled builds)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "R 4.1.1 runtime core (libR.so) backing MutationalPatterns",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/lib/libR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblas.so.3",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.68",
+          "libicui18n.so.68",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge r-base 4.1.1-hb93adac_1)",
+          "compiler": "gcc/gfortran 9.4.0 conda toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED libblas.so.3 + libgomp.so.1 -> OpenMP-threaded CPU math, no libcudart/libamdhip64/libmpi/libfabric",
+            "libblas.so.3 resolves to conda OpenBLAS: conda-meta libblas-3.9.0-11_linux64_openblas, libopenblas-0.3.17-pthreads_h8fe5266_1",
+            "inspect_elf /usr/local/lib/libopenblas.so.0 -> libopenblasp-r0.3.17.so (pthreads variant), NEEDED libgfortran.so.5, no GPU libs",
+            "compute kernels of signature extraction: /usr/local/lib/R/library/NMF/libs/NMF.so NEEDED [libR.so, libm, libc] - CPU only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MutationalPatterns 3.2.0 (Bioconductor) \u2014 R entrypoint",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, mulled-v2 multi-package image)",
+          "compiler": "gcc 9.4.0 (conda x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/bioconductor-mutationalpatterns-3.2.0-r41hdfd78af_0.json: channel https://conda.anaconda.org/bioconda/noarch, subdir=noarch, package_type=noarch_generic, requested_spec bioconductor-mutationalpatterns==3.2.0=r41hdfd78af_0",
+            "/usr/local/lib/R/library/MutationalPatterns/DESCRIPTION: Version 3.2.0, NeedsCompilation: no, Built: R 4.1.0 (pure-R package, no compiled objects)",
+            "r-base 4.1.1-hb93adac_1 in conda-meta; toolchain packages gcc_impl_linux-64 9.4.0 / binutils 2.36.1 present",
+            "no MPI/libfabric/CUDA/HIP libraries found anywhere under /usr/local (find '*mpi*' -> empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-f212b2f9d09bce411e78cfa85f330f79b98a8347@sha256:f2d86facf62edc991367d63a4940c35f863b071ed6cd41150061e10e21c90aff",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-f212b2f9d09bce411e78cfa85f330f79b98a8347:23e9e8140a6b251bc49e913d4b5920992dd24aee-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

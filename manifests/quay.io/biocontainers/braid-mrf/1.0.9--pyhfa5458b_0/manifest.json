@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "braid-mrf",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10 (entry point: python -m braidmrf)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda build system)",
+            "/usr/local/conda-meta/braid-mrf-1.0.9-pyhfa5458b_0.json: noarch python, no console_scripts, files are .py only",
+            "inspect_elf /usr/local/bin/python3.10: device_code=[], no CUDA/MPI in NEEDED",
+            "inspect_elf numpy _multiarray_umath.so -> libcblas.so.3 -> OpenBLAS",
+            "find libcudart*/libamdhip64*/libmpi*/libfabric* under /usr/local -> all empty",
+            "source read: fast_matmul.py uses numba @njit(parallel=True)/prange, not numba.cuda.jit"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/braid-mrf@sha256:bd333596034e38b0ec8ba0a7c9989af34d5d7bb7c132098ee12bf7856040a783",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/braid-mrf:1.0.9--pyhfa5458b_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "scene-understanding-service (Intel SceneScape microservice, CPython 3.11 / FastAPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11 (entrypoint: /app/docker-entrypoint.sh -> python /app/main.py)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Docker (python:3.11-slim base) + uv 0.9.22 dependency sync; no native compilation of app code",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19 (from libpython3.11.so.1.0 GCC comment)",
+          "evidence": [
+            "/app/Dockerfile: FROM python:3.11-slim; RUN pip install uv==0.9.22; RUN uv sync; USER lpuser; EXPOSE 8082; ENTRYPOINT [\"./docker-entrypoint.sh\"]",
+            "/app/docker-entrypoint.sh: exec python main.py",
+            "/app/pyproject.toml: name=scene-understanding-service v0.1.0; deps fastapi, uvicorn[standard], paho-mqtt, structlog, aiohttp, minio, Pillow, PyYAML -- no numpy/torch/openvino",
+            "inspect_elf /usr/local/bin/python3.11: NEEDED=[libpython3.11.so.1.0, libc.so.6], RUNPATH=$ORIGIN/../lib, device_code=[]",
+            "scan_strings libpython3.11.so.1.0: 'GCC: (Debian 14.2.0-19)'",
+            "find / for lib{cudart,amdhip64,OpenCL,ze_loader,openvino*,mpi,fabric}* -> no matches (no GPU runtime, no MPI, no libfabric/EFA)",
+            "venv native extensions link only glibc: pydantic_core -> libgcc_s/librt/libpthread/libdl/libc; uvloop -> librt/libpthread/libc; device_code=[] on all",
+            "/app/models/ contains Pydantic data models (alerts.py, events.py, session.py), NOT ML model weights",
+            "/app/README.md: event consumer/producer driven by configs/scene-config.yaml + configs/rules.yaml via SceneScape MQTT"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/scene-understanding-service@sha256:db494236b483212eaa9cb3100e0b368f0d4bb23892394801b10df1176ee04760",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/scene-understanding-service:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

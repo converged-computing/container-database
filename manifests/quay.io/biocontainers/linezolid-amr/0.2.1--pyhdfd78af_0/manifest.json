@@ -1,0 +1,282 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NCBI AMRFinderPlus (compute engine for linezolid-amr)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/amrfinder",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0-16",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ncbi-amrfinderplus-4.2.7-hf69ffd2_0.json",
+            "scan_strings amrfinder -> 'GCC: (conda-forge gcc 13.4.0-16)'",
+            "inspect_elf: no libcudart/libamdhip64/libmpi; plain libstdc++ CPU link"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "linezolid-amr (orchestrator, noarch Python)",
+        "arch": "noarch (runs on amd64 CPython 3.13)",
+        "binary": "/usr/local/bin/linezolid-amr",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "python3.13 (interpreter: libpthread.so.0, libdl.so.2, libutil.so.1, libm.so.6, libc.so.6)"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/linezolid-amr-0.2.1-pyhdfd78af_0.json",
+            "bin/linezolid-amr is a unix_python_entry_point script importing linezolid_amr.cli",
+            "/usr/local/conda-meta exists -> conda env at /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (MPI-enabled profile HMM engine, AMRFinderPlus HMM stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-h7d74f8d_5.json",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json",
+            "inspect_elf hmmsearch/hmmscan -> NEEDED libmpi.so.40 (Open MPI 4.x ABI)",
+            "inspect_elf /usr/local/lib/libmpi.so.40 -> real file libmpi.so.40.30.6, NEEDED libopen-rte.so.40 + libopen-pal.so.40 => Open MPI (not MPICH)",
+            "find libfabric* under /usr/local/lib -> [] : no OFI/EFA provider, so no high-speed fabric support (TCP/shared-memory BTL only)",
+            "find libcudart*/libamdhip64* under /usr -> [] : no GPU runtime in image",
+            "launchers present: mpirun/mpiexec/orterun, ompi_info"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (alignment engine for linezolid-amr)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-h66d330f_0.json",
+            "inspect_elf blastn: NCBI C++ toolkit shared libs only; no libcudart/libamdhip64, no libmpi -> CPU-only, thread-parallel"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools/bcftools + htslib (variant and pileup stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "declared dependencies 'samtools >=1.18', 'bcftools >=1.18' in linezolid-amr-0.2.1-pyhdfd78af_0.json",
+            "inspect_elf samtools and bcftools: htslib + ncurses/gsl only; no libcudart/libamdhip64, no libmpi -> CPU-only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (read/contig mapping engine for 23S rRNA stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "declared dependency 'minimap2 >=2.24' in linezolid-amr-0.2.1-pyhdfd78af_0.json",
+            "inspect_elf: only libm/libz/libpthread/libc -> CPU-only, pthread-parallel; no libcudart/libamdhip64, no libmpi"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/linezolid-amr@sha256:635168f75fa86ada7113bcf42eb4b4fbd1d19de14d8c3f46acc1e3fa115ef8e4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/linezolid-amr:0.2.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

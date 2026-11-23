@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-encodexplorerdata (R 4.5.2 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "gcc",
+          "compiler_version": "10.4.0 (conda-forge gcc 10.4.0-19), x86_64-conda-linux-gnu toolchain",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix install (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/bioconductor-encodexplorerdata-0.99.5-r45hdfd78af_10.json: noarch=generic, package_type=noarch_generic, files=[post-link.sh, pre-unlink.sh] only -> payload R package contains NO compiled code",
+            "payload deps: r-base >=4.5,<4.6.0a0, r-data.table, r-jsonlite, r-rcurl; channel conda-bld/noarch (bioconda)",
+            "/usr/local/conda-meta/r-base-4.5.2-h835929b_3.json -> R 4.5.2 provides the only compiled executables",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', '-march=x86-64', '-mtune=generic', 'conda-linux-gnu'",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.75, libreadline.so.8, libpcre2-8.so.0 (libblas.so.3 resolves to /usr/local/lib/libopenblas.so.0 -> libopenblasp-r0.3.30.so, pthreaded OpenBLAS)",
+            "OpenMP shared-memory only via libgomp.so.1 (libR.so and data.table/libs/data_table.so)",
+            "find lib{cudart,amdhip64,fabric,mpi}* under /usr returned [] -> no CUDA, no ROCm/HIP, no libfabric/EFA, no MPI",
+            "inspect_elf device_code=[] on exec/R, libR.so, data_table.so -> no embedded GPU fatbin",
+            "/usr/local/lib/R/library/ENCODExplorerData contains no .so (absent from ELF listing of /usr/local/lib/R)",
+            "launcher /usr/local/bin/Rscript: ET_DYN, NEEDED=[libc.so.6], rpath $ORIGIN/../lib:$ORIGIN/../lib/R/lib (same build)"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-encodexplorerdata@sha256:5bde42a74ccd6ae337c13c269511e52129e71860336b08cf7b691146e9f9f10e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-encodexplorerdata:0.99.5--r45hdfd78af_10",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

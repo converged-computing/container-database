@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "myTAI (r-mytai)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/myTAI/libs/myTAI.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda R CRAN recipe, R CMD INSTALL)",
+          "compiler": "gcc",
+          "compiler_version": "14.4.0 (conda-forge gcc 14.4.0-3)",
+          "evidence": [
+            "/usr/local/conda-meta/r-mytai-2.3.7-r45h8471819_0.json: name=r-mytai, version=2.3.7, build=r45h8471819_0, requested_spec r-mytai==2.3.7=r45h8471819_0",
+            "DESCRIPTION: 'Built: R 4.5.3; x86_64-conda-linux-gnu; 2026-08-24 17:37:24 UTC; unix', NeedsCompilation: yes, LinkingTo: RcppArmadillo, RcppThread, Rcpp",
+            "scan_strings myTAI.so: 'GCC: (conda-forge gcc 14.4.0-3)', symbols 'RcppThread', 'pthread'",
+            "inspect_elf myTAI.so NEEDED: libR.so, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6 - no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf libR.so NEEDED includes libblas.so.3 + libgomp.so.1",
+            "libblas.so.3 -> libopenblasp-r0.3.34.so (SONAME libopenblas.so.0), pthread-threaded OpenBLAS",
+            "find / for myTAI.so returns exactly 1 path; find for libcudart* and libmpi* returns empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-mytai@sha256:516f5a8f7e74280cba4576277c8f221493b552c1cfa1971886e278586dd792cd",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-mytai:2.3.7--r45h8471819_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

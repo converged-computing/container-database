@@ -1,0 +1,408 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mmseqs2 (pgap2 clustering backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mmseqs2-18.8cc5c-hd6d6fdc_0.json",
+            "inspect_elf device_code: .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present with NO libcudart in NEEDED => statically linked CUDA runtime",
+            "scan_strings: sm_90, nvcc, CUDA, GPU"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pgap2 (pipeline driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pgap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pgap2-2.4.1-pyhdfd78af_0.json",
+            "/usr/local/bin/pgap2 is a unix_python_entry_point shebang #!/usr/local/bin/python3.10 calling pgap2.main:main",
+            "no compiled extension in package file list (pure .py/.pyc)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "raxml-ng (threaded non-MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/raxml-ng",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/raxml-ng-1.2.2-h6747034_2.json",
+            "inspect_elf: no libmpi, no libgomp -> pthreads-only shared-memory build (distinct from raxml-ng-mpi)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "raxml-ng (MPI build, pgap2 phylogeny backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/raxml-ng-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/raxml-ng-1.2.2-h6747034_2.json",
+            "NEEDED libmpi.so.40 -> /usr/local/lib/libmpi.so.40.30.6 (Open MPI 4.1.x: libopen-rte.so.40/libopen-pal.so.40)",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2)'",
+            "no libfabric/libefa in image; OpenMPI transports are dlopen'd MCA plugins: mca_btl_tcp, vader/sm, openib (librdmacm/libibverbs), smcuda"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "iqtree3 (pgap2 phylogeny backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/iqtree3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-20)', AVX/AVX2/AVX512 kernel dispatch strings, 'OpenMP'",
+            "inspect_elf: no libmpi (non-MPI build), no libgomp -> bundled/static OpenMP or pthread multicore",
+            "/usr/local/bin/iqtree is the same 13164896-byte binary as iqtree3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "diamond (pgap2 alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.4.0 / 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (conda-forge gcc 14.4.0-1)', '-O3'",
+            "inspect_elf: no libcudart/libamdhip64, no fatbin sections -> CPU-only",
+            "pthreads-based threading (no libgomp)"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastp, pgap2 search backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libxblast.so",
+          "libalign_format.so",
+          "libseqdb.so",
+          "libxobjmgr.so",
+          "libxconnect.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamically linked against NCBI C++ toolkit shared libs with rpath $ORIGIN/../lib/ncbi-blast+",
+            "no GPU or MPI libraries in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree (OpenMP build: FastTreeMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTreeMP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libgomp.so.1 -> OpenMP build",
+            "serial twin /usr/local/bin/FastTree (316568 B) vs MP (326048 B) are separate builds"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "muscle / cd-hit (OpenMP CPU aligners+clusterers)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/muscle",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf muscle: NEEDED libgomp.so.1 -> OpenMP",
+            "inspect_elf /usr/local/bin/cd-hit: same OpenMP pattern (libz, libgomp)",
+            "mafft-profile (/usr/local/libexec/mafft): libm+libpthread only, serial"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pgap2@sha256:43595cd6400a454cce3d4d3f9d06a640212f88707671316e667304bfbac59be3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pgap2:2.4.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

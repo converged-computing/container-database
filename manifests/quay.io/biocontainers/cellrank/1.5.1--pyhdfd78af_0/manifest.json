@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cellrank-petsc-slepc-backend",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/petsc4py/lib/PETSc.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpetsc.so.3.16",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf PETSc.cpython-39.so NEEDED: libpetsc.so.3.16, libmpi.so.12",
+            "inspect_elf SLEPc.cpython-39.so NEEDED: libslepc.so.3.16, libpetsc.so.3.16",
+            "inspect_elf mpi4py MPI.cpython-39.so NEEDED: libmpi.so.12",
+            "inspect_elf libmpi.so.12.1.12 SONAME=libmpi.so.12 -> MPICH ABI, not Open MPI",
+            "libmpi NEEDED only libm/libpthread/librt/libc/ld-linux - no libfabric, no libibverbs, no libucp",
+            "find libfabric*/libcudart*/libamdhip64* over / returned empty",
+            "libpetsc.so.3.16 NEEDED: libHYPRE, libdmumps-5.2.1, libscalapack, libsuperlu_dist.so.7, libparmetis, libptscotch-6, libfftw3_mpi, libhdf5.so.200, liblapack/libblas, libmpifort.so.12, libmpi.so.12",
+            "conda-meta/mpich-3.4.3-h846660c_100.json: channel conda-forge/linux-64, depends 'mpi 1.0 mpich'",
+            "MPICH build strings present: ch3:sock, ch3:nemesis"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "cellrank",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/cellrank-1.5.1-pyhdfd78af_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "package file list contains only .py/.pyc - no ELF found under site-packages/cellrank (find *.so returned [])",
+            "detect_provenance on /usr/local -> build_system=conda, evidence /usr/local/conda-meta",
+            "conda-forge/bioconda toolchain dirs present: /usr/local/x86_64-conda-linux-gnu, compiler_compat"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cellrank@sha256:127cf5d386ed2ceb0284033d5d3e5ad108861c9d944e4352cb302e1ec00e628a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cellrank:1.5.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

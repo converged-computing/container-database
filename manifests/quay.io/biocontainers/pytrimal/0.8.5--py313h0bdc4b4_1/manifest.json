@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pytrimal",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pytrimal/_trimal.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core 1.0.3 + CMake (Cython extension)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.3.0-19",
+          "evidence": [
+            "inspect_elf NEEDED = libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6 only - no libcudart/libamdhip64, no libmpi/libmpich/libopen-pal, no libfabric/libefa",
+            "inspect_elf device_code = [] (no CUDA fatbin / HIP bundle sections)",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-19)'",
+            "scan_strings: SIMD tokens 'sse'/'SSE'/'avx'/'AVX' present -> runtime SIMD dispatch; no 'neon' (x86-64 only build)",
+            "scan_strings: no 'openmp'/'omp_' symbols; package ships empty stub lib/python3.13/site-packages/pytrimal/patch/omp.h -> OpenMP disabled",
+            "dist-info/WHEEL: Generator scikit-build-core 1.0.3, Tag cp313-cp313-linux_x86_64, Root-Is-Purelib false",
+            "dist-info/direct_url.json: file:///opt/conda/conda-bld/pytrimal_1784791216977/work",
+            "conda-meta/pytrimal-0.8.5-py313h0bdc4b4_1.json depends: __glibc >=2.17, libgcc >=14, libstdcxx >=14, python 3.13, scoring-matrices (no gpu/mpi deps)",
+            "find for *trimal* ELF under /usr/local returned exactly one shared object -> single build variant",
+            "/usr/local/bin contains no trimal/pytrimal CLI entrypoint - library used via python -c/import"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pytrimal@sha256:d1be90a5cf4cdb3b736bcc4bca82328fa931d03be7d4a49bbce91e28f8632ac1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pytrimal:0.8.5--py313h0bdc4b4_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,167 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MIOpen (MIOpenDriver GPU DNN kernel driver/benchmark)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.2.4/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (AMD ROCm apt package, dpkg)",
+          "compiler": "AMD ROCm clang (LLVM) 18.0.0; image host toolchain gcc 11.4.0 (Ubuntu 22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/rocm-core6.2.4.list present -> installed from AMD ROCm Debian/Ubuntu repo",
+            "/opt/rocm-6.2.4/.info/version = 6.2.4-139",
+            "strings: 'clang version 18.0.0' (ROCm/AMD LLVM device+host compiler)",
+            "RUNPATH $ORIGIN/../lib (relocatable ROCm layout)",
+            "/opt/rocm -> rocm-6.2.4 symlinked tree"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIGraphX (migraphx-driver inference/graph compiler driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.2.4/bin/migraphx-driver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmigraphx_onnx.so.2010000",
+          "libmigraphx_tf.so.2010000",
+          "libmigraphx_py.so",
+          "libmigraphx_ref.so.2010000",
+          "libmigraphx_gpu.so.2010000",
+          "libhiprtc.so.6",
+          "libMIOpen.so.1",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libmigraphx.so.2010000",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (AMD ROCm apt package, dpkg)",
+          "compiler": "AMD ROCm clang (LLVM) 18.0.0",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.2.4/.info/version = 6.2.4-139",
+            "strings: 'clang version 18.0.0' (ROCm LLVM)",
+            "RUNPATH $ORIGIN/../lib and $ORIGIN/../lib/migraphx/lib",
+            "links libhiprtc.so.6 -> JIT-compiles device kernels at runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/migraphx/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ROCm rocminfo (HSA agent enumeration utility)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.2.4/bin/rocminfo",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (AMD ROCm apt package, dpkg)",
+          "compiler": "gcc 11.4.0 (Ubuntu 22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.2.4/.info/version = 6.2.4-139",
+            "strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)' -> host-compiled with image gcc 11.4",
+            "RUNPATH $ORIGIN/../lib",
+            "PIE (ET_DYN) executable"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm6.2.4@sha256:ac8f33228706cb81a0e75f0724b379f881d624403552fd5c5a89d83bb3a8799c",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm6.2.4:2024.12.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

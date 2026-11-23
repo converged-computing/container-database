@@ -1,0 +1,159 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tensorflow (core runtime, CPU/oneDNN build from upstream pip wheel)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (upstream TensorFlow pip wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "tensorflow-2.15.0.dist-info/WHEEL: Tag cp310-cp310-manylinux_2_17_x86_64 / manylinux2014_x86_64, Generator bdist_wheel 0.38.4",
+            "RUNPATH contains bazel _solib_local and runfiles paths -> bazel-built shared library",
+            "strings in libtensorflow_cc.so.2 show oneDNN/dnnl/mkl -> oneDNN CPU backend enabled",
+            "strings show compute_5 PTX arch tag; .nv_fatbin/.nvFatBinSegment sections present from upstream CUDA-enabled wheel",
+            "no libcudart/libcudnn/libcublas anywhere in image (find for libcudart* returned nothing) -> CUDA path cannot be satisfied in-container"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_local/",
+          "$ORIGIN/libtensorflow_cc.so.2.15.0.runfiles/org_tensorflow/_solib_local/",
+          "$ORIGIN/",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../tensorrt",
+          "$ORIGIN/../tensorrt",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../nvidia/cuda_runtime/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Extension for TensorFlow 2.15.0.1 - XPU (Intel GPU) PluggableDevice plugin",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/tensorflow-plugins/libitex_gpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libitex_common.so",
+          "libimf.so",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libsycl.so.7",
+          "libze_loader.so.1",
+          "libOpenCL.so.1",
+          "libmkl_sycl_blas.so.4",
+          "libmkl_sycl_lapack.so.4",
+          "libmkl_sycl_dft.so.4",
+          "libmkl_intel_ilp64.so.2",
+          "libmkl_sequential.so.2",
+          "libmkl_core.so.2",
+          "libsvml.so",
+          "libirng.so",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (intel-extension-for-tensorflow wheel)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2024.2.1 (2024.2.1.20240711)",
+          "evidence": [
+            "scan_strings libitex_gpu.so: 'Intel(R) oneAPI DPC++/C++ Compiler 2024.2.1 (2024.2.1.20240711)' alongside 'GCC: (GNU) 12.2.1 20221121 (Red Hat 12.2.1-7)'",
+            "scan_strings libitex_gpu.so: 'spir64', 'DPC++', 'oneAPI' -> SPIR-V device code for Intel GPUs",
+            "NEEDED libsycl.so.7 + libze_loader.so.1 + libOpenCL.so.1 -> SYCL on Level Zero/OpenCL (Intel GPU), no libcudart/libamdhip64",
+            "NEEDED libmkl_sycl_blas/lapack/dft.so.4 + libmkl_intel_ilp64/sequential/core.so.2 -> oneMKL SYCL GPU BLAS",
+            "RUNPATH /opt1/intel/oneapi/compiler/2024.2/... (build host oneAPI 2024.2) and bazel _solib_local/runfiles paths",
+            "intel_extension_for_tensorflow-2.15.0.1.dist-info/METADATA: xpu extra -> intel-extension-for-tensorflow-lib==2.15.0.1.2; installed lib pkg is 2.15.0.1.2 (XPU)",
+            "backing libs: intel_extension_for_tensorflow/{libitex_gpu_internal.so (2.3 GB), libitex_gpu_xetla.so, libintel_xla.so, libitex_common.so} all link libsycl/libze_loader/oneMKL-SYCL",
+            "runtime deps resolvable in-image: /opt/intel/oneapi/redist/lib/{libsycl.so.7,libmkl_sycl_blas.so.4,libOpenCL.so.1}, /usr/lib/x86_64-linux-gnu/libze_loader.so.1, /opt/intel/opencl",
+            "no libmpi/libccl/libfabric/libefa found anywhere in image -> single-node only, no MPI or high-speed interconnect linkage"
+          ],
+          "flags": [
+            "-fsycl (SYCL device compilation; spir64 target)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_local/_U_S_Sitex_Score_Skernels_Clibitex_Ucommon___Uitex_Score_Skernels",
+          "$ORIGIN/libitex_gpu.so.runfiles/intel_extension_for_tensorflow/_solib_local/_U_S_Sitex_Score_Skernels_Clibitex_Ucommon___Uitex_Score_Skernels",
+          "$ORIGIN/../intel_extension_for_tensorflow",
+          "/usr/local/python-3.10.6/lib/python3.10/site-packages/tensorflow//python",
+          "/opt1/intel/oneapi/compiler/2024.2/lib/",
+          "/opt1/intel/oneapi/compiler/2024.2/compiler/lib/intel64_lin/"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-optimized-tensorflow@sha256:472e95db1851dd866227819070f0fd6211dfe9f7a2dc38b8fc94770134fadf0f",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-optimized-tensorflow:2.15.0-xpu-pip-jupyter",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

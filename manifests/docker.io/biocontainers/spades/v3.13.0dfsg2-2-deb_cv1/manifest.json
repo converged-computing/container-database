@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes",
+        "arch": "amd64",
+        "binary": "/usr/lib/spades/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnlopt.so.0",
+          "libssw.so.0",
+          "libz.so.1",
+          "libdl.so.2",
+          "libhat-trie.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/CMake upstream)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: spades, Version: 3.13.0+dfsg2-2, Architecture: amd64",
+            "/usr/share/doc/spades/changelog.Debian.gz present",
+            "binary strings contain 'SPAdes', '3.13', 'dfsg'",
+            "system shared libs unbundled (libnlopt, libssw, libhat-trie) = distro build, no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BWA (bundled as spades-bwa)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (separate from spades package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/spades/bin/spades-bwa resolves to /usr/bin/bwa",
+            "distinct linkage from SPAdes binaries: pthread/librt only, no libgomp",
+            "no RPATH/RUNPATH, system libs only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/spades@sha256:8d2fd59a2e916b034abfc6a0455fa52a3518949d3b7b5c180b406629a65d3415",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/spades:v3.13.0dfsg2-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

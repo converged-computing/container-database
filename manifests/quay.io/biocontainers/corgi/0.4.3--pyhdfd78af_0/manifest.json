@@ -1,0 +1,82 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "corgi",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/corgi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libtorch_python.so",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libblas.so.3",
+          "libsleef.so.3",
+          "libprotobuf.so.32",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/corgi-0.4.3-pyhdfd78af_0.json declares noarch:python, package_type noarch_python",
+            "/usr/local/bin/corgi is a Python entry-point script calling corgi.apps.Corgi.inference_only_main()",
+            "compute engine is PyTorch: /usr/local/conda-meta/pytorch-2.0.0-cpu_generic_py310h7ffd2bf_1.json (build string 'cpu_generic' = CPU-only)",
+            "inspect_elf libtorch_cpu.so NEEDED has no libcudart/libamdhip64; device_code empty (no fatbin)",
+            "torch/lib contains only libc10/libtorch/libtorch_cpu/libtorch_python/libshm/libtorch_global_deps - no libtorch_cuda.so or libc10_cuda.so",
+            "find libcudart*/libamdhip64* under /usr/local returned no results",
+            "find libmpi*/libfabric* under /usr/local returned no results - no MPI, no high-speed interconnect",
+            "BLAS/LAPACK provided by OpenBLAS pthreads build (/usr/local/lib/libopenblasp-r0.3.29.so) via libblas/libcblas/liblapack shims",
+            "threading via libgomp.so.1 (OpenMP)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN",
+          "$ORIGIN/../../..",
+          "$ORIGIN/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/corgi@sha256:c9147967eff1194af9070a51079eaa0f7bad254819639e62ab3c75c57a5d67c8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/corgi:0.4.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

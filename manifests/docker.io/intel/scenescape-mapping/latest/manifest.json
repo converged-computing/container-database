@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel SceneScape 3D Mapping Service (VGGT / MapAnything) \u2014 PyTorch CPU stack",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream PyTorch CPU wheel, download.pytorch.org/whl/cpu)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info directory name 'torch-2.13.0+cpu.dist-info' carries the +cpu local version tag",
+            "torch/version.py: __version__='2.13.0+cpu', cuda=None, hip=None, rocm=None, xpu=None",
+            "torch/lib/ contains libtorch_cpu.so only - no libtorch_cuda.so, libtorch_hip.so or libc10_cuda.so",
+            "libtorch_cpu.so NEEDED list has no libcudart/libcublas/libamdhip64",
+            "no fatbin/device code sections in any inspected ELF",
+            "find for libcudart* across / returned zero results",
+            "find for libamdhip64/libmpi/libfabric/libefa/libnccl/libze_loader/libOpenCL across / returned zero results",
+            "torchvision/_C.so links libtorch_cpu.so only; rpath /__w/_temp/conda_environment_28707544027/lib indicates PyTorch GitHub-Actions CI wheel builder",
+            "torchvision-0.28.0+cpu and torchaudio-2.11.0+cpu dist-info also +cpu tagged",
+            "open3d_cpu-0.19.0.dist-info (CPU-only Open3D variant); open3d/cpu/pybind...so has no CUDA linkage",
+            "requirements_mapanything.txt / requirements_vggt.txt pin torch==2.13.0 with no CUDA extras"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/scenescape-mapping@sha256:31c937908ed569cad6de87ea694f6fbcf9c857cd9653d4d2414a96bea1273fdb",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/scenescape-mapping:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

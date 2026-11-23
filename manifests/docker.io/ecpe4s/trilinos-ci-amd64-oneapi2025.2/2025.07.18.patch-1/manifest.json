@@ -1,0 +1,181 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kokkos-kernels",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos-kernels/lib/libkokkoskernels.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libkokkoscontainers.so.4.6",
+          "libkokkoscore.so.4.6",
+          "libiomp5.so",
+          "libkokkossimd.so.4.6",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "spack compiler-wrapper -> oneapi icpx 2025.2 (CMAKE_CXX_COMPILER in configure args)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ci/pkgs/kokkos-kernels/.spack/spack-configure-args.txt",
+            "inspect_elf NEEDED libsycl.so.8 + libkokkoscore.so.4.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos-kernels/lib",
+          "/usr/local/ci/pkgs/kokkos/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/intel-oneapi-runtime/lib",
+          "/opt/intel/oneapi/compiler/2025.2/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kokkos",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos/lib/libkokkoscore.so.4.6.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libiomp5.so",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "intel-oneapi icpx 2025.2.0 (external at /opt/intel/oneapi)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ci/spack.yaml",
+            "/usr/local/ci/pkgs/kokkos/.spack/spack-configure-args.txt",
+            "/usr/local/ci/pkgs/kokkos/.spack/install_environment.json",
+            "inspect_elf NEEDED libsycl.so.8"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/intel-oneapi-runtime/lib",
+          "/opt/intel/oneapi/compiler/2025.2/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "superlu-dist",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/superlu-dist/lib/libsuperlu_dist.so.9.1.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenblas.so.0",
+          "libparmetis.so",
+          "libmetis.so",
+          "libimf.so",
+          "libm.so.6",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libsvml.so",
+          "libirng.so",
+          "libintlc.so.5",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "intel oneAPI 2025.2 (icx/icpx; Intel runtime libs libimf/libsvml/libintlc linked)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libsuperlu_dist.so.9.1.0 NEEDED libmpi.so.12",
+            "inspect_elf /usr/local/ci/pkgs/mpich/lib/libmpi.so.12.5.0 NEEDED libfabric.so.1, libyaksa.so.0",
+            "/usr/local/ci/spack.yaml: mpi require mpich, mpich require ~wrapperrpath ~hwloc",
+            "libfabric strings: efa, verbs, psm2/psm3, cxi, shm, tcp, sockets, mlx"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/mpich/lib",
+          "/usr/local/ci/pkgs/superlu-dist/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/intel-oneapi-runtime/lib",
+          "/usr/local/ci/pkgs/libfabric/lib",
+          "/usr/local/ci/pkgs/metis/lib",
+          "/usr/local/ci/pkgs/parmetis/lib",
+          "/usr/local/ci/pkgs/openblas/lib",
+          "/opt/intel/oneapi/compiler/2025.2/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/trilinos-ci-amd64-oneapi2025.2@sha256:9e44ed40fc9a97b413afc2415f1f429d767e024c84addcbb1f91846c7b96ab30",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/trilinos-ci-amd64-oneapi2025.2:2025.07.18.patch-1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

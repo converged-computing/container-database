@@ -1,0 +1,156 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MILC (su3_rhmc_hisq, HISQ RHMC)",
+        "arch": "amd64",
+        "binary": "/opt/milc/bin/su3_rhmc_hisq",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librocblas.so.0"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libamdhip64.so.5",
+          "libqmp.so",
+          "libquda.so",
+          "libdl.so.2",
+          "libhiprand.so.1",
+          "librocfft.so.0",
+          "libhipblas.so.0",
+          "librocblas.so.0",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "MILC Makefile + QUDA/QMP/QIO libs in /opt (same build pass as su3_rhmd_hisq; identical linkage)",
+          "compiler": "GCC 9.4.0 (Ubuntu 20.04) host; ROCm clang 14.0.0 device code via libquda.so",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH on /opt/milc/bin/su3_rhmc_hisq identical to su3_rhmd_hisq",
+            "scan_strings: QMP, -march=x86-64",
+            "libquda.so fatbin targets gfx906/908/90a"
+          ],
+          "flags": [
+            "-O3",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "/opt/rocm-5.0.0/hip/lib",
+          "/opt/rocm/lib",
+          "/opt/quda/lib",
+          "/opt/rocm/hiprand/lib",
+          "/opt/rocm/rocfft/lib",
+          "/opt/rocm/hipblas/lib",
+          "/opt/rocm/rocblas/lib",
+          "/opt/rocm/hip/lib",
+          "/opt/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MILC (su3_rhmd_hisq, HISQ RHMD)",
+        "arch": "amd64",
+        "binary": "/opt/milc/bin/su3_rhmd_hisq",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librocblas.so.0"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libamdhip64.so.5",
+          "libqmp.so",
+          "libquda.so",
+          "libdl.so.2",
+          "libhiprand.so.1",
+          "librocfft.so.0",
+          "libhipblas.so.0",
+          "librocblas.so.0",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "MILC Makefile + QUDA/QMP/QIO libs in /opt (hand-rolled container build; no Dockerfile/CMakeCache retained)",
+          "compiler": "GCC (Ubuntu 9.4.0-1ubuntu1~20.04.1) host code; ROCm clang 14.0.0 for HIP device code in libquda.so",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH on /opt/milc/bin/su3_rhmd_hisq",
+            "inspect_elf on /opt/quda/lib/libquda.so shows .hip_fatbin/.hipFatBinSegment",
+            "scan_strings libquda.so: gfx906/gfx908/gfx90a, amdgcn-amd-amdhsa, clang version 14.0.0",
+            "scan_strings binary: GCC (Ubuntu 9.4.0), -O3, -march=x86-64",
+            "find: /opt/ompi/lib/openmpi/mca_pml_ucx.so present, no *ofi* components"
+          ],
+          "flags": [
+            "-O3",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "/opt/rocm-5.0.0/hip/lib",
+          "/opt/rocm/lib",
+          "/opt/quda/lib",
+          "/opt/rocm/hiprand/lib",
+          "/opt/rocm/rocfft/lib",
+          "/opt/rocm/hipblas/lib",
+          "/opt/rocm/rocblas/lib",
+          "/opt/rocm/hip/lib",
+          "/opt/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/milc@sha256:bfc0b59bbaf53f6728f2e7e3b041b2254a45c2cd64a9c49ceba9d5929d48cfba",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/milc:c30ed15e1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

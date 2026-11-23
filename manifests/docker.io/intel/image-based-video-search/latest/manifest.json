@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "image-based-video-search (Vue/Vite static web UI served by Node.js `serve`)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/node",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary (docker.io/library/node:26.7.0 base image)",
+          "compiler": "GCC (string present), glibc dynamic link, -O3 in build flags strings",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/src/app/Dockerfile: FROM docker.io/library/node:26.7.0",
+            "strings in /usr/local/bin/node: 'node-v26.7.0'",
+            "detect_provenance on /usr/local/bin and /usr/src/app: build_system unknown, no CMake/Spack/Autotools metadata",
+            "app is JS/TS: package.json build = 'vue-tsc -b && vite build'; Dockerfile removes node_modules and runs `serve -s dist -l 3000`",
+            "/usr/src/app/dist contains only index.html, vite.svg and assets/ (no native addons)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/image-based-video-search@sha256:3dae01911455ca0799b62e337b36473572fd0a2577971631974fdf0d76661268",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/image-based-video-search:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

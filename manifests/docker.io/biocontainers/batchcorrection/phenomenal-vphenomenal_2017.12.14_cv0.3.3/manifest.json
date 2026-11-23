@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "batchcorrection (PhenoMeNal/Workflow4Metabolomics batch_correction Galaxy tool, R)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libblas.so.3 (via libR.so)",
+          "libgomp.so.1 (via libR.so)",
+          "libreadline.so.6 (via libR.so)",
+          "libpcre.so.3 (via libR.so)",
+          "liblzma.so.5 (via libR.so)",
+          "libbz2.so.1.0 (via libR.so)",
+          "libz.so.1 (via libR.so)",
+          "librt.so.1 (via libR.so)",
+          "libdl.so.2 (via libR.so)",
+          "libm.so.6 (via libR.so)"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg/apt) for R runtime + R CMD INSTALL from CRAN/Bioconductor for packages; application itself is interpreted R scripts",
+          "compiler": "GCC (Ubuntu 5.4.0-6ubuntu1~16.04.5) 5.4.0 20160609",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/r-base-core.list lists /usr/lib/R/bin/exec/R, /usr/lib/R/lib/libR.so -> R came from Ubuntu r-base-core apt package",
+            "inspect_elf /usr/lib/R/bin/exec/R: ET_EXEC amd64, NEEDED libR.so,libpthread,libc; no RPATH/RUNPATH",
+            "inspect_elf /usr/lib/R/lib/libR.so: NEEDED libblas.so.3 (reference BLAS, no MKL/OpenBLAS) and libgomp.so.1 (OpenMP)",
+            "strings libR.so: 'x86_64-pc-linux-gnu'",
+            "/usr/local/lib/R/site-library/data.table/DESCRIPTION: 'Built: R 3.4.3; x86_64-pc-linux-gnu; 2018-01-15 14:34:21 UTC; unix', Repository: CRAN",
+            "strings datatable.so: GCC (Ubuntu 5.4.0-6ubuntu1~16.04.5) 5.4.0, -O2/-O3, -fopenmp, -march=x86",
+            "Application payload = /files/batch_correction/*.R (batch_correction_docker_wrapper.R, batch_correction_all_loess_wrapper.R, batch_correction.xml Galaxy tool) run via '#!/usr/bin/Rscript --vanilla'",
+            "Analysis R packages present: ropls, Biobase, batch, data.table, gmodels (site-library)",
+            "No MPI: find for *mpi* ELF under /usr returned only glib-compile-* (false positives); no libmpi/libmpich/libopenmpi present",
+            "No GPU: find for *cud* matched only libicudata; no libcudart/libcuda/libamdhip64; device_code empty on all inspected ELFs",
+            "No high-speed interconnect: find libfabric* under /usr returned nothing (no libfabric/libefa/libibverbs)"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "-fopenmp",
+            "-march=x86-64 (generic, no -march=native)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/batchcorrection@sha256:8e6eced662d2e32f33358417285da7a2594dda43a664d2980211bbf2dcd49bc9",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/batchcorrection:phenomenal-vphenomenal_2017.12.14_cv0.3.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

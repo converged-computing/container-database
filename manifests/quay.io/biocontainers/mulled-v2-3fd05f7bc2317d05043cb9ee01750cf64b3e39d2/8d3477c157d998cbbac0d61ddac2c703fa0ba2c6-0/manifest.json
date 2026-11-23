@@ -1,0 +1,114 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "VIBER/CNAqc R analysis stack (R 4.4.3 interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda mulled-v2 multi-package image)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "10.4.0 (string in libR.so)",
+          "evidence": [
+            "/usr/local/conda-meta/history: conda install -c conda-forge -c bioconda r-viber=1.0.0 r-cnaqc=1.1.2 r-dplyr=1.1.4 r-ggplot2=3.5.2 r-tidyverse=2.0.0 r-cli=3.6.5 r-ggpubr=0.6.0 -p /usr/local --copy",
+            "/usr/local/conda-meta/r-base-4.4.3-h85845a0_2.json",
+            "/usr/local/lib/R/library/VIBER/DESCRIPTION: VIBER 1.0.0, Built: R 4.4.3",
+            "inspect_elf(/usr/local/lib/R/lib/libR.so) NEEDED libblas.so.3, libgomp.so.1, libicuuc.so.75 - no libcudart/libamdhip64/libmpi/libfabric",
+            "find(/usr, lib{cudart,amdhip64,mpi,fabric}*) = []"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VIBER/CNAqc R analysis stack - compiled Bioconductor native layer (Rsamtools/htslib)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/Rsamtools/libs/Rsamtools.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcurl.so.4",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libz.so.1",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda channel R package build)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "13.3.0 (plus GNU 4.8.5 sysroot objects)",
+          "evidence": [
+            "inspect_elf: links libcurl/libbz2/liblzma/libz + libR.so only; no GPU/MPI libs",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0', '-march=nocona', '-O2'",
+            "/usr/local/conda-meta/bioconductor-rsamtools-2.22.0-r44h77050f0_1.json"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-3fd05f7bc2317d05043cb9ee01750cf64b3e39d2@sha256:29953562d2d85204ac0c6752e21cc2352b8f9997ac4017e4059759315b9e83d3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-3fd05f7bc2317d05043cb9ee01750cf64b3e39d2:8d3477c157d998cbbac0d61ddac2c703fa0ba2c6-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

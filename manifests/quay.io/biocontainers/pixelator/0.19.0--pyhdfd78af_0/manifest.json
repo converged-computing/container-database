@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "fastp",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libisal.so.2",
+          "libdeflate.so.0",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (conda prefix)",
+            "declared dependency of pixelator-0.19.0-pyhdfd78af_0 (depends: fastp) and invoked by pixelator amplicon/qc stages",
+            "inspect_elf: libisal/libdeflate/libstdc++/pthread; no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pixelator",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pixelator (CPython /usr/local/bin/python3.11)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pixelator-0.19.0-pyhdfd78af_0.json",
+            "/usr/local/bin/pixelator is a python entry-point script (#!/usr/local/bin/python3.11, imports pixelator.cli.main_cli)",
+            "inspect_elf python3.11: only libc/libm/libpthread/libdl/libutil; no libcudart/libamdhip64/libmpi/libfabric",
+            "find libcudart* under /usr/local -> none",
+            "find libmpi*.so* and libfabric* under /usr/local/lib -> none",
+            "native deps read: pyarrow lib.cpython-311 -> libarrow.so.1500/libarrow_python (no GPU/MPI), libarrow -> aws-sdk/gcs/re2/absl only"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pixelator@sha256:5834f5c15bf8ec41a1be46a80c5d85539553c01db37b9e278faa3cc77eb4021c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pixelator:0.19.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

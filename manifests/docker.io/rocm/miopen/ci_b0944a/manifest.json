@@ -1,0 +1,197 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MIOpen (MIOpenDriver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5",
+            "librocm_sysdeps_sqlite3.so"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocrand.so.1",
+          "libMIOpen.so.1",
+          "librocm_sysdeps_sqlite3.so",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake/ctest (ROCm rockrel CI, GitHub Actions workspace)",
+          "compiler": "hipcc / ROCm clang",
+          "compiler_version": "clang version 24.0.0",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.7, libMIOpen.so.1, librocblas.so.5, librocrand.so.1, libamd_comgr.so.3",
+            "scan_strings: 'clang version 24.0.0', 'HIP backend', '/__w/rockrel/rockrel/rocm-libraries/projects/miopen/driver/*'",
+            "/opt/rocm/bin/MIOpen/CTestTestfile.cmake present (CMake/CTest install)",
+            "/opt/rocm/.info/version = 10.3.0; /opt/rocm/hash = 8de4e4c4a1def435ae48e2585c6b2e01",
+            "No libmpi*/libfabric* anywhere in image -> single-node, no MPI/fabric"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib/llvm/lib/x86_64-unknown-linux-gnu",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/host-math/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpen runtime library (libMIOpen)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/lib/libMIOpen.so.1.0",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5",
+            "librocm_sysdeps_bz2.so",
+            "librocm_sysdeps_sqlite3.so",
+            "librocm_sysdeps_zstd.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocm_sysdeps_zstd.so.1",
+          "libdl.so.2",
+          "librocm_sysdeps_bz2.so",
+          "libhiprtc.so.7",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "librocm_sysdeps_sqlite3.so",
+          "libroctx64.so.4",
+          "libamdhip64.so.7",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (ROCm rockrel CI monorepo build)",
+          "compiler": "hipcc / ROCm clang",
+          "compiler_version": "clang version 24.0.0",
+          "evidence": [
+            "inspect_elf device_code: .hip_fatbin/.hipFatBinSegment -> embedded AMD GPU code objects",
+            "NEEDED libamdhip64.so.7, libhiprtc.so.7, libamd_comgr.so.3, librocblas.so.5, libhipblaslt.so.1",
+            "scan_strings gfx targets and 'amdgcn-amd-amdhsa'"
+          ],
+          "flags": [
+            "-O3",
+            "amdgcn-amd-amdhsa"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/rocm_sysdeps/lib",
+          "$ORIGIN/llvm/lib",
+          "$ORIGIN/llvm/lib/x86_64-unknown-linux-gnu",
+          "$ORIGIN",
+          "$ORIGIN/host-math/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hipDNN integration tests",
+        "arch": "amd64",
+        "binary": "/opt/rocm/bin/hipdnn_integration_tests",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocrand.so.1",
+          "libhipdnn_backend.so",
+          "libhiprtc.so.7",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (ROCm rockrel CI, GitHub Actions)",
+          "compiler": "hipcc / ROCm clang (ROCm 10.3.0 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.7, libhipdnn_backend.so, libhiprtc.so.7, librocrand.so.1",
+            "RUNPATH leaks CI build dirs: /__w/rockrel/rockrel/build/ml-libs/hipDNN/dist/lib, /__w/rockrel/rockrel/build/math-libs/rocRAND/dist/lib, /__w/rockrel/rockrel/build/core/clr/dist/lib",
+            "separate binary/app from MIOpenDriver (different link set, hipDNN backend)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib/llvm/lib/x86_64-unknown-linux-gnu",
+          "$ORIGIN/../lib",
+          "/__w/rockrel/rockrel/build/math-libs/rocRAND/dist/lib",
+          "/__w/rockrel/rockrel/build/ml-libs/hipDNN/dist/lib",
+          "/__w/rockrel/rockrel/build/core/clr/dist/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/miopen@sha256:30cf3b08ea6dc0648a49a49841ceea50039efa05d1c3cbb3f644c6404e8a31f4",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/miopen:ci_b0944a",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

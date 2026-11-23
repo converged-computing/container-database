@@ -1,0 +1,202 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hmmer",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-h7d74f8d_5.json depends on openmpi >=4.1.6,<5.0a0, gsl, libblas",
+            "inspect_elf hmmsearch NEEDED includes libmpi.so.40 (OpenMPI 4.1.x, SONAME libmpi.so.40, libmpi.so.40.30.6)",
+            "--mpi option string present in binary",
+            "libopen-pal.so.40 NEEDED shows no libfabric/libefa/libibverbs: no high-speed fabric provider in image",
+            "conda build prefix /opt/conda/conda-bld/hmmer_1784803219441"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "isescan",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libssw.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.4.0-4",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/isescan-1.7.3-hab16a5f_1.json lists bin/isescan.py, bin/pred.py, bin/tools.py, bin/ssw_wrap.py and lib/libssw.so",
+            "GCC: (conda-forge gcc 14.4.0-4) in libssw.so strings",
+            "driver is /usr/local/bin/isescan.py (python3 pipeline), ctypes-loads libssw.so via ssw_wrap.py",
+            "depends: python>=3, biopython, numpy, scipy, fastcluster, blast>=2.2.31, hmmer>=3.1b2, fraggenescan>=1.32"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fraggenescan",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FragGeneScan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-5",
+          "compiler_version": "",
+          "evidence": [
+            "GCC: (conda-forge gcc 13.4.0-5) in FragGeneScan strings",
+            "conda env prefix /usr/local with /usr/local/conda-meta; isescan package depends on fraggenescan >=1.32",
+            "pthread-only parallelism, no libmpi/libgomp/libcudart in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blast+",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.4.0-3",
+          "compiler_version": "",
+          "evidence": [
+            "GCC: (conda-forge gcc 14.4.0-3) in blastn strings",
+            "NCBI C++ toolkit shared libs resolved via rpath $ORIGIN/../lib/ncbi-blast+",
+            "isescan depends on blast >=2.2.31",
+            "no libmpi/libcudart/libamdhip64 in NEEDED - thread-parallel CPU only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/isescan@sha256:2bbf7f724d0860cb07e18f01585dd3682e1ac8949999102bbc949a010ca3742a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/isescan:1.7.3--hab16a5f_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

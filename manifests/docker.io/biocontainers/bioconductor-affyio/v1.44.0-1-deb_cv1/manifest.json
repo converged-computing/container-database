@@ -1,0 +1,96 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R interpreter (host runtime for affyio)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian r-base-core package (distro build, GCC/gfortran toolchain)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/lib/R/bin/exec/R: interpreter /lib64/ld-linux-x86-64.so.2, NEEDED libR.so + libgomp.so.1 (OpenMP)",
+            "inspect_elf /usr/lib/R/lib/libR.so: NEEDED libblas.so.3, libgfortran.so.3, libquadmath.so.0, libicuuc.so.57 (Debian stretch-era reference BLAS, no MKL/OpenBLAS-specific soname)",
+            "No CMakeCache/spack metadata; layout is standard Debian /usr/lib/R"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bioconductor-affyio (R/Bioconductor package affyio 1.44.0)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/site-library/affyio/libs/affyio.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (r-bioc-affyio, debian-med) built with R CMD INSTALL / dpkg-buildpackage",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/site-library/affyio/DESCRIPTION: Version 1.44.0, NeedsCompilation: yes, Built: R 3.3.2; x86_64-pc-linux-gnu; 'Wed, 26 Oct 2016 14:17:11 +0200'; unix",
+            "/usr/share/doc/r-bioc-affyio/{copyright,changelog.Debian.gz} - Debian packaging by Andreas Tille (debian/* 2013-2016)",
+            "detect_provenance on package dir: no CMake/Spack/autotools cache; binary stripped (no GCC version or -O/-march strings found by scan_strings)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bioconductor-affyio@sha256:6daa179d2dc0c9ec4bcda814d44a7c6c406f588c7b8c3fff08a1678ccc978893",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bioconductor-affyio:v1.44.0-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

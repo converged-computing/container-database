@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mofapy2",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env install (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/mofapy2-0.7.5-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, subdir=noarch -> pure-Python, no compiled extensions",
+            "find *.so under site-packages/mofapy2 -> [] (zero native objects in the app itself)",
+            "inspect_elf /usr/local/bin/python3.14 -> amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, device_code []",
+            "inspect_elf numpy/_core/_multiarray_umath...so -> NEEDED libcblas.so.3 (no libcudart/libamdhip64)",
+            "inspect_elf scipy/linalg/_flapack...so -> NEEDED liblapack.so.3",
+            "inspect_elf /usr/local/lib/libopenblasp-r0.3.34.so -> SONAME libopenblas.so.0, NEEDED libgfortran.so.5 + libpthread.so.0 (pthread build)",
+            "scan_strings libopenblas -> DYNAMIC_ARCH, Prescott/Haswell/SkylakeX/Zen kernels -> runtime CPU dispatch, portable across x86-64 microarchs",
+            "inspect_elf h5py/defs...so -> NEEDED libhdf5.so.320, libhdf5_hl.so.320 (no libmpi) -> serial HDF5",
+            "inspect_elf /usr/local/lib/libhdf5.so.320 -> no libmpi in NEEDED (serial; aws-c-* S3 VFD only)",
+            "find libcudart*/libamdhip64*/libfabric*/libefa* over / -> [] (no GPU runtime, no interconnect libs)",
+            "find mpi4py / libmpi* -> [] (no MPI bindings or runtime)",
+            "mofapy2/core/gpu_utils.py: 'try: import cupy except ImportError: pass', gpu_mode=False default; find cupy* -> only scipy/sklearn array_api_compat shims, no real cupy package",
+            "find mofapy2 over / -> single install, no second env/variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mofapy2@sha256:573bd0aaabf3b94ee0afa09d195c21e0394601f415a53605a2c451c416efb382",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mofapy2:0.7.5--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

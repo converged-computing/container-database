@@ -1,0 +1,96 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mtbls-dwnld (Python/isatools native runtime)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.5",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (Ubuntu python3.5) + pip wheels",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/python3.5: interp /lib64/ld-linux-x86-64.so.2, no GPU/MPI NEEDED, no RPATH",
+            "/usr/local/lib/python3.5/dist-packages/numpy/core/multiarray...so NEEDED libopenblasp-r0-39a31c03.2.18.so, RPATH $ORIGIN/../.libs (manylinux pip wheel with vendored OpenBLAS)",
+            "scan_strings on vendored OpenBLAS shows DYNAMIC_ARCH kernels (Prescott..Haswell) and pthread (p) build",
+            "find for libcudart*/libmpi*/libfabric* across / returned nothing"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mtbls-dwnld",
+        "arch": "noarch",
+        "binary": "/files/mtbls-dwnld/mtbls-dwnld",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/files/mtbls-dwnld/Makefile (planemo lint/test targets only; no compile step)",
+            "/files/mtbls-dwnld/mtbls-dwnld is a #!/bin/bash script",
+            "Galaxy tool wrapper /files/mtbls-dwnld/mtbls-dwnld.xml",
+            "PhenoMeNal biocontainer tag phenomenal-v4.1.3_cv2.0.34"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/mtbls-dwnld@sha256:20d45eb225e42b4f818dc93989490136dd9ddf7d4eb5738cb087b2dfa197291b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/mtbls-dwnld:phenomenal-v4.1.3_cv2.0.34",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

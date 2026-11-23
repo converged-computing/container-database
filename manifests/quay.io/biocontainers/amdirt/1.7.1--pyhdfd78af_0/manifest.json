@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AMDirT",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/amdirt",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "none for app itself (pure Python); CPython 3.10 interpreter + numpy ext built with conda-forge gcc 12.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda build system)",
+            "/usr/local/conda-meta/amdirt-1.7.1-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, subdir=noarch",
+            "/usr/local/bin/amdirt is a #!/usr/local/bin/python3.10 entry-point script (unix_python_entry_point), not an ELF",
+            "inspect_elf /usr/local/bin/python3.10: amd64, NEEDED libc/libm/libpthread/libdl/libutil/librt only, rpath $ORIGIN/../lib, no device_code",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,nccl,rccl}* under /usr/local/lib returned empty -> no GPU, no MPI, no interconnect",
+            "numpy _multiarray_umath.so: NEEDED libcblas.so.3 (serial CBLAS), no device_code; GCC (conda-forge gcc 12.3.0-5), runtime-dispatched AVX512"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/amdirt@sha256:2bfb89b160dfaf8faa2818e57eb143d7836ccf205091b0d3f57ab38490c63790",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/amdirt:1.7.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,150 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "xFasterTransformer 2.1.2 (PyTorch/Python extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/xfastertransformer/libxfastertransformer_pt.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libnuma.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake via python setup.py (pip wheel installed as xfastertransformer 2.1.2 into python3.12 dist-packages)",
+          "compiler": "GCC/g++ 13.x (libgomp, GLIBCXX_3.4.32), _GLIBCXX_USE_CXX11_ABI=1 to match torch",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED/RUNPATH; dist-info METADATA; CMakeLists.txt WITH_GPU=OFF",
+          "flags": "same CPU Release flags as C++ lib: -O2 -mavx512f/bw/vl/bf16 -fopenmp"
+        },
+        "rpath": [
+          "/root/xFasterTransformer/src/kernels",
+          "/root/xFasterTransformer/3rdparty/onednn/build/src",
+          "/root/xFasterTransformer/3rdparty/xdnn",
+          "/root/xFasterTransformer/3rdparty/mkl/lib",
+          "/usr/local/lib/python3.12/dist-packages/torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "xFasterTransformer 2.1.2 (C++ API library)",
+        "arch": "amd64",
+        "binary": "/usr/local/xft/lib/libxfastertransformer.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (out-of-source build from /root/xFasterTransformer, source tree present)",
+          "compiler": "GCC/g++ (libgomp + GLIBCXX_3.4.32 => GCC 13.x, Ubuntu 24.04 base); CMakeLists uses -dumpfullversion GCC path, WITH_GPU=OFF branch",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED/RUNPATH; /root/xFasterTransformer/CMakeLists.txt; dist-info METADATA",
+          "flags": "-O2 Release, -mavx512f -mavx512bw -mavx512vl -mavx512bf16 -fopenmp -fPIC -D_GLIBCXX_USE_CXX11_ABI=1, -DUSE_SHM=true, AVX512_FP16/BF16 weight-only kernels"
+        },
+        "rpath": [
+          "/root/xFasterTransformer/src/kernels",
+          "/root/xFasterTransformer/3rdparty/onednn/build/src",
+          "/root/xFasterTransformer/3rdparty/xdnn",
+          "/root/xFasterTransformer/3rdparty/mkl/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "xFasterTransformer 2.1.2 (distributed comm helper, oneCCL/Intel MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/xft/lib/libxft_comm_helper.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libccl.so.1",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (find_package(oneCCL REQUIRED) branch in /root/xFasterTransformer/CMakeLists.txt)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED=libccl.so.1+libmpi.so.12, RUNPATH=/usr/local/oneCCL/lib/release:/usr/local/oneCCL/lib; libmpi.so.12.0.0 strings show 2021.10",
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/oneCCL/lib/release",
+          "/usr/local/oneCCL/lib",
+          "/root/xFasterTransformer/src/kernels",
+          "/root/xFasterTransformer/3rdparty/onednn/build/src",
+          "/root/xFasterTransformer/3rdparty/xdnn",
+          "/root/xFasterTransformer/3rdparty/mkl/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/xfastertransformer@sha256:29b378a6ee14840b81b194a669a1cd542f8f69a998e5dd296d03cda7ac4fd816",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/xfastertransformer:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

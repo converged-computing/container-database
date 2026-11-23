@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "DeepMicroClass",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/DeepMicroClass (Python entrypoint; compute via /usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.25.3.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env install at /usr/local",
+            "/usr/local/conda-meta/deepmicroclass-1.0.3-pyhdfd78af_1.json (noarch pure-Python package, build string pyhdfd78af_1)",
+            "/usr/local/conda-meta/pytorch-2.3.1-cpu_mkl_py312h3b258cc_100.json: build 'cpu_mkl_...', constrains 'pytorch-gpu 99999999' (conda-forge marker that blocks any GPU pytorch)",
+            "torch/lib contains only libc10/libtorch/libtorch_cpu/libtorch_python/libshm - no libtorch_cuda.so",
+            "inspect_elf of libtorch_cpu.so NEEDED has no libcudart/libcublas/libcudnn/libamdhip64; device_code empty (no fatbin)",
+            "no libcudart* or lib*hip* anywhere under /usr/local (only libicudata and LLVM's libomptarget.rtl.cuda offload plugin, unrelated to torch)",
+            "no libmpi.so and no libfabric/libefa -> no MPI or high-speed interconnect; MKL BLACS shims present but unusable without an MPI runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/deepmicroclass@sha256:8050e41487db65be5bb24d405ccc420f9c1aaf1e2b1a3f286695ecf5a536b557",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/deepmicroclass:1.0.3--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

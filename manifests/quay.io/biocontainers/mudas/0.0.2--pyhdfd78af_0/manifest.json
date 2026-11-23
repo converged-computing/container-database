@@ -1,0 +1,150 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mudas",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mudas (entrypoint) -> /usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mudas-0.0.2-pyhdfd78af_0.json: noarch=python, package_type=noarch_python",
+            "/usr/local/bin/mudas is a #!/usr/local/bin/python3.13 console entry point importing mudas.mudas:main",
+            "detect_provenance(/usr/local): build_system=conda, evidence=/usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie2 (bundled aligner used by mudas)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libzstd.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-build)",
+          "compiler": "conda-forge gcc 14.3.0 (C++ / libstdc++)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bowtie2-2.5.5-ha27dd3b_0.json: subdir=linux-64, build ha27dd3b_0, prefix placeholder /opt/conda/conda-bld/bowtie2_1771302537514",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-17) 14.3.0', -O3, -msse2, march=nocona, popcnt/SIMD",
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libgomp in NEEDED"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-msse2",
+            "-march=nocona",
+            "-mtune=generic (conda baseline x86-64)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Rsubread (R/Bioconductor engine used by mudas via rpy2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/Rsubread/libs/Rsubread.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "mudas-0.0.2 conda-meta depends includes bioconductor-rsubread and r-base; mudas drives R via rpy2",
+            "inspect_elf: shared object linked only to libR.so/libz/libpthread - CPU only, no GPU or MPI runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mudas@sha256:302699467a5c212a4bf8d2ce401ca39a4456449585cbb3b151e5e3a637ff090c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mudas:0.0.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

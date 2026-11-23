@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ribodetector",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ribodetector",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.33.5.0",
+          "libonnxruntime.so.1",
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ribodetector-0.3.3-pyhdfd78af_0.json (noarch: python, depends: pytorch, onnxruntime, biopython, numpy, pandas, tqdm)",
+            "/usr/local/conda-meta/pytorch-2.10.0-cpu_mkl_py310_hf1dacaf_102.json constrains 'pytorch-gpu <0.0a0' and 'pytorch-cpu 2.10.0'",
+            "inspect_elf libtorch_cpu.so -> MKL/sleef/omp, device_code []",
+            "torch/lib contains only libtorch, libtorch_cpu, libc10, libshm, libtorch_python, libtorch_global_deps - no libtorch_cuda.so / libc10_cuda.so",
+            "find for lib{cudart,cublas,amdhip64,torch_cuda,c10_cuda,fabric,mpi}* under /usr/local returned []",
+            "onnxruntime libs link no CUDA provider, device_code []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/.",
+          "$ORIGIN/../lib",
+          "$ORIGIN/lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ribodetector@sha256:7a078d8ca4f941b2a45f1ab457da72986a6d07ccf129a9d3b7263d678e3d75e9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ribodetector:0.3.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

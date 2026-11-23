@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hippunfold",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, biocontainers mulled image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix at /usr/local",
+            "/usr/local/conda-meta/hippunfold-2.0.0-pyh7e72e81_0.json: \"noarch\":\"python\", \"package_type\":\"noarch_python\", channel bioconda/noarch -> no compiled code in the app package itself",
+            "read /usr/local/bin/hippunfold: python script, no ELF",
+            "inspect_elf /usr/local/bin/python3.12: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, no fatbin/device_code",
+            "scan_strings python3.12: 'GCC: (conda-forge gcc 13.3.0-2)', -O3/-O2, -march=nocona (generic x86-64 baseline, conda-forge toolchain)",
+            "native numeric stack is CPU-only: numpy _multiarray_umath NEEDED libcblas.so.3 -> /usr/local/lib/libopenblasp-r0.3.29.so (OpenBLAS 0.3.29 pthread build, NEEDED libgfortran/libpthread only)",
+            "find lib{cuda*,amdhip*,mpi*,fabric*,efa*,rocm*} under /usr -> EMPTY: no libcudart, no libamdhip64, no libmpi, no libfabric/libefa",
+            "no torch/nnunet in site-packages (only scipy array_api_compat/torch shim) -> GPU inference env (workflow/envs/nnunet.yaml, nnunet-inference-on-cpu-and-gpu) is NOT baked in; it is created at runtime with --use-conda",
+            "VTK 9.3 (pyvista QC rendering) NEEDED libGL.so.1/libGLX.so.0/libX11/libGLEW -> needs host GL or xvfb/OSMesa for QC figures, not a compute GPU dependency"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hippunfold-dev@sha256:0f112a8e5940df995454f31b63b499e45c152c9e3ccee5e826b6d9c505ead4bb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hippunfold-dev:2.0.0--pyh7e72e81_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

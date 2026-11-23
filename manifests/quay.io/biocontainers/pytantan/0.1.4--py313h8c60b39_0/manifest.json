@@ -1,0 +1,179 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pytantan",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pytantan/platform/generic.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake + Cython (cython_extension, SIMD=none)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.3.0-18",
+          "evidence": [
+            "platform/CMakeLists.txt: set(SIMD \"none\"); cython_extension(generic SOURCES ${TANTAN_CC})",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18)', 'generic'; no avx2/sse4 strings",
+            "inspect_elf: CPU-only libc/libstdc++ linkage, no device_code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytantan",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pytantan/platform/sse4.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake + Cython (cython_extension with SSE4_C_FLAGS)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.3.0-18",
+          "evidence": [
+            "platform/CMakeLists.txt: if(HAVE_SSE4) ... cython_extension(sse4 ... OPTIONS ${SSE4_C_FLAGS})",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18)', 'sse4'",
+            "inspect_elf: CPU-only linkage, no device_code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytantan",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pytantan/platform/avx2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake + Cython (cython_extension with AVX2_C_FLAGS)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.3.0-18",
+          "evidence": [
+            "platform/CMakeLists.txt: if(HAVE_AVX2) ... cython_extension(avx2 ... OPTIONS ${AVX2_C_FLAGS})",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18)', 'avx2'",
+            "inspect_elf: CPU-only linkage, no device_code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytantan",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pytantan/lib.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake + scikit-build-core (Cython extension), packaged by conda-build",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.3.0-18",
+          "evidence": [
+            "inspect_elf NEEDED: only libstdc++/libm/libgcc_s/libc",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18)', 'Cython'",
+            "/usr/local/conda-meta/pytantan-0.1.4-py313h8c60b39_0.json",
+            "lib.pyx + CMakeLists.txt shipped alongside"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pytantan@sha256:6ec82832ce76f2a8914a3991d4d9fb4ac9043772ffc48b92b864514e9b20078f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pytantan:0.1.4--py313h8c60b39_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

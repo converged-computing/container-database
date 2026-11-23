@@ -1,0 +1,56 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "philosopher",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/philosopher",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (go build)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.13",
+          "evidence": [
+            "inspect_elf: /usr/local/bin/philosopher ET_EXEC amd64, interpreter=\"\", needed=[], rpath=[], device_code=[]",
+            "scan_strings: 'go1.13', 'GOARCH', 'GOOS', 'buildid' -> Go-compiled static binary",
+            "scan_strings: 'nesvilab', 'philosopher', 'v2.0.0', 'prophet' -> matches image tag v2.0.0_cv2.0.0",
+            "detect_provenance on /usr/local/bin: no CMake/Spack/autotools artifacts (prebuilt release binary dropped into image)",
+            "find: only one philosopher ELF in the whole filesystem; /opt empty; no other ELF under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/philosopher@sha256:76c3c5c53dc98dff3a21b085c0a81132e00f2d0519343c6763fe9ebee0710c77",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/philosopher:v2.0.0_cv2.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

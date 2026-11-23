@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROCm k8s-node-labeller (github.com/ROCm/k8s-device-plugin, cmd/k8s-node-labeller)",
+        "arch": "amd64",
+        "binary": "/root/k8s-node-labeller",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdrm.so.2",
+          "libdrm_amdgpu.so.1",
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go build, cgo enabled)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/root/buildinfo/labels.json: name=ubi9/ubi-minimal, version=9.8, io.buildah.version=1.45.0",
+            "strings: go1.27.2, GOARCH, CGO_ENABLED, 'build -compiler', vcs.revision",
+            "strings: mod github.com/ROCm/k8s-device-plugin; path .../cmd/k8s-node-labeller",
+            "strings: /go/src/github.com/ROCm/k8s-device-plugin/internal/pkg/amdgpu/amdgpu.go (cgo amdgpu probe via libdrm)",
+            "inspect_elf NEEDED: libdrm.so.2, libdrm_amdgpu.so.1 (both resolvable at /usr/lib64)",
+            "no .nv_fatbin / no HIP fatbin section -> device_code empty; no libamdhip64/libcudart/libhsa-runtime64 in NEEDED",
+            "no MPI (libmpi*) and no libfabric/libefa in NEEDED",
+            "/opt empty, /usr/local/bin empty, only one non-system ELF in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "rocm/k8s-node-labeller@sha256:6ac0d7d908a4ae6fad9adac91c8514de3e90ced682f735bd504005a8a7f2e187",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/k8s-node-labeller:rhubi-latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

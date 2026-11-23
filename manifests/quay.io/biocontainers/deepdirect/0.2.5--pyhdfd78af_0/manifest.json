@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "deepdirect",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_cc.so.2",
+          "libtensorflow_framework.so.2",
+          "libprotobuf.so.32",
+          "libabsl_synchronization.so.2301.0.0",
+          "libabsl_strings.so.2301.0.0",
+          "libabsl_base.so.2301.0.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/deepdirect-0.2.5-pyhdfd78af_0.json declares noarch:python, depends on tensorflow>=2.4.0 and keras>=2.4.0, ships only .py/.pyc + model_d/model_i .h5 weights",
+            "/usr/local/conda-meta/tensorflow-2.12.1-cpu_py311h4b67847_1.json: build=cpu_py311h4b67847_1, track_features=tensorflow-cpu, depends list contains NO cuda/cudnn/nccl",
+            "inspect_elf of _pywrap_tensorflow_internal.so and libtensorflow_cc.so.2: no libcudart/libcudnn/libamdhip64 in NEEDED, device_code empty (no fatbin/CUBIN)",
+            "find libcudart* under /usr/local returned [] - no CUDA runtime present in image",
+            "find lib{mpi,amdhip64,fabric,efa}* under /usr returned [] - no MPI, no libfabric/EFA",
+            "scan_strings found 'cuda' only as inert text in libtensorflow_cc.so.2 (stream_executor stubs/messages) with no corresponding linkage or device code",
+            "scan_strings found 'avx512' - CPU SIMD codepaths present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/",
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so_Ucclib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/deepdirect@sha256:a2bc04f6cf3465fdad5585acdf412162a228b3ff23aaaf5d98c1bd900b87af99",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/deepdirect:0.2.5--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

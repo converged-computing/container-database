@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ESPRESSO (long-read RNA-seq quantification) 1.6.0",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Parasail.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libparasail.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0-5 (strings in libparasail.so)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/espresso-1.6.0-pl5321h5ca1c30_1.json lists bin/ESPRESSO_{C,S,Q}.pl, bin/Parasail.pm, bin/Parasail.so, lib/libparasail.so",
+            "detect_provenance: conda, /usr/local/conda-meta",
+            "GCC: (conda-forge gcc 13.4.0-5) in /usr/local/lib/libparasail.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER 3.x (MPI-enabled; ESPRESSO runtime dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "conda-forge gcc 13.3.0-2 (plus GCC 4.8.5 objects)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf hmmsearch -> NEEDED libmpi.so.40",
+            "inspect_elf /usr/local/lib/libmpi.so.40.30.6 -> soname libmpi.so.40, Open MPI runtime libs",
+            "/usr/local/bin/.openmpi-post-link.sh, ompi_info, orted present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/espresso@sha256:e74afeb77a0be17dea769ab77b138c34784319d38691fdd42e70a1a0bec76d5b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/espresso:1.6.0--pl5321h5ca1c30_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

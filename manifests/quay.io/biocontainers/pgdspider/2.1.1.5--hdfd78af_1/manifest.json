@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PGDSpider (PGDSpider2-gui)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/pgdspider-2.1.1.5-1/PGDSpider2.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6",
+          "libm.so.6",
+          "libjvm.so"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "javac (upstream prebuilt jar)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pgdspider-2.1.1.5-hdfd78af_1.json lists share/pgdspider-2.1.1.5-1/PGDSpider2.jar (GUI) alongside the CLI jar",
+            "/usr/local/bin/PGDSpider2-gui: python wrapper -> java -jar PGDSpider2.jar (Swing GUI entrypoint)",
+            "/usr/local/share/pgdspider-2.1.1.5-1/PGDSpider2.sh: upstream GUI launch script",
+            "same bundled amd64 OpenJDK 8 JRE; libjvm.so NEEDED = libm/libdl/libpthread/libc only, no GPU/MPI/fabric libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PGDSpider (PGDSpider2-cli)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/pgdspider-2.1.1.5-1/PGDSpider2-cli.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6",
+          "libm.so.6",
+          "libjvm.so"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "javac (upstream prebuilt jar; no compiler in image build)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pgdspider-2.1.1.5-hdfd78af_1.json: noarch_generic, depends openjdk >=8,<9 + python",
+            "/usr/local/share/pgdspider-2.1.1.5-1/conda_build.sh: no compilation, only cp of prebuilt jars + python wrapper scripts",
+            "/usr/local/share/pgdspider-2.1.1.5-1/metadata_conda_debug.yaml: source = prebuilt upstream zip PGDSpider_2.1.1.5.zip",
+            "/usr/local/bin/PGDSpider2-cli: python wrapper -> java -jar PGDSpider2-cli.jar, default -Xms512m -Xmx1g",
+            "inspect_elf /usr/local/bin/java and /usr/local/jre/lib/amd64/server/libjvm.so: only libc/libm/libdl/libpthread/libjli; no libcudart, no libamdhip64, no MPI, no libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pgdspider@sha256:1380f25c1f9be1e02ca2b54c84f06339b877c10a4bb98dcbb36db944b5874d59",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pgdspider:2.1.1.5--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

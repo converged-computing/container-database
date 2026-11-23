@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hyphy",
+        "arch": "amd64",
+        "binary": "/usr/bin/hyphympi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypto.so.1.1",
+          "libcurl-gnutls.so.4",
+          "libssl.so.1.1",
+          "libsqlite3.so.0",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg) hyphy-mpi, pulled in by the debian-med/biocontainers base",
+          "compiler": "GCC (Debian buster toolchain, gcc-8 present in image); no explicit GCC comment string recovered",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/hyphy-mpi/{copyright,changelog.Debian.gz} present",
+            "inspect_elf: NEEDED includes libmpi.so.40 + libmpi_cxx.so.40 -> Open MPI 4.0 (Debian buster libopenmpi3, /usr/share/doc/libopenmpi3)",
+            "NEEDED libgomp.so.1 -> OpenMP threading",
+            "no RPATH/RUNPATH; interpreter /lib64/ld-linux-x86-64.so.2",
+            "no libcudart/libamdhip64 and no embedded device code (device_code empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "grinder",
+        "arch": "amd64",
+        "binary": "/usr/bin/grinder",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg) - biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/grinder is not ELF: it is a #!/usr/bin/perl script calling Grinder::Grinder(@ARGV)",
+            "Perl module at /usr/share/perl5/Grinder.pm (references Math::Random and Bio::)",
+            "/usr/share/doc/grinder/{copyright,changelog.Debian.gz} -> Debian-packaged upstream Grinder (sourceforge biogrinder), GPL-3+",
+            "linkage listed is that of the interpreter /usr/bin/perl (amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libdl/libm/libpthread/libc/libcrypt, no RPATH/RUNPATH)",
+            "XS helper modules are plain CPU: Math/Random/MT/MT.so NEEDED=[libc.so.6], List/MoreUtils/MoreUtils.so NEEDED=[libc.so.6]",
+            "no libcudart/libamdhip64/libmpi/libfabric in interpreter or XS module linkage; no fatbin/device code"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/grinder@sha256:0b173e22bfa845270999ed9759ab3f301adcb772455119c60ba8571eff9141e5",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/grinder:v0.5.4-5-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

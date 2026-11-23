@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "medaka (piranha bundled consensus/variant engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/libmedaka.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/medaka-2.0.1-py39hf77f13f_0.json",
+            "libmedaka.abi3.so NEEDED: libhts/libz only - no libcudart, no libamdhip64",
+            "inference backend is PyTorch: /usr/local/lib/libtorch.so -> NEEDED libtorch_cpu.so only; no libtorch_cuda present",
+            "libtorch_cpu.so NEEDED: libblas/libcblas/liblapack + libgomp (OpenMP), no CUDA/HIP entries",
+            "find lib*cuda* / libamdhip* / libmpi* / lib*fabric* under /usr returned empty",
+            "no fatbin/device_code section in libmedaka.abi3.so, libtorch.so, libtorch_cpu.so or libtorch_python.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "piranha-polio",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/piranha",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/piranha-polio-1.5.3-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "no compiled files in package file list - only .py/.pyc/.smk/.fasta + bin/piranha unix_python_entry_point",
+            "/usr/local/bin/piranha is a 225-byte python shebang script calling piranha.command:main",
+            "detect_provenance on /usr/local -> conda, evidence /usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/piranha-polio@sha256:95e57fcbb42a4b17cfd18dfca675a7923912fbf84248443c68860c1479c13bcd",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/piranha-polio:1.5.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

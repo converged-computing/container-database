@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vector-retriever (pgvector backend) \u2014 NumPy/OpenBLAS numeric stack",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscipy_openblas64_-32a4b2a6.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt manylinux wheel installed by pip/poetry (not built in image)",
+          "compiler": "clang 21.1.6 + LLD 21.1.6 (OpenBLAS), gcc 10.2.1 (Red Hat 10.2.1-11) objects, libgfortran 5",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf _multiarray_umath: NEEDED includes libscipy_openblas64_, RPATH=$ORIGIN/../../numpy.libs, device_code=[]",
+            "inspect_elf libscipy_openblas64_: RPATH=$ORIGIN, NEEDED=[libm, libpthread, libgfortran, libc, ld-linux], device_code=[]",
+            "scan_strings libscipy_openblas64_ -> 'OpenBLAS 0.3.31.188.0', 'DYNAMIC_ARCH', 'Haswell', 'SkylakeX', 'Zen', 'clang version 21.1.6', 'Linker: LLD 21.1.6'",
+            "/usr/local/lib/python3.12/site-packages/numpy.libs/ contains libgfortran/libquadmath/libscipy_openblas64_ (auditwheel-vendored)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../numpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vector-retriever (pgvector backend) \u2014 CPython runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (CPython configure/make), built from source in-image",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "/usr/local/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py: CONFIG_ARGS, CFLAGS='-O3', PY_CORE_CFLAGS with -flto/-fprofile-use, abs_builddir=/usr/src/python",
+            "scan_strings libpython3.12.so.1.0 -> 'GCC: (Debian 14.2.0-19)', version '3.12.13'",
+            "inspect_elf: NEEDED=[libpython3.12.so.1.0, libc.so.6], RUNPATH=$ORIGIN/../lib, no device_code"
+          ],
+          "flags": [
+            "-O3",
+            "-DNDEBUG",
+            "-flto",
+            "-ffat-lto-objects",
+            "-flto-partition=none",
+            "-fuse-linker-plugin",
+            "-fno-semantic-interposition",
+            "-fprofile-use (PGO)",
+            "-fvisibility=hidden"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/vector-retriever-pgvector@sha256:e62f46c5428155445f5977b6056a9499f68d1cde7d831c7866b29f967044b5bf",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vector-retriever-pgvector:2026.2.0-rc2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

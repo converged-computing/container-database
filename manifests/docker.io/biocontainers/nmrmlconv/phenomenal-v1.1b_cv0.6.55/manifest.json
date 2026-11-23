@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nmrMLconv (nmrML converter.jar on OpenJDK 8 JVM)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/nmrML/converter.jar (launched via /usr/bin/java -> /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt Java artifact; no CMake/Spack/Autotools metadata found)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/nmrmlconv.sh invokes: java -jar /usr/local/share/nmrML/converter.jar -l create -b -z -t $venformat",
+            "find for ELF under /usr/local returned no native binaries - only converter.jar",
+            "inspect_elf on JVM launcher: needed=[libjli.so, libc.so.6], no libcudart/libamdhip64/libmpi/libfabric",
+            "system-wide find for lib{cudart,amdhip64,mpi,fabric}* returned empty",
+            "device_code empty - no CUDA/HIP fatbin sections",
+            "runTest1.sh downloads Bruker RAW data and converts to nmrML (serial, single-sample workflow)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/nmrmlconv@sha256:384297d0ce99c4ec1df8e8940f7eea459b1fe58898d7eff0bedbb4cd919ec3de",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/nmrmlconv:phenomenal-v1.1b_cv0.6.55",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

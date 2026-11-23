@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG - System Fingerprint Microservice (v3.0.0, FastAPI/uvicorn service)",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "uv virtualenv over python:3.11-slim-trixie base image (PyPI wheels, no local compilation)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/home/user/pyproject.toml declares project Intel-Enterprise-RAG-System_Fingerprint_Microservice version 3.0.0, requires-python >=3.11,<3.12",
+            "/home/user/uv.lock present (205 KB) -> uv-resolved dependency set; /compliance/components-list.csv lists 'astral-sh/uv,github,mit' and base 'python:3.11-slim-trixie,dockerhub'",
+            "/compliance/components-list.csv lists intel-enterprise-rag-system-fingerprint-microservice,pypi,apache2.0",
+            "entrypoint /home/user/comps/system_fingerprint/erag_system_fingerprint_microservice.py: register_microservice + uvicorn/FastAPI endpoints on port 6012, PostgreSQL backend via asyncpg",
+            "interpreter ELF /usr/local/bin/python3.11 (venv bin is the same CPython), RUNPATH $ORIGIN/../lib -> libpython3.11.so.1.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NumPy 2.4.6 + bundled scipy-OpenBLAS 0.3.31 (CPU math stack used by the fingerprint microservice)",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/numpy/_core/_multiarray_umath.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscipy_openblas64_-32a4b2a6.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson-built manylinux_2_28_x86_64 PyPI wheel (prebuilt, vendored BLAS)",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-7) for NumPy; OpenBLAS objects built with GCC 10.2.1/4.8.5 + clang/LLD 21.1.6",
+          "compiler_version": "",
+          "evidence": [
+            "/home/user/.venv/lib/python3.11/site-packages/numpy-2.4.6.dist-info/WHEEL: Generator: meson, Root-Is-Purelib: false, Tag: cp311-cp311-manylinux_2_27_x86_64 / manylinux_2_28_x86_64",
+            "scan_strings on _multiarray_umath.so: 'GCC: (GNU) 14.2.1 20250110 (Red Hat 14.2.1-7)', runtime CPU-dispatch tokens 'AVX512' and 'avx2'",
+            "scan_strings on libscipy_openblas64_-32a4b2a6.so: 'OpenBLAS 0.3.31.188.0', 'USE_OPENMP=1', kernel targets SkylakeX / Haswell / Zen",
+            "DT_RPATH $ORIGIN/../../numpy.libs resolves the vendored BLAS; numpy.libs also ships libgfortran.so.5 and libquadmath.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../numpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-system-fingerprint@sha256:96539a43834137b8f05df5901dc7d67b4b3e6210f1c4aa54b680ec5f682b7ec3",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-system-fingerprint:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,127 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, GPU-enabled build)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.19/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (Intel internal build, /build/impi)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler (icx, --driver-mode=g++)",
+          "compiler_version": "2026.0.0 (2026.0.0.20260331)",
+          "evidence": [
+            "DWARF producer: '--intel ... -D MPI1 -D GPU_ENABLE -I /p/pdsd/.../cuda/12.0.0/include -D CUDA_INCLUDE_DIR -I /build/impi/src/mpl/src/gpu/intel/include/ze/api -D ZE_INCLUDE_DIR ... -c -o MPI1/GPU/IMB_allgather.o'",
+            "compile units IMB_gpu_common.c, IMB_cuda.c with gpu_backend_type_t {GPU_BACKEND_ZE, GPU_BACKEND_CUDA}, dll_name_cuda / dll_name_ze",
+            "scan_strings: 'libze_loader.so.1', 'zeInit', 'zeMemAllocDevice', 'libcudart.so', 'cudaMalloc', 'GPU_ENABLE', 'level_zero'",
+            "inspect_elf device_code: [] (no fatbin section)",
+            "also exposed at /opt/intel/oneapi/2026.2/bin/IMB-MPI1-GPU (same file)"
+          ],
+          "flags": [
+            "-g",
+            "-O0",
+            "-Wall",
+            "-Werror",
+            "-D MPI1",
+            "-D GPU_ENABLE",
+            "-D CUDA_INCLUDE_DIR",
+            "-D ZE_INCLUDE_DIR",
+            "-fveclib=SVML",
+            "-I .../cuda/12.0.0/include",
+            "-I .../gpu/intel/include/ze/api"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU/host build)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.19/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (Intel internal build, /build/impi/_tmp/imb)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler (icx, --driver-mode=g++)",
+          "compiler_version": "2026.0.0 (2026.0.0.20260331)",
+          "evidence": [
+            "DWARF producer string: 'Intel(R) oneAPI DPC++/C++ Compiler 2026.0.0 ... --driver-mode=g++ --intel ... -D MPI1 ... -c -o imb.o imb.cpp -fveclib=SVML'",
+            "inspect_elf NEEDED contains libmpi.so.12 (Intel MPI ABI), no libcudart/libamdhip64/libze_loader",
+            "also exposed via unified layout path /opt/intel/oneapi/2026.2/bin/IMB-MPI1 (same file)"
+          ],
+          "flags": [
+            "-g",
+            "-O0",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-D MPI1",
+            "-fveclib=SVML",
+            "-I /build/impi/_package/raw/x86_64/include"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.43",
+      "os_codename": "resolute",
+      "os_id": "ubuntu",
+      "os_version_id": "26.04"
+    },
+    "reproduce": {
+      "digest": "intel/oneapi@sha256:e9f755a83c2247732415658cd1c70a1ed3072a74ebaba34d962dd6eb62aa5c42",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/oneapi:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

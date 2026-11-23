@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mtGrasp 1.1.10 (ABySS assembly engine, serial/threaded non-MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/abyss-paired-dbg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 14.3.0 (conda-forge)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/abyss-2.3.10-h4a2768f_3.json lists both bin/abyss-paired-dbg and bin/abyss-paired-dbg-mpi (same package, two link variants)",
+            "inspect_elf /usr/local/bin/abyss-paired-dbg: NEEDED has NO libmpi.so.40 (contrast with abyss-paired-dbg-mpi)",
+            "inspect_elf /usr/local/bin/ABYSS: same MPI-free NEEDED set",
+            "channel https://conda.anaconda.org/bioconda/linux-64, build h4a2768f_3",
+            "scan_strings sibling MPI binary: 'GCC: (conda-forge gcc 14.3.0-18)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mtGrasp 1.1.10 (ABySS assembly engine, MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/abyss-paired-dbg-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libmpi.so.40",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 14.3.0 (conda-forge)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/abyss-2.3.10-h4a2768f_3.json: name=abyss version=2.3.10 build=h4a2768f_3 channel=https://conda.anaconda.org/bioconda/linux-64",
+            "abyss depends: openmpi >=4.1.6,<5.0a0, btllib >=1.7.5, boost-cpp, libstdcxx >=14",
+            "/usr/local/conda-meta/mtgrasp-1.1.10-py312hdfd78af_0.json: noarch python package, depends on abyss/blast/bwa/samtools/ntcard/ntjoin/mitos/snakemake",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json and mpi-1.0-openmpi.json",
+            "inspect_elf libmpi.so.40 -> soname libmpi.so.40 (Open MPI 4.1.6, libopen-rte/libopen-pal)",
+            "scan_strings abyss-paired-dbg-mpi: 'GCC: (conda-forge gcc 14.3.0-18)'",
+            "prefix_placeholder /opt/conda/conda-bld/abyss_1773682850596/_h_env_placehold... (conda-build)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mtgrasp@sha256:a4164174b73cf1d9cd24040c26e2d89ff597153e03865419de00e72f5e92dcb8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mtgrasp:1.1.10--py312hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

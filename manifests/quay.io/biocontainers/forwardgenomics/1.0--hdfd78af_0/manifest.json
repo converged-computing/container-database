@@ -1,0 +1,147 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R runtime for forwardgenomics (r-base 4.2.2 + phangorn/caper compiled R packages)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/lib/libR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblas.so.3",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.70",
+          "libicui18n.so.70",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge r-base-4.2.2-hb87df5d_1)",
+          "compiler": "conda-forge gcc 10.4.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', 'x86_64-conda'",
+            "/usr/local/conda-meta/r-base-4.2.2-hb87df5d_1.json",
+            "libblas.so.3 resolves to /usr/local/lib/libopenblasp-r0.3.21.so (soname libopenblas.so.0, conda libopenblas-0.3.21-pthreads_h78a6416_3) => pthreads-threaded OpenBLAS",
+            "libgomp.so.1 => OpenMP shared-memory threading; no MPI, no GPU runtime",
+            "/usr/local/bin/Rscript: amd64 ET_DYN, NEEDED [libc.so.6], RPATH $ORIGIN/../lib:$ORIGIN/../lib/R/lib",
+            "/usr/local/lib/R/library/phangorn/libs/phangorn.so NEEDED [libblas.so.3, libR.so, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6]"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "forwardgenomics 1.0 (R driver scripts)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/forwardGenomics.R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/forwardgenomics-1.0-hdfd78af_0.json lists only bin/forwardGenomics*.R (5 scripts), \"noarch\": \"generic\"",
+            "shebang #!/usr/bin/env Rscript in /usr/local/bin/forwardGenomics.R",
+            "conda depends: perl, phast, r-base, r-caper, r-isotone, r-phangorn, r-weights, r-xtermstyle"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "phast 1.5 (compiled dependency: phyloFit/phastCons et al.)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/phyloFit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda phast-1.5-hec16e2b_4)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/phast-1.5-hec16e2b_4.json lists 39 bin/* ELF tools (phyloFit, phastCons, msa_view, tree_doctor, ...), depends: libgcc-ng >=10.3.0",
+            "inspect_elf /usr/local/bin/phyloFit: NEEDED [libc.so.6, libm.so.6] only -> CLAPACK/LAPACK statically linked ('lapack' string present), no BLAS .so, no MPI, no CUDA/HIP",
+            "inspect_elf /usr/local/bin/phastCons: identical minimal linkage",
+            "scan_strings phyloFit: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-23)' (legacy CentOS6-era objects) + 'PHAST'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/forwardgenomics@sha256:79788c04079b594ebaa0730923ddd2f4fc9e0e0d87f20b34c7fbd93a2a72e285",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/forwardgenomics:1.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

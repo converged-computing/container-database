@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "artic",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/artic",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/artic-1.11.2-pyhdfd78af_0.json",
+            "/usr/local/conda-meta",
+            "entry point /usr/local/bin/artic is a #!/usr/local/bin/python3.11 script calling artic.pipeline:main",
+            "linkage shown is the backing CPython 3.11 interpreter (/usr/local/bin/python3.11)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "clair3",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/libclair3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libpthread.so.0",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libdeflate.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta",
+            "artic 1.11.2 depends on clair3 >=2.0.1 per conda-meta json",
+            "/usr/local/bin/libclair3.so + run_clair3.py/run_clair3.sh + models/ present",
+            "torch backend: /usr/local/lib/python3.11/site-packages/torch/lib contains ONLY libtorch_cpu.so, libtorch.so, libc10.so, libshm.so, libtorch_python.so, libtorch_global_deps.so - no libtorch_cuda.so",
+            "find for lib{mpi,fabric,efa,amdhip64,cuda}* under /usr/local returned no matches; no libcudart anywhere",
+            "libtorch_cpu.so NEEDED shows MKL (libmkl_intel_lp64/gnu_thread/core) + libomp/libgomp threading, no CUDA/HIP"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/artic@sha256:31d117237cedb8c47a66044474aa1c8e1a15094106ef2e152daec64b9468cc4d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/artic:1.11.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

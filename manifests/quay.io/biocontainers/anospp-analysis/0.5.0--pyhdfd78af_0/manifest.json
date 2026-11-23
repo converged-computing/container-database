@@ -1,0 +1,297 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "anospp-analysis (CLI: anospp-prep/qc/plasm/nn/vae/agg)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/anospp-analysis-0.5.0-pyhdfd78af_0.json: noarch=python, package_type=noarch_python",
+            "/usr/local/bin/anospp-nn is a python entry-point script with shebang #!/usr/local/bin/python3.10",
+            "depends: blast 2.16, fasttree, mafft, cutadapt, keras 2.15.0, tensorflow-base 2.15.0, numpy, pandas, pyarrow, scipy, bokeh, seaborn-base"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorFlow (ML backend used by anospp-vae/nn)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libicuuc.so.73",
+          "libdl.so.2",
+          "libpng16.so.16",
+          "libpthread.so.0",
+          "libsqlite3.so.0",
+          "libgrpc++.so.1.59",
+          "libgpr.so.36",
+          "librt.so.1",
+          "libm.so.6",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libgif.so.7",
+          "libjpeg.so.8",
+          "libz.so.1",
+          "libsnappy.so.1",
+          "libprotobuf.so.24.4.0",
+          "libgrpc.so.36",
+          "libflatbuffers.so.23.5.26",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge, bazel-built TF)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tensorflow-base-2.15.0-cpu_py310h7e4d085_2.json -> build string 'cpu_py310...' = CPU-only variant",
+            "inspect_elf of libtensorflow_cc.so.2 and _pywrap_tensorflow_internal.so: no libcudart/libcublas/libcudnn in NEEDED, no fatbin/device code",
+            "scan_strings: no 'libcudart'/'libcudnn' strings (only generic 'XLA_GPU' device-name literal)",
+            "bazel RPATH _solib_k8 runfiles layout"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_k8/",
+          "$ORIGIN/libtensorflow_cc.so.2.15.0.runfiles/org_tensorflow/_solib_k8/",
+          "$ORIGIN/",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree (OpenMP build, FastTreeMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTreeMP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda fasttree)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED includes libgomp.so.1 -> OpenMP thread-parallel build",
+            "RPATH $ORIGIN/../lib = conda relocatable prefix",
+            "pulled in as anospp-analysis dependency 'fasttree'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree (serial build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda fasttree)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libgomp/libpthread -> single-threaded variant, distinct from FastTreeMP",
+            "same package ships both binaries (also exposed as /usr/local/bin/fasttree)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MAFFT (alignment helper, mafft-profile)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/mafft/mafft-profile",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda mafft)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: pthread-only linkage, RPATH $ORIGIN/../../lib",
+            "anospp-analysis conda-meta depends: 'mafft'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastn, used by anospp-plasm/nn)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda blast 2.16)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: links NCBI C++ toolkit shared libs from $ORIGIN/../lib/ncbi-blast+",
+            "anospp-analysis conda-meta depends: 'blast 2.16'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/anospp-analysis@sha256:7e6ff267a1bc7bfbc979d71f267e06ae0b1e04178c7592aa1ed2ae47e95d3cc5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/anospp-analysis:0.5.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

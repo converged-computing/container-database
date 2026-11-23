@@ -1,0 +1,154 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda-forge gcc 14.3.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.24-h9dcdb79_1.json",
+            "/usr/local/conda-meta/history: conda create -c conda-forge -c bioconda --strict-channel-priority gawk=5.4.1 vardict-java=1.8.4 samtools=1.24 python=3.10.2 -p /usr/local",
+            "scan_strings samtools: 'GCC: (conda-forge gcc 14.3.0-19)', '-O2'",
+            "conda-bld prefix placeholder in paths_data"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "htslib (tabix/bgzip/htsfile/annot-tsv)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tabix",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda-forge gcc 14.3.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/htslib-1.24-ha79157c_0.json",
+            "/usr/local/conda-meta/history lists bioconda/linux-64::htslib-1.24-ha79157c_0 (pulled in as samtools dependency)",
+            "scan_strings /usr/local/lib/libhts.so.3: 'GCC: (conda-forge gcc 14.3.0-19) 14.3.0'",
+            "libhts.so.1.24 soname libhts.so.3, rpath $ORIGIN/."
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VarDict-java",
+        "arch": "noarch (JVM bytecode; launcher amd64)",
+        "binary": "/usr/local/bin/vardict-java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "javac (OpenJDK) - noarch_generic jar package; launcher is openjdk-25.0.1 ELF",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/vardict-java-1.8.4-hdfd78af_0.json: noarch generic, depends [openjdk, perl, r-base >=3.5.1]",
+            "/usr/local/bin/vardict-java is a bash wrapper: exec java -classpath $APP_HOME/lib/* com.astrazeneca.vardict.Main",
+            "jars: share/vardict-java-1.8.4-0/lib/{VarDict-1.8.4.jar,htsjdk-2.21.1.jar,commons-math3-3.6.1.jar,commons-cli-1.2.jar,jregex-1.2_01.jar}",
+            "inspect_elf /usr/local/lib/jvm/bin/java -> NEEDED libjli.so, libc.so.6; rpath $ORIGIN/../..,$ORIGIN,$ORIGIN/../lib",
+            "/usr/local/conda-meta/history: conda create ... vardict-java=1.8.4 samtools=1.24 python=3.10.2 -p /usr/local"
+          ],
+          "flags": [
+            "JVM default -Xmx8g -XX:+UseG1GC -XX:+UseStringDeduplication (overridable via JAVA_OPTS)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-c145d1fa9aee2dbbbd6e1840c07ac5de6dcbf946@sha256:c408909de4e6c17cf0e89f57e1523c2f67add4099e498418cc02c57d019fde37",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-c145d1fa9aee2dbbbd6e1840c07ac5de6dcbf946:dd635895dac38142e8046e7e612ab3df9ddbfff0-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

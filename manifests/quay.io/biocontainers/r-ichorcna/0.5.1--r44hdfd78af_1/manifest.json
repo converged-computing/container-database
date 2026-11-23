@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-ichorCNA 0.5.1 (R 4.4.3 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "conda-forge gcc 10.4.0-19 (x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-ichorcna-0.5.1-r44hdfd78af_1.json declares noarch_generic with only lib/R/library/ichorCNA/{R,extdata,help,Meta} files - no src/ or libs/, so ichorCNA ships zero compiled objects",
+            "/usr/local/lib/R/library/ichorCNA has no libs/ directory (pure R code: ichorCNA.rdb/.rdx)",
+            "DESCRIPTION: Version 0.5.1, Depends R (>= 4.2), Built: R 4.4.3",
+            "inspect_elf /usr/local/lib/R/bin/exec/R -> NEEDED libR.so, libc.so.6; rpath $ORIGIN/../../..",
+            "inspect_elf /usr/local/lib/R/lib/libR.so -> NEEDED libblas.so.3, libgomp.so.1, libreadline.so.8, libpcre2-8.so.0, libdeflate.so.0, liblzma.so.5, libbz2.so.1.0, libz.so.1, libiconv.so.2, libicuuc.so.75, libicui18n.so.75, librt/libdl/libpthread/libc",
+            "libblas.so.3 -> libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread variant, needs libgfortran.so.5)",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0', -O2, -march=x86-64, -mtune=generic",
+            "compiled dependency /usr/local/lib/R/library/HMMcopy/libs/HMMcopy.so -> NEEDED libR.so, libc.so.6 only; device_code []",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned [] - no GPU, MPI or fabric runtime present",
+            "no Rmpi package under /usr/local/lib/R/library",
+            "device_code empty on exec/R, libR.so and HMMcopy.so - no fatbin/embedded device code"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-ichorcna@sha256:af8865d37eeda793a2ff74a5b591add9bcf11dc3b58324d475cca917cfc8f769",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-ichorcna:0.5.1--r44hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

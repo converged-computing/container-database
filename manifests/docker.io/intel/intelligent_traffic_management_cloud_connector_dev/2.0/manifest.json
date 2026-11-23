@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intelligent_traffic_management_cloud_connector (Python service, entrypoint /app/main.py)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (Ubuntu 22.04 jammy CPython 3.10) + pip-installed pure-Python deps",
+          "compiler": "unknown (no build metadata embedded)",
+          "compiler_version": "",
+          "evidence": [
+            "/app contains only Python sources: main.py, uploader.py, common/util/ - no ELF found under /app (find kind=elf returned empty)",
+            "/app/requirements.txt lists only pure-Python deps: boto3, botocore, elasticsearch, paho-mqtt, requests, requests-aws4auth, urllib3",
+            "no compiled extension modules: find *.so* under /usr/local/lib/python3.10 returned empty",
+            "/opt is empty; /usr/local/bin holds only jp.py and normalizer scripts",
+            "only ELF interpreter for the app is /usr/bin/python3.10, NEEDED=[libm, libexpat, libz, libc], no RPATH/RUNPATH",
+            "no GPU/MPI/interconnect libraries present: search for libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* under /usr returned empty",
+            "/etc/os-release = Ubuntu 22.04 LTS (jammy); python3.10 references GLIBC_2.35 confirming jammy toolchain",
+            "detect_provenance on /app and /usr/bin found no build system, no CMakeCache, no spack spec"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intelligent_traffic_management_cloud_connector_dev@sha256:50e43cbd6756ee9270f3ecb70a85250933f2dfc363ebecac02d5d7ced99fa510",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intelligent_traffic_management_cloud_connector_dev:2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

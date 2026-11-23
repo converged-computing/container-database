@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "visual-search-qa (Intel Metro AI Suite \u2014 Visual Search &amp; QA Streamlit UI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Dockerfile (FROM python:3.12.12-slim) + pip install -r requirements.txt",
+          "compiler": "gcc",
+          "compiler_version": "",
+          "evidence": [
+            "/home/user/visual-search-qa/src/Dockerfile: FROM python:3.12.12-slim; CMD streamlit run app.py --server.port 17580",
+            "/home/user/visual-search-qa/src/requirements.txt: openai==1.70.0, pydantic==2.9.1, pytest==8.3.5, PyYAML==6.0.2, requests==2.32.4, streamlit==1.42.1 (no torch/openvino/mpi)",
+            "/usr/local/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py: CC=gcc, CONFIG_ARGS='--enable-shared --enable-optimizations --with-lto', MULTIARCH=x86_64-linux-gnu",
+            "inspect_elf /usr/local/bin/python3.12: NEEDED=[libpython3.12.so.1.0, libc.so.6], no device_code",
+            "find for *cud*/*hip*/*mpi*/*fabric* ELFs across / returned EMPTY -> no CUDA, ROCm, MPI or libfabric anywhere in image",
+            "numpy 2.3.5 manylinux wheel: _multiarray_umath.so -> libscipy_openblas64_ (OpenBLAS 0.3.30, runtime SIMD dispatch: Prescott/Haswell/SkylakeX/Zen), rpath $ORIGIN/../../numpy.libs",
+            "pyarrow libarrow.so.2200: only librt/libpthread/libdl/libstdc++/libm/libgcc_s/libc, runpath $ORIGIN",
+            "deployment/docker-compose/env.sh: DEVICE=GPU.1, VLM_DEVICE=GPU.1, EMBEDDING_USE_OV=true -> OpenVINO/Intel-GPU inference lives in SEPARATE sibling containers",
+            "src/app.py: BACKEND_VQA_BASE_URL / BACKEND_SEARCH_BASE_URL / BACKEND_DATAPREP_BASE_URL -> all compute offloaded over HTTP"
+          ],
+          "flags": [
+            "-fno-strict-overflow",
+            "-Wsign-compare",
+            "-DNDEBUG",
+            "-g",
+            "-O3",
+            "-Wall",
+            "-flto",
+            "-fuse-linker-plugin",
+            "-fprofile-use",
+            "-fprofile-correction",
+            "-fno-semantic-interposition"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/visual-search-qa-app@sha256:60de0ad44fe0921c0a702c68a96bf20869cdebb93e6215cad5b994cc7701a4d9",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/visual-search-qa-app:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

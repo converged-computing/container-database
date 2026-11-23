@@ -1,0 +1,205 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "enzywizard-interaction (OpenMM OpenCL backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMOpenCL.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libOpenMM.so",
+          "libOpenCL.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 15.3.0-2",
+          "evidence": [
+            "inspect_elf NEEDED libOpenCL.so.1",
+            "/usr/local/lib/libOpenCL.so.1.0.0 present",
+            "ocl-icd-system post-link scripts in /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "enzywizard-interaction (OpenMM CPU backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMCPU.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libOpenMM.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 15.3.0-2",
+          "evidence": [
+            "/usr/local/conda-meta/enzywizard-interaction-1.0.3-pyhdfd78af_0.json: noarch_python, depends biopython/numpy/openmm/rdkit/scipy",
+            "/usr/local/conda-meta/openmm-8.6.0-py314hda29caf_0.json",
+            "GCC: (conda-forge gcc 15.3.0-2) in libOpenMMCPU.so",
+            "no libmpi*/libfabric* anywhere under /usr -> single-node only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "enzywizard-interaction (OpenMM HIP backend - unsatisfied)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMHIP.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libOpenMM.so",
+          "libhiprtc.so.6",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 15.3.0-2",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.6, libhiprtc.so.6",
+            "find libamdhip64* under /usr/local returned [] -> dangling dependency",
+            "gfx90a/gfx908/gfx94/gfx11 + amdgcn strings in libOpenMMHIP.so",
+            "device_code empty => hiprtc JIT"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "enzywizard-interaction (OpenMM CUDA backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMCUDA.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libOpenMM.so",
+          "libcuda.so.1",
+          "libcufft.so.12",
+          "libnvrtc.so.13",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 15.3.0-2",
+          "evidence": [
+            "inspect_elf NEEDED libcuda.so.1 + libnvrtc.so.13 + libcufft.so.12",
+            "device_code empty in ELF => runtime NVRTC JIT",
+            "nvrtc string present in libOpenMMCUDA.so",
+            "no libcudart.so found under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/enzywizard-interaction@sha256:b8908aae349a56fcd5beaa959c77471be300b810130444ba0fafe8d2fdc41a29",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/enzywizard-interaction:1.0.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

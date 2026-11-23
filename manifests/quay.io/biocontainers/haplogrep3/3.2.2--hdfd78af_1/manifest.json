@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "haplogrep3",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/haplogrep3.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/haplogrep3-3.2.2-hdfd78af_1.json lists only bin/haplogrep3, bin/haplogrep3.jar, bin/haplogrep3.yaml, bin/.haplogrep3-post-link.sh",
+            "detect_provenance(/usr/local) -> conda, evidence /usr/local/conda-meta",
+            "inspect_elf(/usr/local/bin/java -> /usr/local/lib/jvm/bin/java): NEEDED libjli.so, libc.so.6 only",
+            "inspect_elf(libjvm.so): NEEDED libdl/libpthread/librt/libstdc++/libm/libc - no CUDA/HIP/MPI/libfabric",
+            "scan_strings(haplogrep3.jar) for cuda|libmpi|openmp -> no matches",
+            "find / for *haplogrep* -> single install, no second (CPU/GPU) build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/haplogrep3@sha256:089c23a368cb6d0e9889ed8f1593c148537a2cb951b4c453324113375dce4e30",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/haplogrep3:3.2.2--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

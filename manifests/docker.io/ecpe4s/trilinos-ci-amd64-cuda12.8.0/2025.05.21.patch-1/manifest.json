@@ -1,0 +1,233 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kokkos",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos/lib/libkokkoscore.so.4.5.1",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/ci/pkgs/kokkos/.spack/spec.json: cuda:true, cuda_arch:90, rocm:false, openmp:false, serial:true",
+            "/usr/local/ci/ci spack env spack.yaml requires target=x86_64_v3 %gcc, cuda@12.8.0",
+            "scan_strings libkokkoscore.so: sm_90, nvcc",
+            "spack build residue under /usr/local/ci/pkgs/kokkos/.spack"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/zlib-ng/lib",
+          "/usr/local/ci/pkgs/xz/lib",
+          "/usr/local/ci/pkgs/libiconv/lib",
+          "/usr/local/ci/pkgs/libxml2/lib",
+          "/usr/local/ci/pkgs/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kokkos-kernels",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos-kernels/lib/libkokkoskernels.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcusparse.so.12",
+          "libcusolver.so.11",
+          "libkokkoscore.so.4.5",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "nvcc_wrapper (kokkos-nvcc-wrapper@4.5.01) over gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/ci/pkgs/kokkos-kernels/.spack/spack-configure-args.txt: -DCMAKE_CXX_COMPILER=.../kokkos-nvcc-wrapper-4.5.01/bin/nvcc_wrapper, Kokkos_ROOT=kokkos-4.5.01-xhzy44hb (CUDA build)",
+            "inspect_elf: NEEDED libcudart.so.12 libcublas.so.12 libcusparse.so.12 libcusolver.so.11; .nv_fatbin present",
+            "spack build residue under /usr/local/ci/pkgs/kokkos-kernels/.spack"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos-kernels/lib",
+          "/usr/local/ci/pkgs/kokkos/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/zlib-ng/lib",
+          "/usr/local/ci/pkgs/xz/lib",
+          "/usr/local/ci/pkgs/libiconv/lib",
+          "/usr/local/ci/pkgs/libxml2/lib",
+          "/usr/local/ci/pkgs/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "superlu-dist",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/superlu-dist/lib/libsuperlu_dist.so.9.1.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenblas.so.0",
+          "libparmetis.so",
+          "libmetis.so",
+          "libm.so.6",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack (cmake)",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/ci/concretize.log: superlu-dist@git.62694f0...=develop~cuda~int64~ipo~openmp+parmetis~rocm+shared build_type=Release %gcc@11.4.0",
+            "inspect_elf: NEEDED libmpi.so.12 (MPICH) + libopenblas/libparmetis, no CUDA libs, no .nv_fatbin",
+            "RPATH points at /usr/local/ci/pkgs/mpich/lib and /usr/local/ci/pkgs/libfabric/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/mpich/lib",
+          "/usr/local/ci/pkgs/superlu-dist/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/zlib-ng/lib",
+          "/usr/local/ci/pkgs/xz/lib",
+          "/usr/local/ci/pkgs/libiconv/lib",
+          "/usr/local/ci/pkgs/yaksa/lib",
+          "/usr/local/ci/pkgs/libxml2/lib",
+          "/usr/local/ci/pkgs/libpciaccess/lib",
+          "/usr/local/ci/pkgs/libfabric/lib",
+          "/usr/local/ci/pkgs/metis/lib",
+          "/usr/local/ci/pkgs/parmetis/lib",
+          "/usr/local/ci/pkgs/openblas/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/mpich/lib/libmpi.so.12.5.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libyaksa.so.0",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack (autotools)",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/ci/concretize.log: mpich@4.3.0~cuda+fortran+hydra~rocm~verbs~wrapperrpath device=ch4 netmod=ofi pmi=default",
+            "/usr/local/ci/spack.yaml: mpi require mpich, mpich require ~wrapperrpath ~hwloc",
+            "inspect_elf libmpi.so.12: NEEDED libfabric.so.1 (OFI/ch4), no libcudart",
+            "launcher present: /usr/local/ci/pkgs/mpich/bin/mpiexec.hydra"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/mpich/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/zlib-ng/lib",
+          "/usr/local/ci/pkgs/xz/lib",
+          "/usr/local/ci/pkgs/libiconv/lib",
+          "/usr/local/ci/pkgs/yaksa/lib",
+          "/usr/local/ci/pkgs/libxml2/lib",
+          "/usr/local/ci/pkgs/libpciaccess/lib",
+          "/usr/local/ci/pkgs/libfabric/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/trilinos-ci-amd64-cuda12.8.0@sha256:3f85442d7d4efbe7232c5a25dff4dd5407fc753bcf893908487a58de2c04a2e5",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/trilinos-ci-amd64-cuda12.8.0:2025.05.21.patch-1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

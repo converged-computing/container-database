@@ -1,0 +1,156 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/opt/mpi/pkgs/mpich-5.0.1/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "/opt/mpi/spack.yaml: specs: mpich@5.0.1~hwloc~wrapperrpath, all require target=x86_64_v3",
+            "/opt/mpi/concretize.log: mpich@5.0.1~argobots~cuda+fortran~hwloc+hydra~level_zero+libxml2+pci~rocm+romio~slurm~vci~verbs~wrapperrpath~xpmem device=ch4 netmod=ofi pmi=default os=ubuntu24.04 target=x86_64_v3 %gcc@13.3.0",
+            "/opt/mpi/spack.lock, /opt/mpi/Makefile (spack env build)",
+            "spack build residue under /opt/mpi/pkgs/mpich-5.0.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "libfabric-fi_pingpong",
+        "arch": "amd64",
+        "binary": "/opt/mpi/pkgs/libfabric-2.5.1/bin/fi_pingpong",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "spack build residue /opt/mpi/pkgs/libfabric-2.5.1",
+            "/opt/mpi/concretize.log: libfabric@2.5.1~asan~cuda~debug~kdreg~level_zero~rocm~uring fabrics:=rxm,sockets,tcp,udp target=x86_64_v3 %c=gcc@13.3.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mpich-libmpi",
+        "arch": "amd64",
+        "binary": "/opt/mpi/pkgs/mpich-5.0.1/lib/libmpi.so.12.6.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "soname libmpi.so.12, NEEDED libfabric.so.1 => ch4:ofi netmod over libfabric",
+            "/opt/mpi/concretize.log: libfabric@2.5.1~cuda~rocm~level_zero fabrics:=rxm,sockets,tcp,udp (no verbs/EFA providers)",
+            "/opt/mpi/spack.yaml pins libfabric variants fabrics=sockets,tcp,udp,rxm"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-spack-cpu-x86_64@sha256:755706c0b6b786f490969ecd7c5c9e675c130b9547a4c981d553ff7abd1cc8fe",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-spack-cpu-x86_64:1791496951",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

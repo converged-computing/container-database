@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-gwpcr (gwpcR R package)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/gwpcR/libs/gwpcR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-1)",
+          "evidence": [
+            "/usr/local/conda-meta/r-gwpcr-1.0.4-r44h7b50bb2_6.json: name=r-gwpcr, version=1.0.4, build=r44h7b50bb2_6, channel=file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64, subdir=linux-64",
+            "conda-meta depends: libgcc >=13, r-akima, r-base >=4.4,<4.5.0a0, r-data.table, r-statmod",
+            "conda-meta files list includes lib/R/library/gwpcR/libs/gwpcR.so (16320 bytes, sha256 a9b805...e4dd)",
+            ".comment in gwpcR.so: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0'",
+            "inspect_elf gwpcR.so: ET_DYN amd64, NEEDED=[libR.so, libc.so.6], RPATH=[$ORIGIN/../../../.., $ORIGIN/../../../lib], device_code=[] (no fatbin/CUDA/HIP section)",
+            "host interpreter /usr/local/lib/R/bin/exec/R: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libR.so, libc.so.6]",
+            "/usr/local/lib/R/lib/libR.so NEEDED includes libblas.so.3 and libgomp.so.1 (reference BLAS + OpenMP in R core only; not linked by gwpcR.so)",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,gomp,open-pal}* under /usr/local/lib returned [] -> no GPU runtime, no MPI, no libfabric/EFA in image",
+            "no /opt content; single conda env prefix at /usr/local -> only one build present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-gwpcr@sha256:9067868b11045c2d81c6be2d30cee329e65878b44aafba16574a5c4fe666fef4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-gwpcr:1.0.4--r44h7b50bb2_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

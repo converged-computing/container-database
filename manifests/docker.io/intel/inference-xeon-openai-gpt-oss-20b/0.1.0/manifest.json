@@ -1,0 +1,154 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM (OpenAI-compatible LLM inference server, gpt-oss-20b) \u2014 CPU kernels, AVX-512 (no BF16) tier",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX512.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 77.0.3 + CMake/ninja (vLLM CPU backend multi-ISA build), wheel built from source in-image",
+          "compiler": "GCC",
+          "compiler_version": "12.3.0 (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "evidence": [
+            "inspect_elf NEEDED list identical to _C.abi3.so but separate ISA-specialized object",
+            "scan_strings: avx512, AVX512, oneDNN, GCC 12.3.0 Ubuntu 22.04",
+            "vllm/platforms/cpu.py import_kernels() dispatch logic"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (OpenAI-compatible LLM inference server, gpt-oss-20b) \u2014 CPU kernels, AVX2 baseline tier",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 77.0.3 + CMake/ninja (vLLM CPU backend multi-ISA build), wheel built from source in-image",
+          "compiler": "GCC",
+          "compiler_version": "12.3.0 (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "evidence": [
+            "scan_strings: '-march=x86-64', '-mavx2', GCC 12.3.0 Ubuntu 22.04",
+            "inspect_elf NEEDED list (libtorch_cpu, libnuma)",
+            "vllm/platforms/cpu.py import_kernels() dispatch logic"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mavx2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (OpenAI-compatible LLM inference server, gpt-oss-20b) \u2014 CPU kernels, AVX-512+BF16/AMX tier",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 77.0.3 + CMake/ninja (vLLM CPU backend), wheel built from source in-image",
+          "compiler": "GCC",
+          "compiler_version": "12.3.0 (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "evidence": [
+            "/opt/venv/lib/python3.12/site-packages/vllm-0.26.0+cpu.dist-info/{WHEEL,METADATA,direct_url.json}",
+            "inspect_elf NEEDED list",
+            "scan_strings: GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3), avx512, AMX",
+            "find libcudart*/lib*mpi*/libfabric* => empty",
+            "/workspace/requirements/cpu.txt pins torch==2.11.0+cpu",
+            "/workspace/inference-runtime/metadata.yaml model openai/gpt-oss-20b"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/inference-xeon-openai-gpt-oss-20b@sha256:4ca6f93c4bfe6ec5ab357ce4f001fcffbe019253c9ee53d42401ab7f3aad1dfb",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/inference-xeon-openai-gpt-oss-20b:0.1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

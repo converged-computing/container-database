@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "viral_usher",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/viral_usher",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0 (for CPython/extensions)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/viral_usher-0.11.0-pyhdfd78af_0.json: noarch_python, package_type noarch_python, files are only .py/.pyc + entry scripts",
+            "/usr/local/bin/viral_usher is a #!/usr/local/bin/python3.14 console script calling viral_usher.cli:main",
+            "inspect_elf(/usr/local/bin/python3.14): NEEDED libpthread/libdl/libutil/libm/libc only; no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "find(/, lib{mpi,cudart,amdhip64,fabric}*) => [] : no GPU, MPI or interconnect libraries anywhere in image",
+            "numpy _multiarray_umath links libcblas.so.3 (conda openblas/cblas) - threaded CPU BLAS only",
+            "scan_strings(python3.14): GCC (conda-forge gcc 14.3.0-19) 14.3.0, -march=nocona -mtune=haswell"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/viral_usher@sha256:f50f916e6cfcdaa996ab3a7d1bc38173d1b0b1a5f4db5dfef45c8a50d6a12676",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/viral_usher:0.11.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

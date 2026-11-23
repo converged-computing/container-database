@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "haproxy",
+        "arch": "amd64",
+        "binary": "/usr/local/sbin/haproxy",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libpcre2-8.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "makefile (haproxy native Makefile)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 15.2.0-16ubuntu1",
+          "evidence": [
+            "inspect_elf /usr/local/sbin/haproxy: NEEDED libssl.so.3/libcrypto.so.3/libpcre2-8.so.0, no rpath/runpath",
+            "scan_strings: GCC: (Ubuntu 15.2.0-16ubuntu1), USE_OPENSSL, USE_ENGINE, USE_PCRE2_JIT",
+            "inspect_elf qatprovider.so: RUNPATH /usr/local/lib, NEEDED libqat.so.4",
+            "find: only one haproxy ELF in image"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.43",
+      "os_codename": "resolute",
+      "os_id": "ubuntu",
+      "os_version_id": "26.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-qat-haproxy@sha256:bf70d2622deb0587a5fa94abb73ffffa0ee57ff6abd10553e0a74f0a518ece2c",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-qat-haproxy:2.3.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

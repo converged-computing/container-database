@@ -1,0 +1,147 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mafft (SCARAP alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/mafft/tbfast",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.3.0-13",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env)",
+            "strings in tbfast: 'GCC: (conda-forge gcc 12.3.0-13)', version 7.526",
+            "inspect_elf: no CUDA/HIP libs, no fatbin sections",
+            "sibling engines /usr/local/libexec/mafft/{disttbfast,dvtditr,pairlocalalign,...} share identical linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mmseqs2 (SCARAP homology-search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mmseqs2-18.8cc5c-hd6d6fdc_0.json",
+            "inspect_elf device_code: .nv_fatbin/.nvFatBinSegment/__nv_relfatbin",
+            "strings: sm_90, nvcc, cudart, libcuda, GPU",
+            "no libcudart.so in NEEDED and no libcud* present under /usr/local => static CUDA runtime, driver dlopened",
+            "libgomp.so.1 => OpenMP threading"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "scarap",
+        "arch": "noarch (python3.12 driver, interpreter amd64)",
+        "binary": "/usr/local/bin/scarap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_python)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/scarap-1.0.2-pyhdfd78af_0.json: \"noarch\": \"python\", package_type noarch_python",
+            "/usr/local/bin/scarap is a /bin/sh+python shim calling scarap.cli:main (not an ELF)",
+            "runtime interpreter /usr/local/bin/python (amd64 ELF)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scarap@sha256:484a776a3b152de98f912f7be5966e5f5dfacf109b9b21714015db54c2689edb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scarap:1.0.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,300 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "RNAstructure (serial build, e.g. Fold/partition/EnsembleEnergy)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Fold",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 12.2.0-19 (from .comment strings in sibling -smp binary)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rnastructure-6.3-hdbdd923_3.json",
+            "inspect_elf: no libgomp -> serial variant",
+            "scan_strings Fold-smp: GCC: (conda-forge gcc 12.2.0-19)"
+          ],
+          "flags": [
+            "-O2",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie 1.3.1 (aligner used by eFISHent alignment step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 10.4.0-16",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bowtie-1.3.1-py310h4070885_4.json",
+            "scan_strings: 'GCC: (conda-forge gcc 10.4.0-16)', '-O3', 'pthread'",
+            "inspect_elf: libpthread only (no libgomp, no TBB)",
+            "large-index twin /usr/local/bin/bowtie-align-l has identical linkage"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "march=/mtune= present in build strings"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "eFISHent (probe design pipeline driver)",
+        "arch": "noarch (python entry point; runs on amd64 CPython 3.10 at /usr/local/bin/python3.10)",
+        "binary": "/usr/local/bin/eFISHent",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/efishent-0.0.5-pyhdfd78af_0.json",
+            "/usr/local/bin/eFISHent is a python3.10 console script importing eFISHent.cli",
+            "detect_provenance on /usr/local: build_system=conda via /usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RNAstructure (OpenMP/SMP build, e.g. Fold-smp/partition-smp)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Fold-smp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 12.2.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf Fold-smp: NEEDED libgomp.so.1",
+            "scan_strings Fold-smp: '-fopenmp', 'GCC: (conda-forge gcc 12.2.0-19)'",
+            "same linkage confirmed for /usr/local/bin/partition-smp",
+            "/usr/local/conda-meta/_openmp_mutex-4.5-2_gnu.json, libgomp-13.1.0"
+          ],
+          "flags": [
+            "-fopenmp",
+            "-O2",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.14.1 (blastn screening step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.14.1-pl5321h6f7f691_0.json",
+            "inspect_elf: NCBI C++ toolkit shared libs resolved via $ORIGIN/../lib/ncbi-blast+",
+            "no libcudart/libamdhip64/libmpi in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools 1.17 / htslib 1.17 (BAM handling)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.17-hd87286a_1.json",
+            "inspect_elf: dynamic libhts.so.3, libpthread; no GPU/MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/efishent@sha256:07afed4545dc89cf8d084ae6ebc9fa3982e95bbcf97c8352574eadbf4a5e2c59",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/efishent:0.0.5--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,151 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CCT (CGView Comparison Tool)",
+        "arch": "noarch (interpreted: /bin/sh wrapper -> Perl; Java renderer cgview.jar)",
+        "binary": "/usr/bin/cgview_comparison_tool",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/cct.list lists only Perl/shell scripts under /usr/share/cct and wrappers in /usr/bin - no ELF files",
+            "/usr/bin/cgview_comparison_tool is a /bin/sh wrapper setting CCT_HOME=/usr/share/cct and exec'ing /usr/share/cct/scripts/cgview_comparison_tool.pl",
+            "/usr/share/doc/cct/copyright: Upstream-Name: CGView Comparison Tool, Paul Stothard, GPL-2+, Files-Excluded: */*.jar",
+            "rendering engine is Java: /usr/share/java/cgview.jar, /usr/share/java/cgview-0.0.20100111.jar (/usr/bin/cgview is a ZIP/jar payload)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PROJ cct (coordinate conversion/transformation tool) - namesake binary at /usr/bin/cct, NOT part of CGView Comparison Tool",
+        "arch": "amd64",
+        "binary": "/usr/bin/cct",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libproj.so.13",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), distro toolchain",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/cct: ET_DYN amd64, NEEDED libproj.so.13, no RPATH/RUNPATH",
+            "/var/lib/dpkg/info/cct.list does NOT contain /usr/bin/cct -> binary belongs to proj-bin, name collision with image name",
+            "/var/lib/dpkg/info/proj-bin.list and 'Package: proj-bin', 'Package: libproj13' present in /var/lib/dpkg/status",
+            "device_code: [] (no GPU code)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (compute engine invoked by CCT: blastn/blastp/blastx/tblastn/tblastx, makeblastdb)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxblast.so",
+          "libblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), distro toolchain",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/blastn: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, RUNPATH=/usr/lib/ncbi-blast+",
+            "inspect_elf /usr/bin/blastp: identical NEEDED set -> same build, one variant",
+            "inspect_elf /usr/lib/ncbi-blast+/libblast.so NEEDED includes libgomp.so.1 -> OpenMP (shared-memory threads, -num_threads)",
+            "no libmpi/libmpich, no libcudart/libamdhip64, no libfabric/libefa in any NEEDED list",
+            "device_code: [] (no fatbin/CUDA sections)",
+            "/var/lib/dpkg/status contains 'Package: ncbi-blast+'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/ncbi-blast+ (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/cct@sha256:a0feccfe9dc833d9b961665c97baa07e6e871eb46f797cd7622e47546a173b4a",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/cct:v20170919dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "llama.cpp (llama-server)",
+        "arch": "amd64",
+        "binary": "/app/llama-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libllama-server-impl.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (FetchContent; RUNPATH /app/build/bin and /app/build/_deps/zendnn-prefix/build/install/zendnnl/lib)",
+          "compiler": "GCC",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "evidence": [
+            "inspect_elf /app/llama-server: needed has no GPU runtime",
+            "inspect_elf /app/libggml-zendnn.so -> libzendnnl.so, libgomp.so.1 (CPU/OpenMP)",
+            "find libmpi*/libfabric*/*cudart* -> empty",
+            "find *hip* -> only /usr/lib/x86_64-linux-gnu/dri/rockchip_dri.so (Mesa DRI false positive)",
+            "scan_strings: GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1); commit 4453b535f"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "llama.cpp (llama unified CLI: cli/completion/bench/batched-bench/fit-params/quantize/perplexity/server)",
+        "arch": "amd64",
+        "binary": "/app/llama",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libllama-cli-impl.so",
+          "libllama-completion-impl.so",
+          "libllama-bench-impl.so",
+          "libllama-batched-bench-impl.so",
+          "libllama-fit-params-impl.so",
+          "libllama-quantize-impl.so",
+          "libllama-perplexity-impl.so",
+          "libllama-server-impl.so",
+          "libllama-common.so.0",
+          "libllama.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (FetchContent; RUNPATH /app/build/bin)",
+          "compiler": "GCC",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "evidence": [
+            "inspect_elf /app/llama: no GPU/MPI/fabric libs in NEEDED",
+            "identical RUNPATH /app/build/bin and GCC 13.3.0 build-id strings as llama-server"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "amdih/llama_cpp@sha256:e7e56cc0b73fe1f39f82e2e74b28ac33c14ff61fa8b4f2bef2c2b9c4cec7592f",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/llama_cpp:zendnn-server-b11307-g4453b535f-zd1f399a7-20260930",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

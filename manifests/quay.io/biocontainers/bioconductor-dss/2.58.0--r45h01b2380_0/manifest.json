@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-DSS (Dispersion Shrinkage for Sequencing data) 2.58.0",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/DSS/libs/DSS.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge recipe, conda-build)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.3.0-18",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-dss-2.58.0-r45h01b2380_0.json: name=bioconductor-dss, version=2.58.0, build=r45h01b2380_0, subdir=linux-64, requested_spec=bioconductor-dss==2.58.0=r45h01b2380_0",
+            "conda depends: r-base >=4.5,<4.6.0a0, libblas >=3.9.0, liblapack >=3.9.0, libgcc >=14, bioconductor-bsseq, bioconductor-biocparallel (no cuda/hip/mpi deps)",
+            "scan_strings DSS.so -> 'GCC: (conda-forge gcc 14.3.0-18)'",
+            "inspect_elf DSS.so -> NEEDED=[libR.so] only; device_code=[] (no .nv_fatbin / no HIP fatbin)",
+            "inspect_elf libR.so -> NEEDED includes libblas.so.3, libgomp.so.1 (OpenMP), libicuuc.so.78; no libcudart/libamdhip64/libmpi/libfabric",
+            "libblas.so.3 resolves to libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread-threaded OpenBLAS)",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib -> no matches",
+            "R driver /usr/local/lib/R/bin/exec/R -> NEEDED=[libR.so, libc.so.6], interp /lib64/ld-linux-x86-64.so.2",
+            "only one compiled DSS artifact in image (single lib/R/library/DSS/libs/DSS.so); no second CPU/GPU variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-dss@sha256:511fe5e1f84097aad44356d09b54fcfd999fb18129ba0f2090c1e5592d76049f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

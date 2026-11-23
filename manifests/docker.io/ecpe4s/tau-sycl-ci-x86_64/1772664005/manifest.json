@@ -1,0 +1,195 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kokkos",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-x86_64_v3/kokkos-4.7.01-2f3u53chj5ws7lekq6tjnx3xhcxotmfm/lib/libkokkoscore.so.4.7.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack (cmake)",
+          "compiler": "gcc@13.3.0 (external, /usr/bin/g++)",
+          "compiler_version": "",
+          "evidence": [
+            "/spack/opt/spack/linux-x86_64_v3/kokkos-4.7.01-2f3u53chj5ws7lekq6tjnx3xhcxotmfm/.spack/spec.json",
+            "detect_provenance: spack build residue",
+            "inspect_elf NEEDED shows libgomp.so.1 (OpenMP host backend), no GPU runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-x86_64_v3/kokkos-4.7.01-2f3u53chj5ws7lekq6tjnx3xhcxotmfm/lib",
+          "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.0-74pp53wkiwh6vcw5rsr7inpkln74cc2p/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kokkos",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-x86_64_v3/kokkos-4.7.01-q4czdjrrq2npkk4wlom3dvpqi7by4m5a/lib/libkokkoscore.so.4.7.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libiomp5.so",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack (cmake)",
+          "compiler": "intel-oneapi-compilers@2025.2.1 (icpx, external /opt/intel/oneapi); binary string: Intel(R) oneAPI DPC++/C++ Compiler 2025.2.1 (2025.2.0.20250806)",
+          "compiler_version": "",
+          "evidence": [
+            "/spack/opt/spack/linux-x86_64_v3/kokkos-4.7.01-q4czdjrrq2npkk4wlom3dvpqi7by4m5a/.spack/spec.json",
+            "inspect_elf NEEDED: libsycl.so.8 + Intel OpenMP libiomp5/libimf/libsvml",
+            "scan_strings: spir64, level_zero, SYCL"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-x86_64_v3/kokkos-4.7.01-q4czdjrrq2npkk4wlom3dvpqi7by4m5a/lib",
+          "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.0-74pp53wkiwh6vcw5rsr7inpkln74cc2p/lib",
+          "/spack/opt/spack/linux-x86_64_v3/intel-oneapi-runtime-2025.2.1-5v5xnm4vvxld6gei7hthten6hvtbjcmq/lib",
+          "/opt/intel/oneapi/compiler/2025.2/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "intel-mpi-benchmarks (IMB-GPU)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.16/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI HPC toolkit install)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240213)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no GPU library in NEEDED, only libdl.so.2 -> runtime dlopen",
+            "scan_strings on binary: libze_loader, zeInit, level_zero, libcuda, cudaMalloc",
+            "GPU object files present: opt/mpi/benchmarks/imb/src_cpp/MPI1/GPU/IMB_ze.o, IMB_cuda.o",
+            "Intel MPI GPU hooks: lib/mpi/libmpi_ze_hooks.so, libmpi_cu_hooks.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "intel-mpi-benchmarks (IMB)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.16/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI HPC toolkit install, not spack-built)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240213)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: \"Intel(R) MPI Benchmarks 2021.10\", \"IMB 3.2\"",
+            "inspect_elf NEEDED: libmpi.so.12 (Intel MPI 2021.16)",
+            "libmpi.so.12 dlopens libfabric.so.1 (ofi_lib_load); providers shipped at mpi/2021.16/opt/mpi/libfabric/lib/prov: efa, psm3, mlx, verbs, tcp, shm, rxm"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/tau-sycl-ci-x86_64@sha256:6ce6fb191a3d824ecb65c97a15186976068c12c6ccdd95a3ae7df3c6941af4fd",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/tau-sycl-ci-x86_64:1772664005",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

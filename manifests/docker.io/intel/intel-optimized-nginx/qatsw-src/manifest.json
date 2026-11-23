@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nginx (Intel-optimized, QAT_SW / qatengine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtcmalloc_minimal.so.4",
+          "libcrypt.so.1",
+          "libpcre.so.3",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nginx autoconf-style ./configure (source build)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 11.3.0-1ubuntu1~22.04 (GCC 11.3.0)",
+          "evidence": [
+            "inspect_elf /usr/local/bin/nginx",
+            "scan_strings nginx 'configure arguments:'",
+            "inspect_elf /usr/local/lib/engines-1.1/qatengine.so",
+            "inspect_elf /var/www/modules/ngx_ssl_engine_qat_module.so",
+            "find libqat*/libusdm* -> empty",
+            "list_dir /usr/local/lib"
+          ],
+          "flags": [
+            "-O3",
+            "-DNGX_SECURE_MEM",
+            "-Wno-error=deprecated-declarations",
+            "-Wimplicit-fallthrough=0"
+          ]
+        },
+        "rpath": [
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-optimized-nginx@sha256:c8f1a1ae0c961b81c320ed3cab39d8019bb27b74dca42851c389a887e0f9409c",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-optimized-nginx:qatsw-src",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

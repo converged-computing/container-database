@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tnseq-transit (TRANSIT 2.3.4, Python/numpy-scipy CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/bin/transit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libgfortran.so.5",
+          "libquadmath.so.0",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dh-python / setuptools easy-install entry point)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/transit is a pure-Python EASY-INSTALL-ENTRY-SCRIPT: __requires__ = 'tnseq-transit==2.3.4', interpreter #!/usr/bin/python2",
+            "Python package at /usr/lib/python2.7/dist-packages/pytransit (.py/.pyc only, no compiled extension in package)",
+            "/usr/share/doc/tnseq-transit/copyright: Upstream-Name: TRANSIT, source github.com/mad-lab/transit, debian/* (c) 2017 Andreas Tille",
+            "/usr/share/doc/tnseq-transit/README.Debian documents Debian rename of /usr/bin/tpp -> /usr/bin/transit-tpp"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa (bundled read aligner used by transit-tpp)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/make, GCC)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ELF amd64 ET_DYN (PIE), interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "NEEDED: libm, libz, libpthread, librt, libc only - pthreads-based CPU parallelism",
+            "strings show -O1 in optimization flags; no -march/-mavx target-specific flags => generic x86-64 baseline",
+            "/usr/share/doc/bwa/{copyright,changelog.Debian.gz} present => distro-packaged, not source-built",
+            "/usr/share/doc/tnseq-transit/README.Debian: TPP entrypoint shipped as /usr/bin/transit-tpp, which invokes bwa for mapping"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/tnseq-transit@sha256:77c72cd650bef732e43ce1eb5a29f511fbec9d69c100ce8b46daf1183bc5984b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/tnseq-transit:v2.3.4-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

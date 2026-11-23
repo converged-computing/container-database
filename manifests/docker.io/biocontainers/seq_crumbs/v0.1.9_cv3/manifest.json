@@ -1,0 +1,133 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "seq_crumbs (estscan bundled third-party binary, 64-bit)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/dist-packages/crumbs/third_party/bin/linux/64bit/estscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (pre-built vendored binary shipped in seq_crumbs 0.1.9 tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "seq_crumbs-0.1.9/setup.py get_platform_bin_dir() installs crumbs/third_party/bin/<system>/<arch> as data_files",
+            "identical 36115-byte binary present at source /home/biodocker/bin/seq_crumbs-0.1.9/crumbs/third_party/bin/linux/64bit/estscan (readable copy inspected: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libm/libc)",
+            "strings contain GCC and GLIBC_ markers; no optimization/arch flags embedded",
+            "installed copy is permission-restricted, so linkage read from the byte-identical build-tree copy"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "seq_crumbs (estscan bundled third-party binary, 32-bit)",
+        "arch": "386",
+        "binary": "/home/biodocker/bin/seq_crumbs-0.1.9/crumbs/third_party/bin/linux/32bit/estscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (pre-built vendored binary shipped in seq_crumbs 0.1.9 tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, arch 386, interpreter /lib/ld-linux.so.2, NEEDED libm.so.6 libc.so.6, no RPATH/RUNPATH",
+            "lives in crumbs/third_party/bin/linux/32bit; setup.py only installs the bin dir matching platform.architecture(), so this 32-bit copy exists only in the unpacked source tree, not in /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "seq_crumbs 0.1.9 CLI toolkit (pure-Python, CPython 2.7 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python2.7 (executes /usr/local/bin/{calculate_stats,trim_quality,filter_by_blast,... 32 scripts})",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro CPython 2.7 (Debian/Ubuntu base) + distutils/setuptools install of seq_crumbs",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "all 32 tools in /usr/local/bin are text Python scripts with shebang #!/usr/bin/python importing the 'crumbs' package",
+            "no ELF objects at all under /usr/local (find kind=elf returned empty); crumbs package is .py/.pyc only",
+            "inspect_elf /usr/bin/python2.7: amd64 ET_EXEC, NEEDED libpthread/libc/libdl/libutil/libz/libm, no MPI, no libcudart/libamdhip64, no libfabric",
+            "numpy extension /home/biodocker/.local/.../_multiarray_umath.so links bundled libopenblasp-r0-382c8f3a.3.5.dev.so via RPATH $ORIGIN/../.libs (pthread-threaded OpenBLAS => multi-core only)",
+            "Biopython C extensions (cpairwise2.so, _aligners.so, ...) present under /home/biodocker/.local/lib/python2.7/site-packages"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/seq_crumbs@sha256:5ca166d74ef6b09ccf236dac9e9fb983f2d31472e1ad6b48af754f6a973c1dd6",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/seq_crumbs:v0.1.9_cv3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

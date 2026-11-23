@@ -1,0 +1,57 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "biosquid (SQUID sequence-analysis library, dev package)",
+        "arch": "x86_64",
+        "binary": "/usr/lib/x86_64-linux-gnu/libsquid.a",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "autotools (GNU configure) via Debian dpkg packaging",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/biosquid-dev.list lists only headers (/usr/include/biosquid/*), /usr/lib/x86_64-linux-gnu/libsquid.a and docs - no executables",
+            "/var/lib/dpkg/status: Package: biosquid-dev, Source: biosquid, Version: 1.9g+cvs20050121-7, Architecture: amd64",
+            "/usr/include/biosquid/squidconf.h: 'Generated from squidconf.h.in by configure' => autotools; SQUID_VERSION \"1.9g\"",
+            "squidconf.h shows /* #undef SRE_ENABLE_PVM */ => PVM parallel support NOT enabled; LFS (_FILE_OFFSET_BITS 64) enabled",
+            "inspect_elf on libsquid.a: is_elf=false (ar static archive, no dynamic linkage, no .so deps)",
+            "find / for biosquid tools (sreformat, *fetch*, libsquid*) returned no executables and no shared library"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/biosquid-dev@sha256:dbe4af2dd59f5991eb24dbe4e04f7ec46f8f66d1967cc46baddca3d61c0c641f",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/biosquid-dev:v1.9gcvs20050121-7-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

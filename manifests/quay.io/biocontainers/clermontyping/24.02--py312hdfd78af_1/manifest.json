@@ -1,0 +1,157 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mash 2.3 (conda dependency build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mash",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.25",
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "conda-forge gcc 12.3.0 (objects also from gcc 10.4.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mash-2.3-hc74b729_7.json url=https://conda.anaconda.org/bioconda/linux-64/mash-2.3-hc74b729_7.tar.bz2, subdir=linux-64",
+            "depends: capnproto >=1.0.2, gsl >=2.7, libcblas >=3.9.0, libgcc-ng >=12, libstdcxx-ng >=12, libzlib",
+            "scan_strings .comment: 'GCC: (conda-forge gcc 12.3.0-7) 12.3.0'",
+            "ET_DYN (PIE) with RPATH $ORIGIN/../lib -> conda relocatable build, dynamically links gsl/cblas"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mash (vendored with ClermonTyping 24.02 pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/clermontyping-24.02/bin/mash",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch recipe shipping a pre-built upstream mash binary)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/clermontyping-24.02-py312hdfd78af_1.json lists share/clermontyping-24.02/bin/mash + mash_LICENSE in package files; package_type=noarch_python",
+            "clermonTyping.sh calls ${MY_PATH}/bin/mash screen -> this bundled copy is the one the pipeline actually executes",
+            "ET_EXEC (non-PIE), libstdc++/capnproto/gsl statically linked (no libstdc++ NEEDED entry) -> self-contained upstream release build",
+            "strings show capnp + 'Mash version' 2.3.x"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.5.0 (blastn / makeblastdb, used by ClermonTyping)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libnsl.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda) repackaging an NCBI-provided legacy binary build",
+          "compiler": "GCC 4.8.2 20140120 (Red Hat 4.8.2-15), some objects GCC 4.4.7 (RHEL 6 era toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.5.0-hc0b0e79_3.json url=https://conda.anaconda.org/bioconda/linux-64/blast-2.5.0-hc0b0e79_3.tar.bz2, subdir=linux-64, depends: boost, libgcc-ng >=4.9",
+            "scan_strings .comment: 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)' and 4.4.7 -> not built with the conda-forge toolchain",
+            "optimization string -O6 present",
+            "ET_EXEC non-PIE, RPATH $ORIGIN/../lib",
+            "makeblastdb has identical linkage -> same build, same suite (blastp/blastx/blast_formatter/blastdbcmd etc.)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/clermontyping@sha256:3eb15e3ca924e3b22a62409898045f159ccefa3d402acc0e75708fe22cbac4bf",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/clermontyping:24.02--py312hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

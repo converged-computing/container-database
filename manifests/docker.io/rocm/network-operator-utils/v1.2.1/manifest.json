@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kubectl",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kubectl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (static link, CGO disabled)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.24.5",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, NEEDED=[] -> fully static",
+            "strings: go1.24.5, GOAMD64, CGO_ENABLED, vcs.revision, k8s.io/kubectl, gitVersion/buildDate",
+            "strings: v1.33.4 (kubectl client version)",
+            "base image /etc/os-release: RHEL 9.5 (Plow); /licenses/LICENSE and empty /cachi2 dir suggest Konflux/hermetic container build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "util-linux nsenter (host-namespace helper)",
+        "arch": "amd64",
+        "binary": "/nsenter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libselinux.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro RPM (RHEL 9.5 util-linux)",
+          "compiler": "gcc (RHEL toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2, NEEDED libselinux.so.1 + libc.so.6",
+            "strings: 'util-linux 2.37.4' (RHEL 9 stream version)",
+            "/etc/os-release: RHEL 9.5 (Plow)",
+            "identical 28128-byte copy also at /usr/bin/nsenter -> staged at / for operator entrypoint use"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.5"
+    },
+    "reproduce": {
+      "digest": "rocm/network-operator-utils@sha256:76182f85409e5f5417c9c95ce927cdf7a3aeb5de2b582b13d3e5bbf1fa69ebd9",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/network-operator-utils:v1.2.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

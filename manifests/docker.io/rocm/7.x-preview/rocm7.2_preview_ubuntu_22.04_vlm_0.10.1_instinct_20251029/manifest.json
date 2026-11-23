@@ -1,0 +1,243 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "aiter",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/aiter/jit/aiter_.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libc10_hip.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libtorch_python.so",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools (PREBUILD_KERNELS=1 GPU_ARCHS=gfx942;gfx950 python3 setup.py bdist_wheel)",
+          "compiler": "hipcc / AMD clang (ROCm 7.2.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/dist-packages/aiter-0.1.5.dev157+g9716b1b81.dist-info",
+            "/app/vllm/docker/Dockerfile.rocm build_aiter stage",
+            "prebuilt .hip_fatbin in aiter_.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblas.so.3",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake (python3 setup.py bdist_wheel) per /app/vllm/docker/Dockerfile.rocm",
+          "compiler": "hipcc / AMD clang version 20.0.0 (ROCm 7.2.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/dist-packages/vllm-0.9.2rc2.dev2651+g3d192ffe9.rocm720.dist-info/METADATA",
+            "/app/vllm/docker/Dockerfile.rocm (AITER_ROCM_ARCH=gfx942;gfx950, VLLM_ROCM_USE_AITER=1)",
+            "strings: amdgcn-amd-amdhsa, gfx942, gfx950, clang version 20.0.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-7.2.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.10/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.11.0",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libpthread.so.0",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "PyTorch CMake/setuptools wheel (ROCm nightly CI, /var/lib/jenkins/pytorch source tree present)",
+          "compiler": "hipcc / AMD clang version 20.0.0 (ROCm 7.2.0); host gcc-toolset-11 (RUNPATH /opt/rh/gcc-toolset-11/root/usr/lib64 on apex ext)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/venv/lib/python3.10/site-packages/torch-2.10.0.dev20251024+rocm7.2.0.lw.gitdd943114.dist-info",
+            "apex-1.10.0a0+rocm7.2.0.git2190fbae.dist-info",
+            "triton-3.5.0+rocm7.2.0, torchvision-0.25.0+rocm7.2.0, torchaudio-2.8.0+rocm7.2.0",
+            "strings in apex fused_layer_norm_cuda: gfx942, gfx950, clang version 20.0.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.10.0",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "PyTorch CMake/setuptools wheel (ROCm CI)",
+          "compiler": "hipcc / AMD clang (ROCm 7.2.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/dist-packages/torch-2.9.0a0+gitb425573.dist-info",
+            "ELF NEEDED librccl.so.1 + ROCm math libs",
+            "RUNPATH $ORIGIN:/opt/rocm-7.2.0/lib:/opt/rocm/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/rocm-7.2.0/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/7.x-preview@sha256:4a661c6c0e57ea33c31c1ba19a489d23a7ba60198d3602f5ebfe172a705ddd48",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/7.x-preview:rocm7.2_preview_ubuntu_22.04_vlm_0.10.1_instinct_20251029",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

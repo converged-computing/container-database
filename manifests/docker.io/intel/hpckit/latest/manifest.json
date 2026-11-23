@@ -1,0 +1,181 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB) - multithreaded build (IMB-MT)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.13/bin/IMB-MT",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "custom Makefile (Intel MPI Benchmarks shipped with Intel MPI 2021.13)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2024.1.0 (2024.1.0.20240213)",
+          "evidence": [
+            "NEEDED includes libiomp5.so + libpthread.so.0 in addition to libmpi.so.12 -> hybrid MPI+OpenMP build, distinct from the other IMB executables",
+            "Intel oneAPI DPC++/C++ Compiler producer strings in the IMB source tree binaries",
+            "libiomp5.so provided by /opt/intel/oneapi/compiler (no RPATH; resolved via setvars.sh)"
+          ],
+          "flags": [
+            "--driver-mode=g++",
+            "--intel",
+            "-qopenmp (implied by libiomp5 linkage)",
+            "-fveclib=SVML"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB) - CPU build",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.13/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "custom Makefile (Intel MPI Benchmarks shipped with Intel MPI 2021.13 / oneAPI 2024.2)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2024.1.0 (2024.1.0.20240213)",
+          "evidence": [
+            "DW_AT_producer strings in binary: 'Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240213)' with command lines '-c -o MPI1/CPU/IMB_*.o ../src_c/IMB_*.c'",
+            "build dir strings /build/impi/_tmp/imb/src_cpp and /build/impi/_package/raw/x86_64/include (Intel internal IMPI package build)",
+            "MPI flavor from NEEDED libmpi.so.12 (Intel MPI / MPICH ABI), resolved via /opt/intel/oneapi/mpi/2021.13/lib",
+            "same files exposed under /opt/intel/oneapi/2024.2/bin and .../opt/mpi/benchmarks/imb (unified layout aliases, not separate builds)",
+            "interconnect: libmpi.so.12 dlopens libfabric.so (string present, I_MPI_OFI_PROVIDER); bundled providers at opt/mpi/libfabric/lib/prov: libefa-fi.so, libmlx-fi.so, libpsm3-fi.so, libpsmx2-fi.so, libverbs-*-fi.so, libtcp/shm/rxm",
+            "companion CPU binaries with identical linkage: IMB-NBC, IMB-RMA, IMB-EXT, IMB-IO, IMB-P2P"
+          ],
+          "flags": [
+            "--driver-mode=g++",
+            "--intel",
+            "-D MPI1",
+            "-g",
+            "-O0",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-fveclib=SVML",
+            "-fheinous-gnu-extensions",
+            "-I /build/impi/_package/raw/x86_64/include"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB) - GPU build (IMB-MPI1-GPU)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.13/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "custom Makefile (Intel MPI Benchmarks GPU variant, Intel MPI 2021.13)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2024.1.0 (2024.1.0.20240213)",
+          "evidence": [
+            "compile command strings: '-D MPI1 -D GPU_ENABLE -D CUDA_INCLUDE_DIR -D ZE_INCLUDE_DIR ... -c -o MPI1/GPU/IMB_*.o' with -I .../cuda/12.0.0/include and -I /build/impi/src/mpl/src/gpu/intel/include/ze/api",
+            "GPU object files present: MPI1/GPU/IMB_ze.o, IMB_ze_api.o, IMB_cuda.o, IMB_cuda_api.o, IMB_gpu_common.o",
+            "strings 'libze_loader', 'libcudart', 'libcuda', 'zeInit', 'cudaMalloc' plus symbols IMB_gpu_backend_type/GPU_BACKEND_ZE/GPU_BACKEND_CUDA and dll_name_ze/dll_name_cuda -> GPU runtimes are dlopen'ed at run time, not in NEEDED",
+            "no .nv_fatbin / embedded device code: device buffers are allocated via Level Zero or CUDA driver/runtime API calls only",
+            "interconnect: via libmpi.so.12 -> dlopen libfabric.so with bundled efa/mlx/psm3/verbs providers"
+          ],
+          "flags": [
+            "--intel",
+            "-D MPI1",
+            "-D GPU_ENABLE",
+            "-D CUDA_INCLUDE_DIR",
+            "-D ZE_INCLUDE_DIR",
+            "-g",
+            "-O0",
+            "-Wall",
+            "-Werror",
+            "-fveclib=SVML",
+            "-fheinous-gnu-extensions"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/hpckit@sha256:78f286cdd1327d431bad0284475dde3c89cf7e882fe8b659cd5a590e87cc9cf6",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hpckit:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

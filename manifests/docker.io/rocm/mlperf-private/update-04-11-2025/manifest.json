@@ -1,0 +1,286 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MLPerf Training llama2_70b_lora (AMD) \u2014 ROCm FlashAttention (CK/FA3) extension",
+        "arch": "amd64",
+        "binary": "/workspace/deps/flash_attention/flash_attn_2_cuda.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libamdhip64.so.6",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip install --no-build-isolation -e . (setuptools + hipcc), Makefile present",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/code/Dockerfile",
+            "/workspace/deps/flash_attention/Makefile",
+            "/workspace/deps/flash_attention/build/lib.linux-x86_64-cpython-310/",
+            "strings: ck_tile, hip"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Training llama2_70b_lora (AMD) \u2014 PyTorch ROCm framework",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.10/lib/python3.10/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librccl.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.6",
+          "libhipblas.so.2",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.1",
+          "libhipsolver.so.0",
+          "libaotriton_v2.so.0.9.2",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libhipblaslt.so.0",
+          "libamdhip64.so.6",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt wheel in base image (setuptools/CMake)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/envs/py_3.10/lib/python3.10/site-packages/torch/version.py",
+            "/opt/conda/envs/py_3.10/lib/python3.10/site-packages/torch-2.6.0+git2fb0ac2.dist-info",
+            "/workspace/code/Dockerfile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/opt/rocm-6.4.0/lib",
+          "/opt/rocm/lib",
+          "/opt/conda/envs/py_3.10/lib",
+          "/opt/rocm/magma/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Training llama2_70b_lora (AMD) \u2014 custom hipBLASLt (FP8 tuned GEMMs)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.4.0/bin/hipblaslt-bench",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocm_smi64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhipblaslt.so.0",
+          "librocm_smi64.so.7",
+          "libm.so.6",
+          "libgfortran.so.5",
+          "libamdhip64.so.6",
+          "libomp.so",
+          "libquadmath.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake 3.31.2 + Unix Makefiles via ./install.sh -idc -a gfx942 (CPack DEB installed to /opt/rocm)",
+          "compiler": "/opt/rocm/bin/amdclang++ (ROCm 6.4.0); HIP compiler /opt/rocm/lib/llvm/bin/clang++",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/deps/hipBLASLt/build/release/CMakeCache.txt",
+            "/workspace/code/Dockerfile",
+            "/workspace/deps/hipBLASLt/build/release/_CPack_Packages/Linux/DEB/hipblaslt-0.15.0-Linux/"
+          ],
+          "flags": [
+            "CMAKE_BUILD_TYPE=Release",
+            "-O3 -DNDEBUG",
+            "USE_CUDA=OFF",
+            "USE_ROCROLLER=ON",
+            "BUILD_CLIENTS_BENCHMARKS=ON",
+            "OpenMP=-fopenmp=libomp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/hipblaslt-clients/lib",
+          "/opt/rocm/llvm/lib",
+          "/opt/rocm-6.4.0/lib/llvm/bin/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Training llama2_70b_lora (AMD) \u2014 ROCm TransformerEngine",
+        "arch": "amd64",
+        "binary": "/workspace/deps/TransformerEngine/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libroctx64.so.4",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libhipblaslt.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake 3.31.2 + Ninja (via pip -e .)",
+          "compiler": "/opt/rocm/lib/llvm/bin/clang++ (ROCm 6.4.0 clang, HIP platform amd)",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/deps/TransformerEngine/build/cmake/CMakeCache.txt",
+            "/workspace/code/Dockerfile"
+          ],
+          "flags": [
+            "CMAKE_BUILD_TYPE=Release",
+            "CMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG",
+            "USE_ROCM=ON",
+            "USE_HIPBLASLT=ON",
+            "USE_ROCBLAS=ON",
+            "USE_FUSED_ATTN_CK=ON",
+            "USE_FUSED_ATTN_AOTRITON=OFF"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/lib",
+          "$ORIGIN/transformer_engine/lib",
+          "/opt/rocm-6.4.0/lib/llvm/bin/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Training llama2_70b_lora (AMD) \u2014 Megatron-core dataset helpers (CPU-only)",
+        "arch": "amd64",
+        "binary": "/workspace/deps/megatron_lm/megatron/core/datasets/helpers_cpp.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "make (pybind11) in megatron/core/datasets",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/code/Dockerfile: 'cd megatron/core/datasets && make'",
+            "no .hip_fatbin / no libamdhip64 in linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/mlperf-private@sha256:f93bc0f41e501ed570d70e0b783eecc6c281054e279a960badf43e730ba09ebb",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/mlperf-private:update-04-11-2025",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

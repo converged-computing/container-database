@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-ballgown",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 10.4.0 (conda-forge) for the R interpreter/libR.so",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-ballgown-2.42.0-r45hdfd78af_0.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\"",
+            "/usr/local/lib/R/library/ballgown/DESCRIPTION: NeedsCompilation: no; Built: R 4.5.2",
+            "find *.so under ballgown lib dir -> empty",
+            "inspect_elf libR.so NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.78 (no CUDA/HIP/MPI)",
+            "inspect_elf Rsamtools.so/Rhtslib.so NEEDED: libcurl/libbz2/liblzma/libz/libR (no GPU/MPI)",
+            "scan_strings libR.so: GCC: (conda-forge gcc 10.4.0-19), -O2, -mtune=generic",
+            "find lib{cudart,amdhip64,mpi,fabric}* under /usr -> empty"
+          ],
+          "flags": [
+            "-O2",
+            "-mtune=generic",
+            "-march=x86-64 baseline"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-ballgown@sha256:23f172c8550ed94a5312952c9602bb3ecd705ae3241442c827a4fe7977f728bd",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-ballgown:2.42.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "poolsnp",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.4.0 (CPython interpreter); application itself is interpreted bash+python, no compiled poolsnp binary",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/poolsnp-1.0.1-py312h7e72e81_0.json lists only bin/PoolSNP.sh, bin/*.py and share/PoolSNP/TestData (noarch: python)",
+            "/usr/local/bin/PoolSNP.sh is a bash driver invoking python3 scripts via GNU parallel",
+            "detect_provenance /usr/local -> conda (/usr/local/conda-meta)",
+            "inspect_elf /usr/local/bin/python3.12: no libcudart/libamdhip64/libmpi/libfabric in NEEDED, no fatbin device code",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned nothing"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/poolsnp@sha256:59319407d85f7db6226d32b1ad6e78118138ccadc723968ebcf056762c501f7c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/poolsnp:1.0.1--py312h7e72e81_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

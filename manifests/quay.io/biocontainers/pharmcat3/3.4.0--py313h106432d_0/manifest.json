@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pharmcat (Java engine, pharmcat.jar via JVM)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pharmcat3-3.4.0-py313h106432d_0.json: package_type=noarch_python, subdir=noarch, depends=[bcftools>=1.18, htslib>=1.18, openjdk>=17, python>=3.13, pandas, colorama, packaging]",
+            "/usr/local/conda-meta/openjdk-25.0.2-ha668962_0.json (JVM provider)",
+            "/usr/local/bin/pharmcat wrapper: 'java -jar ${SCRIPT_DIR}/pharmcat.jar'",
+            "pharmcat.jar is architecture-independent Java bytecode (32MB); only native code is the conda openjdk JVM",
+            "libjvm.so NEEDED: libdl/libpthread/librt/libstdc++/libm/libc - no GPU or MPI libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pharmcat_pipeline / pharmcat_vcf_preprocessor (Python 3.13 driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "pure-Python scripts bin/pharmcat_pipeline, bin/pharmcat_vcf_preprocessor + lib/python3.13/site-packages/pcat/* from noarch_python package pharmcat3-3.4.0-py313h106432d_0",
+            "scan_strings on /usr/local/bin/pharmcat_pipeline shows it shells out to 'java', 'bcftools', 'bgzip' and parallelizes via 'max_processes' (process pool, not MPI)",
+            "no libcudart/libamdhip64/libmpi/libfabric found anywhere under /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bcftools/htslib (native VCF preprocessing helpers: bcftools, bgzip, tabix)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libm.so.6",
+          "libdl.so.2",
+          "libgsl.so.25",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (conda env rooted at /usr/local)",
+            "runtime dependency declared by pharmcat3 package: 'bcftools >=1.18', 'htslib >=1.18'",
+            "invoked by pharmcat_pipeline/pcat preprocess",
+            "/usr/local/bin/bgzip NEEDED: libdeflate, liblzma, libbz2, libz, libm, libdl, libpthread, libc - CPU-only compression stack"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pharmcat3@sha256:778b7f319e877328d2606f2c608855346f71739cdd9f59f2757ca82d896cae3c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pharmcat3:3.4.0--py313h106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

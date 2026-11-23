@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "multimodal-agentic-ui (FastAPI/uvicorn web service, CPython runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.14.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (CPython configure/make, python:3.14 official image layout)",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "scan_strings /usr/local/lib/libpython3.14.so.1.0 -> 'GCC: (Debian 14.2.0-19)'",
+            "/usr/local/lib/python3.14/_sysconfigdata__linux_x86_64-linux-gnu.py contains CONFIG_ARGS with --enable-optimizations, --with-lto, --enable-shared and CFLAGS -O3",
+            "inspect_elf: RUNPATH $ORIGIN/../lib, NEEDED only libpython+libc",
+            "/app/requirements.txt: fastapi, uvicorn[standard], jinja2, httpx, paho-mqtt, pydantic, python-multipart, influxdb, openai",
+            "/app/src/app.py imports httpx, paho.mqtt.client, FastAPI - no compute kernels",
+            "find for libcudart/libamdhip64/libmpi/libfabric/libefa/libze_loader/libsycl across / returned []",
+            "native wheels (pydantic_core, uvloop, jiter, httptools, watchfiles, msgpack, websockets, markupsafe, yaml, charset_normalizer) all link only glibc/libgcc - no device code"
+          ],
+          "flags": [
+            "-O3",
+            "--enable-optimizations",
+            "--with-lto",
+            "--enable-shared"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/multimodal-agentic-ui@sha256:5bf7acb838a02d644be2704402f5b2521a8938090b4672de1a2261c781ab7708",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/multimodal-agentic-ui:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

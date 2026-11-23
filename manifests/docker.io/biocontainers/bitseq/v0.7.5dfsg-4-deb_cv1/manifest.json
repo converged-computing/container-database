@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "BitSeq (parseAlignment / estimateExpression / estimateVBExpression \u2014 OpenMP build)",
+        "arch": "amd64",
+        "binary": "/usr/bin/parseAlignment",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg/debhelper, Debian Med team)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/bitseq.list lists /usr/bin/parseAlignment, estimateExpression, estimateVBExpression, estimateDE, getPPLR, etc.",
+            "/var/lib/dpkg/status: 'Package: bitseq', 'Maintainer: Debian Med'",
+            "/usr/share/doc/bitseq/README.Debian signed by Andreas Tille <tille@debian.org>, Debian Med scripts relocated to /usr/lib/debian-med/bin",
+            "inspect_elf: NEEDED libgomp.so.1 + libpthread.so.0 => OpenMP threading; strings show GOMP_4.0 symbol version",
+            "inspect_elf: no libcudart/libamdhip64, no fatbin/device_code => CPU only",
+            "inspect_elf: no libmpi/libmpich/libopen-pal, no libfabric/libefa => single-node, no interconnect"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BitSeq (serial post-processing tools: estimateDE / estimateHyperPar / getPPLR / transposeLargeFile)",
+        "arch": "amd64",
+        "binary": "/usr/bin/estimateDE",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg/debhelper, Debian Med team)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/bitseq.list: same binary package ships these executables",
+            "inspect_elf on estimateDE, estimateHyperPar, getPPLR, transposeLargeFile: NEEDED = libstdc++/libm/libgcc_s/libc only \u2014 no libgomp, no libpthread => single-threaded serial build",
+            "no libcudart/libamdhip64 and empty device_code => no GPU capability",
+            "no MPI or libfabric/libefa linkage => no multi-node or high-speed interconnect use"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bitseq@sha256:1c1ebb8a419b20986cbbd75d3b403b0bb2100d911c0e135ff0fd67c284107879",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bitseq:v0.7.5dfsg-4-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

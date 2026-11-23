@@ -1,0 +1,137 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "amulety 2.1.3 (PyTorch CPU backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/amulety",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libprotobuf.so.33.5.0",
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/amulety-2.1.3-pyh8506780_0.json",
+            "/usr/local/lib/python3.14/site-packages/torch/version.py",
+            "inspect_elf libtorch_cpu.so NEEDED: MKL + libomp/libgomp, no libcudart/libnccl/libamdhip64",
+            "no libtorch_cuda.so / libtorch_hip.so present; find libcudart* under /usr/local returned []",
+            "no libmpi/libfabric/libefa/libnccl under /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "igblast (NCBI IgBLAST, bundled dependency of amulety)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/igblast/bin/igblastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libigblast.so",
+          "libblast_sra_input.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "amulety conda-meta depends includes 'igblast'",
+            "inspect_elf /usr/local/share/igblast/bin/igblastn: NCBI C++ toolkit shared libs only, no GPU/MPI libs",
+            "/usr/local/bin/makeigblastdb same NCBI toolkit linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib",
+          "$ORIGIN/../../../lib/ncbi-igblast",
+          "$ORIGIN/../../../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/amulety@sha256:1afb59742f6ee344ae89169e364e46d9d14c254a0b4a4b374f3f41995fbf016f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/amulety:2.1.3--pyh8506780_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

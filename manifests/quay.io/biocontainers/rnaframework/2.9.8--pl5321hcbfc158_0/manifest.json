@@ -1,0 +1,276 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "RNAstructure (folding engine for RF Fold method 2) \u2014 OpenMP SMP build",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Fold-smp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda rnastructure dependency)",
+          "compiler": "conda-forge gcc 14.3.0-18 (GCC 14.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/Fold-smp: NEEDED libgomp.so.1 (OpenMP) \u2014 absent from serial /usr/local/bin/Fold",
+            "scan_strings Fold-smp: '-fopenmp', '-O3', 'GCC: (conda-forge gcc 14.3.0-18) 14.3.0'",
+            "same SMP flavor: partition-smp, ShapeKnots-smp (both NEEDED libgomp.so.1)",
+            "rf-fold prefers SMP: which(\"Fold-smp\") || which(\"Fold\"), ShapeKnots-smp, partition-smp"
+          ],
+          "flags": [
+            "-fopenmp",
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RNAstructure (folding engine for RF Fold method 2) \u2014 serial build",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Fold",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda rnastructure dependency)",
+          "compiler": "conda-forge gcc 14.3.0-18 (GCC 14.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/Fold: no libgomp, no libcudart/libamdhip64, no MPI",
+            "strings Fold: RNAstructure, Mathews (Mathews Lab)",
+            "conda env prefix /usr/local with conda-meta",
+            "RPATH $ORIGIN/../lib = relocatable conda layout"
+          ],
+          "flags": [
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RNA Framework (rnaframework 2.9.8) \u2014 Perl CLI driver",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/rf-fold",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rnaframework-2.9.8-pl5321hcbfc158_0.json: \"noarch\": \"generic\", channel conda-bld/noarch",
+            "rf-fold is a text Perl script: #!/usr/bin/env perl, use lib /usr/local/share/rnaframework/lib",
+            "22 rf-* driver scripts in bin/, pure-Perl modules in share/rnaframework/lib",
+            "depends: bedtools>=2.31, bowtie>=1.2.3, bowtie2>=2.3.5, cutadapt>=2.1, perl 5.32.1, rnastructure>=6.4, samtools>=1.15, viennarna>=2.5.0, r-base>=4.4"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ViennaRNA Perl 5 bindings (RNA.pm XS module, required by rf-fold)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/perl5/5.32/site_perl/auto/RNA/RNA.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libmpfr.so.6",
+          "libgsl.so.25",
+          "libopenblas.so.0",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda viennarna perl bindings)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: SONAME RNA.so, RPATH $ORIGIN/../../../../.. (conda prefix lib)",
+            "NEEDED libopenblas.so.0 + libgsl.so.25 + libgomp.so.1 \u2014 threaded BLAS and OpenMP",
+            "rf-fold: $installed = eval { require RNA; 1; }; dies without ViennaRNA Perl bindings; uses RNA::energy_of_struct"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ViennaRNA (default folding engine for RF Fold method 1) \u2014 CLI",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/RNAfold",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libmpfr.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda viennarna dependency, >=2.5.0)",
+          "compiler": "conda-forge gcc 14.3.0-18 (GCC 14.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/RNAfold: NEEDED libgomp.so.1 (OpenMP), libmpfr.so.6",
+            "scan_strings RNAfold: 'ViennaRNA', GCC (conda-forge gcc 14.3.0-18)",
+            "rf-fold default method 1 shells out to RNAfold/RNAsubopt (which(\"RNAfold\"))"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bowtie2 (read aligner used by rf-map/rf-index)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libzstd.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda bowtie2 dependency, >=2.3.5)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/bowtie2-align-s: pthread-threaded, no libgomp, no GPU/MPI libs",
+            "companion bowtie-align-s (bowtie1) same CPU/pthread profile",
+            "RPATH $ORIGIN/../lib conda layout"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rnaframework@sha256:4ecd5929e11bde19ab6217679ad407b20c9aa4366ef10fd076158cf1f0e4b55a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rnaframework:2.9.8--pl5321hcbfc158_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

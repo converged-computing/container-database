@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich (MPI runtime / only HPC stack in image)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/mpi/pkgs/mpich-5.0.1/lib/libmpi.so.12.6.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu system gcc, external in spack)",
+          "evidence": [
+            "/opt/mpi/spack.yaml: specs: mpich@5.0.1~hwloc~wrapperrpath; all: require target=x86_64_v3; libfabric variants fabrics=sockets,tcp,udp,rxm",
+            "/opt/mpi/concretize.log: mpich@5.0.1~argobots~cuda+fortran~hwloc+hydra~level_zero+libxml2+pci~rocm+romio~slurm~vci~verbs~wrapperrpath device=ch4 netmod=ofi target=x86_64_v3 %gcc@13.3.0",
+            "/opt/mpi/concretize.log: libfabric@2.5.1~cuda~level_zero~rocm fabrics:=rxm,sockets,tcp,udp",
+            "/opt/mpi/pkgs/.spack-db spack install DB; spack.lock present",
+            "detect_provenance(/opt/mpi/pkgs/mpich-5.0.1) => spack build residue",
+            "strings(libmpi): GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1), x86_64_v3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-spack-cpu@sha256:0d9cfc82a6b9dabeefc708a1bdb54f0c05ad93dff207556db0189f46592aa541",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-spack-cpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

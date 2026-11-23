@@ -1,0 +1,222 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "get_pangenes (GSAlign WGA engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/GSAlign",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gsalign-1.0.22-hd175d40_6.json",
+            "scan_strings: 'GCC: (conda-forge gcc 12.3.0-7) 12.3.0'",
+            "NEEDED shows pthread-only parallelism, no MPI/GPU libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "get_pangenes (minimap2 WGA engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta",
+            "/usr/local/conda-meta/get_pangenes-20250904-hdfd78af_0.json depends: minimap2 2.24.*",
+            "inspect_elf NEEDED has no libmpi/libcudart/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "get_pangenes (GMAP engine, SSE4.2 build)",
+        "arch": "amd64 (x86-64 + SSE4.2/POPCNT)",
+        "binary": "/usr/local/bin/gmap.sse42",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings gmap.sse42: 'sse4.2'/'popcnt' present, 'GCC: (conda-forge gcc 12.4.0-1)'",
+            "/usr/local/bin/gmap is a 16KB runtime dispatcher containing strings 'nosimd','sse42','avx2'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "get_pangenes (GMAP engine, no-SIMD fallback build)",
+        "arch": "amd64 (baseline x86-64, no SIMD)",
+        "binary": "/usr/local/bin/gmap.nosimd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "separate ELF alongside gmap.sse42 with identical NEEDED set",
+            "/usr/local/bin/gmap dispatcher strings 'nosimd','sse42','avx2'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER 3.4 (MPI build, via get_homologues dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/hmmsearch NEEDED includes libmpi.so.40",
+            "hmmscan likewise NEEDED libmpi.so.40",
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json",
+            "libmpi.so.40.30.6 -> OpenMPI 4.1.6, NEEDED libopen-rte/libopen-pal"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/get_pangenes@sha256:93b63de63ce8556747cc3bd490c3090bece905fe32fbe65e2f464067bfe5d32d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/get_pangenes:20250904--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

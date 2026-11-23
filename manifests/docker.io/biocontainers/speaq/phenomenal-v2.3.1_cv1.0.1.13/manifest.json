@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "speaq 2.3.1 (R/NMR spectra analysis; PhenoMeNal biocontainer) \u2014 engine: R 3.4.4",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/configure (Debian r-base-core package)",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf records configure line: '--prefix=/usr ... --with-blas --with-lapack --enable-R-shlib --build x86_64-linux-gnu' with CC/CXX/F77 and Debian hardening CFLAGS",
+            "libR.so NEEDED: libblas.so.3 (reference BLAS, no OpenBLAS/MKL), libgomp.so.1 (OpenMP), libpcre/liblzma/libbz2/libz",
+            "/usr/local/lib/R/site-library/speaq/DESCRIPTION: Version 2.3.1, 'NeedsCompilation: no', 'Built: R 3.4.4; ; 2018-06-22 11:29:45 UTC; unix' -> pure-R package, no speaq .so",
+            "speaq has no libs/ dir; compiled dependency /usr/local/lib/R/site-library/MassSpecWavelet/libs/MassSpecWavelet.so NEEDED: libR.so only",
+            "Image-wide search for libcudart*/libamdhip64*/libmpi*/libfabric* under /usr returned nothing -> CPU-only, no MPI, no high-speed fabric",
+            "Entrypoint test /usr/local/bin/runTest1.sh runs: R -e \"library(speaq)\"",
+            "/opt is empty; only one R installation (/usr/lib/R, Debian layout), single build variant"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-Wl,-Bsymbolic-functions",
+            "-Wl,-z,relro",
+            "--enable-R-shlib",
+            "--with-blas",
+            "--with-lapack",
+            "-fopenmp (MAIN_LDFLAGS/SHLIB_OPENMP_*)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/speaq@sha256:e47c8ca281b5cc2bdfc8cfc36e67e508d94a1db40bc6db760c30460ee6880ea7",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/speaq:phenomenal-v2.3.1_cv1.0.1.13",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

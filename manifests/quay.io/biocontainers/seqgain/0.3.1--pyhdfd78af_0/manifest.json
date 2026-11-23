@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "seqgain",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/seqgain",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 15.3.0 (interpreter; GCC: (conda-forge gcc 15.3.0-4) 15.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/seqgain-0.3.1-pyhdfd78af_0.json declares noarch:python, package_type noarch_python",
+            "/usr/local/bin/seqgain is a 222-byte python entry-point script (#!/usr/local/bin/python3.14) importing seqgain.cli:main",
+            "no .so files under site-packages/seqgain -> no compiled code of its own",
+            "inspect_elf on python3.14: NEEDED libpthread/libdl/libutil/libm/libc only",
+            "pysam libchtslib NEEDED: libz, libdeflate, liblzma, libbz2, libcurl, libcrypto - no GPU/MPI",
+            "numpy _multiarray_umath NEEDED: libcblas.so.3, libstdc++, no libcudart",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,open-pal}* under /usr/local returned []"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-O3/-O2 (conda baseline x86-64)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/seqgain@sha256:9109d241e2cd738b642506b1ec7143ae343d74da864b470f7cb677ae011acb54",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/seqgain:0.3.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

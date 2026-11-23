@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "scikit-fingerprints",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/mambaforge conda-build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present; detect_provenance -> build_system=conda",
+            "/usr/local/conda-meta/scikit-fingerprints-2.1.0-pyh106432d_0.json: noarch=python, package_type=noarch_python, subdir=noarch, channel=file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "scikit-fingerprints ships ONLY .py/.pyc (no .so found under site-packages/skfp) -> pure-Python; entry point is the CPython interpreter",
+            "python3.13 NEEDED read via inspect_elf: libpthread/libdl/libutil/libm/libc, RPATH=$ORIGIN/../lib, interp=/lib64/ld-linux-x86-64.so.2",
+            "compiler strings in python3.13: 'GCC: (conda-forge gcc 14.4.0-1)'; in rdkit rdmolops.so: 'GCC: (conda-forge gcc 14.3.0-14)'",
+            "native compute deps read: rdkit 2025.09.3-py313h66a1ddb_0 rdmolops.so -> libRDKit*.so.1 + libboost_python313.so.1.86.0 + libboost_serialization (no GPU libs)",
+            "numpy 2.5.2 _multiarray_umath.so -> libcblas.so.3; /usr/local/lib/libcblas.so.3 resolves to libopenblasp-r0.3.34.so (SONAME libopenblas.so.0) = OpenBLAS pthreads build",
+            "scipy 1.18.0 _flapack.so -> liblapack.so.3 (same OpenBLAS)",
+            "sklearn 1.9.0 _openmp_helpers.so -> libgomp.so.1 => OpenMP shared-memory threading",
+            "scikit-fingerprints also parallelizes via joblib 1.5.3 (process/thread pools), not MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scikit-fingerprints@sha256:ffe33b82e9723c2477f0e0e29f8bcab53e026278029fc138953f775acfd5f023",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scikit-fingerprints:2.1.0--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

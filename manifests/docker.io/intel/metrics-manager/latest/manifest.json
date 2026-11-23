@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "qmmd (Intel Metrics Manager daemon - Prometheus GPU metrics exporter)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/qmmd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libudev.so.1",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust)",
+          "compiler": "rustc",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'cargo', 'cargo/registry', 'rustc', 'rustc/6b00bc3880198600130e1cf62b8f8a93494488cc', 'release'",
+            "strings: 'prometheus' -> metrics exporter daemon variant, distinct crate set from qmassa",
+            "ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2",
+            "NEEDED list has no CUDA/HIP/Level-Zero/MPI/libfabric entries",
+            "no fatbin/device_code sections present",
+            "GPU access via DRM kernel driver: strings 'i915', 'xe_', '/dev/dri', 'sysfs'",
+            "image-wide find for libcudart*/libamdhip64*/libze_loader*/libmpi*/libfabric* returned zero results"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "qmassa (Intel Metrics Manager - interactive GPU telemetry TUI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/qmassa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libudev.so.1",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust)",
+          "compiler": "rustc",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'cargo', 'cargo/registry', 'rustc', 'rustc/6b00bc3880198600130e1cf62b8f8a93494488cc', 'release'",
+            "ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2",
+            "NEEDED list has no CUDA/HIP/Level-Zero/MPI/libfabric entries",
+            "no fatbin/device_code sections present",
+            "GPU access via DRM kernel driver: strings 'i915', 'xe_', 'drm', '/dev/dri', 'sysfs'",
+            "detect_provenance found no CMake/Spack/autotools metadata (static Rust binary, deps vendored)"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/metrics-manager@sha256:facd12e24f5e10ee21a64e43db22cfaf17ee886bc834ecaec66db417feba61b1",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/metrics-manager:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

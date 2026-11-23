@@ -1,0 +1,128 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "blast (NCBI BLAST+ \u2014 compute engine invoked by sccmec/camlhmp)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc 12.4.0 (conda-forge) per .comment in blastn",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.16.0-hc155240_2.json",
+            "scan_strings blastn: 'GCC: (conda-forge gcc 12.4.0-0) 12.4.0'",
+            "prefix_placeholder /opt/conda/conda-bld/blast_1722950180657/_h_env_placehold...",
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric among NEEDED; private NCBI libs in /usr/local/lib/ncbi-blast+",
+            "libxncbi.so NEEDED includes libpthread.so.0 -> shared-memory threading only (-num_threads)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sccmec",
+        "arch": "noarch (python/bash; CPython 3.12 interpreter is amd64)",
+        "binary": "/usr/local/bin/sccmec-main",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/sccmec-1.2.0-hdfd78af_0.json",
+            "/usr/local/bin/sccmec is a bash wrapper setting SCCMEC_*_YAML/FASTA and exec'ing sccmec-main",
+            "/usr/local/bin/sccmec-regions wraps camlhmp-blast-regions",
+            "sccmec-main is a Python script (strings: python, import, camlhmp)",
+            "interpreter /usr/local/bin/python3.12 inspected: amd64, no GPU/MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sccmec@sha256:6b8f6b25bd125bbc9b5997fbea9a2a61c56659594af65c47c3790b34d4c34a76",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sccmec:1.2.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

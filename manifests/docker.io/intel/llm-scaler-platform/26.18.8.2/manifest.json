@@ -1,0 +1,227 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "level-zero-tests (ze_peak)",
+        "arch": "amd64",
+        "binary": "/opt/intel/multi-arc/tools/level-zero-tests/ze_peak",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libze_loader.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt binary shipped in multi-arc installer v26.18.8.2; level-zero-tests 1.0 per /opt/intel/multi-arc/VERSION)",
+          "compiler": "GCC 14.2.0 (Ubuntu 14.2.0-19ubuntu2)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings .comment: 'GCC: (Ubuntu 14.2.0-19ubuntu2) 14.2.0'",
+            "/opt/intel/multi-arc/VERSION lists 'level-zero-tests 1.0'",
+            "detect_provenance found no build system metadata (binary-only drop)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "level-zero-tests (ze_peer)",
+        "arch": "amd64",
+        "binary": "/opt/intel/multi-arc/tools/level-zero-tests/ze_peer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libze_loader.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt binary shipped in multi-arc installer v26.18.8.2)",
+          "compiler": "GCC 14.2.0 (Ubuntu 14.2.0-19ubuntu2)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libze_loader.so.1 only GPU dependency",
+            "same drop dir / same toolchain as ze_peak",
+            "/opt/intel/multi-arc/VERSION: 'level-zero-tests 1.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GEMM benchmark (matrix_mul_mkl)",
+        "arch": "amd64",
+        "binary": "/usr/bin/matrix_mul_mkl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmkl_sycl_blas.so.5",
+          "libmkl_intel_ilp64.so.2",
+          "libmkl_intel_thread.so.2",
+          "libmkl_core.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libiomp5.so",
+          "libsycl.so.8",
+          "libOpenCL.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt binary installed into /usr/bin; 'gemm 1.3' in /opt/intel/multi-arc/VERSION)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2025.1.1 (2025.1.1.20250418), GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04) base",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings .comment: 'Intel(R) oneAPI DPC++/C++ Compiler 2025.1.1 (2025.1.1.20250418)' and 'sycl-devicelib-host'",
+            "scan_strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0' -> Ubuntu 24.04 base",
+            "inspect_elf NEEDED: libmkl_sycl_blas.so.5 (oneMKL SYCL/GPU BLAS), libsycl.so.8, libOpenCL.so.1, libiomp5.so",
+            "/opt/intel/multi-arc/VERSION: 'gemm 1.3'",
+            "eval script: matrix_mul_mkl int8 30720 -c 0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "oneCCL benchmark (1ccl_benchmark)",
+        "arch": "amd64",
+        "binary": "/usr/bin/1ccl_benchmark",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libccl.so.1",
+          "libm.so.6",
+          "libmpi.so.12",
+          "libsycl.so.8",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt binary installed into /usr/bin by the multi-arc installer; '1ccl benchmark 1.1' in VERSION)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler (SYCL) + GCC base",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libccl.so.1, libmpi.so.12, libsycl.so.8",
+            "scan_strings: 'Intel(R) oneAPI DPC++' and oneCCL version string '2021.15.8'",
+            "/opt/intel/multi-arc/VERSION: '1ccl 2021.15.9.14', '1ccl benchmark 1.1'",
+            "libccl.so.1 resolved from /opt/intel/oneapi/ccl/2021.15/lib (also 2021.17 and 2025.3 present)",
+            "libmpi.so.12 resolved from /opt/intel/oneapi/mpi/2021.15|2021.17 (Intel MPI)",
+            "libfabric.so.1 bundled at /opt/intel/oneapi/mpi/*/opt/mpi/libfabric/lib",
+            "eval script runs: mpirun -np 2 /usr/bin/1ccl_benchmark -a gpu -m usm -u device -l allreduce/allgather/alltoall with CCL_ATL_TRANSPORT=ofi"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel XPU Manager (xpu-smi)",
+        "arch": "amd64",
+        "binary": "/usr/bin/xpu-smi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libigsc.so.0",
+          "libxpum.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (Debian package from offline installer; 'xpu-manager 1.3.6-1' in VERSION)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libxpum.so.1 -> /usr/lib/x86_64-linux-gnu/libxpum.so.1.3.6, libigsc.so.0",
+            "/opt/intel/multi-arc/VERSION: 'xpu-manager 1.3.6-1'",
+            "used by platform_basic_evaluation.sh for GPU discovery/telemetry"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/llm-scaler-platform@sha256:e7a0aafe4e903b798fb8f25a2c2bfecdd40f8605597d2938e6576c0500121fa9",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/llm-scaler-platform:26.18.8.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "holodeck",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/holodeck",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env prefix at /usr/local",
+            "/usr/local/conda-meta/holodeck-0.3.0-hd612981_0.json lists only bin/holodeck",
+            "/usr/local/conda-meta/history records single-package conda create",
+            "scan_strings found rustc/LLD/gcc version banners in binary",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings for libcudart|libcuda|libamdhip64|libfabric|libefa|libmpi|libibverbs|libucp|libnccl returned no matches (no dlopen path)",
+            "device_code empty -> no embedded fatbin/HIP offload"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/holodeck@sha256:814587680da5b91ca9d895a822d975bb799af0272315046d51c8c6c6f6c67f5e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/holodeck:0.3.0--hd612981_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

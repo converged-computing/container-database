@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "KiNG (Kinemage, Next Generation) molecular graphics / kinemage viewer",
+        "arch": "amd64",
+        "binary": "/usr/bin/king",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper) of a pure-Java application; bytecode JAR, no native compilation",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "read_text(/usr/bin/king) shows PK zip header with Java .class entries, not an ELF",
+            "find: no ELF for king; only /usr/lib/jvm/.../bin/java launcher is native",
+            "/usr/share/doc/king/copyright: Upstream-Name KiNG, Richardson lab Duke, Debian packaging by Andreas Tille, Files-Excluded *.jar/*.class (rebuilt from source during packaging)",
+            "/usr/share/doc/king/README.Debian confirms Debian KiNG packaging",
+            "inspect_elf(libjvm.so): only libdl/libpthread/libstdc++/libm/libgcc_s/libc - no CUDA/HIP/MPI/libfabric",
+            "detect_provenance found no CMake/Spack/compiler metadata (no native build system)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/king@sha256:02dd7f3afac5893067659a0f30069e3182a3526976dfce7140dad300db8a7a20",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/king:v2.23.161103dfsg1-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

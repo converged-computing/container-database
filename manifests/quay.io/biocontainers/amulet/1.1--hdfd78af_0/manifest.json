@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "amulet (AMULET 1.1 \u2014 BAM path, snATACOverlapCounter JVM engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "AMULET.sh branches on input extension: .bam -> `java -jar ${SCRIPTPATH}/snATACOverlapCounter.jar ...` then python3 AMULET.py",
+            "/usr/local/bin/amulet execs share/amulet/AMULET.sh",
+            "inspect_elf on /usr/local/lib/jvm/bin/java: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libjli.so + libc.so.6, RPATH $ORIGIN/../.. $ORIGIN $ORIGIN/../lib, device_code empty",
+            "/usr/local/bin/java present as env-prefix launcher for the same JVM"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "amulet (AMULET 1.1 \u2014 fragment-file/TSV path, CPython engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/amulet-1.1-hdfd78af_0.json declares noarch:python with no compiled files; payload is share/amulet/*.py + snATACOverlapCounter.jar",
+            "/usr/local/bin/amulet-multiplet-detection and amulet-fragment-overlap-counter are bash wrappers that exec `python <script>`",
+            "AMULET.sh dispatches TSV/TXT(.gz) input to FragmentFileOverlapCounter.py + AMULET.py via python3",
+            "inspect_elf on /usr/local/bin/python3.14: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, device_code empty",
+            "scan_strings python3.14: 'GCC: (conda-forge gcc 14.3.0-19) 14.3.0', '-march=nocona', 'x86_64-conda'",
+            "numeric stack uses /usr/local/lib/libopenblasp-r0.3.33.so (pthreaded OpenBLAS, NEEDED libpthread + libgfortran, no GPU)"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/amulet@sha256:7f3e1ede3790505c341578a2af25732eef7b2376a336c5d9128e326ed51abe66",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/amulet:1.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

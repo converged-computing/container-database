@@ -1,0 +1,117 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AMD SMI test suite (amdsmitst)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-10.1.0/share/amd_smi/tests/amdsmitst",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "librocm_sysdeps_mnl.so.0",
+            "librocm_sysdeps_nl_3.so.200",
+            "librocm_sysdeps_nl_genl_3.so.200"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "librocm_sysdeps_nl_genl_3.so.200",
+          "librocm_sysdeps_nl_3.so.200",
+          "librocm_sysdeps_mnl.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "CMake (ROCm TheRock nightly tarball, prebuilt)",
+          "compiler": "AMD clang version 24.0.0 (ROCm LLVM); also GCC (GNU) 13.3.1 / 8.5.0 Red Hat objects",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_DYN PIE amd64, interp /lib64/ld-linux-x86-64.so.2, RUNPATH=[$ORIGIN/../../../lib, $ORIGIN/../../../lib/rocm_sysdeps/lib]",
+            "inspect_elf: NEEDED has no libamd_smi.so.27 -> amd_smi linked statically; only rocm_sysdeps netlink libs are dynamic",
+            "inspect_elf: device_code=[] -> no HIP fatbin",
+            "scan_strings: 'clang version 24.0.0', 'GCC: (GNU) 13.3.1 20240611 (Red Hat 13.3.1-2)', 'GCC: (GNU) 8.5.0 (Red Hat 8.5.0-26)'",
+            "scan_strings: 'gtest'/'googletest' -> GoogleTest-based test binary",
+            "/usr/local/bin/install-rocm-tarball.sh documents install from TheRock nightly S3 tarball into /opt/rocm-10.1.0 (not built in-image)",
+            "/opt/rocm-10.1.0/lib/libamd_smi.so.27.2.0 (SONAME libamd_smi.so.27, RUNPATH $ORIGIN:$ORIGIN/rocm_sysdeps/lib) is the shared counterpart"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib",
+          "$ORIGIN/../../../lib/rocm_sysdeps/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "device-config-manager (ROCm DCM server)",
+        "arch": "amd64",
+        "binary": "/home/amd/bin/server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamd_smi.so.27",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go build, cgo enabled)",
+          "compiler": "go1.26.9 + GCC (Debian 12.2.0-14+deb12u1) for cgo",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /home/amd/bin/server: 'go1.26.9', 'GOARCH', 'GOAMD64', 'CGO_ENABLED', '-ldflags', 'buildmode', 'build\\t-' (Go buildinfo blob)",
+            "scan_strings: 'GCC: (Debian 12.2.0-14+deb12u1)' -> cgo objects compiled with Debian 12 gcc",
+            "scan_strings: 'device-config-manager' module/app name; k8s.io/client-go, k8s.io/apimachinery, k8s.io/kubernetes vendored -> Kubernetes controller/DaemonSet",
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libamd_smi.so.27, libc.so.6], no RPATH/RUNPATH",
+            "inspect_elf: device_code=[] -> no HIP fatbin / no embedded GPU kernels",
+            "/home/amd/tools/entrypoint.sh: 'LD_PRELOAD=/home/amd/lib/libamd_smi.so.27 /home/amd/bin/server' (no RPATH, so libamd_smi resolved via LD_PRELOAD)",
+            "/usr/local/bin/install-rocm-tarball.sh: ROCm installed from TheRock S3 nightly tarball, pruned to amd-smi only; /opt/rocm -> /opt/rocm-10.1.0",
+            "/root/buildinfo/labels.json: base ubi9/ubi-minimal 9.8, build-date 2026-10-29, arch x86_64"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "rocm/device-config-manager@sha256:4497908ecf882e96553a30e92bdf18b103393154b35fbe933fd7014f8c8c6b7e",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/device-config-manager:nightly-20261031",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

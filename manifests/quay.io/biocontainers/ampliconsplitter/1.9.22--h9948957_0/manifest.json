@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ampliconsplitter",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/HS_separate_reads",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (conda x86_64-conda-linux-gnu toolchain, libgcc/libstdcxx >=13)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ampliconsplitter-1.9.22-h9948957_0.json lists bin/HS_separate_reads, HS_call_variants, HS_create_new_contigs, HS_GenomeTailor, HS_fa2gfa, HS_gfa2fa plus ampliconsplitter.py driver",
+            "depends: _openmp_mutex >=4.5, libgcc >=13, libgomp, libstdcxx >=13, minigraph, minimap2, numpy, python, racon, raven-assembler, samtools, scipy",
+            "inspect_elf on all 6 HS_* binaries: only libgomp/libstdc++/libgcc_s/libm/libpthread/libc; device_code empty",
+            "scan_strings HS_separate_reads matched GCC and GOMP; no cuda/hip/mpi matches",
+            "find for libcudart*/libamdhip64*/libmpi*/libfabric* under /usr/local/lib returned nothing",
+            "bundled helpers racon, raven, minimap2, minigraph all CPU-only (racon is the non-CUDA conda build)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ampliconsplitter@sha256:4c1405de3112fd5aef93cee89b776bd2fdcb1ee8d19187dd85ed8e7204cc8fd4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ampliconsplitter:1.9.22--h9948957_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

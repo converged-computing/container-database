@@ -1,0 +1,250 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OpenStructure (ost) 2.11.1 - CPU compute backend (lddt/molck/chemdict_tool/ost python modules)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/lddt",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libost_io.so.2.11",
+          "libost_mol_alg.so.2.11",
+          "libboost_program_options.so.1.86.0",
+          "libost_conop.so.2.11",
+          "libost_mol.so.2.11",
+          "libost_base.so.2.11",
+          "libboost_filesystem.so.1.86.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/openstructure-2.11.1-py312h52fd7d5_0.json",
+            "conda build prefix placeholder /opt/conda/conda-bld/openstructure_1754897113133/_h_env_placehold...",
+            "scan_strings lddt: 'GCC: (conda-forge gcc 13.4.0-4) 13.4.0'",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED",
+            "no libmpi* or libfabric anywhere under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ligand-validation (PDBValidation CLI)",
+        "arch": "noarch (python); runs on amd64 CPython /usr/local/bin/python3.12",
+        "binary": "/usr/local/bin/PDBValidation",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_python)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ligand-validation-0.0.1-pyh7e72e81_1.json: \"noarch\":\"python\", package_type noarch_python",
+            "files: bin/PDBValidation, bin/PDBValidationExtract, site-packages/PDBValidation/*",
+            "depends: lxml, mmcif, openstructure, pandas, python",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "PDBValidation is not an ELF (python console script)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMM (ost.mol.mm molecular-mechanics backend) - CUDA platform plugin",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMCUDA.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libOpenMM.so",
+          "libcuda.so.1",
+          "libcufft.so.11",
+          "libnvrtc.so.12",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libcuda.so.1 (host NVIDIA driver), libcufft.so.11, libnvrtc.so.12",
+            "/usr/local/conda-meta/cuda-nvrtc-12.9.86-h5888daf_0.json, libcufft-11.4.1.4-h5888daf_0.json, cuda-version-12.9-h4f385c5_3.json",
+            "/usr/local/targets/x86_64-linux/lib holds libcufft.so.11.4.1.4 and libnvrtc.so.12.9.86",
+            "openstructure depends on openmm >=8.3.1; libost_mol_mm.so.2.11.1 NEEDED libOpenMM.so",
+            "no libcudart (OpenMM CUDA platform uses the driver API + NVRTC JIT, so no embedded fatbin)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMM (ost.mol.mm molecular-mechanics backend) - OpenCL platform plugin",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMOpenCL.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libOpenMM.so",
+          "libOpenCL.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libOpenCL.so.1 (ICD loader, needs host OpenCL platform)",
+            "openstructure depends on ocl-icd / ocl-icd-system; /usr/local/bin/.ocl-icd-system-post-link.sh present",
+            "sibling CPU/Reference plugins (libOpenMMCPU.so, *Reference.so) also installed"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Voronota / voronota-js 1.29.x (CPU, OpenMP) - scoring tool pulled in by OpenStructure",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/voronota-js",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings voronota-js: 'GCC: (conda-forge gcc 13.3.0-2)'",
+            "NEEDED libgomp.so.1 => OpenMP threaded, shared-memory only",
+            "openstructure depends on voronota >=1.29.4415",
+            "no GPU, MPI or fabric libraries in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ligand-validation@sha256:8f6e77ec0a59fd49ea344e7a13bee561471e949bb83f9db52ec90097b961a9ba",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ligand-validation:0.0.1--pyh7e72e81_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

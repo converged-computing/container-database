@@ -1,0 +1,319 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes MPI (spades-hpc, distributed assembler engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-hpc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64)",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/spades-hpc NEEDED libmpi.so.40",
+            "conda-meta spades json depends: openmpi >=4.1.6,<5.0a0",
+            "find /usr/local/lib/openmpi mca_btl_* -> tcp/openib/vader/sm/self/smcuda"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPAdes (spades-core, serial/OpenMP assembler engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64)",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/spades-4.2.0-h8d6e82b_2.json lists bin/spades-core",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-5)'",
+            "detect_provenance: conda via /usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MEGAHIT (megahit_core_no_hw_accel, baseline x86-64 fallback build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/megahit_core_no_hw_accel",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "separate ELF binary from megahit_core; identical NEEDED set but built without BMI2/POPCNT hardware acceleration per MEGAHIT's standard 3-way dispatch naming"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MEGAHIT (megahit_core, BMI2/POPCNT hardware-accelerated dispatch target)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/megahit_core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64)",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings megahit_core: 'GCC: (conda-forge gcc 13.4.0-4) 13.4.0', 'bmi2', 'popcnt'",
+            "sibling dispatch binaries megahit_core_popcnt and megahit_core_no_hw_accel exist"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SKESA (skesa assembler)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/skesa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/skesa: pthreads only, no libgomp/libmpi/libcudart",
+            "bactopia-assembler conda-meta depends: skesa >=2.5.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Flye (flye-modules long-read assembler engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/flye-modules",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/flye-modules: pthreads only, no libmpi/libcudart",
+            "dragonflye recipe (metadata_conda_debug.yaml) depends: flye >=2.9.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Velvet (velvetg assembler)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/velvetg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/velvetg: OpenMP only, no libmpi/libcudart",
+            "conda prefix /usr/local with conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bactopia-assembler@sha256:608df315e577290814875a95418ad37e07dab781cc6eba0b3479e85ac9e501ea",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bactopia-assembler:1.0.5--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

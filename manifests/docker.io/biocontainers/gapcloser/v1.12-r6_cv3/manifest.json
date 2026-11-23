@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GapCloser",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/GapCloser",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (pre-built vendor binary, no build metadata in image)",
+          "compiler": "GCC",
+          "compiler_version": "4.1.2 20080704 (Red Hat 4.1.2-50 / 4.1.2-48)",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libstdc++/libm/libgcc_s/libc, no RPATH/RUNPATH, device_code empty",
+            "scan_strings .comment: 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-50)' and '(Red Hat 4.1.2-48)' -> RHEL5-era toolchain, not built in this Debian/conda image",
+            "detect_provenance on /home/biodocker/bin and /home/biodocker: build_system unknown, no CMakeCache/spack/Makefile evidence; no Dockerfile in image",
+            "scan_strings: 'Version', '1.12', 'Usage', 'pthread'; no MPI/mpi/openmp/omp_ symbols or strings",
+            "find: only one GapCloser ELF in image (/home/biodocker/bin/GapCloser); /opt/conda and /usr ELFs are only Python/conda/system libs"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/gapcloser@sha256:2f1748bab7d82f05b06a5ea7ae181807eab72edb8a7f8c2ff4a5dba1eef10b8d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/gapcloser:v1.12-r6_cv3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

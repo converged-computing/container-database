@@ -1,0 +1,184 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NVIDIA Dynamo frontend (ai-dynamo-runtime 1.7.0.dev20261103)",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/dynamo/_core.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo/maturin (Rust) -> Python abi3 wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/dynamo/wheelhouse/ai_dynamo_runtime-1.7.0.dev20261103-cp311-abi3-manylinux_2_28_x86_64.whl",
+            "strings in _core.abi3.so match 'rustc', 'cargo', '1.7.0'",
+            "dynamo/frontend/_version.py: __version__ = 1.7.0.dev20261103 (auto-generated at build time)",
+            "venv created by uv 0.13.5 on system CPython 3.12.3 (/opt/dynamo/venv/pyvenv.cfg)",
+            "/opt/dynamo/.launch_screen: 'framework-less image designed to deploy and run CPU-bound Frontend components without requiring CUDA'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NIXL (NVIDIA Inference Xfer Library) 1.5.0 - cu13 variant, CUDA+libfabric plugin",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/.nixl_cu13.mesonpy.libs/plugins/libplugin_LIBFABRIC.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_common.so",
+          "libserdes.so",
+          "libfabric.so.1",
+          "libdl.so.2",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libhwloc.so.15",
+          "libnuma-3387f5e3.so.1.0.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson/ninja + meson-python wheel (nixl_cu13-1.5.0)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/dynamo/nixl-versions.txt: nixl 1.5.0 and nixl-cu13 1.5.0",
+            "/opt/dynamo/venv/.../nixl_cu13-1.5.0.dist-info/METADATA (NIXL Python API, meson setup/ninja build instructions, wheel_variant autodetect from CUDA major)",
+            "mesonpy private lib dir .nixl_cu13.mesonpy.libs with auditwheel-mangled deps in nixl_cu13.libs",
+            "nixl_cu13/_bindings.cpython-312 pybind11 module linked to libnixl.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/..",
+          "$ORIGIN/../../nixl_cu13.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (CUDA 13 wheel build, bundled in Dynamo venv)",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libnvrtc.so.13",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "manylinux PyPI wheel (CMake-built libtorch), installed by uv into /opt/dynamo/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "bundled NVIDIA wheel libs: nvidia/cu13/lib/libcudart.so.13, libcublas.so.13, nvidia/cudnn/lib/libcudnn.so.9, nvidia/nccl/lib/libnccl.so.2, nvidia/nvshmem/lib/libnvshmem_host.so.3",
+            "RPATH $ORIGIN/../../nvidia/{cu13,cudnn,nccl,cusparselt,nvshmem}/lib - self-contained wheel layout",
+            "ELF sections .nv_fatbin/.nvFatBinSegment present (embedded CUDA device code)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cu13/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/ai-dynamo/dynamo-frontend-nightly@sha256:b34c427982a5929b3a2cd23b36da6bd41fcf79ff3d4c4473a5e5759a1a9e6ae9",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/ai-dynamo/dynamo-frontend-nightly:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

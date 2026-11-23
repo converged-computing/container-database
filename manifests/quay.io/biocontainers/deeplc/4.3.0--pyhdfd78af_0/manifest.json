@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "deeplc",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/deeplc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env install at /usr/local",
+            "/usr/local/conda-meta/deeplc-4.3.0-pyhdfd78af_0.json: noarch_python, channel conda-bld/noarch, entry points bin/deeplc, bin/deeplc-gui",
+            "bin/deeplc is a #!/usr/local/bin/python3.14 console script calling deeplc.__main__:main",
+            "/usr/local/conda-meta/pytorch-2.13.0-cpu_mkl_py314_hf0508d8_102.json -> explicit CPU/MKL pytorch variant",
+            "inspect_elf libtorch_cpu.so: NEEDED has libmkl_*/libomp/libgomp, no libcudart/libamdhip64, no fatbin/device_code",
+            "find libcudart* under /usr/local -> none; find libmpi*/libfabric*/libamdhip64* -> none",
+            "scan_strings libtorch_cpu.so: AVX512 kernels present (runtime-dispatched), no USE_CUDA/USE_ROCM/CUDA_VERSION hits"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/deeplc@sha256:7edbd3e588ae4244dbe42347895dd240dd703e68d9e7945050ff7615d3cd8825",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/deeplc:4.3.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

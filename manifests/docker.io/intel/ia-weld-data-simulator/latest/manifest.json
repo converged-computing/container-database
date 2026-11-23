@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ia-weld-data-simulator / ffmpeg RTSP encoder (subprocess helper)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ffmpeg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libavdevice.so.61",
+          "libavfilter.so.10",
+          "libavformat.so.61",
+          "libavcodec.so.61",
+          "libpostproc.so.58",
+          "libswresample.so.5",
+          "libswscale.so.8",
+          "libavutil.so.59",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) ffmpeg 7.x, distro-provided",
+          "compiler": "GCC (Debian toolchain)",
+          "compiler_version": "unspecified (strings show 'Debian 1...' configure banner)",
+          "evidence": [
+            "inspect_elf /usr/bin/ffmpeg: dynamic, system libav* .so.61/.59 from /usr/lib/x86_64-linux-gnu (no bundled libs, no RPATH)",
+            "scan_strings configure banner: --enable-gpl --enable-gnutls --enable-libx265 --enable-opencl --enable-opengl --enable-libvpl",
+            "scan_strings hwaccel tokens: libx264, vaapi, qsv, cuda",
+            "libavcodec.so.61 NEEDED includes libx264.so.164 (publisher.py uses -c:v libx264), libva.so.2, libvpl.so.2",
+            "no libcudart/libnvcuvid/libamdhip64 present anywhere under /usr -> cuda/nvenc strings are inert codec-name tables only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ia-weld-data-simulator (publisher.py \u2014 CPython 3.14 + OpenCV/pandas)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.14.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CPython configure/make (source build, official python:3.14 Debian trixie base)",
+          "compiler": "GCC",
+          "compiler_version": "14.2.0 (Debian 14.2.0-19)",
+          "evidence": [
+            "scan_strings /usr/local/lib/libpython3.14.so.1.0 -> 'GCC: (Debian 14.2.0-19)', 'x86_64-linux-gnu'",
+            "interpreter /lib64/ld-linux-x86-64.so.2, RUNPATH $ORIGIN/../lib -> self-contained /usr/local python",
+            "/requirements.txt = opencv-python==5.0.0.93, paho-mqtt==2.1.0, pandas==2.3.3",
+            "site-packages dist-info: numpy 2.5.4, pandas 2.3.3, opencv_python 5.0.0.93, paho_mqtt 2.1.0 (pip manylinux wheels)",
+            "opencv WHEEL: Generator skbuild 0.19.1, Tag cp37-abi3-manylinux_2_28_x86_64",
+            "cv2.abi3.so NEEDED: bundled libopenblasp-r0, libav*/libswscale, Qt5; RPATH $ORIGIN/../opencv_python.libs (no libcudart/libamdhip64)",
+            "numpy.libs/libscipy_openblas64_-f48b354e.so (bundled OpenBLAS, threaded CPU BLAS)",
+            "find for lib{mpi,cudart,amdhip64,fabric}* under /usr -> no matches",
+            "app payload /simulation-data: 12 weld .avi + .csv pairs; entry script /publisher.py streams MQTT + RTSP"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/ia-weld-data-simulator@sha256:c4949f4e662d407d29f161b75a9a61e7f00ae32833ca5d516fbb218d337e3ff1",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/ia-weld-data-simulator:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

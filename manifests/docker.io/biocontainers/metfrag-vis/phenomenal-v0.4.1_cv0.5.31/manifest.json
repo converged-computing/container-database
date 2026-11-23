@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "metfrag-vis (MetFrag-Tools)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/MetFrag-Tools.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6",
+          "libjvm.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "prebuilt fat JAR dropped into image (no pom.xml or source tree present for it; detect_provenance on /usr/local/bin -> unknown)",
+          "compiler": "unknown javac (jar shipped prebuilt)",
+          "compiler_version": "",
+          "evidence": [
+            "find *etfrag* -> /usr/local/bin/MetFrag-Tools.jar",
+            "scan_strings /usr/local/bin/MetFrag-Tools.jar",
+            "inspect_elf /usr/bin/java -> NEEDED libjli.so, libc.so.6; no device_code",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* over / -> [] (no GPU/MPI/interconnect libs in image)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metfrag-vis (ConvertMetFragCSV)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ConvertMetFragCSV.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6",
+          "libjvm.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "Apache Maven (maven-assembly-plugin 2.4 jar-with-dependencies, maven-compiler-plugin 2.4, source/target 1.6)",
+          "compiler": "javac (OpenJDK 8)",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /ConvertMetFragCSV/pom.xml",
+            "find *.jar -> /root/.m2/repository/de/ipbhalle/main/ConvertMetFragCSV/0.1/",
+            "inspect_elf /usr/bin/java -> NEEDED libjli.so, libc.so.6",
+            "inspect_elf libjvm.so -> NEEDED libstdc++, libm, libdl, libpthread, libc; no device_code",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* over / -> [] (no GPU/MPI/interconnect libs in image)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/metfrag-vis@sha256:d223d25cac28aee25d87cdc062a812dc9cc049624a19d715dde46d4dbd58dc20",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/metfrag-vis:phenomenal-v0.4.1_cv0.5.31",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,194 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes 3.13.0 (bundled assembler backend used by Unicycler)",
+        "arch": "amd64",
+        "binary": "/usr/lib/spades/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnlopt.so.0",
+          "libssw.so.0",
+          "libz.so.1",
+          "libdl.so.2",
+          "libhat-trie.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg); upstream SPAdes CMake build, unbundled against Debian system libs (libnlopt, libssw, libhat-trie)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Version: 3.13.0+dfsg2-2",
+            "ELF NEEDED includes libgomp.so.1 and strings contain 'omp_' => OpenMP shared-memory threading",
+            "dynamic linkage to Debian system libs instead of upstream bundled copies (dfsg repack)",
+            "/usr/bin/spades.py wrapper + /usr/lib/spades/bin/* helper binaries"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Unicycler 0.4.7 (cpp_functions native extension)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python3/dist-packages/unicycler/cpp_functions.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) / debhelper, built from python setup.py ext",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/unicycler.list lists /usr/lib/python3/dist-packages/unicycler/cpp_functions.so",
+            "/var/lib/dpkg/status: Version: 0.4.7+dfsg-2",
+            "/usr/share/doc/unicycler/{changelog.Debian.gz,copyright} present",
+            "version.py __version__ = '0.4.7'",
+            "entrypoint /usr/bin/unicycler is a python3 easy-install console script",
+            "binary stripped: detect_provenance found no compiler/flag strings; only GLIBCXX/seqan/pthread strings"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bowtie2 2.x align-s (short-read aligner used by Unicycler polish)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg); upstream Makefile with WITH_TBB=1",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED libtbb.so.2 + libtbbmalloc_proxy.so.2 => built with Intel TBB threading backend",
+            "no MPI and no CUDA/HIP libraries in NEEDED; device_code empty",
+            "shipped as Debian-managed /usr/bin/bowtie2-align-{s,l} with perl/python wrappers"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Racon (long-read polisher used by Unicycler) - CPU build",
+        "arch": "amd64",
+        "binary": "/usr/bin/racon",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libspoa.so.1.1.5",
+          "libthread_pool.so.0",
+          "libpthread.so.0",
+          "libedlib.so.0",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg); upstream CMake build with -Dracon_build_cuda=OFF implied",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Version: 3.13-2 era Debian bio stack; racon shipped as /usr/bin/racon",
+            "NEEDED has no libcudart/libcuda => CUDA-accelerated racon (CUDAPOA/CUDAALIGNER) was NOT enabled",
+            "device_code empty: no .nv_fatbin / embedded PTX section",
+            "links Debian system libspoa, libedlib, libthread_pool (dfsg unbundling)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/unicycler@sha256:22e8850047654fe5e1152197adc380d69c9142fdd3840b9decbf8904e68a455c",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/unicycler:v0.4.7dfsg-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NAMD 3.0a9 (HIP/ROCm, Charm++ multicore)",
+        "arch": "amd64",
+        "binary": "/opt/namd/bin/namd3",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libamdhip64.so.4",
+          "librocfft.so.0",
+          "libhiprand.so.1",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NAMD Make.config (hand-configured Charm++/NAMD build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/namd/bin/Make.config: NAMD_PLATFORM = $(NAMD_ARCH)-multicore-HIP, CHARMARCH = multicore-linux-x86_64, CHARMBASE = charm-6.10.2",
+            "Make.config: ROCM_DIR=/opt/rocm, HIPDIR=/opt/rocm, HIPCUB/ROCPRIM includes, -DUSE_VKFFT, -DNODEGROUP_FORCE_REGISTER",
+            "Make.config CXXOPTS/COPTS += -mavx2 -mfma (AVX2+FMA required at runtime)",
+            "inspect_elf NEEDED: libamdhip64.so.4, librocfft.so.0, libhiprand.so.1 -> ROCm 4.x runtime (image ships /opt/rocm-4.5.0)",
+            "inspect_elf device_code: .hip_fatbin/.hipFatBinSegment present",
+            "scan_strings embedded GPU targets: gfx906, gfx908, gfx90a",
+            "No libmpi/libfabric/libefa in NEEDED and CHARMARCH=multicore -> single-node shared-memory only, no multi-node interconnect",
+            "namd2 and namd3 are the same 35528520-byte object (namd2 resolves to namd3); not a separate variant",
+            "Compiler: clang (hipcc) device path + GCC-built host objects per embedded strings"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/namd3@sha256:d6fcadbfb948b2e92285cd12ce8e06c184c370a370fdc6aec52e3099da64d66b",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/namd3:3.0a9",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

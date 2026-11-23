@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tf-comb",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/tfcomb/counting.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda conda-build) + Cython/setuptools",
+          "compiler": "gcc",
+          "compiler_version": "14.4.0 (conda-forge gcc 14.4.0-7)",
+          "evidence": [
+            "/usr/local/conda-meta/tf-comb-1.1-py310h3479294_3.json lists the .so and build string py310h3479294_3",
+            "scan_strings on counting .so -> 'GCC: (conda-forge gcc 14.4.0-7)', 'Cython'",
+            "counting.pyx + counting.c shipped alongside the .so (Cython-generated C extension)",
+            "inspect_elf: NEEDED=[libc.so.6] only; no libgomp/libcudart/libamdhip64/libmpi",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned nothing",
+            "python3.10 NEEDED has no GPU/MPI runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/tf-comb@sha256:1a0ef52a4c756862ce46ce5c9852a83030004a1ffabdeba043d1fb0b3e0fab2e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/tf-comb:1.1--py310h3479294_3-amd64",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

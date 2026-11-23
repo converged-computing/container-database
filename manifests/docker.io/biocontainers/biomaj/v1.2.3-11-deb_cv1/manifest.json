@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "biomaj",
+        "arch": "amd64",
+        "binary": "/usr/bin/biomaj",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/biomaj.list lists /usr/bin/biomaj, /usr/share/biomaj/lib/biomaj.jar and no ELF objects",
+            "/usr/share/doc/biomaj/changelog.Debian.gz + /usr/share/lintian/overrides/biomaj confirm Debian packaging",
+            "/usr/share/biomaj/bin/biomaj.sh ends with 'java -Xmx1024m -jar $BIOMAJ_ROOT/lib/biomaj.jar $@'",
+            "inspect_elf(/usr/lib/jvm/java-8-openjdk-amd64/bin/java): amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libz/libjli/libdl/libc, no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings on biomaj.jar: no mpi/cuda matches",
+            "no libdrmaa ELF present (biomaj_drmaa.pl is an optional Perl post-process hook)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/biomaj@sha256:100ecdfbdd634e34530ed20f083d1d9c407cd1ed1c4d68096a0ce6eba3392b29",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/biomaj:v1.2.3-11-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

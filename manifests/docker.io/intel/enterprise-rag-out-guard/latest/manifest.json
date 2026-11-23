@@ -1,0 +1,114 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG - LLM Guard Output Guardrail Microservice (ONNX Runtime CPU backend)",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime.so.1.29.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/uv wheel (prebuilt upstream binary)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED of libonnxruntime.so.1.29.0 and onnxruntime_pybind11_state*.so contain only libc/libstdc++/libgcc/libm/libdl/librt/libpthread",
+            "capi/ ships only libonnxruntime_providers_shared.so - libonnxruntime_providers_cuda.so / _rocm.so / _tensorrt.so are ABSENT",
+            "CUDAExecutionProvider/TensorrtExecutionProvider/OpenVINOExecutionProvider appear only as provider-NAME strings present in every ORT build, with no corresponding provider .so and no libcudart linkage",
+            "no libcud* and no lib*hip* ELF anywhere in image",
+            "inspect_elf device_code=[] (no embedded fatbin/PTX)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Enterprise RAG - LLM Guard Output Guardrail Microservice (PyTorch CPU backend)",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/uv wheel (prebuilt upstream binary)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED of libtorch_cpu.so contains no libcudart/libamdhip64/libze_loader",
+            "libtorch_cuda.so absent from torch/lib (only libtorch_cpu.so, libc10.so, libtorch.so, libtorch_python.so)",
+            "no libcud* and no lib*hip* ELF anywhere in image (find / returned empty)",
+            "no nvidia-* / rocm wheels in site-packages",
+            "inspect_elf device_code=[] (no embedded fatbin/PTX)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-out-guard@sha256:34074bbdc6fe8b1cfab4e016b701a85de34643f6e12a2f2eb23f79a2b7f3a545",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-out-guard:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

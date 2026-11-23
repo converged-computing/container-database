@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ssuplex",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ssuplex",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "rustc (Rust, commit 48a229ceaefd4985c50990b14116b6d856af0985) with conda-forge gcc 14.4.0 for C glue",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ssuplex-0.2.0-hfa8f182_0.json lists files: bin/ssuplex",
+            "/usr/local/conda-meta/history: conda create ... ssuplex=0.2.0=hfa8f182_0 -p /usr/local",
+            "strings: rustc/48a229..., cargo/registry/src/index.crates.io-1949cf8c6b5b557f, rayon",
+            "strings: GCC: (conda-forge gcc 14.4.0-7) 14.4.0",
+            "depends: __glibc >=2.17, hmmer >=3.1, libgcc >=14"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (hmmsearch/hmmbuild/nhmmer/jackhmmer/phmmer suite, MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.3.0 (strings: GCC: (conda-forge gcc 14.3.0-19) 14.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history lists +bioconda/linux-64::hmmer-3.4-h7d74f8d_5 and +conda-forge/linux-64::openmpi-4.1.6-hc5af2df_101",
+            "inspect_elf hmmsearch NEEDED libmpi.so.40",
+            "inspect_elf hmmbuild NEEDED libmpi.so.40, libgsl.so.25",
+            "hmmsearch strings contain --mpi and sse (SSE2 vector impl)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ssuplex@sha256:d937a73027b100305606286418505f4e2613ed8a5b9576ada3b3a741ab2f5fc3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ssuplex:0.2.0--hfa8f182_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

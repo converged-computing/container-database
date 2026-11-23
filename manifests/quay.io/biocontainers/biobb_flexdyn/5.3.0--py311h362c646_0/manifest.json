@@ -1,0 +1,172 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CONCOORD disco \u2014 biobb_flexdyn concoord_disco engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/disco",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/concoord-2.1.2-h9ee0642_4.json lists bin/disco, bin/dist, bin/dist.exe + share/concoord/lib/*.DAT",
+            "prefix_placeholder /opt/conda/conda-bld/concoord_1680174719879/_h_env_placehold... -> built in conda-bld sandbox",
+            "activate.d script sets CONCOORDLIB env"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NOLB (NOn-Linear rigid Block NMA) \u2014 biobb_flexdyn nolb_nma engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/NOLB",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda prebuilt-binary repack)",
+          "compiler": "GCC 8.2.1 20181215 (Red Hat 8.2.1-6 / devtoolset)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/nolb-1.9-h9ee0642_0.json lists only bin/NOLB, no depends",
+            "scan_strings: 'GCC: (GNU) 8.2.1 20181105 (Red Hat 8.2.1-5)' and 'gcc 8.2.1 20181215' notes (not conda gcc 15.2 toolchain)",
+            "annobin notes: FORTIFY=2, stack_clash, cf_protection, GLIBCXX_ASSERTIONS",
+            "strings 'Eigen', 'omp_' -> Eigen + OpenMP symbols statically bundled (no libgomp NEEDED)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "iMODS / iMOD suite (imode_gcc NMA; also imc, imove, imodview) \u2014 biobb_flexdyn imod_* engines",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/imode_gcc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda prebuilt-binary repack)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/imods-1.0.4-h9ee0642_3.json lists bin/imc, bin/imode_gcc, bin/imodview, bin/imove; depends arpack >=3.7.0",
+            "inspect_elf: ET_EXEC with NO interpreter and NO NEEDED entries -> fully static link",
+            "scan_strings: ARPACK symbol 'dsaupd' and 'iMOD' present inside the static binary"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CONCOORD dist (dist.exe) \u2014 biobb_flexdyn concoord_dist engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dist.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes bin/dist.exe (wrapped by shell script bin/dist)",
+            "inspect_elf: dynamic ET_EXEC, no RPATH/RUNPATH (unlike disco) -> relies on activated env LD path"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/biobb_flexdyn@sha256:3eedf7d72bb498367c925778d16dfa8aad8d325da760c492cd34b98151fe5410",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/biobb_flexdyn:5.3.0--py311h362c646_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

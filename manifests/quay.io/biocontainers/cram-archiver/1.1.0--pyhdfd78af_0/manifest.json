@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cram-archiver",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cram-archiver (noarch Python entry point; executes /usr/local/bin/python3.13)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/cram-archiver-1.1.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python",
+            "/usr/local/bin/cram-archiver is a 233-byte '#!/usr/local/bin/python3.13' shim importing cram_archiver.__main__",
+            "inspect_elf(/usr/local/bin/python3.13): amd64, needs only libc/libm/libpthread/libdl/libutil, rpath $ORIGIN/../lib",
+            "no libcudart/libamdhip64 found under /usr/local",
+            "no libmpi/libfabric/libefa found under /usr/local"
+          ],
+          "flags": [
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (htslib CRAM backend / required runtime dependency of cram-archiver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf(/usr/local/bin/samtools): amd64 ET_DYN, links libhts.so.3 + ncursesw, no GPU/MPI libs",
+            "inspect_elf(/usr/local/lib/libhts.so.3): soname libhts.so.3, version 1.22, CPU compression libs only",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2)', '-O2'",
+            "detect_provenance(/usr/local): conda, evidence /usr/local/conda-meta"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cram-archiver@sha256:f9307a1cd1be65b5a4aeca4143d0c4b17a2acc507be6cb70644886eae219ba4b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cram-archiver:1.1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

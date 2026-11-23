@@ -1,0 +1,193 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "profnet-prof (PROF secondary-structure/accessibility network, same profnet Fortran source, different NN architecture)",
+        "arch": "amd64",
+        "binary": "/usr/bin/profnet_prof",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libquadmath.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (debhelper/dpkg)",
+          "compiler": "GNU Fortran (gfortran, libgfortran.so.5)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: identical gfortran linkage to profnet_bval, no GPU/MPI libs, no RPATH",
+            "/var/lib/dpkg/info/profnet-prof.list owns /usr/bin/profnet_prof",
+            "README.Debian states a separate binary is compiled per network architecture from the same source => distinct build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "profbval (PROFbval neural-network core, profnet-bval)",
+        "arch": "amd64",
+        "binary": "/usr/bin/profnet_bval",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libquadmath.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (debhelper/dpkg), biocontainers deb_cv1 image",
+          "compiler": "GNU Fortran (gfortran, libgfortran.so.5 => GCC 8/Debian buster)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/profbval is a Perl wrapper (#!/usr/bin/perl -w) that calls /usr/share/profbval/scr/PROFbval.pl, which invokes the profnet binary",
+            "inspect_elf /usr/bin/profnet_bval: NEEDED libgfortran.so.5, libm, libgcc_s, libquadmath, libc; no RPATH/RUNPATH; no device code",
+            "scan_strings found 'gfortran' in binary",
+            "/var/lib/dpkg/info/profnet-bval.list and /var/lib/dpkg/info/profbval.list confirm Debian packaging",
+            "/usr/share/doc/profnet-bval/README.Debian: 'profnet_* binaries are neural network implementations in Fortran', one binary compiled per network architecture"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (psiblast, profile-generation dependency of the PROFbval pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/bin/psiblast",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxblast.so",
+          "libblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseqset.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build of ncbi-blast+ (C++ Toolkit), shared-library layout",
+          "compiler": "GNU g++ (libstdc++.so.6 / libgcc_s.so.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/psiblast: 18 NCBI C++ Toolkit shared libs + libstdc++; RUNPATH=/usr/lib/ncbi-blast+",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED; device_code empty",
+            "sibling BLAST+ binaries present in /usr/bin (blastn, psiblast, makeprofiledb, blastdb_aliastool, ...)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "profphd-net (PROFphd network binary, profnet source family)",
+        "arch": "amd64",
+        "binary": "/usr/bin/profphd_net",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libquadmath.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (debhelper/dpkg)",
+          "compiler": "GNU Fortran (gfortran, libgfortran.so.5)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/profphd_net: NEEDED libgfortran.so.5, libm, libgcc_s, libquadmath, libc; no RPATH/RUNPATH; no fatbin/device code",
+            "README.Debian of profnet-bval lists profphd-net as a sibling network binary"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/profbval@sha256:f33c074c3504639fea27432b0d1409911b30f8c10c5ae5f44171e9a0c4a6a8f6",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/profbval:v1.0.22-6-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

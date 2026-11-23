@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hl-ai-patient-monitoring-aggregator (FastAPI/gRPC vitals aggregator service)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CPython source build (python:3.12 official base layout in /usr/local) + pip-installed binary wheels",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "/usr/local/bin/python3.12 is ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, RUNPATH $ORIGIN/../lib -> /usr/local/lib/libpython3.12.so.1.0",
+            "scan_strings on libpython3.12.so.1.0: 'GCC: (Debian 14.2.0-19)'",
+            "/app/requirements.txt: fastapi, uvicorn[standard], websockets, grpcio==1.78.0, protobuf==6.33.5, pyyaml, requests",
+            "site-packages has no numpy/scipy/torch and no MPI bindings; only wheel C/Rust extensions (cygrpc, _pydantic_core, uvloop, httptools, websockets.speedups, _upb, watchfiles _rust_notify)",
+            "cygrpc.so NEEDED: librt, libpthread, libstdc++, libm, libc, ld-linux -> no GPU/fabric linkage",
+            "_pydantic_core.so NEEDED: libgcc_s, librt, libpthread, libdl, libc -> CPU only",
+            "uvloop/loop.so NEEDED: librt, libpthread, libc -> CPU only",
+            "find / for libcudart*, *hip64*, libmpi*, libfabric*, *Synapse*, *habana* all returned [] -> no GPU runtime, no MPI, no high-speed interconnect libs in image",
+            "/app/aggregator/ai_ecg_client.py delegates inference to a remote AI-ECG service over HTTP (AI_ECG_URL) and gRPC (AGGREGATOR_GRPC); no local accelerator use"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/hl-ai-patient-monitoring-aggregator@sha256:757912149b77f6f395c34453ec5472a410f30a11323190d021c6d4b770a211f2",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hl-ai-patient-monitoring-aggregator:2026.2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

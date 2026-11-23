@@ -1,0 +1,124 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Extension for PyTorch (IPEX) CPU backend",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/intel_extension_for_pytorch/lib/libintel-ext-pt-cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libccl.so.1",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libgomp.so.1",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel (bdist_wheel 0.42.0), cp310-cp310-linux_x86_64",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir intel_extension_for_pytorch-2.5.0+cpu.dist-info (+cpu, not +xpu)",
+            "lib/ contains only libintel-ext-pt-cpu.so and libintel-ext-pt-python.so; no libintel-ext-pt-gpu.so",
+            "inspect_elf NEEDED libmpi.so.12 -> Intel MPI, resolved via RPATH $ORIGIN/../opt/mpi/lib (bundled libmpi.so.12.0.0)",
+            "inspect_elf NEEDED libccl.so.1 -> bundled Intel oneCCL",
+            "bundled libfabric.so.1 with providers psm3, psmx2, rxm, shm, tcp, verbs (no EFA provider)",
+            "scan_strings found 'avx512' and 'amx' tokens (oneDNN ISA dispatch)",
+            "no CUDA/HIP device code in ELF (device_code empty); no libcudart/libamdhip64 in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../opt/mpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (ViT inference backend, CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp-a34b3233.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel (bdist_wheel 0.34.2), cp310-cp310-linux_x86_64",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.5.0+cpu', cuda=None, hip=None",
+            "dist-info dir torch-2.5.0+cpu.dist-info",
+            "torch/lib contains no libtorch_cuda.so/libtorch_xpu.so; only libtorch_cpu.so",
+            "no libcudart* anywhere in image (find returned empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/image-recognition@sha256:b5326cf462252cc52f3f877063493641b9bd81c613d753c897895a7d17657e59",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/image-recognition:pytorch-cpu-vit-inference",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,361 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "dpctl (Data Parallel Control / SYCL interface)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/idp/lib/python3.11/site-packages/dpctl/libDPCTLSyclInterface.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libdl.so.2",
+          "libsycl.so.8",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Intel oneAPI DPC++ (icpx/SYCL)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/envs/idp/conda-meta/dpctl-0.18.3-py311ha998128_0.json",
+            "inspect_elf NEEDED libsycl.so.8",
+            "scan_strings on dpctl/tensor/_tensor_impl...so: 'spir64', '__CLANG_OFFLOAD_BUNDLE', 'pvc', 'Intel(R) oneAPI DPC++'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../../"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dpnp (Data Parallel Extension for NumPy)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/idp/lib/python3.11/site-packages/dpnp/libdpnp_backend_c.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libDPCTLSyclInterface.so",
+          "libmkl_sycl_blas.so.5",
+          "libmkl_sycl_rng.so.5",
+          "libmkl_sycl_stats.so.5",
+          "libmkl_sycl_vm.so.5",
+          "libmkl_intel_ilp64.so.2",
+          "libmkl_tbb_thread.so.2",
+          "libmkl_core.so.2",
+          "libimf.so",
+          "libsycl.so.8",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Intel oneAPI DPC++ (icpx/SYCL)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/envs/idp/conda-meta/dpnp-0.16.3-py311ha998128_0.json",
+            "inspect_elf NEEDED libsycl.so.8 + libmkl_sycl_*",
+            "scan_strings: 'spir64', '__CLANG_OFFLOAD_BUNDLE', 'Intel(R) oneAPI DPC++', 'pvc' => embedded SPIR-V/Level-Zero device code",
+            "/usr/lib/x86_64-linux-gnu/libze_loader.so.1.18.5 present (Level Zero loader)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "scikit-learn-intelex / oneDAL (host CPU variant)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/idp/lib/python3.11/site-packages/onedal/_onedal_py_host.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libonedal.so.3",
+          "libonedal_core.so.3",
+          "libonedal_thread.so.3",
+          "libonedal_parameters.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/envs/idp/conda-meta/scikit-learn-intelex-2025.0.1-py311_intel_9.json",
+            "inspect_elf: no libsycl / no libmpi => CPU-only host build",
+            "companion CPU lib /opt/conda/envs/idp/lib/libonedal.so.3 + libonedal_thread.so.3 (TBB threading)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "scikit-learn-intelex / oneDAL (DPC++ GPU variant)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/idp/lib/python3.11/site-packages/onedal/_onedal_py_dpc.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libonedal_dpc.so.3",
+          "libonedal_core.so.3",
+          "libonedal_thread.so.3",
+          "libonedal_parameters_dpc.so.3",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libdl.so.2",
+          "libsycl.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Intel oneAPI DPC++ (libsvml/libimf/libintlc Intel runtimes)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/envs/idp/conda-meta/scikit-learn-intelex-2025.0.1-py311_intel_9.json",
+            "inspect_elf NEEDED libsycl.so.8 and libonedal_dpc.so.3",
+            "libonedal_dpc.so.3 NEEDED libOpenCL.so.1 + libsycl.so.8 (strings 'ze_' Level Zero)",
+            "/usr/lib/x86_64-linux-gnu/libze_loader.so.1 present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "daal4py (CPU + MPI transceiver variant)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/idp/lib/python3.11/site-packages/daal4py/mpi_transceiver.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libonedal_core.so.3",
+          "libonedal_thread.so.3",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libmpi.so.12, no libsycl => CPU-only distributed build",
+            "sibling CPU-only engine /opt/conda/envs/idp/lib/python3.11/site-packages/daal4py/_daal4py.cpython-311-x86_64-linux-gnu.so (libonedal_core/thread only)",
+            "shipped with scikit-learn-intelex-2025.0.1-py311_intel_9"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "scikit-learn-intelex / oneDAL (SPMD distributed GPU variant)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/idp/lib/python3.11/site-packages/onedal/_onedal_py_spmd_dpc.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libonedal_dpc.so.3",
+          "libonedal_core.so.3",
+          "libonedal_thread.so.3",
+          "libonedal_parameters_dpc.so.3",
+          "libmpi.so.12",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libdl.so.2",
+          "libsycl.so.8",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libmpi.so.12 (Intel MPI ABI) AND libsycl.so.8",
+            "/opt/conda/envs/idp/lib/libmpi.so.12.0.0 soname libmpi.so.12 from impi_rt-2021.14.1-intel_5",
+            "libfabric 1.x shipped at /opt/conda/envs/idp/lib/libfabric with providers: efa, mlx, psm3, psmx2, rxm, shm, tcp, verbs (dlopened by Intel MPI, not a NEEDED entry)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "XGBoost (Intel SYCL/XPU build)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/idp/lib/python3.11/site-packages/xgboost/lib/libxgboost.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "librt.so.1",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libdl.so.2",
+          "libiomp5.so",
+          "libsycl.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Intel oneAPI DPC++ (depends: dpcpp_cpp_rt; Intel runtimes libsvml/libimf/libintlc/libiomp5)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/envs/idp/conda-meta/xgboost-2.1.1-0_gbcb4472py311_0.json (url software.repos.intel.com, depends dpcpp_cpp_rt)",
+            "inspect_elf NEEDED libsycl.so.8 + libiomp5.so + libgomp.so.1",
+            "scan_strings: 'spir64', '__CLANG_OFFLOAD_BUNDLE', 'SYCL', 'oneAPI DPC++' => embedded SPIR-V device code",
+            "no libcudart/libamdhip64 => not a CUDA/ROCm build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/python@sha256:eed855f6550106f6a27305a7712389d27621686310ceaf0fc9e2c75677bdabae",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/python:3.11-xpu-full",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

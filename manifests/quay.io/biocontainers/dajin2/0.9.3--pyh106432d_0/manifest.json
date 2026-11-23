@@ -1,0 +1,88 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "DAJIN2 0.9.3",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/DAJIN2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libz.so.1",
+          "libcblas.so.3",
+          "liblapack.so.3",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libcurl.so.4",
+          "libcrypto.so.3"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "conda-forge gcc 14.3.0 (CPython), conda-forge gcc 13.3.0 (mappy/minimap2 ext)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/dajin2-0.9.3-pyh106432d_0.json (noarch_python, pure-Python payload, no compiled files)",
+            "/usr/local/bin/DAJIN2 is a /bin/sh+python shim exec'ing /usr/local/bin/python -m DAJIN2.main:execute",
+            "detect_provenance(/usr/local): build_system=conda, evidence=/usr/local/conda-meta",
+            "inspect_elf /usr/local/bin/python3.12: NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib",
+            "inspect_elf mappy.cpython-312: NEEDED libz,libm,libpthread,libc (minimap2 aligner, no GPU)",
+            "inspect_elf pysam/libchtslib: NEEDED libdeflate,liblzma,libbz2,libcurl,libcrypto; RPATH includes /opt/conda/conda-bld/pysam_1777326078141/_build_env/lib",
+            "inspect_elf numpy _multiarray_umath: NEEDED libcblas.so.3 -> /usr/local/lib/libopenblasp-r0.3.33.so (pthreaded OpenBLAS)",
+            "inspect_elf scipy _flapack: NEEDED liblapack.so.3",
+            "inspect_elf sklearn _k_means_common: NEEDED libgomp.so.1 (OpenMP shared-memory only)",
+            "find libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* under /usr/local: no results -> no GPU, no MPI, no high-speed interconnect",
+            "scan_strings python3.12: GCC (conda-forge gcc 14.3.0), -march=nocona/-mtune=haswell conda baseline"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-march=nocona",
+            "-mtune=generic",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../..",
+          "$ORIGIN/../../../..",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/dajin2@sha256:2891eb87cd1b7a800a8f6640692db4432c3b099895daccac49e8eacf67e92207",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/dajin2:0.9.3--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

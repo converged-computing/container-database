@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "svjedi-graph (minigraph graph-mapping engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minigraph",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64)",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minigraph-0.21-h577a1d6_3.json",
+            "strings: 'GCC: (conda-forge gcc 13.3.0-2)', '-O3', '0.21-r606'",
+            "inspect_elf NEEDED/RPATH"
+          ],
+          "flags": [
+            "-O3",
+            "msse (SSE SIMD)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "svjedi-graph (Python driver + genotyping scripts, numpy/OpenBLAS)",
+        "arch": "noarch (python 3.14 scripts; runtime /usr/local/bin/python3.14 is amd64)",
+        "binary": "/usr/local/bin/svjedi-graph.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "numpy _multiarray_umath -> libcblas.so.3 (libopenblas 0.3.34 pthreads), libstdc++.so.6, libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/svjedi-graph-1.2.2-hdfd78af_0.json",
+            "/usr/local/conda-meta (conda env provenance)",
+            "svjedi-graph.py shells out to python3 sub-scripts and 'minigraph -x lr -t<threads>'",
+            "inspect_elf on python3.14 and numpy _multiarray_umath: no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../../.. (numpy ext)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/svjedi-graph@sha256:1a9b92558bbce916e277472141c77a6109664e2591e62654e71249428daf93b1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/svjedi-graph:1.2.2--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

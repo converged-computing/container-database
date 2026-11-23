@@ -1,0 +1,347 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpa-server (MetaProteomeAnalyzer) 3.4 \u2014 Java application",
+        "arch": "noarch (JVM bytecode; launched via /usr/local/bin/mpa-server python wrapper + /usr/local/bin/java, amd64 JRE 8)",
+        "binary": "/usr/local/share/mpa-server-3.4-3/MPA-3.4.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "(JAR - no ELF linkage)",
+          "java -> libjli.so, libpthread.so.0, libdl.so.2, libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mpa-server-3.4-hdfd78af_3.json",
+            "metadata_conda_debug.yaml: package mpa-server 3.4, build number 3, 'noarch: generic', source github.com/compomics/meta-proteome-analyzer server-v3.4 tarball",
+            "conda_build.sh: copies tarball contents to $PREFIX/share/mpa-server-3.4-3 and installs mpa-server.py wrapper",
+            "run deps: openjdk =8, python, perl, mysql =5, requests, tqdm"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem 2017.2.1 (bundled search engine, dynamic build)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mpa-server-3.4-3/software/xtandem_linux/bin/tandem.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libexpat.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary vendored in the mpa-server tarball (not rebuilt by conda)",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 5.4.1-2ubuntu1~16.04 (5.4.1 20160904)",
+          "evidence": [
+            "scan_strings .comment: 'GCC: (Ubuntu 5.4.1-2ubuntu1~16.04)'",
+            "version string 'X! Tandem' / '2017.2.1'",
+            "no RPATH/RUNPATH - needs libexpat.so.1 from the host/container",
+            "config template path.xtandem=/software/xtandem_linux/bin/, app.xtandem=tandem.exe"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem 2017.2.1 (bundled search engine, fully static build)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mpa-server-3.4-3/software/xtandem_linux/bin/static_link_ubuntu/tandem.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream prebuilt static binary vendored in the mpa-server tarball",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 5.4.1-2ubuntu1~16.04 / 5.4.0-6ubuntu1~16.04.4",
+          "evidence": [
+            "inspect_elf: ET_EXEC with no interpreter and empty NEEDED => statically linked",
+            "embedded libpthread/libstdcxx stapsdt probes and GLIBC strings confirm static glibc+libstdc++",
+            "'X! Tandem' / '2017.2.1' version strings"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem fasta_pro utility (bundled, 32-bit legacy)",
+        "arch": "i386 (32-bit x86)",
+        "binary": "/usr/local/share/mpa-server-3.4-3/software/xtandem_linux/bin/fasta_pro.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.5",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "ancient upstream prebuilt binary vendored in the tarball",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: arch=386, interpreter=/lib/ld-linux.so.2",
+            "NEEDED libstdc++.so.5 (GCC 3.x ABI) - not present in this conda image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastp / makeblastdb, bundled, OpenMP build)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mpa-server-3.4-3/software/blast_linux/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libnsl.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream NCBI prebuilt BLAST+ binary vendored in the tarball",
+          "compiler": "GCC",
+          "compiler_version": "4.4.7 (RedHat 4.4.7-23) / 4.8.2 (RedHat 4.8.2-15)",
+          "evidence": [
+            "scan_strings .comment: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-23)', 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)'",
+            "NEEDED includes libgomp.so.1 => GNU OpenMP threading",
+            "RPATH $ORIGIN/../lib",
+            "config template: blast.file=/software/blast_linux/bin/blastp, blast.makeblastdb=.../makeblastdb"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OMSSA 2.1.9 (omssacl, bundled NCBI search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mpa-server-3.4-3/software/omssa/omssacl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnsl.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream NCBI prebuilt binary vendored in the tarball (NCBI C++ toolkit, mostly statically linked)",
+          "compiler": "GCC",
+          "compiler_version": "4.1.2 (RedHat 4.1.2-48) and 4.4.2 objects",
+          "evidence": [
+            "scan_strings: 'OMSSA', 'ncbi', '2.1.9'",
+            "scan_strings .comment: GCC 4.1.2 20080704 (Red Hat 4.1.2-48), GCC 4.4.2",
+            "RPATH $ORIGIN:$ORIGIN/../../../../lib",
+            "config template: path.omssa=/software/omssa, app.omssa=omssacl"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Percolator qvality (bundled FDR/q-value tool; qvality, qvality_new, qvality_old)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mpa-server-3.4-3/software/percolator_linux/qvality",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt percolator/qvality binary vendored in the tarball",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 4.8.4-2ubuntu1~14.04.3",
+          "evidence": [
+            "scan_strings .comment: 'GCC: (Ubuntu 4.8.4-2ubuntu1~14.04.3)'",
+            "strings 'qvality version', 'percolator'",
+            "RPATH $ORIGIN/../../../../lib",
+            "config template: path.qvality=/software/percolator_linux/, app.qvality=qvality"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST (blastp.bk / makeblastdb.bk \u2014 legacy backup build, Intel OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mpa-server-3.4-3/software/blast_linux/bin/blastp.bk",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1",
+          "libidn.so.11",
+          "libnsl.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "ld-linux-x86-64.so.2",
+          "libdl.so.2"
+        ],
+        "provenance": {
+          "build_system": "older upstream prebuilt BLAST binary kept as .bk backup alongside the active blastp",
+          "compiler": "mixed: GCC 4.4.7/4.9.3/4.0.1 objects plus Intel C/C++ Compiler XE 14.0.1.106 (statically linked libiomp5)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: Intel libiomp5 build comments '-D KMP_LIBRARY_FILE=\"libiomp5.a\"', 'Intel(R) C++ ... Version 14.0.1.106 Build 20131008', '-defaultlib:libirc'",
+            "GCC .comment entries 4.4.7 20120313 (Red Hat 4.4.7-17), 4.9.3",
+            "distinct linkage from blastp: libz/libbz2/libidn present, libgomp absent, libstdc++ absent"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mpa-server@sha256:6d8f4119434b8222961e1dba4109b66b634c77708e2c31e17810b6a90ad0b338",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mpa-server:3.4--hdfd78af_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

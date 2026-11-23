@@ -1,0 +1,184 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "popoolation2",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fst-sliding.pl (executed via /usr/local/bin/perl)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/popoolation2-1.201-pl5321hdfd78af_0.json: \"noarch\": \"python\", \"subdir\": \"noarch\"",
+            "depends: bwa, igv, openjdk, perl >=5.32.1, perl-text-nsp, python, r-base, samtools",
+            "payload is pure Perl: bin/fst-sliding.pl, fisher-test.pl, cmh-test.pl, snp-frequency-diff.pl, subsample-synchronized.pl, bin/Modules/*.pm"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "popoolation2-mpileup2sync (Java component)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/popoolation2-1.201-0/mpileup2sync.jar (launched by /usr/local/bin/mpileup2sync -> java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta lists share/popoolation2-1.201-0/mpileup2sync.jar and bin/Modules/javasrc/*.java (Mpileup2syncMain.java, BatchProcessor.java)",
+            "/usr/local/bin/mpileup2sync is a Python JVM wrapper: jar_file = 'mpileup2sync.jar', default_jvm_mem_opts ['-Xms2g','-Xmx7g']",
+            "JVM launcher resolved at /usr/local/lib/jvm/bin/java, NEEDED libjli.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (bundled popoolation2 dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (conda env at /usr/local)",
+            "embedded flags: -march=nocona -mtune=haswell (conda-forge generic x86-64 baseline)",
+            "no libmpi*/libcudart/libamdhip64/libfabric in NEEDED; 'mpi' string match was from 'mpileup'"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa (bundled popoolation2 dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env prefix /usr/local), listed in popoolation2 depends",
+            "linkage read from ELF: pthread-only parallelism, no MPI/GPU/fabric libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/popoolation2@sha256:8534959fdab0838207502bc23c32210db3a917b3df963f569d3cff64f63d37e0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/popoolation2:1.201--pl5321hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

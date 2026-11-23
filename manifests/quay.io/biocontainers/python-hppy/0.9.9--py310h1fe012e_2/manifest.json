@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "python-hppy (HyPhy / hyphy-python native engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/_HyPhy.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build, python wheel extension)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-1)",
+          "evidence": [
+            "/usr/local/conda-meta/python-hppy-0.9.9-py310h1fe012e_2.json lists only .py/.pyc files - no native code in hppy itself",
+            "depends: python-fakemp, python-hyphy-python, libgcc >=13",
+            "/usr/local/conda-meta/python-hyphy-python-0.1.12-py310heb5d26f_3.json depends: _openmp_mutex >=4.5, libgomp, libstdcxx >=13, libcurl >=8.10.1",
+            "scan_strings .comment: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0'",
+            "inspect_elf NEEDED includes libgomp.so.1 (OpenMP); no libcudart/libamdhip64, no libmpi/libfabric",
+            "device_code empty - no CUDA/HIP fatbin sections",
+            "find over /usr: only one _HyPhy*.so, no MPI libs under /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/python-hppy@sha256:e62a41216b9ee54a3d7ed46d1e7b3e2e5d916567e875c9f8ee80f0d99c44b156",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/python-hppy:0.9.9--py310h1fe012e_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

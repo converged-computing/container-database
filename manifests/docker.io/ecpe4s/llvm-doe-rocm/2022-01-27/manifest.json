@@ -1,0 +1,123 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MPICH (MPI runtime + hydra launcher)",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-ubuntu20.04-x86_64/clang-13.0.0/mpich-3.4.2-wapj7cdm33kr7itgvodew42qmedg7trn/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libhwloc.so.15",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "clang",
+          "compiler_version": "13.0.0",
+          "evidence": [
+            ".spack/spec.json: mpich@3.4.2, compiler clang@13.0.0 (the llvm-doe toolchain), arch linux-ubuntu20.04-x86_64",
+            "spec variants: device=ch4, netmod=ofi, pmi=pmi, hydra=true, fortran=true, romio=true, hwloc=true, verbs=false, slurm=false",
+            "libmpi.so.12.1.11 NEEDED: libhwloc.so.15, libfabric.so.1, libatomic.so.1 -> OFI/libfabric transport",
+            "dependency libfabric@1.14.0 fabrics=[rxm, sockets, tcp, udp] (no verbs, no EFA/psm2)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib64",
+          "$ORIGIN/../../libfabric-1.14.0-i7stq2c7ibyyyiae7trotop4r3ateqtg/lib",
+          "$ORIGIN/../../hwloc-2.7.0-k2yoxq3oydnzzcvsd3j4kt5ezxq43ucy/lib",
+          "$ORIGIN/../../ncurses-6.2-rxwgsk72hi4qm5ckbk4fl3vrrvqwo4yp/lib",
+          "$ORIGIN/../../libxml2-2.9.12-6cbqoby2qrywfcvfjo34p26xqqvec2z3/lib",
+          "$ORIGIN/../../zlib-1.2.11-hqx6qgjynp7rten6vp5hlyoyi6cra6kn/lib",
+          "$ORIGIN/../../xz-5.2.5-i4lq2tr7bq2r4v5cmyyt5cful5bj473e/lib",
+          "$ORIGIN/../../libiconv-1.16-63kjddd7ysijxbqh5rxqjobnm7e3vapn/lib",
+          "$ORIGIN/../../libpciaccess-0.16-qe43o3675z3ldvae5wicg6au57bd472p/lib",
+          "$ORIGIN/../../../gcc-11.1.0/llvm-doe-13.0.0-56fgomxwayqvqq7l3kdsmoy4jweifepy/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "llvm-doe (LLVM/Clang/Flang DOE fork)",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-ubuntu20.04-x86_64/gcc-11.1.0/llvm-doe-13.0.0-56fgomxwayqvqq7l3kdsmoy4jweifepy/bin/clang-13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libclang-cpp.so.13",
+          "libLLVM-13.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.1.0",
+          "evidence": [
+            "/spack/.../llvm-doe-13.0.0-56fgomx/.spack/spec.json: name=llvm-doe version=13.0.0, compiler gcc@11.1.0, arch linux-ubuntu20.04-x86_64",
+            "spec variants: cuda=false, flang=true, mlir=true, lld=true, lldb=true, omp_as_runtime=true, build_type=Release, shared_libs=false, llvm_dylib=true",
+            "spack-configure-args.txt: -DLLVM_TARGETS_TO_BUILD=NVPTX;AMDGPU;X86, -DLLVM_ENABLE_RUNTIMES=openmp, -DCUDA_TOOLKIT_ROOT_DIR=IGNORE, -DLIBOMPTARGET_DEP_CUDA_DRIVER_LIBRARIES=IGNORE",
+            "no libomptarget.rtl.* offload plugin installed (only lib/libomptarget.so, which links no HSA/CUDA libs)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib64",
+          "$ORIGIN/../../binutils-2.36.1-yahjhll25hijiwf2v7jp7sxqtgijphli/lib",
+          "$ORIGIN/../../zlib-1.2.11-civxkiagoyviqxb77hb2zhuzea3jhxsg/lib",
+          "$ORIGIN/../../hwloc-2.7.0-pxei3zorhllbhtmihgba4r3wyuax42pd/lib",
+          "$ORIGIN/../../libpciaccess-0.16-oqllgkypf6t64b747gtrl4qdcwn6ae7j/lib",
+          "$ORIGIN/../../libxml2-2.9.12-6nq2vv47dubv4hlz36wq3elmnzvnzusg/lib",
+          "$ORIGIN/../../libiconv-1.16-qnmvhfnytn2vtymfczshlcvbpfuhr2wu/lib",
+          "$ORIGIN/../../xz-5.2.5-hcbat4k6vztfgdutsnc3g7yydxdlzny2/lib",
+          "$ORIGIN/../../ncurses-6.2-3q2u23fiaazyy726srzd7el5fmel2ctq/lib",
+          "$ORIGIN/../../libedit-3.1-20210216-6rvqhjlvhamcrsazcrhqbgfup374hh2u/lib",
+          "$ORIGIN/../../pcre-8.44-o7xgrp4rgmqbne3tnavkxl3bbgoliki6/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/llvm-doe-rocm@sha256:5dbd12204074413b4f26a3d72d8deb7df6253c7b76dc84a8b4ab16b21dd0ec21",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/llvm-doe-rocm:2022-01-27",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

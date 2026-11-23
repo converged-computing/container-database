@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nginx (static web UI server for Intel \"Store Wide Loss Prevention\" POI front-end; no HPC solver present)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpcre2-8.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nginx autoconf configure (upstream nginx Debian package build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/sbin/nginx -> 'nginx/1.27.5' and full --with-* configure argument list, '-O2'",
+            "/docker-entrypoint.sh + /docker-entrypoint.d/{10-listen-on-ipv6-by-default.sh,15-local-resolvers.envsh,20-envsubst-on-templates.sh,30-tune-worker-processes.sh} are verbatim stock docker-library nginx image scripts",
+            "/usr/sbin/nginx-debug present (stock nginx image pairing)",
+            "detect_provenance /usr/sbin -> no HPC build system, compiler metadata absent (stripped distro package)"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/poi-ui@sha256:cca8171df7bdb70f540331b34f83036673a64a8b127fdee9ad90bbc7e1dade58",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/poi-ui:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

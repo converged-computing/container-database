@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "julia",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/julia",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjulia.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt upstream Julia binary tarball layout; detect_provenance found no build-system metadata)",
+          "compiler": "gcc",
+          "compiler_version": "7.3.0 (also 4.4.7/4.8.5 objects present in libjulia)",
+          "evidence": [
+            "/usr/local/bin/julia ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libjulia.so.1, RPATH $ORIGIN/../lib",
+            "libjulia.so.1.5 NEEDED: libunwind.so.8, libLLVM-9jl.so, libstdc++.so.6 (no libcudart/libamdhip64)",
+            "sys.so NEEDED libjulia.so.1, no fatbin/device_code",
+            "artifact depot /usr/local/share/julia/artifacts/0fd0fb67... contains only CompilerSupportLibraries (gcc runtime), no CUDA BinaryBuilder artifacts",
+            "/workspace/examples/vadd.jl uses CUDA/@cuda kernels"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/julia"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/hpc/julia@sha256:f3c0e973e6b49b2a24e16325f508881985adc91b94ff3c107c9264f2e8aa3d1b",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/hpc/julia:v2.4.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

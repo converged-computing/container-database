@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "metaSNV (snpCall \u2014 SNV caller core)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/metasnv-2.0.4/src/snpCaller/snpCall",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (metaSNV src/snpCaller/Makefile) inside conda-build",
+          "compiler": "conda-forge gcc 13.3.0-1 (GCC note string in binary; also GCC 4.8.5 Red Hat note from prebuilt objects/CRT)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metasnv-2.0.4-py311h13b32c1_9.json lists share/metasnv-2.0.4/src/snpCaller/snpCall with prefix_placeholder /opt/conda/conda-bld/metasnv_1734156425234/_h_env_placehold...",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64, url metasnv-2.0.4-py311h13b32c1_9.tar.bz2",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-1)'",
+            "src/snpCaller/Makefile: CFLAGS := -std=c++0x -O2 -Wall -Wno-sign-compare; links with $(CXX), no extra libs",
+            "inspect_elf: NEEDED has no libcudart/libamdhip64/libmpi/libfabric; device_code empty"
+          ],
+          "flags": [
+            "-std=c++0x",
+            "-O2",
+            "-Wall",
+            "-Wno-sign-compare"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metaSNV (qaCompute \u2014 coverage/QA tool)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/metasnv-2.0.4/src/qaTools/qaCompute",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (metaSNV src/qaTools/Makefile) inside conda-build",
+          "compiler": "conda-forge gcc 13.3.0-1",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metasnv-2.0.4-py311h13b32c1_9.json lists share/metasnv-2.0.4/src/qaTools/qaCompute (79408 bytes) and qaCompute.o",
+            "conda depends include 'htslib >=1.21,<1.22.0a0' and 'libzlib >=1.3.1,<2.0a0', matching NEEDED libhts.so.3 + libz.so.1",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-1)'",
+            "src/qaTools/Makefile: LIBS = $(HTSLIB_LIBS) -lhts -pthread -lz",
+            "inspect_elf: NEEDED has no libcudart/libamdhip64/libmpi/libfabric; device_code empty; libpthread only (thread-level, not MPI)"
+          ],
+          "flags": [
+            "-Wno-sign-compare",
+            "$(HTSLIB_CFLAGS)",
+            "-lhts",
+            "-pthread",
+            "-lz"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/metasnv@sha256:3487ccff9ebc92884c5d7b142765b8eb5bb18fca595c220e7c26889938a623d4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/metasnv:2.0.4--py311h13b32c1_9",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

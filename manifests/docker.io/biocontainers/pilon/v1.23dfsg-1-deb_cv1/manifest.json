@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pilon",
+        "arch": "amd64",
+        "binary": "/usr/lib/jvm/java-11-openjdk-amd64/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), biocontainers image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/pilon read: java -jar /usr/share/java/pilon.jar",
+            "/usr/share/doc/pilon/copyright: Debian packaging, Files-Excluded lib/*",
+            "inspect_elf on bin/java and lib/server/libjvm.so: no libcudart/libamdhip64/libmpi/libfabric",
+            "find for *libcudart* and *mpi* under /usr returned no real matches",
+            "/opt empty, /usr/local/bin empty - no second (CUDA/CPU) build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/pilon@sha256:ad53010edac11fa26b6b527a92fcd8e9bc2ca367232752add085d1496947b4d2",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/pilon:v1.23dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

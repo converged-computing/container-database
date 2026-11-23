@@ -1,0 +1,216 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rocminfo (ROCm/HSA agent enumeration tool)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-4.3.1/bin/rocminfo",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor ROCm distribution package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-4.3.1/.info/version-libs = 4.3.1-59",
+            "/opt/rocm -> /opt/rocm-4.3.1",
+            "detect_provenance on /opt/rocm-4.3.1 found no spack/cmake residue (prebuilt vendor tree)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../../lib",
+          "$ORIGIN/../lib64",
+          "$ORIGIN/../../lib64",
+          "$ORIGIN/../../../lib64",
+          "$ORIGIN/../hsa/lib",
+          "$ORIGIN/../../hsa/lib",
+          "$ORIGIN/../../../hsa/lib",
+          "$ORIGIN/../../hip/lib",
+          "$ORIGIN/../opencl/lib",
+          "$ORIGIN/../../opencl/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocBLAS (ROCm/HIP GPU math library, fat-binary device code)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-4.3.1/lib/librocblas.so.0.1.40301",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libamdhip64.so.4",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor ROCm distribution package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "links libamdhip64.so.4 (HIP runtime)",
+            ".hip_fatbin section present",
+            "embedded amdgcn-amd-amdhsa targets: gfx803, gfx900, gfx906, gfx908, gfx90a, gfx1010, gfx1011, gfx1012, gfx1030",
+            "/opt/rocm-4.3.1/.info/version-libs = 4.3.1-59"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../lib64",
+          "$ORIGIN/../hsa/lib",
+          "$ORIGIN/../../hip/lib",
+          "$ORIGIN/../opencl/lib",
+          "/opt/rocm-4.3.1/hip/lib",
+          "/opt/rocm-4.3.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MPICH 3.4.2 runtime/launcher (mpiexec.hydra)",
+        "arch": "amd64",
+        "binary": "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/mpich-3.4.2-qfhacakdkcdmvjzstuukmphjr4khbdgn/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libhwloc.so.15",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@9.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "spack install prefix /bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/mpich-3.4.2-...",
+            "detect_provenance: spack build residue",
+            "/spack.yaml specs: mpich@3.4.2 ~wrapperrpath, cmake@3.21.4 ~openssl; packages.all.target=x86_64, compiler gcc@9.3.0",
+            "mirror E4S https://cache.e4s.io/uo-containers"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/mpich-3.4.2-qfhacakdkcdmvjzstuukmphjr4khbdgn/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/libfabric-1.13.1-qcqjomw2ar4zgnkihm3f3sfwnusucztg/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/hwloc-2.5.0-a2zhcg7fvhigtg2wwosojo6j7uprtk7n/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/ncurses-6.2-nxjjphalwbf2ywlxpn74nsfcsrq2bbtd/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/libxml2-2.9.12-q36m6rq2m6rkf73kguui3q46wkqghzov/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/zlib-1.2.11-ufqpqnpj5gjkfx5sd2o3twwveuowcz2b/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/xz-5.2.5-5hue7ovxhmvykzewwns4xvmyb4gnezgr/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/libiconv-1.16-zth4ohvj7y3p532iqjw7fptg3kkn3ixv/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/libpciaccess-0.16-4jbn7mznw664dc4mlseouzovsfx6sor5/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "libfabric 1.13.1 fabric test/benchmark (fi_pingpong)",
+        "arch": "amd64",
+        "binary": "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/libfabric-1.13.1-qcqjomw2ar4zgnkihm3f3sfwnusucztg/bin/fi_pingpong",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@9.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "spack install prefix .../gcc-9.3.0/libfabric-1.13.1-qcqjomw2ar4zgnkihm3f3sfwnusucztg",
+            "spack build residue (.spack/archived-files/spack-src)",
+            "pulled as MPICH dependency per /spack.yaml"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/libfabric-1.13.1-qcqjomw2ar4zgnkihm3f3sfwnusucztg/lib",
+          "/bootstrap/gpu-base/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/libfabric-1.13.1-qcqjomw2ar4zgnkihm3f3sfwnusucztg/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/rocm@sha256:174920b7f05ffcfe3373828a1415ca3df87879c52e46548a9db96ce24706b95f",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/rocm:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,117 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "transabyss (ABySS assembly engine, MPI/distributed)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ABYSS-P",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libdl.so.2",
+          "libmpi.so.40",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda abyss-2.0.2-h51208dd_5, depends on openmpi)",
+          "compiler": "gcc",
+          "compiler_version": "4.8.2 20140120 (Red Hat 4.8.2-15)",
+          "evidence": [
+            "inspect_elf ABYSS-P: NEEDED libmpi.so.40 -> Open MPI 4.x ABI",
+            "/usr/local/lib/libmpi.so.40 resolves to libmpi.so.40.30.6, NEEDED libopen-rte.so.40 + libopen-pal.so.40 (Open MPI runtime)",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json and mpi-1.0-openmpi.json -> Open MPI 4.1.6 from conda",
+            "abyss conda json depends: [bwa, libstdcxx-ng, make, openmpi, pandoc, sqlite]",
+            "libopen-pal NEEDED has no libfabric/libefa/libucp -> no high-speed-fabric linkage; TCP/shm BTL only",
+            "scan_strings ABYSS-P: MPI_Init present; GCC 4.8.2",
+            "same linkage class as /usr/local/bin/abyss-paired-dbg-mpi (also NEEDED libmpi.so.40)",
+            "no libcudart/libamdhip64 and no fatbin/device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "transabyss (ABySS assembly engine, serial)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ABYSS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda abyss-2.0.2-h51208dd_5, pulled in by transabyss-2.0.1-pyhdfd78af_8)",
+          "compiler": "gcc",
+          "compiler_version": "4.8.2 20140120 (Red Hat 4.8.2-15)",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/abyss-2.0.2-h51208dd_5.json: name=abyss version=2.0.2, channel bioconda/linux-64, lists bin/ABYSS and bin/ABYSS-P",
+            "/usr/local/conda-meta/transabyss-2.0.1-pyhdfd78af_8.json (noarch python wrapper; /usr/local/bin/transabyss is a script, not ELF)",
+            "conda-build prefix placeholder /opt/conda/conda-bld/abyss_1529741576815/_h_env_placehold...",
+            "scan_strings ABYSS: GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)",
+            "inspect_elf ABYSS: no libmpi, no libgomp, no libcudart/libamdhip64; sqlite3 only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/transabyss@sha256:fad6fc08414233581843f244c64c4f7b6c0a2cc37c2e353164fd0293ebe975af",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/transabyss:2.0.1--pyhdfd78af_8",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

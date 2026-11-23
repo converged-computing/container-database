@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "xclone",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/xclone-0.4.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python -> xclone ships only .py/.pyc, no .so of its own (find for *.so under site-packages/xclone returned empty)",
+            "no xclone console-script in /usr/local/bin; used as an importable library driven by /usr/local/bin/python3.12",
+            "numerical stack read via inspect_elf: numpy _multiarray_umath NEEDED=[libcblas.so.3,libm,libgcc_s,libc] -> BLAS only, no GPU",
+            "/usr/local/lib/libopenblasp-r0.3.30.so (soname libopenblas.so.0) NEEDED=[libm,libpthread,libgfortran.so.5,libc]; strings show DYNAMIC_ARCH + Prescott/NEHALEM/Haswell/SkylakeX/Zen kernels -> portable runtime CPU dispatch, pthread-threaded",
+            "libtorch.so NEEDED=[libtorch_cpu.so] only; libtorch_cpu.so NEEDED has no libcudart/libamdhip64 (BLAS/LAPACK + libgomp + protobuf/absl)",
+            "scan_strings on libtorch_cpu.so: NO match for libcudart/cudaMalloc/USE_CUDA/CUDA_HOME/hipMalloc/USE_ROCM/torch_cuda; only AVX2/AVX512 CPU dispatch strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/xclone@sha256:ebe93c4726831d7a89666f72da508569e5e9aaa367cdfdc1bc3f2dc666f58ca7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/xclone:0.4.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

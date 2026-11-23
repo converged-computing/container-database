@@ -1,0 +1,269 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "wise2 GeneWise (dvorfs compute engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/genewisedb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libglib-2.0.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC crosstool-NG 1.24.0.133 (conda toolchain); some objects GCC 4.4.7",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/wise2-2.4.1-h40d77a6_1.json",
+            "strings: 'Wise2', 'GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty)'",
+            "needed libpthread.so.0 -> POSIX-threads build (dvorfs invokes -pthread -pthr_no N)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER3 (dvorfs presearch engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.3.2-h1b792b2_1.json",
+            "strings show '--cpu' and 'pthread' but no '--mpi'/'run as an MPI' and no libmpi in NEEDED -> non-MPI (threads-only) build",
+            "strings show 'sse' -> SSE2 vector implementation of the DP kernels"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dvorfs (driver entrypoint, CPython 3.9)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dvorfs -> /usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/dvorfs-1.0.1-pyhdfd78af_0.json",
+            "/usr/local/bin/dvorfs is an easy-install console_scripts entrypoint with shebang /usr/local/bin/python",
+            "conda depends: bedtools, emboss, hmmer, hmmer2, numpy, pandas, python>=3.6, wise2",
+            "python-3.9.4-hffdb5ce_0_cpython, numpy-1.20.3-py39hdbf815f_1, libopenblas-0.3.15-pthreads_h8fe5266_1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (dvorfs windowing/region ops)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda gcc/libstdc++ 9.3.0 toolchain (libstdcxx-ng-9.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bedtools-2.30.0-h7d7f7ad_1.json",
+            "NEEDED libstdc++.so.6 (C++), compression libs z/bz2/lzma",
+            "RPATH $ORIGIN/../lib resolves into the conda prefix"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER2 (dvorfs HMM2 profile builder)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmbuild2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer2-2.3.2-h779adbc_6.json",
+            "binaries installed with '2' suffix (hmmbuild2, hmmsearch2, hmmconvert2) to coexist with HMMER3",
+            "NEEDED has no libmpi -> non-MPI build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "EMBOSS transeq (dvorfs 6-frame translation)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/_transeq (wrapped by /usr/local/bin/transeq)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnucleus.so.6",
+          "libacd.so.6",
+          "libajaxdb.so.6",
+          "libensembl.so.6",
+          "libajaxg.so.6",
+          "libajax.so.6",
+          "libezlib.so.1",
+          "libeexpat.so.1",
+          "libepcre.so.7",
+          "libeplplot.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/emboss-6.6.0-h440b012_4.json",
+            "dynamically linked against EMBOSS AJAX libs (libajax/libacd/libnucleus) in the conda prefix via RPATH $ORIGIN/../lib",
+            "/usr/local/bin/transeq is a shell wrapper that execs _transeq"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/dvorfs@sha256:32cd4ae9df453f3c687b7a9aa7bf9491752711c940fa60f2cb720399b529e37f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/dvorfs:1.0.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

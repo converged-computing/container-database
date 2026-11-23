@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nda-tools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nda",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda-built biocontainer env",
+            "/usr/local/conda-meta/nda-tools-0.7.0-pyh106432d_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\" -> pure-Python, no compiled objects shipped",
+            "package file list contains only .py/.pyc/.yml/.cfg plus unix_python_entry_point scripts (bin/nda, bin/vtcmd, bin/downloadcmd, bin/unit_tests, bin/integration_tests)",
+            "/usr/local/bin/nda is a /bin/sh+python shim exec'ing /usr/local/bin/python, importing NDATools.clientscripts.nda",
+            "/usr/local/bin/{vtcmd,downloadcmd} shebang #!/usr/local/bin/python3.14",
+            "inspect_elf /usr/local/bin/python3.14: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc only, RPATH $ORIGIN/../lib, device_code []",
+            "find *.so* under site-packages/NDATools -> [] (no native extension modules)",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib -> [] (no GPU runtime, no MPI, no high-speed fabric)",
+            "conda depends: boto3, keyring, mock, packaging, pandas, pydantic>=2, python, pyyaml, requests, s3transfer, setuptools, tabulate, tqdm -> HTTP/S3 data-transfer client stack"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/nda-tools@sha256:179dd54f98978f3583b7e75922a74126384eb7ecd19f2d6a2cfb2491fa65747b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/nda-tools:0.7.0--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

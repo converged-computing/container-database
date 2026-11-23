@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "IBM Aspera CLI (ascp4 fasp4 transfer engine) \u2014 payload of mtbl-labs-uploader",
+        "arch": "amd64",
+        "binary": "/root/.aspera/cli/bin/ascp4",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary (IBM/Aspera Jenkins CI), no in-image build system",
+          "compiler": "GCC (Red Hat 4.1.2 era toolchain, same vendor build as ascp)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, interpreter /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/librt/libm/libdl/libc only, RPATH $ORIGIN:$ORIGIN/../lib",
+            "/root/.aspera/cli/product-info.mf declares Aspera CLI 3.7.2.354.010c3b8 for the whole bin/ tree",
+            "detect_provenance on /root/.aspera/cli: build_system unknown (no CMake/autotools/spack metadata) -> shipped as vendor tarball"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "IBM Aspera CLI (aspera C++ command/faspmanager front-end) \u2014 payload of mtbl-labs-uploader",
+        "arch": "amd64",
+        "binary": "/root/.aspera/cli/bin/aspera",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary, built on IBM/Aspera Jenkins CI (release config), no in-image build system",
+          "compiler": "GCC/g++ (links libstdc++.so.6, libgcc_s.so.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf RPATH leaks vendor CI paths: /var/tmp/jenkins/workspace/aspera-cmd-linux-64-1/{3rdparty,utils,sdk/faspmanager/cpp}/BUILD/linux-64-release/lib",
+            "C++ linkage (libstdc++.so.6 + libgcc_s.so.1) distinguishes this build from the pure-C ascp/ascp4",
+            "/root/.aspera/cli/product-info.mf: Aspera CLI 3.7.2.354.010c3b8",
+            "detect_provenance: build_system unknown, no build logs/CMakeCache in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/var/tmp/jenkins/workspace/aspera-cmd-linux-64-1/3rdparty/BUILD/linux-64-release/lib",
+          "/var/tmp/jenkins/workspace/aspera-cmd-linux-64-1/utils/BUILD/linux-64-release/lib",
+          "/var/tmp/jenkins/workspace/aspera-cmd-linux-64-1/sdk/faspmanager/cpp/BUILD/linux-64-release/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "IBM Aspera CLI (ascp fasp3 transfer engine) \u2014 payload of mtbl-labs-uploader",
+        "arch": "amd64",
+        "binary": "/root/.aspera/cli/bin/ascp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary (IBM/Aspera Jenkins CI), no in-image build system",
+          "compiler": "GCC",
+          "compiler_version": "4.1.2 20080704 (Red Hat 4.1.2-55)",
+          "evidence": [
+            "/root/.aspera/cli/product-info.mf: <name>Aspera CLI</name><version>3.7.2.354.010c3b8</version>",
+            "inspect_elf: ET_EXEC amd64, interpreter /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/librt/libm/libdl/libc only",
+            "scan_strings: 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-55)' repeated across all CUs -> built on RHEL5-era toolchain, not in this Ubuntu image",
+            "scan_strings: version token '3.7.2.137926', 'Aspera', 'fasp'",
+            "sibling ELF /root/.aspera/cli/bin/aspera carries vendor Jenkins RPATHs /var/tmp/jenkins/workspace/aspera-cmd-linux-64-1/...",
+            "detect_provenance on /root/.aspera/cli and /usr/local/bin: build_system unknown, no CMakeCache/spack/configure logs",
+            "driver /usr/local/bin/uploadToMetaboLightsLabs.py invokes 'ascp -QT -P 33001 -L . -l 300M ...' via subprocess"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/mtbl-labs-uploader@sha256:8a3556841c34bc9a4e1c18d1b217b67d6e4d4dae2d19d48271d6528e8ee454bb",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/mtbl-labs-uploader:phenomenal-v0.1.1_cv0.5.16",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

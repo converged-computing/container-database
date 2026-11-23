@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "spectra-cluster-cli",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/spectra-cluster-cli-1.1.2.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "maven (prebuilt java release artifact)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /home/biodocker/bin/spectra-cluster-cli (wrapper invokes java -jar)",
+            "find / '*spectra*' -> only jars under /home/biodocker/bin, no native binary and no conda-packaged second copy",
+            "inspect_elf /usr/bin/java -> amd64, NEEDED [libjli.so, libc.so.6]",
+            "inspect_elf libjvm.so -> NEEDED [libstdc++, libm, libdl, libpthread, libc], device_code []",
+            "scan_strings on jar for mpi/cuda -> no matches",
+            "README.md documents pure-Java tool, CPU-core parallel clustering"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/spectra-cluster-cli@sha256:36b544eb0c6be21a096541fbe5261338477ef9575a32b6030cd9d5a5a427a4ab",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/spectra-cluster-cli:vv1.1.2_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

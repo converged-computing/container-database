@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel oneAPI DPC++/SYCL toolchain runtime (no HPC application present; toolkit image)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/compiler/2025.3/bin/sycl-ls",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsycl.so.8",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor binary distribution (Intel oneAPI installer layout /opt/intel/oneapi)",
+          "compiler": "Intel oneAPI DPC++/C++ (icx/icpx)",
+          "compiler_version": "2025.3",
+          "evidence": [
+            "strings in bin/icpx: 'Intel(R) oneAPI DPC++', '2025.3', 'clang version'",
+            "versioned component dirs compiler/2025.3, mkl/2025.3, tbb/2022.3, cpp-essentials/2025.3 + setvars.sh",
+            "detect_provenance found no CMake/Spack/build logs -> prebuilt vendor packages, not compiled in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "oneMKL SYCL-offload library stack (GPU-offload math variant)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2025.3/lib/libmkl_sycl_blas.so.5",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsycl.so.8",
+          "libOpenCL.so.1",
+          "libdl.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor binary distribution (Intel oneAPI oneMKL 2025.3)",
+          "compiler": "Intel oneAPI DPC++ (SYCL)",
+          "compiler_version": "2025.3",
+          "evidence": [
+            "inspect_elf NEEDED: libsycl.so.8, libOpenCL.so.1 (SYCL/OpenCL offload path)",
+            "sibling CPU-only stack: libmkl_rt.so.2 NEEDED only libdl.so.2; libmkl_avx2/avx512/mc3/def dispatch libs present (AVX2/AVX-512 CPU kernels)",
+            "ScaLAPACK/BLACS provided for both Intel MPI and Open MPI (libmkl_blacs_intelmpi_*, libmkl_blacs_openmpi_*) but no MPI runtime is shipped"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/cpp-essentials@sha256:0c9c91bb21eab0030f5f1dc28c63b53f3e5d4f1bcbaa54d4d830108e6362da8e",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/cpp-essentials:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

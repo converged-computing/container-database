@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sanitizeme (samtools filtering engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.12-hd5e65b6_0.json",
+            "/usr/local/bin/SanitizeMe_CLI.py invokes samtools view -u -f 4 and samtools bam2fq",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "dynamic htslib libhts.so.3 resolved via $ORIGIN/../lib",
+            "interpreter /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sanitizeme (minimap2 alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.17-hed695b0_3.json",
+            "/usr/local/conda-meta/sanitizeme-1.1-hdfd78af_2.json",
+            "/usr/local/bin/SanitizeMe_CLI.py invokes minimap2 -ax <preset> -t <threads>",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "interpreter /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sanitizeme@sha256:aa169029eeb18586aaa780b43b6d1ab1f46e5e3f4614fe807338c859b7b6439c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sanitizeme:1.1--hdfd78af_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

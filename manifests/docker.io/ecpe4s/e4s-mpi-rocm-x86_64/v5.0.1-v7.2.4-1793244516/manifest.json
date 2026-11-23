@@ -1,0 +1,123 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROCm 7.2.4 HIP/MIOpen GPU stack (representative app: MIOpenDriver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-7.2.4/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor AMD ROCm distribution packages (not spack; no CMakeCache/spack.lock under /opt/rocm-7.2.4)",
+          "compiler": "AMD LLVM/clang (clang version strings in binary; amdclang/hipcc shipped in /opt/rocm-7.2.4/bin)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-7.2.4/.info/version",
+            "inspect_elf /opt/rocm-7.2.4/bin/MIOpenDriver",
+            "inspect_elf /opt/rocm-7.2.4/lib/libamdhip64.so.7",
+            "inspect_elf /opt/rocm-7.2.4/bin/rocminfo",
+            "detect_provenance /opt/rocm-7.2.4 -> unknown (no build metadata)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MPICH (MPI runtime / launcher stack, E4S mpi base layer)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/mpi/pkgs/mpich-5.0.1/lib/libmpi.so.12.6.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack (autotools under the hood) + spack env depfile Makefile",
+          "compiler": "gcc@13.3.0 (external, /usr/bin/gcc, ubuntu24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/mpi/spack.yaml",
+            "/opt/mpi/spack.lock",
+            "/opt/mpi/concretize.log",
+            "/opt/mpi/Makefile (spack env depfile)",
+            "/opt/mpi/build-and-install-mpich.sh",
+            "inspect_elf of libmpi.so.12.6.1 / mpiexec.hydra / libfabric.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-mpi-rocm-x86_64@sha256:1853ae3674a143d866e57f2ceff43b06ead71fc7da4dabe7fb2e2a16a1b139d9",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-mpi-rocm-x86_64:v5.0.1-v7.2.4-1793244516",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

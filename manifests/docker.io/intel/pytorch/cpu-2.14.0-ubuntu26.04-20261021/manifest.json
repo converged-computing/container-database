@@ -1,0 +1,156 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pytorch",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (scikit-build-core 1.0.3), upstream PyTorch CI",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch-2.14.0+cpu.dist-info/METADATA + WHEEL",
+            "torch/version.py: cuda=None, hip=None, rocm=None, xpu=None",
+            "inspect_elf libtorch_cpu.so NEEDED has no libcudart/libamdhip64/libze_loader; device_code empty",
+            "strings: oneDNN, mkl_, AVX512/AMX, XNNPACK, ProcessGroupGloo (no ProcessGroupMPI)",
+            "no libmpi*/libfabric*/libccl*/libefa* anywhere in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchaudio",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.14/site-packages/torchaudio/lib/libtorchaudio.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel from upstream PyTorch CI (GitHub Actions runner conda env leaked in RPATH /__w/_temp/conda_environment_23408961945/lib)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torchaudio-2.11.0+cpu.dist-info",
+            "links only libtorch_cpu/libtorch/libc10 - no CUDA/HIP runtime",
+            "device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_23408961945/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.14/site-packages/torchvision/_C_stable.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel from upstream PyTorch CI (GitHub Actions runner conda env leaked in RPATH /__w/_temp/conda_environment_33057293360/lib)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torchvision-0.29.0+cpu.dist-info",
+            "links only libtorch_cpu/libtorch/libc10 - no CUDA/HIP runtime",
+            "device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_33057293360/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.43",
+      "os_codename": "resolute",
+      "os_id": "ubuntu",
+      "os_version_id": "26.04"
+    },
+    "reproduce": {
+      "digest": "intel/pytorch@sha256:8b3627c389ec9f6fbc0f0df7dc6bc737734ee8f845bf4ccd45f2adc13b72296f",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/pytorch:cpu-2.14.0-ubuntu26.04-20261021",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

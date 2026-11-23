@@ -1,0 +1,167 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "aiter (AMD AI Tensor Engine kernel modules used by vLLM ROCm path)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/aiter/jit/module_custom_all_reduce.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "aiter JIT/ahead-of-time HIP module build (prebuilt .so set under aiter/jit)",
+          "compiler": "hipcc / ROCm clang",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf module_custom_all_reduce.so",
+            "inspect_elf module_aiter_core.so",
+            "read_text /app/versions.txt"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm (ROCm/HIP build, vLLM 0.32.0+rocm723 serving engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libhipblaslt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake wheel (pip-installed into /usr/local/lib/python3.12/dist-packages)",
+          "compiler": "AMD ROCm clang (hipcc) - 'clang version 22.0.0' in embedded strings",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.7 + .hip_fatbin",
+            "read_text /app/versions.txt",
+            "read_text vllm-0.32.0+rocm723.dist-info/METADATA"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-7.2.3/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fa3_fwd (FlashAttention-3 forward kernels, CUDA build - stray/non-ROCm variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/fa3_fwd/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libcudart.so.13",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt PyPI wheel (fa3_fwd-0.0.3.dist-info)",
+          "compiler": "nvcc, CUDA 'release 13.0' / 13.0.88 (embedded strings)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf shows libcudart.so.13 + .nv_fatbin",
+            "scan_strings sm_90a/sm_80, release 13.0",
+            "find libtorch_cuda.so returned nothing"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/vllm-omni@sha256:ed336f73e44f87bcab955092b92004181d8d912fd63240928847155c0bb1e855",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/vllm-omni:ffb33c3e79a763038fd1d7c470d9f02b29960526",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

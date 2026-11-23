@@ -1,0 +1,240 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cupy",
+        "arch": "amd64",
+        "binary": "/var/lib/jenkins/cupy/cupy/_core/core.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librocblas.so.3"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.5",
+          "libhipblas.so.1",
+          "libhipfft.so",
+          "libhiprand.so.1",
+          "libhipsparse.so.0",
+          "librocfft.so.0",
+          "libroctx64.so.4",
+          "librocblas.so.3",
+          "librocsolver.so.0",
+          "librocsparse.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools + cupy_builder (in-place/develop build, CUPY_INSTALL_USE_HIP)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.5 + hipBLAS/hipFFT/hipRAND/hipSPARSE/rocFFT/rocBLAS/rocSOLVER/rocSPARSE (HIP backend, not CUDA)",
+            "cupy.egg-info/PKG-INFO: Name cupy, Version 13.0.0a1",
+            "cupy/cuda/thrust.cpython-38...so carries .hip_fatbin with gfx803..gfx940 and amdgcn-amd-amdhsa",
+            "cupy_backends/cuda/libs/nccl...so NEEDED librccl.so.1 (RCCL stands in for NCCL)",
+            "core.so itself has no fatbin: CuPy JIT-compiles kernels at runtime via hiprtc",
+            "build tree /var/lib/jenkins/cupy/build/{temp,lib}.linux-x86_64-cpython-38"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/envs/py_3.8/lib",
+          "/opt/rocm/hipfft/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.8/lib/python3.8/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librccl.so.1",
+            "librocblas.so.3"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libamdhip64.so.5",
+          "libMIOpen.so.1",
+          "libroctx64.so.4",
+          "libhipfft.so",
+          "libhiprand.so.1",
+          "libhipsparse.so.0",
+          "libhipsolver.so.0",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.3",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake (PyTorch source build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: hip='5.6.31061-8c743ae5d', cuda=None, git_version=70f6d0ce",
+            "inspect_elf NEEDED libamdhip64.so.5, libMIOpen.so.1, librccl.so.1, librocblas.so.3",
+            "device_code sections .hip_fatbin/.hipFatBinSegment present",
+            "strings: gfx803..gfx1101, 'AMD clang version 16.0.0'",
+            "/opt/rocm-5.6.0/.info/version = 5.6.0-67"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/rocm/hip/lib",
+          "/opt/rocm-5.6.0/lib",
+          "/opt/rocm/roctracer/lib",
+          "/opt/rocm/rccl/lib",
+          "/opt/conda/envs/py_3.8/lib",
+          "/opt/rocm/lib",
+          "/opt/rocm/magma/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mpi4py",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.8/lib/python3.8/site-packages/mpi4py/MPI.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools (built against /opt/ompi)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libmpi.so.40 with RUNPATH /opt/ompi/lib -> Open MPI ABI 40",
+            "/opt/ompi/lib/libmpi.so.40.30.5 (Open MPI 4.1.x series)",
+            "mca_pml_ucx.so NEEDED libucp.so.0/libucs.so.0 -> UCX transport available (/opt/ucx)",
+            "libuct_ib.so NEEDED libibverbs.so.1 + libmlx5.so.1 -> InfiniBand/RoCE verbs capable",
+            "no libfabric/libefa anywhere in image -> no EFA support"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/envs/py_3.8/lib",
+          "/opt/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.8/lib/python3.8/site-packages/torchvision-0.15.0a0+c206a47-py3.8-linux-x86_64.egg/torchvision/_C.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libamdhip64.so.5",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools (egg install, source build against PyTorch ROCm)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "egg dir name torchvision-0.15.0a0+c206a47-py3.8-linux-x86_64 and easy-install.pth entry",
+            "inspect_elf NEEDED libamdhip64.so.5, libc10_hip.so, libtorch_hip.so",
+            ".hip_fatbin present -> embedded AMD device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/envs/py_3.8/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "rocm/cupy@sha256:4c2478230a3b35e814a4d3904132ff4882beca9dcdf6ee973437cb462fa3556e",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/cupy:rocm5.6.0_ubuntu20.04_py3.8_pytorch2.0.0_cupy13.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

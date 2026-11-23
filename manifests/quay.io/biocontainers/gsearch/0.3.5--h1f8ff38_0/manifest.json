@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gsearch-binaux-tools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hnswcore",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) + cargo install",
+          "compiler": "rustc 1.94.0 (4a4ef493e 2026-03-02), LLVM 21.1.8",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/.crates.toml maps these 5 bins to the separate crate binaux 0.1.6",
+            "/usr/local/.crates2.json shows binaux built with NO cargo features (vs gsearch crate's annembed_intel-mkl + stdsimd_f)",
+            "inspect_elf on hnswcore/bigsig/superani/FragGeneScanRs: identical libc-only NEEDED, no GPU/MPI libs",
+            "scan_strings on hnswcore for mkl/MKL/openblas/avx512 returned NO matches => no MKL linked, unlike gsearch"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gsearch",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) + cargo install",
+          "compiler": "rustc 1.94.0 (4a4ef493e 2026-03-02), LLVM 21.1.8",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/.crates2.json (features, profile, target, rustc version)",
+            "/usr/local/conda-meta/gsearch-0.3.5-h1f8ff38_0.json (depends: libgcc>=14, libstdcxx>=14, openblas, openssl>=3.5.5; constrains __glibc>=2.17)",
+            "inspect_elf NEEDED shows only libc/libm/libgcc_s/libpthread/librt/libdl - no libmkl_rt, no libopenblas, no libstdc++",
+            "scan_strings found mkl_serv/mkl_blas/MKL/avx2/avx512 symbols inside the binary => Intel MKL statically linked",
+            "no cuda/hip/mpi/libfabric linkage; device_code empty",
+            "max GLIBC version referenced: GLIBC_2.16"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gsearch@sha256:c199062cc79cc00468052f82f9cce22cb68ca9ec6cd45178a722f6792ec1139a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gsearch:0.3.5--h1f8ff38_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

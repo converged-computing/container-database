@@ -1,0 +1,99 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "phyml",
+        "arch": "amd64",
+        "binary": "/usr/lib/phyml/bin/phyml",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg (Debian package, debhelper/autotools)",
+          "compiler": "gcc-8 (Debian buster toolchain present in image, inferred)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/phyml.list lists /usr/lib/phyml/bin/phyml",
+            "/usr/share/doc/phyml/README.Debian: wrapper selects single-processor version at /usr/lib/phyml/bin/phyml",
+            "strings: PhyML, 3.3.2018",
+            "inspect_elf NEEDED = libm, libc only (no MPI, no GPU runtime)",
+            "binary stripped: no GCC version/flag strings recoverable"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "phyml",
+        "arch": "amd64",
+        "binary": "/usr/lib/phyml/bin/phyml-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg (Debian package, debhelper/autotools with --enable-mpi)",
+          "compiler": "gcc-8 via mpicc.openmpi wrapper (inferred)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/phyml.list lists both /usr/lib/phyml/bin/phyml-mpi and /usr/bin/phyml-mpi",
+            "read_text /usr/bin/phyml (dispatch wrapper)",
+            "inspect_elf NEEDED includes libmpi.so.40 + libpthread; no libcudart/libamdhip64",
+            "inspect_elf device_code empty (no fatbin/CUDA/HIP sections)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/phyml@sha256:6cd9db9337c16250cc06cd3c71e0b02e91c64646ab2e8c82b14b35dfe14e939c",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/phyml:v3-3.3.20180621-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

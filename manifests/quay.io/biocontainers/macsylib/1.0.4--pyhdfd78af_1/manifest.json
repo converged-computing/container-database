@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER 3.4 (hmmbuild - profile builder, BLAS/GSL-linked variant of same package)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmbuild",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libgsl.so.25",
+          "libopenblas.so.0",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64 binary package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf(/usr/local/bin/hmmbuild): NEEDED libmpi.so.40 + libgsl.so.25 + libopenblas.so.0",
+            "same conda package json as hmmsearch (hmmer-3.4-hb6cb901_4) -> same compile, different link set",
+            "no GPU runtime in NEEDED, no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER 3.4 (hmmsearch - search engine invoked by macsylib)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64 binary package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json lists bin/hmmsearch; depends: gsl >=2.7, libgcc >=13, openmpi >=4.1.6,<5.0a0",
+            "inspect_elf(/usr/local/bin/hmmsearch): NEEDED libmpi.so.40 -> MPI-enabled HMMER build",
+            "/usr/local/lib/libmpi.so.40 -> libmpi.so.40.30.6 (Open MPI 4.1.6); conda-meta openmpi-4.1.6-hc5af2df_101.json, 'mpi 1.0 openmpi'",
+            "strings in hmmsearch include gcc/GCC and 'sse' (SSE2 vector backend of easel/hmmer)",
+            "no libcudart/libamdhip64 in NEEDED and no fatbin/device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "macsylib 1.0.4 (MacSyLib; msl_data / msl_profile entry points)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/msl_data (python entry point, interpreter /usr/local/bin/python3.14)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch python package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/macsylib-1.0.4-pyhdfd78af_1.json: noarch:python, package_type noarch_python",
+            "bin/msl_data listed as unix_python_entry_point",
+            "msl_data shebang #!/usr/local/bin/python3.14 importing macsylib.scripts.macsydata",
+            "detect_provenance(/usr/local) -> conda, evidence /usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/macsylib@sha256:10c5dada185bc0cf828ec0bc8c62b35928a538f9f1354d6202ab0b71c25bdac2",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/macsylib:1.0.4--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

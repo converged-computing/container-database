@@ -1,0 +1,188 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gnali (pysam native extension backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/site-packages/pysam/libchtslib.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf rpath leaks builder path /opt/conda/conda-bld/pysam_1572199036399/_build_env/lib -> conda-build recipe pysam",
+            "13 CPython 3.7m x86_64 extension modules under /usr/local/lib/python3.7/site-packages/pysam (libchtslib, libcbcf, libcsamtools, libcbcftools, ...)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/conda-bld/pysam_1572199036399/_build_env/lib",
+          "/usr/local/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gnali",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gnali",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gnali-1.1.0-pyhdfd78af_0.json: noarch=python, build=pyhdfd78af_0, url=file:///home/circleci/project/miniconda/conda-bld/noarch/gnali-1.1.0-pyhdfd78af_0.tar.bz2",
+            "/usr/local/bin/gnali is a python entry-point script with shebang #!/usr/local/bin/python3.7 importing gnali.gnali:main",
+            "detect_provenance(/usr/local) -> conda, evidence /usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (gnali runtime dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.10-h2e538c0_3.json",
+            "inspect_elf: ET_DYN PIE, rpath $ORIGIN/../lib (conda relocatable layout), dynamically linked against conda libhts.so.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "htslib tabix/bgzip (gnali runtime dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tabix",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/tabix and /usr/local/bin/bgzip: identical NEEDED set, rpath $ORIGIN/../lib",
+            "declared gnali dependency 'htslib' in gnali-1.1.0-pyhdfd78af_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gnali@sha256:5a2fd37dcdea95218667fa41b240c64da76cbdbbd54f5912c584b9d8ce483de9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gnali:1.1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sigopt-controller (SigOpt/Intel orchestrate Kubernetes controller, version 2022-11-09a; pure-Python app on CPython 3.10)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libc.musl-x86_64.so.1"
+        ],
+        "provenance": {
+          "build_system": "unknown (pip/wheel-installed Python package on Alpine CPython base image)",
+          "compiler": "gcc",
+          "compiler_version": "Alpine 11.2.1_git20220219 (from GCC note string in libpython3.10.so.1.0)",
+          "evidence": [
+            "/usr/local/bin/python3.10 ELF: interpreter=/lib/ld-musl-x86_64.so.1, NEEDED=[libpython3.10.so.1.0, libc.musl-x86_64.so.1], no RPATH/RUNPATH, no device code",
+            "scan_strings on /usr/local/lib/libpython3.10.so.1.0 -> 'GCC: (Alpine 11.2.1_git20220219)', 'musl'",
+            "App entrypoint /usr/local/bin/sigopt is a Python console script -> sigopt.cli.__main__:sigopt_cli",
+            "Controller package /usr/local/lib/python3.10/site-packages/controller is pure Python (no .so); version.py VERSION = '2022-11-09a' (Copyright Intel Corporation, MIT)",
+            "/opt is empty; /usr/bin contains only Alpine/busybox utilities; no second application build present",
+            "find lib*mpi*, lib*cud*, lib*fabric* under /usr -> no matches (no MPI, no CUDA/ROCm, no libfabric/EFA)",
+            "Only native extensions in site-packages are dependency bindings: _cffi_backend, cryptography _openssl/_rust, _yaml"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "",
+      "libc_version": "",
+      "os_codename": "",
+      "os_id": "alpine",
+      "os_version_id": "3.16.2"
+    },
+    "reproduce": {
+      "digest": "intel/sigopt-controller@sha256:d07ff6fc2d1ca57449a0627e9da0c444fa364f9c6475dd3c7750126e5f9d3edb",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/sigopt-controller:2022-11-09a",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

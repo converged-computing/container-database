@@ -1,0 +1,82 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cascade-reg (cascade)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cascade",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.31.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env root, detect_provenance -> build_system=conda)",
+            "/usr/local/conda-meta/cascade-reg-0.5.1-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, channel=file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "/usr/local/bin/cascade is a /bin/sh+python shim calling cascade.main:main (pure-Python entry point, not ELF)",
+            "compute engine: /usr/local/conda-meta/pytorch-2.7.1-cpu_mkl_py313_h58dab0e_103.json and libtorch-2.7.1-cpu_mkl_hf38bc2d_103.json -> cpu_mkl build string",
+            "inspect_elf libtorch_cpu.so NEEDED: libmkl_* (Intel MKL BLAS), libomp/libgomp (OpenMP), no libcudart/libamdhip64, device_code=[]",
+            "find libcudart*/libamdhip64*/libfabric*/libmpi* under /usr/local -> no results",
+            "torch/version.py: cuda=None, hip=None, xpu=None, __version__=2.7.1",
+            "python3.13 interpreter: dynamic, amd64, rpath $ORIGIN/../lib",
+            "scan_strings libtorch_cpu.so: GCC, AVX512 present (x86-64 SIMD dispatch)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cascade-reg@sha256:cd904fd0660d96a7c7ac3589a3bd99cebb5612ef4aa0123feb1c45c9e002d6af",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cascade-reg:0.5.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

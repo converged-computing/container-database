@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-kubernetes-power-manager-nodeagent",
+        "arch": "amd64",
+        "binary": "/nodeagent",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (gc)",
+          "compiler": "go",
+          "compiler_version": "go1.20.3",
+          "evidence": [
+            "inspect_elf /nodeagent: arch=amd64, type=ET_EXEC, interpreter empty, needed=[], rpath=[], device_code=[]",
+            "scan_strings: 'build -compiler=gc', 'build -buildmode=exe', 'build CGO_ENABLED=0', 'build GOAMD64=v1', 'go1.20.3'",
+            "scan_strings: module paths github.com/intel/kubernetes-power-manager, github.com/intel/power-optimization-library",
+            "domain strings: intel_pstate, msr, sst (CPU power/frequency management)",
+            "/opt and /usr/local/bin empty; /usr/lib64 contains only RHEL/UBI base libs - no libcudart, libamdhip64, libfabric, libmpi present anywhere",
+            "detect_provenance /: no CMake/Spack/autotools metadata; /licenses/LICENSE only"
+          ],
+          "flags": [
+            "-compiler=gc",
+            "-buildmode=exe",
+            "CGO_ENABLED=0",
+            "GOAMD64=v1"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.2"
+    },
+    "reproduce": {
+      "digest": "intel/power-node-agent_ocp-4.13@sha256:fa8338902e5052d82806a43ec34f79807ce1e5f012dd7c1a2a6de416323bc6f6",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/power-node-agent_ocp-4.13:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

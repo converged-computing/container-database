@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "amd-host-device (ROCm/AMD GPU CNI host-device plugin)",
+        "arch": "amd64",
+        "binary": "/usr/src/cni/bin/amd-host-device",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "go toolchain (CGO-enabled, dynamically linked)",
+          "compiler": "gc (Go) + cgo/glibc",
+          "compiler_version": "go1.25.8",
+          "evidence": [
+            "inspect_elf: interpreter /lib64/ld-linux-x86-64.so.2, NEEDED=[libc.so.6], no RPATH/RUNPATH",
+            "strings: go1.25.8, amd-host-device, rocm, GOARCH, CGO_ENABLED, vcs.revision",
+            "newer Go toolchain than the v1.7.1 upstream plugins -> separately compiled, AMD-added binary",
+            "no device_code / no libamdhip64 or libcudart in linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "containernetworking-plugins (CNI reference plugins v1.7.1)",
+        "arch": "amd64",
+        "binary": "/usr/src/cni/bin/bridge",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (pure-Go static, CGO disabled)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.24.2",
+          "evidence": [
+            "ET_EXEC with no interpreter and empty DT_NEEDED (fully static)",
+            "strings: go1.24.2, containernetworking, v1.7.1, GOARCH, CGO_ENABLED, vcs.revision",
+            "/usr/src/cni/bin/README.md = containernetworking/plugins upstream README",
+            "payload tarball /cni-plugins-linux-amd64-v1.7.1.tgz present at image root",
+            "same linkage for sibling plugins (dhcp, host-device)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "rocm/k8s-cni-plugins@sha256:91e406b643a3861689eee627cba73a566e3e855b9d007f446265e01f84474dcf",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/k8s-cni-plugins:v1.2.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

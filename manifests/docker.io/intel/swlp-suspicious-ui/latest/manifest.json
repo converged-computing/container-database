@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "swlp-ui (Storewide Loss Prevention dashboard \u2014 Python/FastAPI service, not a compiled HPC code)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CPython configure/make (official python:3.10 base layer) + pip wheels",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "scan_strings on /usr/local/bin/python3.10 -> 'GCC: (Debian 14.2.0-19)'",
+            "/etc/os-release -> Debian 13 trixie",
+            "detect_provenance on /app and site-packages -> build_system unknown, no CMake/Spack/Makefile metadata",
+            "full ELF inventory of / contains only CPython, its lib-dynload extensions, and pip wheel native modules (numpy, pandas, Pillow, pydantic_core) plus base-OS utilities",
+            "inspect_elf numpy _multiarray_umath -> libscipy_openblas64_ (bundled wheel OpenBLAS, rpath $ORIGIN/../../numpy.libs)",
+            "no libcudart/libamdhip64/libmpi/libfabric present anywhere in image",
+            "python-level deps: fastapi, uvicorn, requests, paho-mqtt, pandas, numpy, PIL"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/swlp-suspicious-ui@sha256:c00b785686d8ec3a0e9e3029232efd55e547384f84e9fe976fdfc166a9a6eb74",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/swlp-suspicious-ui:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

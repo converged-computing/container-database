@@ -1,0 +1,507 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "examl (ExaML, MPI + OpenMP hybrid)",
+        "arch": "amd64",
+        "binary": "/usr/lib/examl/bin/examl-OMP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "dpkg examl.list; libgomp.so.1 linkage proves OpenMP threading in addition to MPI",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "examl (ExaML, MPI + AVX)",
+        "arch": "amd64",
+        "binary": "/usr/lib/examl/bin/examl-AVX",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "dpkg examl.list; /usr/bin/examl-AVX is the packaged AVX variant; strings show -O3",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "examl (ExaML, MPI phylogenetics \u2014 PALEOMIX phylo_pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/lib/examl/bin/examl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "/var/lib/dpkg/info/examl.list lists /usr/lib/examl/bin/examl{,-AVX,-OMP,-OMP-AVX}; biocontainers deb_cv1 image; gcc-8-base installed",
+          "flags": "-O3 seen in sibling AVX binary strings"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "examl (ExaML, MPI + OpenMP + AVX)",
+        "arch": "amd64",
+        "binary": "/usr/lib/examl/bin/examl-OMP-AVX",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "dpkg examl.list; needed list shows both libmpi.so.40 and libgomp.so.1; AVX-named variant",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML (raxmlHPC-PTHREADS-AVX)",
+        "arch": "amd64",
+        "binary": "/usr/bin/raxmlHPC-PTHREADS-AVX",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "dpkg raxml.list; strings contain 'AVX'/'avx' and 'version 7.0'; pthreads only, no libmpi",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BWA (read aligner \u2014 PALEOMIX bam_pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "strings show version 0.7.17 and -O1; dpkg-managed /usr/bin binary; PIE (ET_DYN) Debian hardening",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML (raxmlHPC-PTHREADS-SSE3)",
+        "arch": "amd64",
+        "binary": "/usr/bin/raxmlHPC-PTHREADS-SSE3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "dpkg raxml.list; SSE3-named ISA variant, pthreads only, no MPI",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML (raxmlHPC-PTHREADS, baseline)",
+        "arch": "amd64",
+        "binary": "/usr/bin/raxmlHPC-PTHREADS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "/var/lib/dpkg/info/raxml.list present; no MPI in needed list -> shared-memory pthreads build only",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bowtie2 (bowtie2-align-l, 64-bit large index)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bowtie2-align-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "separate large-index binary selected by /usr/bin/bowtie2 wrapper; same TBB linkage read from ELF",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AdapterRemoval (PALEOMIX trim_pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/bin/AdapterRemoval",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "C++ build (libstdc++) with pthreads, zlib and bzip2; no MPI/GPU libraries in needed list",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SAMtools",
+        "arch": "amd64",
+        "binary": "/usr/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libncurses.so.6",
+          "libtinfo.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "dynamically linked against shared Debian libhts.so.2 (system htslib), not a bundled static build",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bowtie2 (bowtie2-align-s, 32-bit index)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "needed list read from ELF: Intel TBB (libtbb.so.2 + libtbbmalloc_proxy.so.2) => TBB-based threading build; no MPI, no GPU runtime",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BCFtools (PALEOMIX phylo_pipeline genotyping)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libm.so.6",
+          "libz.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "links shared system libhts.so.2 and libdl (plugin support); no MPI/GPU linkage",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MAFFT (mafft-profile, multiple sequence alignment)",
+        "arch": "amd64",
+        "binary": "/usr/lib/mafft/lib/mafft/mafft-profile",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "helper binary under /usr/lib/mafft/lib/mafft driven by /usr/bin/mafft shell wrapper; plain libc/libm/pthreads linkage",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/paleomix@sha256:f32a4d015bced4d3921d987c486f9df2e1489da29bcaa48a5e902027e5350295",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/paleomix:v1.2.13.3-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

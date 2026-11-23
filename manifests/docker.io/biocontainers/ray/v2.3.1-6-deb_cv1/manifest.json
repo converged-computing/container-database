@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Ray (de novo genome assembler, RayPlatform)",
+        "arch": "amd64",
+        "binary": "/usr/bin/Ray",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libpthread.so.0",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/ray.list lists /usr/bin/Ray plus /usr/share/doc/ray/* and man page -> single binary shipped by the Debian 'ray' package",
+            "detect_provenance on /usr/bin and /usr/share/doc/ray found no source/CMake/Spack build metadata (prebuilt .deb install)",
+            "inspect_elf: NEEDED libmpi.so.40 + libmpi_cxx.so.40 with DT_RUNPATH /usr/lib/x86_64-linux-gnu/openmpi/lib",
+            "/usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so.40.10.3 -> Open MPI 3.1.x (Debian buster), C++ bindings used",
+            "scan_strings /usr/bin/Ray matched RayPlatform, MAXKMERLENGTH, '2.3.1', 'openmpi'; no CUDA/HIP strings",
+            "device_code empty: no .nv_fatbin/fatbin section, no libcudart/libamdhip64 in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/x86_64-linux-gnu/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ray@sha256:560fab12ade3075db07a66806f97335fae0ae5594ac24c0132fd432c7a1a2a68",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ray:v2.3.1-6-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

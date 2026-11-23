@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "accel-config (intel/idxd-config)",
+        "arch": "amd64",
+        "binary": "/usr/bin/accel-config",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libaccel-config.so.1",
+          "libjson-c.so.5",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (debhelper-compat 14, autotools upstream)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/accel-config: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libaccel-config.so.1 libjson-c.so.5 libc.so.6, no RPATH/RUNPATH, no fatbin/device code",
+            "dsc: Version 4.1.9+ds-2, Build-Depends libjson-c-dev libkeyutils-dev libssl-dev uuid-dev zlib1g-dev",
+            "companion lib /usr/lib/x86_64-linux-gnu/libaccel-config.so.1.0.0 (SONAME libaccel-config.so.1, NEEDED libc.so.6 only)",
+            "entrypoint /usr/local/bin/idxd-init.sh drives accel-config list/disable-device/load-config + jq",
+            "scan_strings: O3 present; no GCC comment string retained (stripped distro build)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.43",
+      "os_codename": "forky",
+      "os_id": "debian",
+      "os_version_id": ""
+    },
+    "reproduce": {
+      "digest": "intel/intel-idxd-config-initcontainer@sha256:d51c1f84744d3be45bf74b5b5fbea9b1bd6c827f93bc8a29e9d28df2760e3687",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-idxd-config-initcontainer:0.37.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

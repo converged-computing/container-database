@@ -1,0 +1,160 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "scexecute",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_generic package scexecute-1.3.3-hdfd78af_0)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "10.4.0",
+          "evidence": [
+            "/usr/local/conda-meta/scexecute-1.3.3-hdfd78af_0.json: \"noarch\":\"generic\", package_type noarch_generic, depends [psutil, pysam, python>=3.7, samtools, wxpython]",
+            "/usr/local/bin/scExecute is a 615-byte /bin/sh wrapper that execs ${PYTHON3:-python3} /usr/local/share/scexecute-1.3.3-0/src/scExecute.py",
+            "/usr/local/share/scexecute-1.3.3-0/metadata_conda_debug.yaml: source SCExecute-1.3.3.Python-3.7.tgz, build noarch: generic",
+            "scan_strings /usr/local/bin/python3.10: 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0', -march=nocona",
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric in NEEDED; find for *cudart*/*amdhip*/*mpi*/*fabric*/*efa*/*ucx* over / returned []"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (scexecute runtime dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "10.4.0",
+          "evidence": [
+            "scan_strings /usr/local/bin/samtools: 'GCC: (conda-forge gcc 10.4.0-16)', -O2, -march=nocona, 'conda-bld', 'x86_64-conda'",
+            "detect_provenance /usr/local -> conda (evidence /usr/local/conda-meta)",
+            "inspect_elf: links only libhts/ncurses/zlib/libc - no GPU, MPI or fabric libraries"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pysam C extensions (scexecute runtime dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/pysam/libcalignmentfile.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libcurl.so.4",
+          "libcrypto.so.1.1",
+          "libchtslib.cpython-310-x86_64-linux-gnu.so",
+          "libcutils.cpython-310-x86_64-linux-gnu.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda pysam package)",
+          "compiler": "conda-forge gcc toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf rpath contains build-time path /opt/conda/conda-bld/pysam_1670012760949/_build_env/lib (conda-build)",
+            "CPython 3.10 ABI tag cpython-310-x86_64-linux-gnu",
+            "NEEDED lists only htslib compression/curl deps - no CUDA/HIP/MPI/fabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "$ORIGIN",
+          "/opt/conda/conda-bld/pysam_1670012760949/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scexecute@sha256:6ca01d88909e1d918802a9a88f59e8a07561e9096ab071616c6615684ee58602",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scexecute:1.3.3--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

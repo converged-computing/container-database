@@ -1,0 +1,208 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (CPU-only runtime for the Llama SUT)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI/download.pytorch.org CPU wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: torch-2.8.0.dev20250627+cpu.dist-info; torchvision-0.23.0.dev20250627+cpu.dist-info",
+            "/workspace/docker/Dockerfile.full: 'pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu'",
+            "inspect_elf libtorch_cpu.so: NEEDED has no libcudart/libcublas; device_code=[]",
+            "torch/lib contains no libtorch_cuda.so / libc10_cuda.so (find for libtorch_cuda.so under /usr returned nothing)",
+            "scan_strings: 'oneDNN' + 'amx' -> oneDNN AMX CPU backend; libgomp/libiomp5 OpenMP (LD_PRELOAD=/usr/local/lib/libiomp5.so)",
+            "Dockerfile.full uninstalls all nvidia-*-cu12 wheels; /usr/local/lib/python3.12/dist-packages/nvidia is empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Inference Llama3.1-8B SUT (SGLang CPU kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/sgl_kernel/common_ops.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_python.so",
+          "libnuma.so.1",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel built from source (sgl_kernel-0.0.8-cp39-abi3-manylinux2014_x86_64.whl shipped in /workspace/third_party)",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 13.3.0-6ubuntu2~24.04",
+          "evidence": [
+            "scan_strings on common_ops.so: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)', '-march=graniterapids', 'avx512', 'amx', 'w4a8'",
+            "inspect_elf: no libcudart/libamdhip64; links libtorch_cpu.so + libnuma.so.1 only; device_code=[]",
+            "/workspace/docker/Dockerfile.full: 'pip install sgl_kernel-0.0.8-cp39-abi3-manylinux2014_x86_64.whl', base ubuntu:24.04",
+            "/workspace/code/configure_workload.sh: IMPL=pytorch-cpu, SGLANG_USE_CPU_W4A8=1, supported HW = GNR/CWF Xeon sockets",
+            "/workspace/code/run_local.sh: '--device cpu'"
+          ],
+          "flags": [
+            "-march=graniterapids"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM C extensions (upstream CUDA wheel, dependency only)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel vllm==0.9.2 (prebuilt with nvcc)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/docker/Dockerfile.full: 'pip install --no-cache-dir vllm==v0.9.2' (default CUDA wheel), then torch replaced with +cpu wheel and all nvidia-*-cu12 wheels uninstalled",
+            "inspect_elf _C.abi3.so: NEEDED libcudart.so.12, libcuda.so.1, libtorch_cuda.so, libc10_cuda.so; device_code=['.nvFatBinSegment','.nv_fatbin']",
+            "scan_strings _C.abi3.so: 'release 12.8', 'sm_100', 'sm_120'",
+            "_moe_C.abi3.so same CUDA linkage (libcudart.so.12, libtorch_cuda.so, libc10_cuda.so, nv_fatbin)",
+            "DEAD DEPENDENCY: find for libtorch_cuda.so under /usr returned no results and dist-packages/nvidia is empty -> these extensions cannot be dlopen'ed in this image",
+            "harness does not use vLLM: /workspace/code/SUT_sglang.py + launch_servers.sh drive SGLang; run_local.sh passes '--device cpu'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Inference LoadGen (Python extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/mlperf_loadgen.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip install from source (CMake/setuptools) of mlcommons/inference loadgen",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/docker/Dockerfile.full: 'git clone https://github.com/mlcommons/inference.git mlperf-inference && cd mlperf-inference/loadgen && pip install .'",
+            "dist-info: mlcommons_loadgen-6.0.10.dist-info",
+            "inspect_elf: pure libstdc++/libc linkage, no MPI, no CUDA/HIP, no libfabric; device_code=[]",
+            "harness entry point /workspace/code/main.py + run_benchmark.sh (SCENARIO=Offline|Server, MODE=Performance|Accuracy)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-optimized-pytorch@sha256:f182b593dbef58edd705dc80fb46aca35dea1b21239361e34a9f15dd975b9c84",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-optimized-pytorch:mlperf-inference_llama_cpu_26.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

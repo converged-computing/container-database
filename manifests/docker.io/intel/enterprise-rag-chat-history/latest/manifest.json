@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG - Chat History Microservice (v3.0.0, FastAPI/uvicorn + MongoDB/beanie)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "container image (python:3.11-slim-trixie base) + uv/PyPI wheel install into /home/user/.venv",
+          "compiler": "GCC (Debian 14.2.0-19) - interpreter; dependency native modules are prebuilt manylinux wheels",
+          "compiler_version": "",
+          "evidence": [
+            "/home/user/pyproject.toml: name=Intel-Enterprise-RAG-Chat_History_Microservice version=3.0.0, requires-python >=3.11,<3.12",
+            "/home/user/uv.lock (uv-resolved dependency lock, 141 KB)",
+            "/compliance/components-list.csv lists base image python:3.11-slim-trixie, astral-sh/uv, and all deps as pypi wheels",
+            "app source is pure Python: /home/user/comps/chat_history/erag_chat_history_microservice.py",
+            "inspect_elf /usr/local/bin/python3.11 -> NEEDED libpython3.11.so.1.0, libc.so.6; RUNPATH $ORIGIN/../lib; no device code",
+            "scan_strings python3.11 -> 'GCC: (Debian 14.2.0-19)'",
+            "native wheel extensions are CPU-only: numpy _multiarray_umath -> libscipy_openblas64 (OpenBLAS 0.3.31 w/ Haswell/SkylakeX/Zen runtime dispatch), pydantic_core, pymongo/_cmessage, grpcio cygrpc, orjson, PIL, yaml, aiohttp - all link only libc/libstdc++/libgcc/libm/pthread",
+            "no GPU runtime present: find for libcudart/libamdhip64/libze_loader/libsycl returned nothing (only libncursesw matched 'lib*cu*')",
+            "no MPI or interconnect libs: find for libmpi*/libfabric*/libefa* returned nothing",
+            "/opt empty; /usr/local/lib/python3.11/site-packages empty - only venv at /home/user/.venv"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-chat-history@sha256:aff72eec7cee8030ecaf82512e02a1a7c2eb9f40ab4db60a37d37964d291b2a7",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-chat-history:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

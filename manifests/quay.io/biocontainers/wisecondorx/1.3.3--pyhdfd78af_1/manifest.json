@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "WisecondorX 1.3.3",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/wisecondorX (entrypoint script) -> /usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, noarch_python package)",
+          "compiler": "conda-forge gcc 15.3.0 (interpreter + extension modules)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env prefix)",
+            "/usr/local/conda-meta/wisecondorx-1.3.3-pyhdfd78af_1.json: noarch=python, package_type=noarch_python, pure-Python payload (no compiled objects)",
+            "/usr/local/bin/wisecondorX is a /bin/sh+python shim: exec /usr/local/bin/python \"$0\"; imports wisecondorx.main:app",
+            "inspect_elf /usr/local/bin/python3.14: NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, no device_code",
+            "scan_strings python3.14: 'GCC: (conda-forge gcc 15.3.0-7) 15.3.0', -march=nocona -mtune=haswell",
+            "numpy _multiarray_umath.so -> libcblas.so.3 (OpenBLAS); /usr/local/lib/libopenblasp-r0.3.34.so (pthread-threaded, NEEDED libgfortran.so.5) - CPU BLAS only",
+            "pysam libchtslib.so -> libz/libdeflate/liblzma/libbz2/libcurl/libcrypto (htslib, CPU); build-env RPATH /opt/conda/conda-bld/pysam_1788773305640/_build_env/lib",
+            "R segmentation backend: /usr/local/bin/Rscript (amd64, NEEDED libc.so.6, RPATH $ORIGIN/../lib:$ORIGIN/../lib/R/lib) runs site-packages/wisecondorx/include/CBS.R via bioconductor-dnacopy",
+            "find /usr/local for *libcudart* -> none; find /usr/local/lib for *mpi* -> none"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/wisecondorx@sha256:e6cffc1487b250579aa744fba1463fe97fa54ee792eb2222b6a16db9a0507adc",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/wisecondorx:1.3.3--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

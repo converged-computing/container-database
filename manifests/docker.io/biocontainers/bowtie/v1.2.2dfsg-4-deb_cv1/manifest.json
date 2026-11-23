@@ -1,0 +1,216 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bowtie (bowtie-align, large/64-bit index)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bowtie-align-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (dpkg-buildpackage, debhelper), biocontainers image bowtie v1.2.2dfsg-4-deb_cv1",
+          "compiler": "gcc/g++ 8.2.0 (Debian)",
+          "compiler_version": "",
+          "evidence": [
+            "same Debian build banner/options strings as bowtie-align-s (-O3, -O2, gcc 8.2.0)",
+            "separate ELF from align-s, built as the 'large index' target (used for references >4 Gbp, selected by wrapper or --large-index)",
+            "NEEDED list contains no GPU, MPI or libfabric libraries"
+          ],
+          "flags": [
+            "-O3",
+            "-DWITH_TBB",
+            "-std=c++03",
+            "-D_FORTIFY_SOURCE=2",
+            "-fstack-protector-strong",
+            "-Wl,-z,relro",
+            "-Wl,-z,now"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie (bowtie-align, small/32-bit index)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bowtie-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (dpkg-buildpackage, debhelper), biocontainers image bowtie v1.2.2dfsg-4-deb_cv1",
+          "compiler": "gcc/g++ 8.2.0 (Debian)",
+          "compiler_version": "",
+          "evidence": [
+            "embedded version banner strings: 'Compiler: gcc version 8.2.0', 'Built on Debian-reproducible', 'Wed, 05 Sep 2018 14:34:56 +0000'",
+            "embedded options string: '-O3 -Wl,--hash-style=both -DWITH_TBB -Wdate-time -D_FORTIFY_SOURCE=2 ... -std=c++03 -Wl,-z,relro -Wl,-z,now'",
+            "'Assertions: disabled' string",
+            "readelf NEEDED shows libtbb.so.2/libtbbmalloc_proxy.so.2, no libcudart/libamdhip64/libmpi/libfabric",
+            "/usr/bin/bowtie is a python wrapper dispatching to bowtie-align-s/-l"
+          ],
+          "flags": [
+            "-O3",
+            "-DWITH_TBB",
+            "-std=c++03",
+            "-D_FORTIFY_SOURCE=2",
+            "-fstack-protector-strong",
+            "-fdebug-prefix-map=.=.",
+            "-Wl,-z,relro",
+            "-Wl,-z,now",
+            "-Wl,--hash-style=both"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie (bowtie-align debug, large index)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bowtie-align-l-debug",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (same source build, debug + large-index target), bowtie v1.2.2dfsg-4-deb_cv1",
+          "compiler": "gcc/g++ 8.2.0 (Debian)",
+          "compiler_version": "",
+          "evidence": [
+            "debug counterpart of bowtie-align-l; -O0 / assertions-enabled debug family",
+            "inspect_elf NEEDED identical to release binaries: libtbb.so.2 present, no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": [
+            "-O0",
+            "-g",
+            "-DWITH_TBB",
+            "-std=c++03"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie (bowtie-align debug, small index)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bowtie-align-s-debug",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (same source build, debug target), bowtie v1.2.2dfsg-4-deb_cv1",
+          "compiler": "gcc/g++ 8.2.0 (Debian)",
+          "compiler_version": "",
+          "evidence": [
+            "strings show '-O0' and 'Assertions: enabled' (release binaries show -O3 / 'Assertions: disabled')",
+            "version string 1.2.2",
+            "identical NEEDED set: TBB threading, no GPU/MPI/fabric libraries"
+          ],
+          "flags": [
+            "-O0",
+            "-g",
+            "-DWITH_TBB",
+            "-std=c++03",
+            "assertions enabled"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bowtie@sha256:a1b95caaa7351b1043c0d20185e57c4dfd41178e6d6e8b6ce36f711fb8989d18",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bowtie:v1.2.2dfsg-4-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

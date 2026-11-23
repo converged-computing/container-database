@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Intelligent Traffic Management (ITM) pipeline-server init payload",
+        "arch": "x86_64",
+        "binary": "/res/itm.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "none (no compiled artifact)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt is empty; /usr/local/{bin,lib} are empty",
+            "find kind=elf over / returns only Ubuntu 22.04 base-system binaries (/usr/bin coreutils, /usr/sbin, /usr/lib/x86_64-linux-gnu, apt, perl) - no application ELF",
+            "no python3 interpreter in image (find *python* kind=elf -> [])",
+            "no libopenvino*, no libgst* present anywhere in image",
+            "/res/run.sh only copies test_videos, models, common/, itm.py, itm.sh into /home/pipeline-server/... then echoes 'Init complete' -> sidecar/init container",
+            "/res/itm.py is pure Python importing gi.repository.Gst, gstgva, server.pipeline_server (provided by the separate runtime image, not this one)",
+            "/res/model_download.sh pulls OpenVINO Open Model Zoo IR from download.01.org (openvinotoolkit 2021.2)",
+            "payload models: /res/models/object_detection/person-vehicle-bike-detection-2000/{FP32,FP16}/*.{xml,bin} (OpenVINO IR, not ELF)",
+            "detect_provenance(/res): build_system=unknown, no compiler/flags evidence",
+            "/etc/os-release: Ubuntu 22.04 LTS (jammy)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intelligent_traffic_management_pipeline_server_init_dev@sha256:13a1da0dd736ac9e02d68a13a069efc7dd398bd79e9cd15b9ffc45b0ce1bfe45",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intelligent_traffic_management_pipeline_server_init_dev:2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

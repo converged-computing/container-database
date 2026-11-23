@@ -1,0 +1,216 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minimap2 (isorefiner mapping stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (conda x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: minimap2-2.30, 2.30-r1287, sse4",
+            "conda env at /usr/local with conda-meta",
+            "rpath $ORIGIN/../lib = conda relocatable build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "isorefiner (orchestrator entry point)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/isorefiner",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "python3.12 (/usr/local/bin/python3.12: libpthread.so.0, libdl.so.2, libutil.so.1, libm.so.6, libc.so.6)"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/isorefiner-0.1.0-pyh7e72e81_1.json",
+            "noarch_python package_type, pure-python entry script /usr/local/bin/isorefiner",
+            "depends: bedtools, espresso, gmap, isoquant, stringtie, samtools, seqkit, rnabloom, bioconductor-bambu, r-xgboost, porechop_abi"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gmap/gsnap (SSE4.2 SIMD variant)",
+        "arch": "amd64 (x86-64 + SSE4.2 required)",
+        "binary": "/usr/local/bin/gmap.sse42 (and /usr/local/bin/gsnap.sse42)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (conda toolchain), -O1 seen in strings",
+          "compiler_version": "",
+          "evidence": [
+            "separate .sse42 binary selected at runtime by the 16 KB /usr/local/bin/gmap dispatcher (NEEDED: libc only)",
+            "paired .nosimd binary present = multi-SIMD dispatch build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "stringtie (isorefiner assembly stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/stringtie",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dynamic link to conda libhts.so.3",
+            "rpath $ORIGIN/../lib",
+            "scan_strings: StringTie 2.2.x"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gmap/gsnap (no-SIMD baseline variant)",
+        "arch": "amd64 (generic x86-64, no SIMD requirement)",
+        "binary": "/usr/local/bin/gmap.nosimd (and /usr/local/bin/gsnap.nosimd)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "distinct ELF from gmap.sse42 (different size: 9514248 vs 9370768 bytes)",
+            "selected by /usr/local/bin/gmap dispatcher on CPUs lacking SSE4.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/isorefiner@sha256:56743137496f9fe2d92fc1ddc88d8d22de3d2402f853e60c85ecc1f9ad3b3732",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/isorefiner:0.1.0--pyh7e72e81_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

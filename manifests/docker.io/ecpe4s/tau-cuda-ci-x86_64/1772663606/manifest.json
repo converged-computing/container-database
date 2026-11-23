@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/opt/mpi/pkgs/mpich-4.3.1/lib/libmpi.so.12.5.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libyaksa.so.0",
+          "libfabric.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "/opt/mpi/spack.yaml: specs: mpich@4.3.1~hwloc~wrapperrpath; view: /opt/mpi/view",
+            "/opt/mpi/spack.yaml: packages:all:require target=x86_64_v3; c/cxx/fortran require gcc@13.3.0 (external, prefix /usr)",
+            "/opt/mpi/spack.yaml: libfabric variants fabrics=sockets,tcp,udp,rxm",
+            "/opt/mpi/build-and-install-mpich.sh: spack install --cache-only from s3 buildcache, install_tree root $MPICH_PATH/pkgs, projections {name}-{version}",
+            "detect_provenance(/opt/mpi/pkgs/mpich-4.3.1) -> spack build residue",
+            "spack.lock present (49KB) with x86_64_v3 target"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-4.3.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.2.4/lib",
+          "/opt/mpi/pkgs/xz-5.6.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/yaksa-0.4/lib",
+          "/opt/mpi/pkgs/libxml2-2.13.5/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.3.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/tau-cuda-ci-x86_64@sha256:26808189a34929b242259f9f68d0d8af2df2a2591af51ad913b1544bc088cdfa",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/tau-cuda-ci-x86_64:1772663606",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,169 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NCBI BLAST+ (makeblastdb) - compute engine for staphopia-sccmec",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/makeblastdb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libwritedb.so",
+          "libblastinput.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libblastdb.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseqset.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC conda toolchain (crosstool-NG 1.24.0)",
+          "compiler_version": "",
+          "evidence": [
+            "same conda-meta record as blastn: /usr/local/conda-meta/blast-2.11.0-pl526he19e7b1_0.json lists bin/makeblastdb",
+            "inspect_elf: links libpthread.so.0 (pthreads) but no libcudart/libamdhip64/libmpi*/libfabric",
+            "required by staphopia-sccmec validate_requirements()"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastn) - compute engine for staphopia-sccmec",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.24.0.131_87df0e6_dirty) conda toolchain; some objects GCC 4.4.7 (Red Hat)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.11.0-pl526he19e7b1_0.json: url=bioconda/linux-64, depends libgcc-ng>=7.5.0 / libstdcxx-ng>=7.5.0",
+            "build prefix placeholder /opt/conda/conda-bld/blast_1615544030046/_h_env_placehold...",
+            "inspect_elf: no libcudart/libamdhip64/libmpi*/libfabric in NEEDED",
+            "scan_strings: GCC version strings; glibc versions GLIBC_2.2/2.4 only; no CUDA/HIP/MPI/libfabric symbols",
+            "find for lib{cudart,amdhip64,mpi,fabric,gomp}* under /usr/local/lib returned nothing"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "staphopia-sccmec",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/staphopia-sccmec",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/staphopia-sccmec-1.0.0-hdfd78af_0.json: noarch=generic, depends=[blast, executor, python >=3]",
+            "/usr/local/bin/staphopia-sccmec is a '#! /usr/bin/env python3' script, not ELF",
+            "script shells out to makeblastdb and blastn via executor.ExternalCommand"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/staphopia-sccmec@sha256:f006276565254f788bee4adc73d146959ade537ecd7b14501a725401fd1dea87",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/staphopia-sccmec:1.0.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

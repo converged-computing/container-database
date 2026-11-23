@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "fastvep-web",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastvep-web",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "rustc (Cargo) + conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "same conda package as fastvep but distinct binary (sha256 2f4cd84e..., 8003552 bytes vs 9536536)",
+            "strings: rustc, cargo plus axum/hyper => Rust HTTP server front-end",
+            "strings: GCC: (conda-forge gcc 14.4.0-7) 14.4.0",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fastvep",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastvep",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "rustc (Cargo) + conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fastvep-0.4.0-hfa8f182_0.json lists bin/fastvep + bin/fastvep-web",
+            "/usr/local/conda-meta/history: conda create -c conda-forge -c bioconda fastvep=0.4.0=hfa8f182_0 -p /usr/local --copy",
+            "depends: __glibc >=2.17,<3.0.a0, libgcc >=14",
+            "strings: rustc, cargo, cargo/registry => Rust/Cargo build, Rust std linked statically (no libstdc++ in NEEDED)",
+            "strings: GCC: (conda-forge gcc 14.4.0-7) 14.4.0 for C shims"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/fastvep@sha256:d311a0af937431da7bc3aab3c2068c888fc73b43832b2b3cfc44df0b82a9be5a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/fastvep:0.4.0--hfa8f182_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

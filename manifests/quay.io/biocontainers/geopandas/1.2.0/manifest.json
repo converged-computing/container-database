@@ -1,0 +1,119 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "geopandas",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.15",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 15.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/geopandas-1.2.0-pyhd8ed1ab_0.json: subdir=noarch, package_type=noarch_python, channel=conda-forge -> geopandas itself is pure Python",
+            "geopandas depends on pyogrio>=0.8.0, pyproj>=3.7.0, folium, mapclassify, matplotlib-base, xyzservices",
+            "native backing extensions (read via inspect_elf): shapely/lib...so NEEDED=[libgeos_c.so.1, libc.so.6]; pyproj/_transformer...so NEEDED=[libproj.so.25, libc.so.6]; pyogrio/_io...so NEEDED=[libgdal.so.39, libc.so.6]; numpy/_core/_multiarray_umath...so NEEDED=[libcblas.so.3, libstdc++.so.6]",
+            "all extensions use rpath $ORIGIN/../../.. -> resolve inside the conda prefix, self-contained",
+            "libgdal.so.39.3.13.3 strings: 'GCC: (conda-forge gcc 15.3.0-7) 15.3.0', -march=x86-64, -mtune=generic, -O2 -> generic x86-64 baseline, no ISA pinning",
+            "libgdal NEEDED includes libgomp.so.1 -> OpenMP shared-memory threading only",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] -> no GPU runtime, no MPI, no high-speed fabric",
+            "device_code empty on python, all extensions and libgdal -> no embedded fatbin/CUDA/HIP"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gdal (CLI tools bundled as geopandas I/O backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gdalinfo",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgdal.so.39",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 15.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin ships the full GDAL/OGR/PROJ CLI suite (gdalinfo, gdal_translate, gdalwarp, ogr2ogr, proj, cs2cs, geosop, projinfo) as native ELF executables",
+            "inspect_elf /usr/local/bin/gdalinfo: ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libgdal.so.39, libstdc++.so.6, libgcc_s.so.1, libc.so.6], rpath $ORIGIN/../lib",
+            "inspect_elf /usr/local/lib/libgdal.so.39.3.13.3: soname libgdal.so.39, rpath $ORIGIN/, NEEDED includes libgeos_c.so.1, libproj.so.25, libsqlite3, libcurl, libxml2, libspatialite, libkml*, libjxl, libgomp.so.1",
+            "scan_strings libgdal: 'GCC: (conda-forge gcc 15.3.0-7) 15.3.0', '-march=x86-64', '-mtune=generic', '-O2'",
+            "no libcudart/libamdhip64 in NEEDED and device_code empty -> CPU-only, no device code",
+            "no libmpi/libfabric/libefa anywhere under /usr -> serial/threaded only"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/geopandas@sha256:d4c1863cadbe7b739e1d8bbad7de72ca60eb34935231da2f61d32d289322746d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/geopandas:1.2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

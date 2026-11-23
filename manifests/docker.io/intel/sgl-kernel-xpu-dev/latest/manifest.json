@@ -1,0 +1,124 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sgl-kernel-xpu (SGLang kernel library, Intel XPU/SYCL build)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/sgl_kernel/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_xpu.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libsgl-ops-sycl-*.so (112 AOT SYCL kernel libraries, e.g. libsgl-ops-sycl-RMSNorm.so which NEEDs libsycl.so.9, libc10_xpu.so, libtorch_xpu.so)"
+        ],
+        "provenance": {
+          "build_system": "cmake (Ninja) driven by scikit-build-core 1.1.2 wheel build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/root/sglang/sgl-kernel-xpu/build/CMakeCache.txt",
+            "/root/sglang/sgl-kernel-xpu/build/build.ninja",
+            "sglang_kernel_xpu-0.6.0.dev0.dist-info/WHEEL: Generator: scikit-build-core 1.1.2, Tag cp310-abi3-linux_x86_64",
+            "direct_url.json: file:///root/sglang/sgl-kernel-xpu",
+            "version.py: __version__ = 0.6.0-dev"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch XPU runtime (torch 2.14.0+xpu) - framework the sgl-kernel build runs on",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_xpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_xpu.so",
+          "libsycl.so.9",
+          "libtorch_cpu.so",
+          "libccl.so.2",
+          "libtorch-xpu-ops-sycltla.so",
+          "libmkl_sycl_blas.so.6",
+          "libmkl_sycl_dft.so.6",
+          "libmkl_sycl_lapack.so.6",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_core.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream wheel (not built in-image; no CMakeCache/build tree for torch)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch-2.14.0+xpu.dist-info",
+            "oneccl-2022.1.1.dist-info",
+            "oneccl_devel-2022.1.1.dist-info",
+            "impi_rt-2021.18.1.dist-info",
+            "intel_sycl_rt / dpcpp_cpp_rt / intel_cmplr_lib_ur 2026.1 dist-infos",
+            "/opt/venv/lib/libfabric.so.1 present (OFI provider for oneCCL/Intel MPI)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/sgl-kernel-xpu-dev@sha256:9ddb3f0235a806c73ebc24573004a0d615973c22c2360586aea73bf917ed1ee1",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/sgl-kernel-xpu-dev:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

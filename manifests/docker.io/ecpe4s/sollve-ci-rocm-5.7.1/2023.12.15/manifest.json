@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MIOpen (MIOpenDriver benchmark/driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-5.7.1/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librocblas.so.3"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.3",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "AMD ROCm distribution packages (apt), not Spack-built",
+          "compiler": "clang version 17.0.0 (ROCm 5.7.1 LLVM / amdclang)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libamdhip64.so.5 -> HIP runtime (AMD GPU), no libcudart/libamdhip alternative, no MPI/libfabric in NEEDED",
+            "scan_strings MIOpenDriver: 'clang version 17.0.0'",
+            "runpath $ORIGIN/../lib and /opt/rocm-5.7.1/lib",
+            "dependency /opt/rocm-5.7.1/lib/libMIOpen.so.1 carries .hip_fatbin/.hipFatBinSegment with gfx900/906/908/90a/940/941/942, gfx1010-1036, gfx1100-1103 device code",
+            "detect_provenance(/opt/rocm-5.7.1): build_system unknown (vendor binary install, no CMakeCache/spack metadata)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/opt/rocm-5.7.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocminfo (ROCm/HSA agent enumeration utility)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-5.7.1/bin/rocminfo",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "AMD ROCm distribution packages (apt), not Spack-built",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libhsa-runtime64.so.1 only -> ROCr/HSA runtime, requires /dev/kfd + AMD GPU driver; no HIP runtime, no MPI, no libfabric",
+            "ET_DYN PIE executable, runpath $ORIGIN/../lib",
+            "duplicate copy present at /usr/bin/rocminfo (same vendor package)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/sollve-ci-rocm-5.7.1@sha256:c0e61eb96c2f9efcda3eabc35bf9761a595e4eb7d98d894a0a0316c805481d17",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/sollve-ci-rocm-5.7.1:2023.12.15",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

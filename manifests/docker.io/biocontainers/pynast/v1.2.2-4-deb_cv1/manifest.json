@@ -1,0 +1,226 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pynast (MAFFT pairwise-alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/lib/mafft/lib/mafft/mafft-profile",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (mafft)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "helper binaries under /usr/lib/mafft/{bin,lib/mafft} = Debian mafft layout",
+            "libpthread present -> thread-parallel capable (shared memory only)",
+            "no libcudart/libamdhip64, no libmpi, no libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pynast (MUSCLE pairwise-alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/muscle",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (muscle)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "version string 'MUSCLE v3.8.1551' embedded",
+            "GCC toolchain marker present",
+            "NEEDED has only libstdc++/libm/libgcc_s/libc -> serial CPU-only, no GPU, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pynast (BLAST+ pairwise-alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxblast.so",
+          "libblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (ncbi-blast+), biocontainers deb_cv1 image",
+          "compiler": "gcc/g++ (libstdc++/libgcc_s)",
+          "compiler_version": "",
+          "evidence": [
+            "ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2",
+            "RUNPATH /usr/lib/ncbi-blast+ = Debian multi-lib layout for ncbi-blast+",
+            "no CUDA/HIP/MPI/libfabric in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/ncbi-blast+ (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pynast (ClustalW pairwise-alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/clustalw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (clustalw)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "GCC toolchain marker present",
+            "NEEDED limited to C/C++ runtime + libm -> CPU-only serial, no GPU/MPI linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mpi4py (Python MPI bindings present in image)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python2.7/dist-packages/mpi4py/MPI.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (python-mpi4py) against system Open MPI",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libmpi.so.40 -> Open MPI 4.x ABI; resolves to /usr/lib/x86_64-linux-gnu/libmpi.so.40.10.3",
+            "libmpi NEEDED: libopen-rte.so.40, libopen-pal.so.40, libhwloc.so.5, libevent-2.1 (Debian OMPI 4.0.x)",
+            "OFI transport available only as dlopened MCA plugin /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_mtl_ofi.so which NEEDs libfabric.so.1",
+            "libmpi/libopen-pal themselves do NOT link libfabric or libefa"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/pynast@sha256:60103071cee9fa0d5fddd74909c8e6d23c9de9e974d498f3320bed07d85bd309",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/pynast:v1.2.2-4-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

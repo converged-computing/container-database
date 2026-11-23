@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "barrnap (bedtools helper for --outseq)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/bedtools/ package docs present => Debian-packaged",
+            "required by barrnap via require_exe('nhmmer','bedtools') and `bedtools getfasta` for --outseq",
+            "C++ build: libstdc++.so.6 + libgcc_s.so.1 NEEDED",
+            "ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "barrnap (HMMER nhmmer search engine)",
+        "arch": "amd64",
+        "binary": "/usr/bin/nhmmer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdivsufsort.so.3",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/barrnap is a Perl script (v0.9) that shells out to `nhmmer --cpu <threads>` and `bedtools`",
+            "/usr/share/doc/hmmer/{copyright,changelog.Debian.gz,README.Debian} present => Debian-packaged HMMER",
+            "README.Debian: 'Support of MPI is now available, even though this package does not offer it yet' => MPI disabled in Debian build",
+            "version string 3.2.1 in binary (HMMER 3.2.1, Debian buster)",
+            "/usr/share/doc/gcc-8-base present => gcc-8 toolchain, Debian 10 base",
+            "ET_DYN + interpreter /lib64/ld-linux-x86-64.so.2 => PIE dynamic executable"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/barrnap@sha256:cb54e6e65c19bed9a55c579b92f09f1b02ce249b69f0e0b4899a4b9cdd79133e",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/barrnap:v0.9dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "eider",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/eider",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda build system, detect_provenance)",
+            "/usr/local/conda-meta/eider-0.3-hdfd78af_0.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\", depends openjdk>=17 + zlib",
+            "/usr/local/bin/eider is an Apache appassembler /usr/bin/env sh wrapper that execs $JAVACMD with -classpath and main class com.github.heuermh.eider.Eider",
+            "package payload is 37 jars under /usr/local/share/eider-0.3-0/lib (eider-0.3.jar + htsjdk-4.3.0, duckdb_jdbc-1.4.4.0, picocli, guava, snappy-java, zstd-jni); no compiled eider ELF exists",
+            "inspect_elf /usr/local/lib/jvm/bin/java: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libjli.so + libc.so.6, device_code []",
+            "inspect_elf /usr/local/lib/jvm/lib/server/libjvm.so: amd64, NEEDED libdl/libpthread/librt/libstdc++/libm/libc only, device_code []",
+            "find libcudart* under /usr -> [] (no CUDA runtime)",
+            "find lib*mpi* under /usr -> [] (no MPI); no libfabric/libefa present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/eider@sha256:7e425c5a4cacb7e94c07085dcb3cd5d2e248c9b4afc035fe19ab9b7220553ff1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/eider:0.3--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

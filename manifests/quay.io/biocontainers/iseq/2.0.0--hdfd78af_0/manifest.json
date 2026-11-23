@@ -1,0 +1,178 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "iseq",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/iseq",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/iseq-2.0.0-hdfd78af_0.json files=[bin/iseq], noarch=generic",
+            "shebang #!/bin/bash in /usr/local/bin/iseq",
+            "declared depends: aspera-cli 4.14.0.*, axel, pigz, sra-tools >=2.11.0, wget"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sra-tools (iseq compute engine: fasterq-dump/prefetch/srapath/vdb-validate)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fasterq-dump-orig.3.4.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 8.5.0 20210514 (Red Hat 8.5.0-28) + GCC 12.2.0 (mixed TUs)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/sra-tools-3.4.1-2_linux_64.json",
+            "scan_strings GCC: (GNU) 8.5.0 / 12.2.0 in fasterq-dump-orig.3.4.1",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "bin/fasterq-dump is the sratools.3.4.1 driver symlink; -orig is the worker"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pigz (iseq parallel gzip stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pigz",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (conda env at /usr/local)",
+            "inspect_elf: PIE ET_DYN, rpath $ORIGIN/../lib, links libz from conda prefix",
+            "iseq calls: pigz -p $threads $fastq"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aspera-cli ascp (iseq high-speed transfer backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/etc/aspera/ascp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary repackaged by conda (aspera-cli 4.14.0 dependency of iseq)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/ascp resolves to /usr/local/etc/aspera/ascp",
+            "inspect_elf ET_EXEC, rpath $ORIGIN:$ORIGIN/../lib:$ORIGIN/../../lib",
+            "iseq depends list: aspera-cli 4.14.0.*",
+            "/usr/local/bin/aspera-license present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/iseq@sha256:728b5ca0bc624ff926da210bbdab268d6723f09bf4e8890e443cd9b1572e2767",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/iseq:2.0.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

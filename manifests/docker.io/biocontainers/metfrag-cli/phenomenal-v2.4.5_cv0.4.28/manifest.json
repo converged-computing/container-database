@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MetFrag CLI (metfrag-cli 2.4.5)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/MetFragCLI.jar (executed via /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt JAR (Java bytecode), no native build system detected",
+          "compiler": "javac / OpenJDK 8 (JAR is architecture-independent bytecode)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/runTest1.sh invokes: java -jar /usr/local/bin/MetFragCLI.jar ... NumberThreads=1",
+            "inspect_elf(java): needed=[libjli.so, libc.so.6], no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf(libjvm.so): only libstdc++/libm/libdl/libpthread/libc",
+            "find for lib*{cudart,amdhip64,mpi,fabric,efa}* across / returned no results",
+            "detect_provenance on /usr/local/bin and JVM dir: no compiler/build-system artifacts (no native compile in image)",
+            "strings(libjvm.so): 1.8.0_171, openjdk"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/metfrag-cli@sha256:f8223f5955e869389755adc25ac5460c329760554f876177b10c9d844ef57ed9",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/metfrag-cli:phenomenal-v2.4.5_cv0.4.28",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

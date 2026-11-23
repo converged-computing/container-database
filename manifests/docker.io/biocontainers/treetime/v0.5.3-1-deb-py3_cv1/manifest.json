@@ -1,0 +1,129 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ncbi-blast+ (auxiliary tool in image)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxblast.so",
+          "libblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (ncbi-blast+), C++ Toolkit shared-library layout",
+          "compiler": "GNU C++ (libstdc++) - Debian toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/blastn, /usr/bin/tblastx, /usr/bin/dustmasker present as ELF (amd64, PIE ET_DYN)",
+            "inspect_elf: RUNPATH /usr/lib/ncbi-blast+ resolving ~19 NCBI C++ Toolkit shared libs (libxblast.so, libblast.so, ...) plus libstdc++/libgcc_s/libc",
+            "no libcudart/libamdhip64 and no device code => CPU only",
+            "no libmpi/libfabric => shared-memory threading only (NCBI internal threads, -num_threads)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "treetime 0.5.3 (python3-treetime, Debian Med)",
+        "arch": "amd64",
+        "binary": "/usr/bin/treetime",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libblas.so.3",
+          "liblapack.so.3",
+          "libgfortran.so.5",
+          "libquadmath.so.0",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper) - python3-treetime",
+          "compiler": "Debian gcc-8 toolchain (gcc-8 present in image)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/treetime is a #!/usr/bin/python3 script; treetime package is pure Python at /usr/lib/python3/dist-packages/treetime (version=\"0.5.3\" in __init__.py)",
+            "/usr/share/doc/python3-treetime/{changelog.Debian.gz,copyright} => Debian/Debian-Med packaging, matches image tag v0.5.3-1-deb-py3_cv1",
+            "interpreter ELF /usr/bin/python3.7 (ET_EXEC, amd64, /lib64/ld-linux-x86-64.so.2), NEEDED read via inspect_elf: libcrypt, libpthread, libdl, libutil, libexpat, libz, libm, libc; no RPATH/RUNPATH",
+            "compute kernels come from distro numpy 1.16/scipy: numpy/core/_multiarray_umath...so NEEDED libblas.so.3; numpy/linalg/_umath_linalg...so NEEDED liblapack.so.3 + libblas.so.3; scipy/linalg/_flinalg...so NEEDED liblapack.so.3, libblas.so.3, libgfortran.so.5, libquadmath.so.0",
+            "BLAS/LAPACK provider resolves to reference Debian blas: /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.8.0 (update-alternatives), not threaded OpenBLAS/MKL",
+            "no libcudart/libamdhip64/libOpenCL in any linkage; no fatbin/device code in any inspected ELF",
+            "no libmpi*/libfabric/libefa/libibverbs anywhere in linkage => serial, single-node only",
+            "py2 dist-packages has numpy/biopython but NO treetime => only one treetime build (py3)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/treetime@sha256:43ba5480026a226cf92d8ee7ab21068686c251985c5ecc8b031d46ef5695af34",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/treetime:v0.5.3-1-deb-py3_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,135 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "uscdc-datasets-sars-cov-2 (GenFSGopher.pl pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/GenFSGopher.pl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_generic package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/uscdc-datasets-sars-cov-2-0.7.2-hdfd78af_0.json: noarch=generic, package_type=noarch_generic, license Apache-2.0",
+            "package files = bin/GenFSGopher.pl + share/uscdc-datasets-sars-cov-2/*.tsv (no ELF payload)",
+            "depends: coreutils, entrez-direct, make, perl, sra-tools, wget",
+            "script is #!/usr/bin/env perl, generates a Makefile and runs `nice make all --jobs=$numcpus`"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "entrez-direct 16.2 (xtract / rchive / transmute \u2014 NCBI E-utilities client)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/xtract.Linux",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64 package) wrapping a statically linked Go build",
+          "compiler": "Go toolchain go1.17 (string 'go1.17' embedded)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/entrez-direct-16.2-he881be0_0.json present",
+            "inspect_elf: ET_EXEC, NO interpreter, NEEDED=[] -> fully static, no dynamic loader needed",
+            "scan_strings: go1.17, 'edirect'",
+            "sibling static Go binaries: rchive.Linux, transmute.Linux (same build)",
+            "driven by shell/perl wrappers esearch, efetch, elink used by GenFSGopher.pl"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sra-tools 2.11.0 (fastq-dump / fasterq-dump / prefetch \u2014 data-download engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fasterq-dump-orig.2.11.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64 binary package)",
+          "compiler": "GCC (string 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-23)' embedded)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/sra-tools-2.11.0-pl5321ha49a11a_3.json: subdir linux-64, conda-bld prefix /opt/conda/conda-bld/sra-tools_1645578383118",
+            "inspect_elf: ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2, NEEDED only libdl/libpthread/libm/libc, RPATH $ORIGIN/../lib",
+            "scan_strings: -O2 -march=x86-64 -mtune=generic (generic x86-64 baseline, no AVX tuning)",
+            "same linkage confirmed for sratools driver (10MB), prefetch-orig, vdb-config",
+            "no libcudart/libamdhip64/libmpi/libfabric found anywhere under /usr/local (find returned empty)"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/uscdc-datasets-sars-cov-2@sha256:591373018d2f29f0292e063bcd0bec02a5f0249041b3cf93a1ed809ec250c6f7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/uscdc-datasets-sars-cov-2:0.7.2--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "unikseq 2.0.1 (Perl driver scripts: unikseq.pl, unikseq-Bloom.pl, writeBloom.pl) \u2014 interpreter",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda prefix)",
+            "/usr/local/conda-meta/history: conda create -c conda-forge -c bioconda --strict-channel-priority unikseq=2.0.1=hdfd78af_1 -p /usr/local --copy",
+            "/usr/local/conda-meta/unikseq-2.0.1-hdfd78af_1.json: \"noarch\": \"generic\", files = 3 .pl scripts, depends = [links 1.8.7.*, perl]",
+            "libperl.so RPATH leaks conda feedstock build dir /home/conda/feedstock_root/build_artifacts/perl_1703310062586/_build_env/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "unikseq 2.0.1 \u2014 BloomFilter Perl/C++ XS extension (compiled dependency from links 1.8.7, used by unikseq-Bloom.pl and writeBloom.pl)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/site_perl/BloomFilter/BloomFilter.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC (crosstool-NG 1.24.0.133_b0863d8_dirty) conda toolchain; some objects from GCC 4.4.7 (Red Hat)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/links-1.8.7-pl5321h7d875b9_3.json: depends libgcc-ng>=9.3.0, libstdcxx-ng>=9.3.0, perl 5.32.1 *_perl5; files include lib/site_perl/BloomFilter/BloomFilter.so",
+            "scan_strings BloomFilter.so -> 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-23)', 'GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty)', 'swig', 'GLIBCXX'",
+            "unikseq-Bloom.pl: use lib \"$FindBin::Bin/../lib/site_perl/BloomFilter\"; use BloomFilter;"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/unikseq@sha256:9758efdaadc177c98aff3185be2ac2e09a1b7e5c5ef3c2201adb5a936c9cf5a0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/unikseq:2.0.1--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

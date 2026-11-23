@@ -1,0 +1,176 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hyphy (HYPHYMPI)",
+        "arch": "amd64",
+        "binary": "/usr/bin/hyphympi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypto.so.1.1",
+          "libcurl-gnutls.so.4",
+          "libssl.so.1.1",
+          "libsqlite3.so.0",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/hyphy-mpi.list -> /usr/bin/hyphympi",
+            "inspect_elf: NEEDED libmpi.so.40 + libmpi_cxx.so.40 => Open MPI 3.x/4.0 ABI (soname libmpi.so.40, file libmpi.so.40.10.3 under /usr/lib/x86_64-linux-gnu/openmpi/lib)",
+            "NEEDED libgomp.so.1 => OpenMP threading enabled",
+            "no libcudart/libamdhip64 and no fatbin/device_code => CPU-only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "murasaki",
+        "arch": "noarch",
+        "binary": "/usr/lib/debian-med/bin (Perl toolkit; /usr/share/perl5/murasaki)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/murasaki-common.list lists only .pl scripts, Perl modules under /usr/share/perl5/murasaki and man pages - no ELF",
+            "/usr/share/doc/murasaki-common/README.Debian: 'To use the full set of perl scripts inside Murasaki set the PATH variable like export PATH=/usr/lib/debian-med/bin:$PATH'",
+            "find for ELF named *murasaki* over / returned no results: the compiled murasaki / murasaki-mpi engine packages are NOT installed",
+            "only ELF in /usr/lib/debian-med/bin is 'tranlate' which resolves to /usr/bin/fsa-translate (fsa package), not murasaki"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "raxml (raxmlHPC-PTHREADS-AVX)",
+        "arch": "amd64",
+        "binary": "/usr/bin/raxmlHPC-PTHREADS-AVX",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/raxml.list ships raxmlHPC, raxmlHPC-PTHREADS, raxmlHPC-PTHREADS-AVX, raxmlHPC-PTHREADS-SSE3",
+            "inspect_elf: NEEDED libpthread.so.0 only => shared-memory pthreads parallelism, no MPI (no libmpi), no GPU libs, no device code",
+            "binary name/Debian multi-ISA packaging indicates AVX ISA variant => requires AVX-capable CPU"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "raxml (raxmlHPC-PTHREADS-SSE3)",
+        "arch": "amd64",
+        "binary": "/usr/bin/raxmlHPC-PTHREADS-SSE3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/raxml.list",
+            "inspect_elf: NEEDED libpthread.so.0 only => pthreads, no MPI, no CUDA/HIP, empty device_code",
+            "SSE3 ISA variant (baseline x86-64 SSE3), /usr/bin/raxmlHPC-PTHREADS resolves through Debian alternatives to a PTHREADS variant with identical linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/murasaki-common@sha256:9af86710bca4de96a190c7e682a9446fba7e5e731962a78aac332011b99971ef",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/murasaki-common:v1.68.6-8-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

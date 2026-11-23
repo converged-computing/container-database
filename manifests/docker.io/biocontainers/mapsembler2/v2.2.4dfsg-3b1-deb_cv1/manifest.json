@@ -1,0 +1,179 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mapsembler2 (mapsembler2_extend / mapsembler_extend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/mapsembler_extend",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/dpkg), biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/mapsembler2_extend resolves to the same file as /usr/bin/mapsembler_extend (alias/symlink) - inspect_elf returned path /usr/bin/mapsembler_extend for both",
+            "/usr/share/doc/mapsembler2/copyright + changelog.Debian.amd64.gz",
+            "minia/* copyright entry in debian copyright -> extend stage derives from Minia assembler"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mapsembler2 (mapsembler2_kissreads)",
+        "arch": "amd64",
+        "binary": "/usr/bin/mapsembler2_kissreads",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libgomp.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/dpkg), biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "linkage includes libgomp.so.1 -> built with -fopenmp (OpenMP shared-memory threading)",
+            "strings match 'omp'",
+            "/usr/share/doc/mapsembler2/copyright + changelog.Debian.amd64.gz",
+            "pure C build: no libstdc++ dependency"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mapsembler2 (mapsembler2_kissreads_graph)",
+        "arch": "amd64",
+        "binary": "/usr/bin/mapsembler2_kissreads_graph",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/dpkg), biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/mapsembler2/copyright lists kissreads_graph/read_coherence_mapsembler/libchash.* (Google BSD-3)",
+            "changelog.Debian.amd64.gz present",
+            "no libgomp in NEEDED -> OpenMP not enabled for this stage unlike mapsembler2_kissreads"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mapsembler2 (mapsembler2_extremities)",
+        "arch": "amd64",
+        "binary": "/usr/bin/mapsembler2_extremities",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libhdf5_serial.so.103",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/dpkg), biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/mapsembler2/copyright lists debian/* (C) Olivier Sallou <osallou@debian.org>",
+            "/usr/share/doc/mapsembler2/changelog.Debian.amd64.gz present (binary arch-specific Debian changelog)",
+            "installed into distro prefix /usr/bin; /opt empty and /usr/local untouched",
+            "copyright Files-Excluded strips bundled boost/hdf5 -> links system libhdf5_serial.so.103 (GATB-core thirdparty de-vendored)",
+            "strings: -O3"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/mapsembler2@sha256:6c9c3591b8833386d6cd5ed87623d1b02a2039c61eebac991ba2a8ad7317b432",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/mapsembler2:v2.2.4dfsg-3b1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

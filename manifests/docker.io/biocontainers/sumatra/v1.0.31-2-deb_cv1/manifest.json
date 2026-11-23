@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sumatra",
+        "arch": "amd64",
+        "binary": "/usr/bin/sumatra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg), biocontainers deb_cv1 image",
+          "compiler": "unknown (no .comment/GCC string exposed)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/sumatra is the only application ELF; /opt and /usr/local/bin are empty",
+            "/usr/share/doc/sumatra/changelog.Debian.gz + /usr/share/doc/sumatra/copyright + /usr/share/doc-base/sumatra => Debian-packaged install",
+            "scan_strings matched version string '1.0.31' and 'sumatra'",
+            "inspect_elf: ET_DYN (PIE), interp /lib64/ld-linux-x86-64.so.2, NEEDED libm/libpthread/libc only, no RPATH/RUNPATH",
+            "no libcudart/libamdhip64 and no fatbin device code => CPU-only",
+            "no libmpi/libfabric/libefa => serial/single-node, shared-memory threads via libpthread",
+            "scan_strings matched 'SSE' (SSE-era x86-64 baseline codepath)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/sumatra@sha256:a5b13f9b2d51bce66c5daad28dbff86f6a2044b928e4f2c8dfad3689ded2f122",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/sumatra:v1.0.31-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "short-read-connector",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/SRC_linker",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0-5 (GATB/HDF5 objects also carry GCC 4.8.5 notes)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/short-read-connector-1.2.0-h5ca1c30_3.json lists bin/SRC_counter, bin/SRC_linker, bin/extract_reads_from_bv, bin/generate_bv",
+            "conda prefix placeholder /opt/conda/conda-bld/short-read-connector_1758585537204",
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric in NEEDED",
+            "sibling binaries SRC_counter, extract_reads_from_bv have identical linkage; generate_bv links only libpthread/libstdc++/libgcc_s/libc"
+          ],
+          "flags": [
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dsk (GATB k-mer counter, bundled dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dsk",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0-5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/dsk-2.3.3-h5ca1c30_7.json",
+            "scan_strings on /usr/local/bin/dsk: 'HDF5' present but no libhdf5 in NEEDED -> HDF5 statically linked (8.9 MB binary, h5cc wrapper shipped)",
+            "no libmpi/libcudart/libamdhip64/libfabric found under /usr/local/lib",
+            "dsk2ascii has identical linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/short-read-connector@sha256:71b221416b3b7ac1dea0475bd082ab358a5846610e7343a32ff6327c775dbc62",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/short-read-connector:1.2.0--h5ca1c30_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

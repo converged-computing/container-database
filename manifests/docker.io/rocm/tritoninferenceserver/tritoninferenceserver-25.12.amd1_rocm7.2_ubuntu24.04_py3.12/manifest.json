@@ -1,0 +1,201 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Triton Inference Server (tritonserver core)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/bin/tritonserver",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libb64.so.0d",
+          "libtritonserver.so",
+          "libz.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libssh2.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (Triton build.py container build)",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 13.3.0-6ubuntu2~24.04",
+          "evidence": [
+            "/opt/tritonserver/TRITON_VERSION = 2.64.0",
+            "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) in .comment of tritonserver and libtritonserver.so",
+            "/opt/rocm-7.2.0/.info/version = 7.2.0",
+            "RUNPATH ${ORIGIN}/../lib resolves to /opt/tritonserver/lib/libtritonserver.so",
+            "libtritonserver.so NEEDED libamdhip64.so.7 -> ROCm/HIP capable core"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton Inference Server - ONNX Runtime backend",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/onnxruntime/libtriton_onnxruntime.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtritonserver.so",
+          "libonnxruntime.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (Triton backend build)",
+          "compiler": "AMD ROCm clang (hipcc)",
+          "compiler_version": "clang (version string embedded)",
+          "evidence": [
+            "NEEDED libamdhip64.so.7 (dynamic HIP runtime)",
+            "ELF sections .hip_fatbin/.hipFatBinSegment -> embedded AMD device code",
+            "strings: gfx906, amdgcn, 'clang version'",
+            "/opt/onnxruntime/ort_onnx_version.txt = 1.23.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton Inference Server - Python backend",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/python/libtriton_python.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtritonserver.so",
+          "libarchive.so.13",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (Triton backend build)",
+          "compiler": "AMD ROCm clang (hipcc) / GCC mix",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libamdhip64.so.7",
+            ".hip_fatbin section present -> AMD device code embedded",
+            "companion stub /opt/tritonserver/backends/python/triton_python_backend_stub NEEDED libamdhip64.so.7 + libpython3.12.so.1.0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ONNX Runtime 1.23.1 (standalone, MIGraphX execution provider)",
+        "arch": "amd64",
+        "binary": "/opt/onnxruntime/lib/libonnxruntime_providers_migraphx.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmigraphx_c.so.3",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (ONNX Runtime build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/onnxruntime/ort_onnx_version.txt = 1.23.1, lib soname libonnxruntime.so.1 (file libonnxruntime.so.1.23.1)",
+            "provider NEEDED libmigraphx_c.so.3 + libamdhip64.so.7 -> ROCm MIGraphX EP",
+            "core libonnxruntime.so.1.23.1 NEEDED only libstdc++/libm/libgcc_s/libc -> CPU-only core, GPU via loadable provider",
+            "/opt/rocm-7.2.0/.info/version = 7.2.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/tritoninferenceserver@sha256:40bf1442e40469f2a0be699e7965f40fb53c9e98a085ce97137bb65981dbccac",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/tritoninferenceserver:tritoninferenceserver-25.12.amd1_rocm7.2_ubuntu24.04_py3.12",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

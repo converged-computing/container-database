@@ -1,0 +1,189 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "xgboost (rptools rpscore/rprank scoring engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/xgboost (+ /usr/local/lib/libxgboost.so)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 10.4.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf(/usr/local/bin/xgboost): no libcudart/libnccl NEEDED, device_code=[]",
+            "inspect_elf(/usr/local/lib/libxgboost.so): soname libxgboost.so, rpath $ORIGIN/., no libcudart, device_code=[]",
+            "scan_strings(libxgboost.so): literals 'cuda'/'USE_CUDA' present but these are only option/error strings - no fatbin and no CUDA runtime linkage => CPU build",
+            "scan_strings(libxgboost.so): 'GCC: (conda-forge gcc 10.4.0-19)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rptools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9 (runs /usr/local/lib/python3.9/site-packages/rptools, `python -m rptools`)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env in /usr/local, BioContainers layout)",
+            "/usr/local/conda-meta/rptools-5.13.1-pyhd8ed1ab_0.json: noarch=python, subdir=noarch, depends=[cobra, openbabel, xgboost, python-libsbml, h5py, numpy, scipy, rdkit, equilibrator-api]",
+            "inspect_elf(python3.9): no libcudart/libamdhip64/libmpi/libfabric NEEDED",
+            "scan_strings(python3.9): 'GCC: (conda-forge gcc 10.4.0-19)', -march=nocona -mtune=haswell",
+            "find libcudart*/libmpi*/libfabric* under /usr, /usr/local => no results"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GLPK glpsol (rptools rpfba LP/FBA solver via COBRApy)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/glpsol",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libglpk.so.40",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf(/usr/local/bin/glpsol): NEEDED libglpk.so.40, libm, libc; rpath $ORIGIN/../lib; device_code=[]",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere in the image",
+            "rptools depends on 'cobra', whose default LP backend here is GLPK"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Open Babel (rptools cheminformatics backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/obabel (+ /usr/local/lib/libopenbabel.so.7.0.0)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6",
+          "libopenbabel.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 10.4.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf(/usr/local/bin/obabel): NEEDED libopenbabel.so.7 only; no GPU/MPI libs, device_code=[]",
+            "inspect_elf(libopenbabel.so.7 -> libopenbabel.so.7.0.0): libdl/libz/libstdc++ only",
+            "scan_strings(libopenbabel.so.7): 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0'",
+            "declared as rptools dependency 'openbabel' in conda-meta json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rptools@sha256:0b74f1f66817e8bfdbabf5ac92edbed11d5598b6801a1cb8b3848707378dafff",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rptools:5.13.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,210 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich (MPI runtime / launcher, mpiexec.hydra)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/mpi/pkgs/mpich-5.0.1/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack (environment /opt/mpi, spack.lock + concretize.log, Makefile-driven env build)",
+          "compiler": "gcc@13.3.0 (external, /usr/bin/gcc, ubuntu24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/mpi/concretize.log",
+            "/opt/mpi/spack.yaml",
+            "/opt/mpi/spack.lock",
+            "libmpi.so.12.6.1 NEEDED libfabric.so.1",
+            "detect_provenance: spack build residue in /opt/mpi/pkgs/mpich-5.0.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpenDriver (ROCm MIOpen benchmark/driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-7.2.3/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-packaged ROCm distribution (not spack; no spack metadata under /opt/rocm-7.2.3)",
+          "compiler": "ROCm LLVM/clang (amdclang/hipcc present; 'clang version' + 'HIP' strings in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.7",
+            "scan_strings libMIOpen.so.1: amdgcn-amd-amdhsa, gfx90a, gfx942, gfx950",
+            "/opt/rocm-7.2.3/.info/version"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "migraphx-driver (AMD MIGraphX inference driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-7.2.3/bin/migraphx-driver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmigraphx_onnx.so.2015000",
+          "libmigraphx_tf.so.2015000",
+          "libmigraphx_py.so",
+          "libmigraphx_ref.so.2015000",
+          "libmigraphx_gpu.so.2015000",
+          "libhiprtc.so.7",
+          "libMIOpen.so.1",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libhipblaslt.so.1",
+          "libmigraphx.so.2015000",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-packaged ROCm 7.2.3 distribution (no spack/CMake metadata in /opt/rocm-7.2.3)",
+          "compiler": "ROCm LLVM/clang + hipcc toolchain shipped in /opt/rocm-7.2.3/llvm",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.7, libmigraphx_gpu.so, libhiprtc.so.7",
+            "/opt/rocm-7.2.3/.info/version-rocm-hip",
+            "/opt/rocm-7.2.3/bin/hipcc, amdclang present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/migraphx/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "libfabric fi_pingpong (OFI fabric benchmark)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/mpi/pkgs/libfabric-2.5.1/bin/fi_pingpong",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack (environment /opt/mpi)",
+          "compiler": "gcc@13.3.0 (external ubuntu24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/mpi/concretize.log: libfabric@2.5.1~cuda~rocm~level_zero fabrics:=rxm,sockets,tcp,udp",
+            "/opt/mpi/spack.yaml libfabric variants fabrics=sockets,tcp,udp,rxm",
+            "libfabric.so.1.31.1 NEEDED only libc -> no verbs/EFA provider libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-spack-rocm@sha256:22a55a640594309ae7edac4bb70ea45956e9eb9f845fda09dce677892e39bc3a",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-spack-rocm:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

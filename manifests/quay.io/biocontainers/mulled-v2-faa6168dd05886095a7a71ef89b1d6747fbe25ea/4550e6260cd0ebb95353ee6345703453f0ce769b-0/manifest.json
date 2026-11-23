@@ -1,0 +1,195 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "xraylarch (FEFF8L modules: pot/xsph/genfmt/ff2x/rdinp/pathfinder)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/larch/bin/linux64/feff8l_pot",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran_f8.so",
+          "libm.so.6",
+          "libgcc_s_f8.so",
+          "libquadmath_f8.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendored prebuilt Fortran binaries shipped inside conda package xraylarch-base 0.9.80 (conda-forge linux-64)",
+          "compiler": "gfortran (GCC 4.8.5 Red Hat vintage), serial Fortran",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, only libgfortran/libquadmath/libm/libc - no MPI, no OpenMP (libgomp absent), no GPU runtime",
+            "conda-meta file list includes feff8l_pot/_xsph/_genfmt/_ff2x/_rdinp/_pathfinder and libfeff8lpotph.so, libonepath.so, libpotph.so",
+            "driver is a Python wrapper: /usr/local/bin/feff8l -> larch.apps.run_feff8l"
+          ],
+          "flags": [
+            "-O3",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "xraylarch (FEFF6L scattering engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/larch/bin/linux64/feff6l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran_f8.so",
+          "libm.so.6",
+          "libgcc_s_f8.so",
+          "libquadmath_f8.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendored prebuilt binary shipped inside conda package xraylarch-base 0.9.80 (conda-forge, build py310hff52083_0, feedstock xraylarch-suite_1721303341221)",
+          "compiler": "GNU Fortran / GCC 4.8.5 20150623 (Red Hat 4.8.5-39) - NOT the conda-forge toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings feff6l: 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-39)', '-march=x86-64', '-mtune=generic', '-O3'",
+            "/usr/local/conda-meta/xraylarch-base-0.9.80-py310hff52083_0.json lists bin/linux64/feff6l plus darwin64/win64 equivalents = multi-platform prebuilt blobs",
+            "private vendored runtime copies libgfortran_f8.so / libgcc_s_f8.so / libquadmath_f8.so next to binary with rpath $ORIGIN"
+          ],
+          "flags": [
+            "-O3",
+            "-O8",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pyFAI (azimuthal integration, OpenMP CPU extensions) - via xraylarch/silx suite",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/pyFAI/ext/histogram.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda / conda-forge (pyfai-base 2024.5.0 build py310hf9f9076_1, Cython extension built against CPython 3.10)",
+          "compiler": "conda-forge gcc 12.3.0-13",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (conda-forge gcc 12.3.0-13) 12.3.0'",
+            "inspect_elf NEEDED includes libgomp.so.1 -> OpenMP thread-parallel CPU build",
+            "/usr/local/conda-meta/pyfai-base-2024.5.0-py310hf9f9076_1.json",
+            "same linkage on splitBBoxCSR/splitPixel/preproc etc. (30 ext modules)"
+          ],
+          "flags": [
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pyopencl (OpenCL GPU acceleration backend for pyFAI/silx)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/pyopencl/_cl.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenCL.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda / conda-forge (pyopencl 2024.2.7 build py310he6ccd79_0; ocl-icd 2.3.2 supplies the loader)",
+          "compiler": "conda-forge gcc 12.3.0-13 (C++)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libOpenCL.so.1 -> OpenCL ICD loader, NOT libcudart/libamdhip64",
+            "scan_strings: 'GCC: (conda-forge gcc 12.3.0-13) 12.3.0', 'OpenCL 2'",
+            "loader present at /usr/local/lib/libOpenCL.so.1 (from conda ocl-icd package)",
+            "/etc/OpenCL/vendors is EMPTY -> no vendor ICD baked in; a host GPU ICD must be injected at runtime",
+            "no fatbin/device_code embedded - kernels are OpenCL C compiled JIT at runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-faa6168dd05886095a7a71ef89b1d6747fbe25ea@sha256:3614001018158a8f0379985f35b34e7264c5c8ca6b277d25fbd4423c9d688efc",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-faa6168dd05886095a7a71ef89b1d6747fbe25ea:4550e6260cd0ebb95353ee6345703453f0ce769b-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

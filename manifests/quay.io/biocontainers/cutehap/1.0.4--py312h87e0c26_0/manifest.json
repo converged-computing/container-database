@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cuteHap",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cuteHap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build, linux-64)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "/usr/local/conda-meta/cutehap-1.0.4-py312h87e0c26_0.json: name=cutehap version=1.0.4 build=py312h87e0c26_0 subdir=linux-64",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64; conda-bld prefix placeholder /opt/conda/conda-bld/cutehap_1771672565365",
+            "depends: python >=3.12,<3.13.0a0, python_abi 3.12.*_cp312, pysam, numpy, scipy, biopython, cigar, cython, libgcc >=14",
+            "/usr/local/bin/cuteHap is a #!/usr/local/bin/python script (CPython entrypoint, not an ELF)",
+            "compiled payload = Cython ext modules: cuteHap/prove_func.cpython-312-x86_64-linux-gnu.so, cuteHap/genotype_improve.cpython-312-x86_64-linux-gnu.so (.pyx/.c shipped alongside)",
+            "inspect_elf prove_func.so: ET_DYN amd64, NEEDED=[libc.so.6], RPATH=$ORIGIN/../../.., device_code=[]",
+            "inspect_elf genotype_improve.so: ET_DYN amd64, NEEDED=[libc.so.6], RPATH=$ORIGIN/../../.., device_code=[]",
+            "inspect_elf /usr/local/bin/python3.12: NEEDED=[libpthread,libdl,libutil,libm,libc], RPATH=$ORIGIN/../lib",
+            "scan_strings prove_func.so: 'GCC: (conda-forge gcc 14.3.0-18)', 'Cython', GLIBC_2.4/GLIBC_2.2.5 (no -march/-O flags embedded => generic x86-64)",
+            "find libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* under /usr => no matches (no GPU, no MPI, no high-speed fabric)",
+            "/opt is empty; only one install tree (/usr/local conda env), only one cuteHap build present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cutehap@sha256:cb27a16c868562ecaae3fb1094c5b4247e88cd7caa7cca1ea1c04bb0f36f48ca",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cutehap:1.0.4--py312h87e0c26_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

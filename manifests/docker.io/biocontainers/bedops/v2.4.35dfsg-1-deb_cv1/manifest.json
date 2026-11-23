@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bedops",
+        "arch": "amd64",
+        "binary": "/usr/bin/bedops",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjansson.so.4",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/bedops.list lists /usr/bin/bedops,bedmap,sort-bed,unstarch,starchcat,starchstrip,bedextract,closest-features,convert2bed",
+            "/usr/share/doc/bedops/README.Debian: 'Upstream has been modified to use Debian libraries'; starch renamed bedops-starch",
+            "/usr/share/doc/bedops/copyright: upstream github.com/bedops/bedops, debian/* 2017 Olivier Sallou",
+            "strings in /usr/bin/bedops contain version 2.4.35",
+            "ET_DYN PIE + system shared libs => distro hardened packaging, no bundled third-party (Files-Excluded: third-party)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedops-convert2bed",
+        "arch": "amd64",
+        "binary": "/usr/bin/convert2bed",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper), same source package as bedops",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "listed in /var/lib/dpkg/info/bedops.list as /usr/bin/convert2bed",
+            "inspect_elf: distinct link profile from the C++ tools - only libpthread.so.0 + libc.so.6 (plain C build, no libstdc++/libjansson/libz/libbz2)",
+            "strings contain 2.4.35 and pthread",
+            "backs the *2bed / *2starch wrapper scripts (bam2bed, gff2bed, vcf2bed, ...)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bedops@sha256:c03ab35295c0c296c90139d8c0cfaff4137de12a6c8a3168d283419b367fd330",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bedops:v2.4.35dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "atol-data-broker",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/broker",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda x86_64-conda-linux-gnu GCC (interpreter only; application itself is not compiled)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env (detect_provenance)",
+            "/usr/local/conda-meta/atol-data-broker-0.1.7-pyhdfd78af_0.json declares noarch:python, package_type noarch_python",
+            "package file list contains only .py/.pyc + bin/broker console script; zero compiled extension modules",
+            "/usr/local/bin/broker is a 219-byte python shebang script (#!/usr/local/bin/python3.14), not an ELF",
+            "inspect_elf on python3.14 NEEDED = libpthread/libdl/libutil/libm/libc only -> no GPU/MPI/fabric linkage",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned no matches",
+            "scan_strings on python3.14: GCC / conda-linux-gnu toolchain, no cuda strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/atol-data-broker@sha256:dfd281bea27f00269f809686002e4b525b5430b751a2d1ccaf423a0f4fd52007",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/atol-data-broker:0.1.7--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

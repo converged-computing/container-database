@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel VAPS/RPBS Benchmark Service (FastAPI microservice)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (Ubuntu 22.04 jammy dpkg python3.10) running pure-Python application code",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/python3.10: needed=[libm,libexpat,libz,libc], no GPU/MPI libs, device_code empty",
+            "find */*cudart* over / returned []",
+            "find *mpi* under /usr matched only python/postgres source-name false positives",
+            "/opt empty; no ELF files under /home/rpbs",
+            "detect_provenance on /home/rpbs/BenchmarkService: build_system unknown (no compiled build)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PostgreSQL 14 (co-resident benchmark results database for VAPS Benchmark Service)",
+        "arch": "amd64",
+        "binary": "/usr/lib/postgresql/14/bin/postgres",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblz4.so.1",
+          "libxml2.so.2",
+          "libpam.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgssapi_krb5.so.2",
+          "libm.so.6",
+          "libldap-2.5.so.0",
+          "libicui18n.so.70",
+          "libicuuc.so.70",
+          "libsystemd.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (Ubuntu/PGDG dpkg postgresql-14), not built in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: TLS/ICU/krb5/ldap linkage only, no libcudart/libmpi, device_code empty",
+            "detect_provenance /usr/lib/postgresql/14: no build logs/CMakeCache - prebuilt package",
+            "/usr/lib/postgresql/14/lib/bitcode/* present (standard PGDG JIT bitcode)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/vaps_benchmark_service@sha256:c6f2338f80f8541d29f84b05efaa29270c3ffd1c04dabd1598a84d0480282dae",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vaps_benchmark_service:1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

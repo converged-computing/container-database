@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "treeview (Java TreeView 1.1.6)",
+        "arch": "amd64",
+        "binary": "/usr/bin/treeview (sh wrapper \u2192 /usr/lib/jvm/java-11-openjdk-amd64/bin/java -jar /usr/share/treeview/TreeView.jar)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) from biocontainers deb_cv1 tag; application itself is Java bytecode (TreeView.jar + 4 plugin jars), not a compiled ELF",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/treeview is a /bin/sh wrapper that execs $JAVA_HOME/bin/java -jar TreeView.jar",
+            "/var/lib/dpkg/info/treeview.list confirms dpkg-installed payload: /usr/share/treeview/TreeView.jar and plugins/{Dendrogram,Karyoscope,Scatterplot,Treeanno}.jar",
+            "No ELF objects in /usr/share/treeview; no JNI/native libraries present",
+            "Runtime ELF is OpenJDK: /usr/lib/jvm/java-11-openjdk-amd64/bin/java, strings show 'openjdk' and version 11.0.5",
+            "libjvm.so NEEDED: libdl, libpthread, libstdc++, libm, libgcc_s, libc only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/treeview@sha256:825d8dd9792c92d4da7c26184c5f46447b4c4ed1273260fccad2728eb4611ed4",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/treeview:v1.1.6.4dfsg1-4-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

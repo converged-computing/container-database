@@ -1,0 +1,89 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kubectl",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kubectl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (go1.26.6)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ELF with no interpreter and empty NEEDED -> fully static Go binary",
+            "strings: go1.26.6, k8s.io/kubectl, v1.37.0 / v1.36.12",
+            "no build-system metadata present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocm-network-operator (manager)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/manager",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "go toolchain (go1.25.8)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ELF ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED only libc.so.6 -> CGO-enabled Go binary",
+            "strings: go1.25.8, 'network-operator', 'amdgpu', 'rocm'",
+            "detect_provenance found no CMake/Spack/autotools metadata",
+            "base image: RHEL 9.8 (Plow)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "rocm/network-operator@sha256:fa863fb4dd81b7461b56a084938f32b4b189dbaa24234df83ddd7b2d01d77958",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/network-operator:v1.2.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

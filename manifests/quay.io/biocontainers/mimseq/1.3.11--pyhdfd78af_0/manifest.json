@@ -1,0 +1,141 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mimseq",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mimseq",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mimseq-1.3.11-pyhdfd78af_0.json",
+            "/usr/local/bin/mimseq is a python entry point: 'from mimseq.mimseq import main' with shebang /usr/local/bin/python3.7",
+            "detect_provenance on /usr/local -> conda (/usr/local/conda-meta)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mimseq (GSNAP aligner backend, SSE4.2 variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gsnap.sse42",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.24.0.127_c5b0242_dirty) conda toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gmap-2017.11.15-h2f06484_4.json",
+            "inspect_elf: needed libm/libpthread/libc only, rpath $ORIGIN/../lib",
+            "scan_strings found 'sse42', 'popcnt' in binary",
+            "/usr/local/bin/gsnap dispatcher contains strings nosimd/sse42/avx2/SIMD"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mimseq (GSNAP aligner backend, no-SIMD variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gsnap.nosimd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.24.0.127_c5b0242_dirty) conda toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gmap-2017.11.15-h2f06484_4.json",
+            "inspect_elf: needed libm/libpthread/libc only, rpath $ORIGIN/../lib",
+            "no sse42/avx strings matched in this binary",
+            "/usr/local/bin/gsnap dispatcher contains strings nosimd/sse42/avx2/SIMD"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mimseq@sha256:260e8ddaa4970946db08d667af5ed4de3f83940d0d4e9a5b05421b658681a4c0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mimseq:1.3.11--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

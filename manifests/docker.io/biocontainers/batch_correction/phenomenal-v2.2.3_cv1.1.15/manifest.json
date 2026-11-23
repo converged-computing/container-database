@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "batch_correction (W4M/PhenoMeNal Galaxy tool, v2.2.3; R-script tool on Debian-packaged R)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (R configure) via distro package + R CMD INSTALL for site-library packages",
+          "compiler": "gcc/g++/gfortran (Debian/Ubuntu default)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf: configure '--prefix=/usr' ... '--with-blas' '--with-lapack' '--enable-R-shlib' 'CC=gcc -std=gnu99' 'CXX=g++' 'FC=gfortran' 'build x86_64-linux-gnu' (Debian-style R build)",
+            "/usr/lib/R/lib/libR.so NEEDED libblas.so.3 (reference BLAS at /usr/lib/libblas/libblas.so.3.6.0), libgomp.so.1 -> OpenMP/threaded only, no GPU/MPI",
+            "tool source + R wrappers at /files/batch_correction (git checkout, Makefile/planemo build+test harness, batch_correction.xml Galaxy tool)",
+            "compiled R extension packages built from source into /usr/local/lib/R/site-library (e.g. pcaMethods.so NEEDED libR.so,libstdc++,libm,libgcc_s only)",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere in image (find over / returned empty)"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-fpic",
+            "-fopenmp (SHLIB_OPENMP_*)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/batch_correction@sha256:ff64375d38fc92e0682b2a7ce247dc187ba592bb4e2a7246fcc864c8d30ec4e1",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/batch_correction:phenomenal-v2.2.3_cv1.1.15",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

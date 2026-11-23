@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mist",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env, detect_provenance build_system=conda)",
+            "/usr/local/conda-meta/mist-2.0.0-pyhdfd78af_0.json: noarch:python, package_type=noarch_python, depends=[pytorch, pytorch-lightning>=2, ray-tune>=2.49.1, rdkit, numpy, h5py, ...]",
+            "torch/version.py: __version__='2.13.0', cuda=None, hip=None, rocm=None, xpu=None",
+            "torch/lib contains libtorch_cpu.so only - no libtorch_cuda.so / libtorch_hip.so",
+            "find libcud* under /usr/local returned [] - no libcudart/libcublas present",
+            "inspect_elf libtorch_cpu.so: device_code=[] (no embedded fatbin/PTX)",
+            "NEEDED shows MKL (libmkl_intel_lp64/gnu_thread/core) + OpenMP (libomp.so, libgomp.so.1) + libsleef => CPU SIMD/threaded math backend",
+            "find lib{mpi,fabric,efa}* under /usr/local returned [] - no MPI or interconnect libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mist@sha256:327d3dc3842bc68ce46ac32f2c18f3e03d377074f6a5d4c254272d519af71341",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mist:2.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

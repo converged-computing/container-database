@@ -1,0 +1,141 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CmdStan stanc (Stan-to-C++ model compiler)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cmdstan/bin/stanc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (cmdstan feedstock) - prebuilt static OCaml binary shipped in CmdStan tree",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, empty NEEDED -> fully static executable",
+            "shipped as bin/linux-stanc + bin/stanc (identical 9297272 bytes); bin/mac-stanc also present",
+            "/usr/local/bin/cmdstan/conda_build.sh removes bin/windows-stanc, copies tree to $PREFIX/bin/cmdstan"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bipode-httr (CPython 3.14 interpreter host)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/bipode-httr-1.1.0-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/bipode-httr is a 224-byte python entry-point script importing bipode_httr.cli",
+            "package file list contains only .py/.pyc + models/BIPODE_HTTr_standard.stan - no ELF",
+            "build channel: file:///opt/mambaforge/envs/bioconda/conda-bld/noarch"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CmdStan C++ runtime tools (stansummary/diagnose/print) - Bayesian sampling backend for bipode-httr",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cmdstan/bin/stansummary",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (cmdstan feedstock, conda_build.sh + make)",
+          "compiler": "conda-forge gcc 14.3.0 (scan_strings: \"GCC: (conda-forge gcc 14.3.0-19)\")",
+          "compiler_version": "",
+          "evidence": [
+            "rpath leaks feedstock path /home/conda/feedstock_root/build_artifacts/cmdstan_1780322660976/_build_env/lib",
+            "/usr/local/bin/cmdstan/conda_build.sh: 'make build -j1' then 'make build -j1 STAN_THREADS=TRUE'",
+            "/usr/local/bin/cmdstan/make/local: TBB_CXX_TYPE=gcc, TBB_INTERFACE_NEW=true, TBB_LIB=/usr/local/lib/, LDFLAGS+=-pthread",
+            "no STAN_OPENCL and no STAN_MPI in make/local or conda_build.sh",
+            "TBB runtime present: /usr/local/lib/libtbb.so.12.18, libtbbmalloc.so.2.18",
+            "identical linkage for bin/diagnose and bin/print"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/usr/local/lib/",
+          "/home/conda/feedstock_root/build_artifacts/cmdstan_1780322660976/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bipode-httr@sha256:0b4068ecada59d81341b86bc0a3fead6d73b0283411f6d3a520c7a9b4c1ff0c0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bipode-httr:1.1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

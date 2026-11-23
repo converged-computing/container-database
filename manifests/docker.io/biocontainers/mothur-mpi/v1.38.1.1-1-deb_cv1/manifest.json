@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mothur",
+        "arch": "amd64",
+        "binary": "/usr/bin/mothur-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libreadline.so.7",
+          "libboost_iostreams.so.1.62.0",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/mothur-mpi.list owns only usr/bin/mothur-mpi + doc + man",
+            "md5sums differ between packages (mothur-mpi 8cb1fa6ab4a82b141d6f464e57c72cbb vs mothur df509e14b8153c3ec893397f983ded8c) => genuinely two separate binaries/builds",
+            "inspect_elf NEEDED read directly: NO libmpi.so.20 / libmpi_cxx.so.20 / libmpich entry, no RPATH/RUNPATH",
+            "Open MPI 2.1 runtime IS installed image-wide: /usr/lib/x86_64-linux-gnu/libmpi.so.20.0.2, libmpi_cxx.so.20.0.1 (+ libopen-rte/libopen-pal, libhwloc)",
+            "libfabric.so.1.2.1 present in image but not NEEDED by the app or by libmpi (OFI used via dlopened MCA components only)",
+            "scan_strings hits for 'MPI'/'ompi'/'orte' are substring false positives (e.g. 'ompi' in 'compile'); no MPI_Init symbol evidence"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mothur",
+        "arch": "amd64",
+        "binary": "/usr/bin/mothur",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libreadline.so.7",
+          "libboost_iostreams.so.1.62.0",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/mothur.list and mothur.md5sums own usr/bin/mothur (md5 df509e14b8153c3ec893397f983ded8c)",
+            "/usr/share/doc/mothur/copyright has Files: debian/* (Andreas Tille/Tomasz Buchert) => official Debian packaging",
+            "/usr/share/doc/mothur/README.Debian present",
+            "detect_provenance on /usr/bin found no build-system artifacts (prebuilt .deb install, no in-image compile)",
+            "scan_strings matched '1.38'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/mothur-mpi@sha256:1b924c976662d70e42bb4942236be576b1b466f577e6e73029ee678bd5c6f493",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/mothur-mpi:v1.38.1.1-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

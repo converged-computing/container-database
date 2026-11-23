@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "midcor (R package 0.0.1.0000, on R 3.4.4 interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU autoconf/make (Debian R package); application layer installed via R devtools::install_github",
+          "compiler": "gcc -std=gnu99 / gfortran / g++ (Debian toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf: configure '--prefix=/usr' '--with-blas' '--with-lapack' '--enable-R-shlib' '--build' 'x86_64-linux-gnu' 'CC=gcc -std=gnu99' CFLAGS='-g -O2 -fstack-protector-strong ...'",
+            "inspect_elf /usr/lib/R/bin/exec/R: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libR.so/libpthread/libc, no RPATH/RUNPATH, device_code []",
+            "inspect_elf /usr/lib/R/lib/libR.so: NEEDED libblas.so.3, libm, libreadline.so.6, libpcre.so.3, liblzma, libbz2, libz, librt, libdl, libgomp.so.1, libpthread, libc -> reference BLAS + OpenMP (libgomp), no CUDA/HIP/MPI/libfabric",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] -> no GPU runtime, no MPI, no high-speed-fabric provider in image",
+            "/usr/local/lib/R/site-library/midcor/DESCRIPTION: Built R 3.4.4; 2018-08-11; RemoteType github seliv55/midcor SHA 175559530edb012465578277fc7b2def96205147; package is pure R (no src/ or libs/*.so)",
+            "/usr/bin/runMidcor.R: Rscript entrypoint using optparse -> run_midcor/run_convert/isoform; /usr/local/bin/runTest1.R is a pi-calculation smoke test",
+            "scan_strings libR.so: only 'x86_64-pc-linux-gnu' host triple (binary stripped, no -march/-mtune tuning strings) -> generic x86-64 baseline"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-Wformat",
+            "-Werror=format-security",
+            "-Wdate-time",
+            "-D_FORTIFY_SOURCE=2",
+            "-fpic",
+            "-fopenmp (SHLIB_OPENMP_*, MAIN_LDFLAGS)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/midcor@sha256:e80cdd5b8ad4307e40dc6acc25b4a74e78009fff535cf2a6929374f4d2faf7c4",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/midcor:phenomenal-v1.0_cv1.0.55",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

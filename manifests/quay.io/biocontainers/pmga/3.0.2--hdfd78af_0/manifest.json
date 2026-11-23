@@ -1,0 +1,170 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mash (pmga species-ID / sketch engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mash",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.4.7 20120313 (Red Hat 4.4.7-23) per embedded .comment",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mash-1.1-0.json",
+            "scan_strings on /usr/local/bin/mash: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-23)', 'Mash version', 'Capnp'",
+            "inspect_elf: libz/libpthread/libm/libgcc_s/libc only; no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "device_code empty -> no embedded fatbin/PTX"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pmga",
+        "arch": "noarch (pure-Python, runs on amd64 CPython 3.10)",
+        "binary": "/usr/local/bin/pmga",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pmga-3.0.2-hdfd78af_0.json declares noarch:generic, package_type noarch_generic",
+            "/usr/local/bin/pmga is a 2-line bash shim exec'ing /usr/local/share/pmga-3.0.2/pmga.py",
+            "/usr/local/conda-meta exists -> conda env rooted at /usr/local",
+            "interpreter linkage read from /usr/local/bin/python3.10 (ET_DYN, amd64, no GPU/MPI libs)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ncbi-blast+ (blastn, pmga alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.2/4.8.3 (RedHat devtoolset-era) per embedded .comment",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.12.0-h3289130_2.json",
+            "scan_strings on /usr/local/bin/blastn: 'GCC: (GNU) 4.8.3', '-O2', '-march=x86-64'",
+            "inspect_elf: only NCBI C++ toolkit libs + libstdc++/libgcc_s/libc; no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "device_code empty -> no embedded fatbin/PTX"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pmga@sha256:f644e4f578a795adf9eb1f434bd9fc26b1953d127b1038c58a9f7ea55e1f53c3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pmga:3.0.2--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

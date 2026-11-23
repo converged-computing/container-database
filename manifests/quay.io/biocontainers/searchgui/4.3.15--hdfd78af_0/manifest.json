@@ -1,0 +1,391 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SearchGUI",
+        "arch": "noarch (JVM bytecode)",
+        "binary": "/usr/local/bin/searchgui -> /usr/local/share/searchgui-4.3.15-0/SearchGUI-4.3.15.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/searchgui-4.3.15-hdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", requested_spec searchgui==4.3.15=hdfd78af_0",
+            "metadata_conda_debug.yaml: source url http://genesis.ugent.be/maven2/eu/isas/searchgui/SearchGUI/4.3.15/SearchGUI-4.3.15-mac_and_linux.tar.gz, build.noarch: generic",
+            "/usr/local/bin/searchgui is a python wrapper that execs $JAVA_HOME/bin/java -jar SearchGUI-4.3.15.jar with -Xms2g -Xmx4g",
+            "runtime deps: openjdk >=21, python, mono >=6.0.0, xtandem 15.12.15.2, metamorpheus 1.1.0, blast >=2.16.0",
+            "JVM launcher /usr/local/bin/java -> /usr/local/lib/jvm/bin/java (amd64, NEEDED libjli.so, libc.so.6)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem (SearchGUI search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tandem.exe (= /usr/local/bin/xtandem; resources/XTandem/linux/linux_64bit/tandem is a softlink to it)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libexpat.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) rebuild",
+          "compiler": "conda-forge gcc 13.3.0-2 (plus GCC 4.8.5 objects)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf rpath contains /opt/conda/conda-bld/xtandem_1744608256759/_build_env/lib -> built by conda-build",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2)', 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-39)', 'X! Tandem'",
+            "conda-meta json: resources/XTandem/linux/linux_64bit/tandem path_type softlink (vendored copy replaced by conda xtandem)",
+            "searchgui wrapper re-symlinks resources/XTandem/linux/linux_64bit/tandem when --exec_dir is used"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/opt/conda/conda-bld/xtandem_1744608256759/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Tide / Crux (SearchGUI search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/searchgui-4.3.15-0/resources/Tide/linux/crux",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream vendored prebuilt binary (shipped inside SearchGUI tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libgomp.so.1 -> shared-memory OpenMP threading, no MPI",
+            "no RPATH/RUNPATH: resolves libstdc++/libgomp from system or conda lib path",
+            "conda-meta json lists resources/Tide/linux/crux as a plain hardlink in the searchgui noarch package (87 MB vendored binary)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Sage (SearchGUI search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/searchgui-4.3.15-0/resources/Sage/linux/sage",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream vendored prebuilt Rust binary (cargo/rustc)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'rustc', 'cargo' plus static crate version strings (serde 1.0.114, rayon-like deps)",
+            "inspect_elf: no libmpi, no libcudart, no libgomp -> CPU-only, Rust std threads",
+            "conda-meta json lists resources/Sage/{linux,osx,windows} prebuilt binaries in the noarch package"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Comet (SearchGUI search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/searchgui-4.3.15-0/resources/Comet/linux/comet.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream vendored prebuilt binary (shipped inside SearchGUI tarball)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: type ET_EXEC, interpreter empty, needed [] -> static binary",
+            "scan_strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0', 'Comet version', statically-linked glibc/libstdc++ stapsdt notes",
+            "no MPI_Init / libmpi strings; 'omp_' present (OpenMP threading statically linked)",
+            "not tracked by any conda package build script - part of searchgui noarch payload"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MetaMorpheus (SearchGUI search engine, .NET on Mono)",
+        "arch": "amd64 (managed .NET + linux-x64 native helpers)",
+        "binary": "/usr/local/share/searchgui-4.3.15-0/resources/MetaMorpheus/CMD.dll (run via /usr/local/bin/mono); native: runtimes/linux-x64/native/libLdaNative.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) metamorpheus 1.1.0 package, vendored into SearchGUI resources",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf of runtimes/linux-x64/native/libLdaNative.so: amd64 ET_DYN, soname libLdaNative.so, RPATH $ORIGIN/../../../../../..",
+            "resources/MetaMorpheus contains build_env_setup.sh / conda_build.sh / metadata_conda_debug.yaml and a 'metamorpheus' softlink -> conda-built dependency",
+            "searchgui run deps include 'mono >=6.0.0'; /usr/local/bin/mono-sgen is amd64 dynamic (libz, libpthread, RPATH $ORIGIN/../lib)",
+            "linux-arm and linux-arm64 libLdaNative.so also shipped but unusable on this amd64 image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MyriMatch (SearchGUI search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/searchgui-4.3.15-0/resources/MyriMatch/linux/linux_64bit/myrimatch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream Bumbershoot vendored prebuilt binary",
+          "compiler": "GCC (Ubuntu 4.8.4-2ubuntu1~14.04.4) 4.8.4 linking GCC 4.1.2 (RHEL) static objects",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED -> fully static",
+            "scan_strings: 'GCC: (Ubuntu 4.8.4-2ubuntu1~14.04.4) 4.8.4' and many 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-55)' static boost objects; 'omp_' present",
+            "targeted scan for MPI_Init / MPI_Comm / libmpi / mpiexec returned NOTHING -> MPI support not compiled in despite the bare 'MPI' substring"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OMSSA (SearchGUI search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/searchgui-4.3.15-0/resources/OMSSA/linux/omssacl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnsl.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "legacy NCBI C++ toolkit build, vendored prebuilt (not rebuilt by conda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf RPATH leaks the original NCBI build host: /net/frosty/vol/export1/proteomics_alg/projects/omssa/c++/GCC442-ReleaseMT64/lib, /usr/lib64/gcc-4.4.2, /opt/ncbi/64/lzo-2.02/lib64 -> GCC 4.4.2 ReleaseMT64 build",
+            "NEEDED libnsl.so.1 is a legacy dependency often absent on modern glibc hosts (runtime risk)",
+            "conda-meta json lists resources/OMSSA/linux/omssacl as a hardlink in the searchgui noarch package"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib64/gcc-4.4.2",
+          "$ORIGIN",
+          "/net/frosty/vol/export1/proteomics_alg/projects/omssa/c++/GCC442-ReleaseMT64/lib",
+          "/opt/ncbi/64/lzo-2.02/lib64",
+          "/netopt/ncbi_tools64/lzo-2.02/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DirecTag (SearchGUI de novo tagging engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/searchgui-4.3.15-0/resources/DirecTag/linux/linux_64bit/directag (+ adjustScanRankerScoreByGroup)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream Bumbershoot vendored prebuilt binary",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interpreter empty, NEEDED [] -> fully static, no external runtime deps",
+            "conda-meta json lists resources/DirecTag/linux/linux_{32,64}bit/{directag,adjustScanRankerScoreByGroup} as hardlinks in the searchgui noarch package"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MyriMatch (SearchGUI search engine, 32-bit variant)",
+        "arch": "i386",
+        "binary": "/usr/local/share/searchgui-4.3.15-0/resources/MyriMatch/linux/linux_32bit/myrimatch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream Bumbershoot vendored prebuilt binary (32-bit build shipped alongside the 64-bit one)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: arch 386, ET_EXEC, no interpreter, no NEEDED -> fully static 32-bit x86",
+            "conda-meta json lists both linux_32bit and linux_64bit myrimatch binaries",
+            "DirecTag ships the same 32/64-bit pair"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/searchgui@sha256:55fcb7b79922725737ddde120305f85021feb1cf30afc38612fde4233d151b1b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/searchgui:4.3.15--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nextflow/JVM workflow runtime (cmat execution engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java (+ lib/server/libjvm.so)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/nextflow is a 17KB launcher script; cmat wrapper calls 'nextflow run'",
+            "/usr/local/lib/jvm/lib/server/libjvm.so NEEDED=[libdl,libpthread,librt,libstdc++,libm,libc,ld-linux] -> no GPU/MPI linkage",
+            "cmat conda dependency list includes 'nextflow >=21.10'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "cmat 3.5.0 (ClinVar Mapping and Annotation Toolkit)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11 (driven by /usr/local/bin/cmat bash wrapper)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0 (x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/cmat-3.5.0-py311hdfd78af_0.json: noarch:python, package_type noarch_python -> no compiled code of its own",
+            "cmat is a 1575-byte bash wrapper invoking 'nextflow run share/cmat-3.5.0/pipelines/*.nf'",
+            "numpy/core/_multiarray_umath...so NEEDED=[libcblas.so.3,libm,libgcc_s,libc] -> CPU BLAS only",
+            "no libcudart/libamdhip64 found under /usr/local (find returned [])",
+            "no libmpi* found under /usr/local (find returned [])"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cmat@sha256:6b6ffd47ea131f01e25103ba553fd256c7f9b5d056caec94fbfdba4759273ae1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cmat:3.5.0--py311hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

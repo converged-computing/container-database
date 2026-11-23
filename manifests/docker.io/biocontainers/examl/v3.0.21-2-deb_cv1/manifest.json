@@ -1,0 +1,230 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ExaML (Exascale Maximum Likelihood, 3.0.21)",
+        "arch": "amd64",
+        "binary": "/usr/lib/examl/bin/examl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg): examl 3.0.21-2, biocontainers deb_cv1 image",
+          "compiler": "gcc (Debian 8, mpicc wrapper)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/examl.list lists /usr/lib/examl/bin/examl*",
+            "/var/lib/dpkg/status: Package: examl, Version: 3.0.21, Package: libopenmpi3",
+            "inspect_elf NEEDED libmpi.so.40 (no libcudart/libamdhip64)",
+            "strings: -O3, ExaML"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ExaML (Exascale Maximum Likelihood, 3.0.21)",
+        "arch": "amd64",
+        "binary": "/usr/lib/examl/bin/examl-AVX (symlinked as /usr/bin/examl-AVX)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg): examl 3.0.21-2, biocontainers deb_cv1 image",
+          "compiler": "gcc (Debian 8, mpicc wrapper)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/examl.list",
+            "/usr/bin/examl wrapper script selects -AVX binary when /proc/cpuinfo has avx",
+            "inspect_elf NEEDED libmpi.so.40, no GPU runtime",
+            "strings: AVX, -O3"
+          ],
+          "flags": [
+            "-O3",
+            "AVX codepath"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ExaML (Exascale Maximum Likelihood, 3.0.21)",
+        "arch": "amd64",
+        "binary": "/usr/lib/examl/bin/examl-OMP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg): examl 3.0.21-2, biocontainers deb_cv1 image",
+          "compiler": "gcc (Debian 8, mpicc wrapper) with -fopenmp",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libgomp.so.1 and libmpi.so.40",
+            "/var/lib/dpkg/info/examl.list lists examl-OMP",
+            "/usr/bin/examl-OMP wrapper selects examl-OMP[-AVX]"
+          ],
+          "flags": [
+            "-O3",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ExaML (Exascale Maximum Likelihood, 3.0.21)",
+        "arch": "amd64",
+        "binary": "/usr/lib/examl/bin/examl-OMP-AVX (symlinked as /usr/bin/examl-OMP-AVX)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg): examl 3.0.21-2, biocontainers deb_cv1 image",
+          "compiler": "gcc (Debian 8, mpicc wrapper) with -fopenmp",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libgomp.so.1 + libmpi.so.40, no libcudart/libamdhip64",
+            "/usr/bin/examl wrapper dispatches OMP+AVX when nodename matches omp and cpuinfo has avx",
+            "/var/lib/dpkg/info/examl.list"
+          ],
+          "flags": [
+            "-O3",
+            "-fopenmp",
+            "AVX codepath"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ExaML parser (parse-examl 3.0.21)",
+        "arch": "amd64",
+        "binary": "/usr/bin/parse-examl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg): examl 3.0.21-2, biocontainers deb_cv1 image",
+          "compiler": "gcc (Debian 8)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED only libm/libc",
+            "/var/lib/dpkg/info/examl.list lists /usr/bin/parse-examl"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/examl@sha256:9f9f91467d705b0920c8c31bec782670d6acc7373e75d1a1cf5bb7b817960e00",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/examl:v3.0.21-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

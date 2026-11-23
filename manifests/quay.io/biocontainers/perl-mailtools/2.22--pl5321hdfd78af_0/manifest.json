@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perl-mailtools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "12.3.0 (conda-forge)",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda install tree",
+            "/usr/local/conda-meta/history: conda create -c conda-forge -c bioconda --strict-channel-priority perl-mailtools=2.22=pl5321hdfd78af_0 -p /usr/local --copy --yes --quiet; conda version 24.5.0; 2025-08-15",
+            "perl-mailtools-2.22-pl5321hdfd78af_0.json: noarch, .pm files only, no .so and no bin/ paths",
+            "inspect_elf /usr/local/bin/perl: NEEDED=[libperl.so, libc.so.6], no libcudart/libamdhip64/libmpi*/libfabric, device_code empty",
+            "inspect_elf libperl.so: NEEDED=[libpthread, libdl, libm, libcrypt.so.2, libc], RPATH includes conda feedstock build_artifacts/perl_1703310062586 -> conda-forge perl feedstock",
+            "scan_strings libperl.so: 'GCC: (conda-forge gcc 12.3.0-3)'; no CUDA/HIP/MPI/libfabric strings",
+            "find -kind elf under /usr/local: only perl, perl5.32.1, libperl.so and core XS modules - single build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/perl-mailtools@sha256:cfaea3388a2f0fffddc93f65ca64a65fbebe632c2f767fb91de78c8ade3a9dfa",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/perl-mailtools:2.22--pl5321hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

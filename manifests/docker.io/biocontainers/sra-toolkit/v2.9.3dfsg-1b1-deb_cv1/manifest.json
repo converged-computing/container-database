@@ -1,0 +1,162 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sra-toolkit (HDF5 loader: pacbio-load)",
+        "arch": "amd64",
+        "binary": "/usr/bin/pacbio-load",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libkdf5.so.2",
+          "libhdf5_serial.so.103",
+          "libncbi-wvdb.so.2",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libxml2.so.2",
+          "libm.so.6",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libsz.so.2",
+          "libmbedx509.so.0",
+          "libmbedtls.so.12",
+          "libmbedcrypto.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper)",
+          "compiler": "gcc-8 (gcc-8-base 8.3.0-6)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/pacbio-load NEEDED libkdf5.so.2, libhdf5_serial.so.103",
+            "/var/lib/dpkg/status libhdf5-103: 'Hierarchical Data Format 5 (HDF5) - runtime files - serial version'",
+            "/var/lib/dpkg/status libkdf5-2 Source: ncbi-vdb 2.9.3+dfsg-2, Depends: libhdf5-103"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sra-toolkit (read-only VDB tools: fastq-dump/fasterq-dump/sam-dump/vdb-dump/sra-pileup)",
+        "arch": "amd64",
+        "binary": "/usr/bin/fastq-dump",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libncbi-vdb.so.2",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libxml2.so.2",
+          "libm.so.6",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libsz.so.2",
+          "libmbedx509.so.0",
+          "libmbedtls.so.12",
+          "libmbedcrypto.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper)",
+          "compiler": "gcc-8 (gcc-8-base 8.3.0-6 installed; libstdc++6/libgcc1 from gcc-8)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: sra-toolkit, Version: 2.9.3+dfsg-1+b1, Architecture: amd64, Source: sra-sdk (2.9.3+dfsg-1)",
+            "/usr/share/doc/sra-toolkit/copyright (Debian copyright-format, Files-Excluded dfsg repack)",
+            "/usr/share/doc/sra-toolkit/changelog.Debian.amd64.gz + README.Debian (Debian Med kget->vdb-get rename)",
+            "binary strings contain version 2.9.2/2.9.3",
+            "libncbi-vdb2 2.9.3+dfsg-2 provides linked libncbi-vdb.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sra-toolkit (write-enabled VDB tools: bam-load/latf-load/sra-sort)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bam-load",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libncbi-wvdb.so.2",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libxml2.so.2",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libsz.so.2",
+          "libmbedx509.so.0",
+          "libmbedtls.so.12",
+          "libmbedcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper)",
+          "compiler": "gcc-8 / g++-8 (links libstdc++.so.6 from gcc-8 8.3.0-6)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/bam-load NEEDED libncbi-wvdb.so.2 + libstdc++.so.6",
+            "inspect_elf /usr/bin/sra-sort NEEDED libncbi-wvdb.so.2",
+            "/var/lib/dpkg/status: sra-toolkit Depends: libncbi-vdb2, libncbi-wvdb2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/sra-toolkit@sha256:cff8d8e025c71c2e104fa52e356edaa99fe48240f12324adbc80a869f3a3cd72",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/sra-toolkit:v2.9.3dfsg-1b1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

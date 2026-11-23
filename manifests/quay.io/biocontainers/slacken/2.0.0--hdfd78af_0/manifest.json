@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "slacken",
+        "arch": "amd64",
+        "binary": "/usr/local/share/slacken-2.0.0-0/target/scala-2.12/Slacken-assembly-2.0.0.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "sbt-assembly fat JAR packaged by conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/slacken-2.0.0-hdfd78af_0.json declares noarch:generic, package_type noarch_generic, depends openjdk+pyspark, files list contains only shell wrappers, log4j.properties and the assembly JAR",
+            "/usr/local/bin/slacken.sh execs $SPARK_HOME/bin/spark-submit --class com.jnpersson.slacken.Slacken .../Slacken-assembly-2.0.0.jar",
+            "no ELF binary named slacken exists; find for *slacken* returned only .sh wrappers, conda-meta JSON and the JAR",
+            "inspect_elf /usr/local/bin/java -> /usr/local/lib/jvm/bin/java, amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libjli.so libc.so.6",
+            "inspect_elf /usr/local/lib/jvm/lib/server/libjvm.so -> amd64, NEEDED libdl/libpthread/librt/libstdc++/libm/libc, device_code empty",
+            "find for lib{cudart,amdhip64,fabric,efa,mpi}* under /usr/local returned [] -> no CUDA, no ROCm/HIP, no libfabric/EFA, no MPI",
+            "scan_strings libjvm.so -> 'GCC: (conda-forge gcc 14.3.0-18) 14.3.0'",
+            "find / for *Slacken*.jar returned exactly one path -> single build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/slacken@sha256:e6593916c54c4e7bb27618d13faeb2b41392009f06a57074d26d29836c1c6654",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/slacken:2.0.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

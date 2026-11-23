@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "biosyntax (vim frontend host)",
+        "arch": "amd64",
+        "binary": "/usr/bin/vim.basic",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libtinfo.so.6",
+          "libselinux.so.1",
+          "libacl.so.1",
+          "libgpm.so.2",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg binary package (not built in-image)",
+          "compiler": "GNU toolchain implied (C only, no libstdc++)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/biosyntax-vim.list installs only /usr/share/vim/addons/{syntax,ftdetect,colors}/*.vim scripts",
+            "inspect_elf: ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "terminal-only linkage (libtinfo/libgpm), no X11/GUI, no MPI/GPU libs"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "biosyntax (less/source-highlight backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/source-highlight",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsource-highlight.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg binary package (not built in-image)",
+          "compiler": "GNU toolchain implied (links libstdc++.so.6/libgcc_s.so.1); no GCC comment strings retained",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: source-highlight, Version: 3.1.8-1.2+b1, Architecture: amd64",
+            "/var/lib/dpkg/info/biosyntax-less.list ships only .lang/.style/.outlang data + src-hilite-lesspipe-bio.sh into /usr/share/source-highlight",
+            "libsource-highlight.so.4.0.1 NEEDED libboost_regex.so.1.67.0 (Debian buster boost)",
+            "interpreter /lib64/ld-linux-x86-64.so.2, ET_DYN (PIE), no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/biosyntax@sha256:0bdbab3de57ca4d3e264c931817c9c5b4020e035672a00da89a25ce78ec18001",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/biosyntax:v1.0.0b-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

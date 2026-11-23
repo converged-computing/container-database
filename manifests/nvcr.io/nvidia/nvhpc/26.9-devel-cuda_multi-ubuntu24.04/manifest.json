@@ -1,0 +1,429 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nvshmem-perftest (NVSHMEM 3.7.2, CUDA 13 build)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.9/comm_libs/13.3/nvshmem/bin/perftest/device/pt-to-pt/shmem_put_bw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libnvshmem_host.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (NVIDIA HPC SDK 26.9 redistributable)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libcudart.so.13 (distinct from the CUDA 12 twin under comm_libs/12.9)",
+            "device_code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present",
+            "scan_strings sm_75/sm_80/sm_89/sm_90/sm_100/sm_120",
+            "localrc: 'set DEFCUDAVERSION=...13.3'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nvshmem-perftest (NVSHMEM 3.7.2, CUDA 12 build)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.9/comm_libs/12.9/nvshmem/bin/perftest/device/pt-to-pt/shmem_put_bw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libnvshmem_host.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (NVIDIA HPC SDK 26.9 redistributable)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libcudart.so.12 + libcuda.so.1 + libnvshmem_host.so.3",
+            "device_code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present",
+            "scan_strings sm_90/sm_100/sm_120, compute_90/compute_120",
+            "scan_strings 'GCC: (GNU) 8.5.0 20210514 (Red Hat 8.5.0-21)'",
+            "co-located *_ltoir.cubin device images in same dir"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Open MPI 5.0.10 (HPC-X 2.50, CUDA 13 stack)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.9/comm_libs/13.3/hpcx/hpcx-2.50/ompi5/bin/.bin/mpirun",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libpmix.so.2",
+          "libutil.so.1",
+          "libevent_core-2.1.so.7",
+          "libevent_pthreads-2.1.so.7",
+          "libhwloc.so.15",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (NVIDIA HPC-X 2.50 bundled in HPC SDK 26.9)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "VERSION file under comm_libs/13.3/hpcx/hpcx-2.50: identical HPC-X v2.50 Build #357 but 'CUDA: V13.2.51' (vs V12.9.86 for the 12.9 tree) -> separate build against CUDA 13",
+            "scan_strings libmpi.so.40.40.7 -> '5.0.10'",
+            "libmpi.so.40 NEEDED libucp/libuct/libucm/libucs + libpmix.so.2",
+            "mca_accelerator_cuda.so NEEDED libcuda.so.1",
+            "ucx ib/mlx5/efa transports as in the CUDA12 tree"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../compilers/lib",
+          "$ORIGIN/../../../../../../compilers/lib",
+          "$ORIGIN/../../../../../../../compilers/lib",
+          "/usr/lib",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Open MPI 5.0.10 (HPC-X 2.50, CUDA 12.9 stack)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.9/comm_libs/12.9/hpcx/hpcx-2.50/ompi5/bin/.bin/mpirun",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libpmix.so.2",
+          "libutil.so.1",
+          "libevent_core-2.1.so.7",
+          "libevent_pthreads-2.1.so.7",
+          "libhwloc.so.15",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (NVIDIA HPC-X 2.50 bundled in HPC SDK 26.9)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "VERSION file: 'HPC-X v2.50 ... ompi5-b99be71 ... ucx-65a1a71 1.21.0 ... Linux: redhat8 OFED: doca_ofed Build #: 357 gcc (GCC) 8.2.1 ... CUDA: V12.9.86'",
+            "scan_strings libmpi.so.40.40.7 -> '5.0.10'",
+            "libmpi.so.40 NEEDED: libucp/libuct/libucm/libucs (UCX PML) + libpmix.so.2",
+            "mca_accelerator_cuda.so NEEDED libcuda.so.1 -> CUDA-aware MPI via dlopened component",
+            "ucx/lib/ucx/libuct_ib.so NEEDED libibverbs.so.1; libuct_ib_mlx5.so; libuct_ib_efa.so NEEDED libefa.so.1",
+            "ucx/lib/ucx/libuct_cuda.so NEEDED libcuda.so.1 + libnvidia-ml.so.1; libuct_cuda_gdrcopy.so present",
+            "RUNPATH of mpirun includes $ORIGIN/../../compilers/lib (nvhpc tree)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../compilers/lib",
+          "$ORIGIN/../../../../../../compilers/lib",
+          "$ORIGIN/../../../../../../../compilers/lib",
+          "/usr/lib",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Open MPI 4.1.9 (HPC-X 2.50, CUDA 12.9 stack)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.9/comm_libs/12.9/hpcx/hpcx-2.50/ompi4/bin/.bin/mpirun",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libopen-pal.so.40",
+            "libopen-rte.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopen-rte.so.40",
+          "libopen-pal.so.40",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libutil.so.1",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (NVIDIA HPC-X 2.50 bundled in HPC SDK 26.9)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "mpirun resolves to orterun (ORTE runtime -> Open MPI 4.x series)",
+            "scan_strings libmpi.so.40.30.8 -> '4.1.9'",
+            "libmpi.so.40 NEEDED libopen-rte.so.40 + libopen-pal.so.40 (no direct UCX link; UCX used via dlopened mca_pml_ucx)",
+            "libmca_common_cuda.so.40.30.0 present (CUDA-aware support lib, loads libcuda at runtime)",
+            "mca_btl_smcuda.so, mca_coll_cuda.so present",
+            "HPC-X VERSION: 'ompi4-ea57ace', CUDA V12.9.86, UCX 1.21.0, OFED doca_ofed"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../compilers/lib",
+          "$ORIGIN/../../../../../../compilers/lib",
+          "$ORIGIN/../../../../../../../compilers/lib",
+          "/usr/lib",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Open MPI 4.1.9 (HPC-X 2.50, CUDA 13 stack)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.9/comm_libs/13.3/hpcx/hpcx-2.50/ompi4/bin/.bin/mpirun",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libopen-pal.so.40",
+            "libopen-rte.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopen-rte.so.40",
+          "libopen-pal.so.40",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libutil.so.1",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (NVIDIA HPC-X 2.50 bundled in HPC SDK 26.9)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "mpirun resolves to orterun (Open MPI 4.x ORTE)",
+            "libmpi.so.40.30.8 identical soversion to the CUDA12 twin; separate tree under comm_libs/13.3",
+            "comm_libs/13.3/hpcx/hpcx-2.50/VERSION reports 'CUDA: V13.2.51'",
+            "libmpi NEEDED libopen-rte.so.40 + libopen-pal.so.40"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../compilers/lib",
+          "$ORIGIN/../../../../../../compilers/lib",
+          "$ORIGIN/../../../../../../../compilers/lib",
+          "/usr/lib",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA HPC SDK compiler driver (nvc / nvc++ / nvfortran 26.9)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.9/compilers/bin/nvc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt NVIDIA HPC SDK 26.9 (devel, cuda_multi) installed at /opt/nvidia/hpc_sdk",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "modulefiles/nvhpc/26.9 sets NVHPC_ROOT=/opt/nvidia/hpc_sdk/Linux_x86_64/26.9, CC=nvc, CXX=nvc++, FC=nvfortran",
+            "compilers/bin/localrc: 'GLIBC version 2.39', 'GCC version 13.3.0', GCCDIR=/usr/lib/gcc/x86_64-linux-gnu/13 (Ubuntu 24.04 host toolchain), 'makelocalrc executed by Thu Oct 8 07:45:08 UTC 2026'",
+            "localrc: set DEFCUDAVERSION=...13.3 -> default device target CUDA 13.3",
+            "cuda/ contains both 12.9 and 13.3 toolkits (cuda_multi image)",
+            "inspect_elf nvc: pure host executable, no libcudart/libcuda NEEDED, no fatbin sections",
+            "/usr/local/bin/entrypoint.sh warns when libcuda.so.1 / /dev/nvidiactl absent"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Open MPI 4.1.7 (legacy HPC-X 2.20, CUDA 12.9 stack)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.9/comm_libs/12.9/hpcx/hpcx-2.20/ompi/bin/.bin/mpirun",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libopen-pal.so.40",
+            "libopen-rte.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopen-rte.so.40",
+          "libopen-pal.so.40",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libutil.so.1",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (legacy HPC-X 2.20 kept for ABI compatibility; module nvhpc-hpcx-2.20-cuda12)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings libmpi.so.40.30.6 -> '4.1.7'",
+            "libmpi.so.40.30.6 RUNPATH contains '/proj/nv/Linux_x86_64/26.5/compilers/lib' -> NVIDIA internal build host, relinked for an older SDK (26.5) toolchain",
+            "libmpi NEEDED libopen-rte.so.40 + libopen-pal.so.40 (ORTE, Open MPI 4.x)",
+            "modulefiles present: nvhpc-hpcx-2.20-cuda12",
+            "only exists under comm_libs/12.9 (no CUDA 13 counterpart)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../compilers/lib",
+          "$ORIGIN/../../../../../../compilers/lib",
+          "$ORIGIN/../../../../../../../compilers/lib",
+          "/proj/nv/Linux_x86_64/26.5/compilers/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/nvhpc@sha256:98e42bbe1b7895e39c28024281772962d182cb9d7c6fc8d8ad3750fb62405ccb",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/nvhpc:26.9-devel-cuda_multi-ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

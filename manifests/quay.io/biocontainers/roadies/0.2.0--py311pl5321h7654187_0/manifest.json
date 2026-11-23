@@ -1,0 +1,270 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROADIES (TWILIGHT aligner component)",
+        "arch": "amd64",
+        "binary": "/usr/local/ROADIES/TWILIGHT/bin/twilight",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_program_options.so.1.85.0",
+          "libboost_filesystem.so.1.85.0",
+          "libz.so.1",
+          "libtbb.so.12",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake via conda-build (bioconda recipe roadies 0.2.0, build 0)",
+          "compiler": "x86_64-conda-linux-gnu-c++ (conda-forge gcc 14.4.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ROADIES/TWILIGHT/build/CMakeCache.txt: USE_CUDA:BOOL=ON, USE_HIP:BOOL=OFF, CMAKE_CUDA_COMPILER=.../_build_env/bin/nvcc, CMAKE_CUDA_ARCHITECTURES=50..121",
+            "/usr/local/ROADIES/conda_build.sh: Linux branch runs 'bash install/buildTWILIGHT.sh cuda' and seds -march=native -> -march=x86-64-v3",
+            "/usr/local/ROADIES/metadata_conda_debug.yaml: build deps cuda-nvcc, cuda-cudart-dev, cuda-version >=12.2,<13; gxx_linux-64 14.*",
+            "inspect_elf device_code: .nvFatBinSegment, .nv_fatbin",
+            "strings: sm_70/75/80/86/89/90, compute_90, cudaLaunchKernel, libcudart, cuInit"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64-v3 (recipe patched -march=native -> x86-64-v3)",
+            "-ftree-vectorize",
+            "-fPIC",
+            "-fstack-protector-strong",
+            "-Wl,--as-needed",
+            "-Wl,-rpath,/usr/local/lib"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ROADIES (MLIPPER GPU placement/likelihood component)",
+        "arch": "amd64",
+        "binary": "/usr/local/ROADIES/MLIPPER/MLIPPER",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_program_options.so.1.85.0",
+          "libpll.so.0",
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libtbb.so.12",
+          "liblapack.so.3",
+          "libblas.so.3",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hand-written Makefile driven by conda-build (bioconda recipe roadies 0.2.0, build 0)",
+          "compiler": "x86_64-conda-linux-gnu-c++ (conda-forge gcc 14.4.0); host-side objects also show GCC 4.8.5 CUDA stubs",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ROADIES/conda_build.sh: 'make CUDA_HOME=${BUILD_PREFIX}/targets/x86_64-linux NVCC=${BUILD_PREFIX}/bin/nvcc' and comment 'MLIPPER: genuinely GPU-only, no CPU fallback at all'",
+            "/usr/local/ROADIES/MLIPPER/Makefile: sm_75/sm_80/sm_86, -lcudart, -lpll",
+            "inspect_elf NEEDED contains libcudart.so.12 and libcuda.so.1",
+            "inspect_elf device_code: .nvFatBinSegment, .nv_fatbin, __nv_relfatbin",
+            "strings: sm_86, compute_86, 'GCC: (conda-forge gcc 14.4.0-1)'",
+            "/usr/local/targets/x86_64-linux/lib/libcudart.so.12.9.79 shipped in image"
+          ],
+          "flags": [
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ROADIES (sampling helper)",
+        "arch": "amd64",
+        "binary": "/usr/local/ROADIES/workflow/scripts/sampling/build/sampling",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_program_options.so.1.85.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake via conda-build (bioconda recipe roadies 0.2.0)",
+          "compiler": "x86_64-conda-linux-gnu-c++ (gcc 14)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ROADIES/conda_build.sh: 'cd workflow/scripts/sampling; cmake .. -DCMAKE_INSTALL_PREFIX=${PREFIX}; make'",
+            "/usr/local/ROADIES/workflow/scripts/sampling/CMakeLists.txt: -O4 -std=c++17, Boost program_options, ZLIB",
+            "inspect_elf: no CUDA/HIP/MPI libraries in NEEDED, no fatbin sections"
+          ],
+          "flags": [
+            "-O4",
+            "-std=c++17",
+            "-Wall",
+            "-g"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML-NG (ROADIES tree-inference dependency, MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/raxml-ng-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda package (bioconda raxml-ng, pulled as ROADIES run dependency)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ROADIES/metadata_conda_debug.yaml run requirements include 'raxml-ng'",
+            "inspect_elf NEEDED: libmpi.so.40 => Open MPI 4.x ABI",
+            "/usr/local/bin/.openmpi-post-link.sh, mpirun/orterun/ompi_info present in /usr/local/bin confirm Open MPI runtime in image",
+            "no fatbin sections / no libcudart => CPU only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML-NG (ROADIES tree-inference dependency, non-MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/raxml-ng",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda package (bioconda raxml-ng, pulled as ROADIES run dependency)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ROADIES/metadata_conda_debug.yaml run requirements include 'raxml-ng'",
+            "inspect_elf NEEDED: no libmpi, no libcudart; libpthread only => shared-memory/pthreads parallelism",
+            "same conda package also ships /usr/local/bin/raxml-ng-mpi, so two distinct builds coexist"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/roadies@sha256:aa54549948ee51e2c2cf7458bbbe3915ff83082986b9e175f99b15cb9c51deac",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/roadies:0.2.0--py311pl5321h7654187_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

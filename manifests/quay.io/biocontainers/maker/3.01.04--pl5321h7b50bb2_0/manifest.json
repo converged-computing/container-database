@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "maker",
+        "arch": "amd64",
+        "binary": "/usr/local/perl/lib/auto/Parallel/Application/MPI/MPI.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda), MAKER Module::Build + Inline::C for the MPI XS layer",
+          "compiler": "x86_64-conda-linux-gnu-gcc (conda gcc toolchain, gcc_impl_linux-64 13.3.0 in env)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/perl/lib/auto/Parallel/Application/MPI/MPI.inl: cc=/opt/conda/conda-bld/maker_1753670720937/_build_env/bin/..//bin/x86_64-conda-linux-gnu-gcc, Inline 0.87, archname x86_64-linux-thread-multi, date_compiled Mon Jul 28 02:47:58 2025",
+            "/usr/local/perl/lib/MAKER/ConfigData.pm __DATA__: mpi_support => 1, MPICC => /usr/local/bin/mpicc, MPIDIR => /usr/local/include, install_base /opt/conda/conda-bld/maker_1753670720937/work/src/..",
+            "inspect_elf MPI.so: NEEDED [libmpi.so.12, libc.so.6], RPATH [/usr/local/lib, conda-bld _build_env/lib]",
+            "inspect_elf /usr/local/lib/libmpi.so.12: NEEDED libhwloc.so.15, libucp.so.0, libucs.so.0, libfabric.so.1",
+            "/usr/local/bin/maker: use Parallel::Application::MPI qw(:all); MPI_Init/MPI_Comm_rank/MPI_Send master-worker tier scheduler; also single-rank path when size==1",
+            "conda-meta: mpich-4.3.0, mpi-1.0.1-mpich, libfabric1-2.1.0, ucx-1.18.0, rdma-core-56.0, perl-5.32.1, no cuda/hip packages"
+          ],
+          "flags": "-march=nocona -mtune=haswell -ftree-vectorize -fPIC -O2 -fstack-protector-strong -fno-plt -D_REENTRANT -D_GNU_SOURCE -D_FORTIFY_SOURCE=2"
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/opt/conda/conda-bld/maker_1753670720937/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/maker@sha256:0c26f709d04f367a245f1bb52a35a6739ed17c3371321f1894cb14e6a0a808eb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/maker:3.01.04--pl5321h7b50bb2_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

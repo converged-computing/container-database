@@ -1,0 +1,322 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "infernal (cmsearch/cmscan/cmalign - VADR classification+alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.3.0-1",
+          "evidence": [
+            "/usr/local/conda-meta/infernal-1.1.5-pl5321h7b50bb2_4.json (files: bin/cmsearch, bin/cmscan, bin/cmalign)",
+            "GCC note: GCC: (conda-forge gcc 13.3.0-1)",
+            "NEEDED has no libmpi.so.40 -> non-MPI build; threads via pthread only",
+            "cmscan and cmalign show the identical NEEDED set"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Easel 0.49 utilities (esl-sfetch/esl-reformat/esl-seqstat used by VADR)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/esl-sfetch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/easel-0.49-hb6cb901_3.json depends: [gsl >=2.7, libgcc >=13, openmpi >=4.1.6,<5.0a0]",
+            "inspect_elf shows libmpi.so.40 in NEEDED (Open MPI 4.1.6)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vadr (v-annotate.pl pipeline; bundled FASTA36 aligner)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fasta36",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.3.0-18",
+          "evidence": [
+            "/usr/local/conda-meta/vadr-1.6.4-pl5321h87e0c26_1.json lists bin/fasta36, bin/ssearch36, bin/v-annotate.pl etc.",
+            "build string pl5321h87e0c26_1",
+            "url file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64/vadr-1.6.4-pl5321h87e0c26_1.conda",
+            "GCC note: GCC: (conda-forge gcc 14.3.0-18)",
+            "driver /usr/local/bin/v-annotate.pl is a Perl script (857 KB)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER 3.4 (hmmsearch/nhmmer/hmmbuild - MPI-enabled build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.3.0-2",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json depends: [gsl >=2.7, libgcc >=13, openmpi >=4.1.6,<5.0a0]",
+            "linkage reads libmpi.so.40 (Open MPI 4.1.6, /usr/local/lib/libmpi.so.40.30.6)",
+            "--mpi option string present in binary",
+            "sibling /usr/local/bin/nhmmer also NEEDs libmpi.so.40 + libgsl.so.25 + libopenblas.so.0",
+            "openmpi-4.1.6-hc5af2df_101 in conda-meta; MCA plugins include mca_btl_openib.so (NEEDS libibverbs.so.1, librdmacm.so.1) and mca_btl_smcuda.so; no libfabric/libefa in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bio::Easel Perl XS extension (VADR's in-process sequence/MSA library)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/perl5/5.32/site_perl/auto/Bio/Easel/MSA/MSA.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/perl-bio-easel-0.17-pl5321h7b50bb2_0.json",
+            "RPATH leaks build prefix /opt/conda/conda-bld/perl-bio-easel_1756859605879/_build_env/lib",
+            "statically embeds libeasel; only libc.so.6 in NEEDED -> CPU-only, no MPI/GPU",
+            "siblings SqFile.so and Random.so from the same package"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/opt/conda/conda-bld/perl-bio-easel_1756859605879/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 2.30 (optional VADR alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.30-h577a1d6_0.json",
+            "CPU-only linkage: no MPI, no GPU runtime; pthread threading"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.17.0 (blastn/blastx used by v-annotate.pl)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-h66d330f_0.json",
+            "dynamic NCBI C++ Toolkit libs resolved via $ORIGIN/../lib/ncbi-blast+",
+            "no libmpi/libcudart/libamdhip64 in NEEDED (CPU-only, internal threading)",
+            "blastx shows the same linkage set"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/vadr@sha256:00e6541c594a69f77728b2f9eccd8984da477b027a0aac36c9cea545714ad079",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/vadr:1.6.4--pl5321h87e0c26_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

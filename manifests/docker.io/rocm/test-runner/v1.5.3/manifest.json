@@ -1,0 +1,142 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROCm Validation Suite (rvs)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-10.1.0/bin/rvs",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librocblas.so.5",
+            "librocm-core.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librvslib.so.0.0.1000",
+          "librocblas.so.5",
+          "libamd_smi.so.27",
+          "libhsa-runtime64.so.1",
+          "librocm-core.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libhiprand.so.1",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libomp.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binary tarball (AMD repo.amd.com RVS tarball), installed by /usr/local/bin/install-rvs-tarball.sh",
+          "compiler": "AMD clang (ROCm llvm-project) 23.0.0git, commit 8f497e0992fb7513f7f78a6f6b6f1056c375e961; GCC 8.5.0/14.2.1 objects also present",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /opt/rocm-10.1.0/bin/rvs",
+            "inspect_elf /opt/rocm-10.1.0/lib/rvs/libbabel.so.0.0.1000 -> .hip_fatbin",
+            "scan_strings libpbqt.so -> gfx targets, clang version 23.0.0",
+            "read_text /usr/local/bin/install-rvs-tarball.sh",
+            "read_text /usr/local/bin/install-rocm-tarball.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/rvs",
+          "/opt/rocm/core-10/lib",
+          "/opt/rocm/core-10/lib/llvm/lib",
+          "/opt/rocm/lib",
+          "/opt/rocm/lib/llvm/lib",
+          "/opt/rocm/core-10/lib/llvm/lib/x86_64-unknown-linux-gnu",
+          "/opt/rocm/lib/llvm/lib/x86_64-unknown-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TransferBench",
+        "arch": "amd64",
+        "binary": "/opt/rocm-10.1.0/bin/TransferBench",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libhsa-runtime64.so.1",
+          "libnuma.so.1",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binary shipped in the ROCm/RVS tarball (installed under /opt/rocm-10.1.0/bin); no CMakeCache/spack metadata present (detect_provenance: unknown)",
+          "compiler": "AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961) - hipcc/amdclang toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /opt/rocm-10.1.0/bin/TransferBench",
+            "scan_strings -> gfx list + AMD clang version 23.0.0git",
+            "detect_provenance /opt/rocm-10.1.0/bin -> no build metadata"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/rvs",
+          "/opt/rocm/core-10/lib",
+          "/opt/rocm/core-10/lib/llvm/lib",
+          "/opt/rocm/lib",
+          "/opt/rocm/lib/llvm/lib",
+          "/opt/rocm/core-10/lib/llvm/lib/x86_64-unknown-linux-gnu",
+          "/opt/rocm/lib/llvm/lib/x86_64-unknown-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "rocm/test-runner@sha256:0bab3c4c741d076423c2ad49634476aa7f07e7cf2b2de7ad195a59ef32f31691",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/test-runner:v1.5.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

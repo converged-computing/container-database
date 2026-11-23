@@ -1,0 +1,155 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hmmer (hmmsearch/hmmscan - cctyper engine for spacerextractor)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/hmmsearch NEEDED includes libmpi.so.40",
+            "inspect_elf /usr/local/bin/hmmscan NEEDED includes libmpi.so.40 (same MPI build)",
+            "/usr/local/lib/libmpi.so.40.30.6 SONAME libmpi.so.40, NEEDED libopen-rte.so.40 + libopen-pal.so.40 => OpenMPI (ORTE)",
+            "scan_strings hmmsearch matched '--mpi' runtime flag",
+            "/usr/local/bin/.openmpi-post-link.sh and mpirun/ompi_info present",
+            "libmpi NEEDED has no libfabric/libefa/verbs; find for lib{cudart,amdhip64,fabric,efa,ucp}* under /usr/local returned nothing"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "spacerextractor",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spacerextractor",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/spacerextractor-0.9.9-pyhdfd78af_0.json: noarch=python, package_type=noarch_python",
+            "/usr/local/bin/spacerextractor is a #!/usr/local/bin/python3.11 entry point calling spacerextractor.cli",
+            "interpreter /usr/local/bin/python3.11 NEEDED has no GPU/MPI libs",
+            "detect_provenance: build_system=conda, evidence=/usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "spacerextractor-cpu-engines (blast/bowtie/cd-hit/prodigal/seqkit)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libxblast.so",
+          "libseqdb.so",
+          "libxobjmgr.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf blastn: 22 NCBI C++ toolkit .so deps, rpath $ORIGIN/../lib, $ORIGIN/../lib/ncbi-blast+, $ORIGIN/../lib64; no MPI/GPU",
+            "inspect_elf bowtie-align-s: libz, libpthread, libstdc++ - no MPI/GPU",
+            "inspect_elf cd-hit: libgomp.so.1 (OpenMP threading), no MPI/GPU",
+            "inspect_elf prodigal: ET_EXEC, only libm + libc",
+            "inspect_elf seqkit: static Go binary, no interpreter, no NEEDED",
+            "inspect_elf xgboost: libgomp.so.1, no libcudart - CPU-only build",
+            "no libcudart/libamdhip64 anywhere under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/spacerextractor@sha256:d0aa1f42d5d5ce97955fdfc01079c0bd432849b9227c710b855015f6adef1db0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/spacerextractor:0.9.9--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

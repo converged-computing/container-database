@@ -1,0 +1,169 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "deconveil",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/deconveil-0.2.0-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "payload is .py only under /usr/local/lib/python3.14/site-packages/deconveil (no compiled extension in package file list)",
+            "interpreter /usr/local/bin/python3.14 built by conda-forge gcc 14.3.0-17 (GCC string + x86_64-conda-linux-gnu)",
+            "numeric kernel: numpy _multiarray_umath -> libcblas.so.3 -> libopenblasp-r0.3.30.so (OpenBLAS 0.3.30, pthreads variant, +libgfortran)",
+            "no libmpi/libmpich/libopenmpi found under /usr/local/lib",
+            "no libfabric/libefa found under /usr/local",
+            "no libcudart/libamdhip64 found under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "deconveil (R backend via rpy2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/lib/libR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblas.so.3",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "libdeflate.so.0",
+          "libzstd.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.75",
+          "libicui18n.so.75",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "deconveil depends on rpy2 >=3.5.0 (conda-meta depends list)",
+            "rpy2 native module present: /usr/local/lib/python3.14/site-packages/rpy2/rinterface_lib/_bufferprotocol.cpython-314-x86_64-linux-gnu.so",
+            "libR.so links libblas.so.3 (OpenBLAS) and libgomp.so.1 => OpenMP shared-memory threading",
+            "/usr/local/bin/Rscript RPATH $ORIGIN/../lib/R/lib",
+            "no MPI (no Rmpi/libmpi), no GPU runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "deconveil (CmdStan backend via cmdstanpy)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cmdstan/bin/stansummary",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-forge feedstock + CmdStan makefile",
+          "compiler": "conda-forge gcc 14.3.0-16",
+          "compiler_version": "",
+          "evidence": [
+            "RPATH leaks feedstock path /home/conda/feedstock_root/build_artifacts/cmdstan_1768335335058/_build_env/lib",
+            "GCC note: 'GCC: (conda-forge gcc 14.3.0-16)'",
+            "CmdStan source tree + makefile present at /usr/local/bin/cmdstan (models are compiled at RUNTIME via /usr/local/bin/cmdstan_model -> make -C /usr/local/bin/cmdstan)",
+            "/usr/local/bin/cmdstan/bin/stanc is ET_EXEC with no NEEDED (statically linked OCaml compiler)",
+            "threading via Intel TBB: /usr/local/lib/libtbb.so.12.17 present",
+            "deconveil depends on cmdstanpy >=1.2.0 (conda-meta depends list)",
+            "conda gcc/g++ toolchain shipped in /usr/local/bin (x86_64-conda-linux-gnu-g++) to support runtime model compilation",
+            "no CUDA/HIP device code; no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/usr/local/lib/",
+          "/home/conda/feedstock_root/build_artifacts/cmdstan_1768335335058/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/deconveil@sha256:f01839c0e0595f47ff57d3af0a171aeae0568fc50df4a984e804653b61bbbf1b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/deconveil:0.2.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

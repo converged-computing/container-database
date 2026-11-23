@@ -1,0 +1,262 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER (hmmsearch, CheckM marker-gene engine) - MPI build",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libmpi.so.40 -> /usr/local/lib/libmpi.so.40.30.6 (soname libmpi.so.40, Open MPI 4.1.x)",
+            "libmpi -> libopen-rte.so.40, libopen-pal.so.40 (Open MPI/ORTE stack)",
+            "scan_strings hmmsearch: 'GCC: (conda-forge gcc 13.3.0-2)', 'sse'",
+            "conda-meta/hmmer-3.4-hb6cb901_4.json depends on openmpi",
+            "interconnect: NO libfabric/libefa anywhere; mca_pml_ucx.so needs libucp.so.0 which is ABSENT -> UCX unusable, OpenMPI limited to shared-mem/TCP BTLs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dfast_qc (driver, Python orchestrator)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dfast_qc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/dfast_qc-1.1.1-hdfd78af_0.json: noarch:python, requested_spec dfast_qc==1.1.1=hdfd78af_0",
+            "shebang #!/usr/bin/env python; imports dqc package from /usr/local/opt/dfast_qc-1.1.1",
+            "conda deps: checkm-genome 1.2.2, ete3, gsl, hmmer, mash, prodigal, skani, peewee"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Prodigal (gene prediction for CheckM)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/prodigal-2.6.3-h577a1d6_11.json",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0', 'conda'",
+            "inspect_elf: serial, no MPI/OpenMP/GPU libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Mash (sketch-based prescreen)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mash",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.25",
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mash-2.3-hb105d93_9.json",
+            "inspect_elf: NEEDED libgsl.so.25 (gsl 2.7) + libcblas.so.3",
+            "libcblas provided by libcblas-3.11.0-6_h0358290_openblas / libopenblas-0.3.32-pthreads (pthreads, not OpenMP)",
+            "no MPI, no CUDA/HIP runtime, no fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "skani (ANI taxonomy-check engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/skani",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "rustc (Rust/cargo; static Rust std, only libc/libgcc_s dynamic)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/skani-0.3.1-ha6fb395_0.json",
+            "scan_strings: 'rustc', 'cargo', 'skani'",
+            "inspect_elf: no MPI, no GPU runtime, no fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pplacer (CheckM phylogenetic placement)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pplacer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "OCaml, fully static link",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pplacer-1.1.alpha19-h9ee0642_2.json",
+            "inspect_elf: ET_EXEC, no interpreter, NEEDED list empty -> statically linked",
+            "companion static binaries guppy, rppr in /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/dfast_qc@sha256:bc036cb5cd519ddb9df7222db5e47906d072696d43d2320077d41e9b705f0cca",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/dfast_qc:1.1.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

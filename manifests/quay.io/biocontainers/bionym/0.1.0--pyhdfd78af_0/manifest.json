@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bionym",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bionym",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 15.3.0 (CPython interpreter); bionym itself is pure Python, no compiled objects",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bionym-0.1.0-pyhdfd78af_0.json declares noarch: python, package_type noarch_python, all files are .py/.pyc",
+            "/usr/local/bin/bionym is a 219-byte #!/usr/local/bin/python3.14 console-script shim importing bionym.cli:app",
+            "inspect_elf on /usr/local/bin/python3.14: NEEDED = libpthread/libdl/libutil/libm/libc only; no libcudart, no libamdhip64, no libmpi, no libfabric; device_code empty",
+            "find for *cud* under /usr/local returned only libicudata.so.78 (ICU, not CUDA); find for *mpi* returned nothing",
+            "only native extension in the dependency closure is pydantic_core/_pydantic_core.cpython-314-x86_64-linux-gnu.so (amd64, needs libgcc_s/librt/libpthread/libdl/libc, device_code empty)",
+            "scan_strings on python3.14: 'GCC: (conda-forge gcc 15.3.0-4) 15.3.0', '-march=nocona'"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-O3/-O2 (conda-forge CPython defaults)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bionym@sha256:54bddfca4747d8faf74d5d8c9bb0d90d25300b08c50eda62e97dea27a3bc387d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bionym:0.1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

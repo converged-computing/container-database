@@ -1,0 +1,383 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "phageflow (pipeline driver)",
+        "arch": "noarch (python entry-point script)",
+        "binary": "/usr/local/bin/phageflow",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "/usr/local/bin/python (CPython 3.12, needed: libpthread.so.0, libdl.so.2, libutil.so.1, libm.so.6, libc.so.6)"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/phageflow-1.0.0-pyhdfd78af_0.json",
+            "shebang exec /usr/local/bin/python -> phageflow.cli:cli",
+            "package_type: noarch_python"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib (python interpreter)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPAdes (MPI/hpc assembler variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-hpc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libmpi.so.40",
+            "/usr/local/lib/libmpi.so.40.30.6 -> libopen-rte.so.40, libopen-pal.so.40",
+            "mpirun/ompi_info present in /usr/local/bin",
+            "/usr/local/bin/.openmpi-post-link.sh",
+            "find libfabric* under /usr/local returned []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (hmmsearch, MPI-enabled build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libmpi.so.40",
+            "libmpi.so.40.30.6 = Open MPI 4.1.6",
+            "sibling hmmer tools (nhmmer, jackhmmer, phmmer) in same prefix"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPAdes (serial/OpenMP assembler variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libmpi in NEEDED, libgomp.so.1 present",
+            "same package as spades-hpc (/usr/local/bin/.spades-post-link.sh)",
+            "driver spades.py selects spades-core by default"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Foldseek (CUDA-enabled structure search; phold backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/foldseek",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code: .nv_fatbin / .nvFatBinSegment / __nv_relfatbin",
+            "NEEDED has no libcudart.so / libamdhip64.so",
+            "libgomp.so.1 -> OpenMP CPU path also present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MMseqs2 (CUDA-enabled sequence search)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code: .nv_fatbin / .nvFatBinSegment / __nv_relfatbin",
+            "scan_strings: 'sm_90', 'cudaLaunchKernel', 'GPU'",
+            "NEEDED has no libcudart.so / libamdhip64.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch runtime (phold ML inference) - CPU-only build",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libblas.so.3",
+          "libsleef.so.3",
+          "libgomp.so.1",
+          "libprotobuf.so.28.3.0",
+          "libabsl_* (many)",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge pytorch-cpu)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "find libtorch*.so returned only libtorch.so, libtorch_cpu.so, libtorch_python.so, libtorch_global_deps.so - NO libtorch_cuda.so",
+            "libtorch_cpu.so device_code: [] (no .nv_fatbin)",
+            "no libcudart/libamdhip64 anywhere under /usr/local/lib",
+            "BLAS/LAPACK + libgomp only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MEGAHIT (CPU/OpenMP assembler)",
+        "arch": "amd64 (SIMD dispatch variants: megahit_core, _popcnt, _no_hw_accel)",
+        "binary": "/usr/local/bin/megahit_core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libgomp.so.1 (OpenMP), no MPI, no device_code",
+            "multiple hardware-dispatch binaries listed in /usr/local/bin (megahit_core, megahit_core_popcnt, megahit_core_no_hw_accel)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/phageflow@sha256:fabbcf624e10f15b84f9aebd5d8cff19239d9cd619da895ee5204fcd3b15fce6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/phageflow:1.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tophat",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/tophat_reports",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt upstream TopHat 2.1.1 binary tarball dropped into /home/biodocker/bin; no build logs, CMakeCache, or spack specs present)",
+          "compiler": "GCC (GNU C++)",
+          "compiler_version": "4.5.4 (bulk of objects); some objects GCC 4.1.2 20080704 (Red Hat 4.1.2-54)",
+          "evidence": [
+            "/home/biodocker/bin/tophat_reports .comment: 'GCC: (GNU) 4.5.4' (dominant) and 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-54)' -> old RHEL-era portable release build, not built in-image",
+            "detect_provenance on /home/biodocker/bin returned build_system=unknown, no build artifacts",
+            "README documents TopHat2 requiring Boost; 'boost' strings present in binary while no libboost_* in NEEDED -> Boost linked statically",
+            "no libstdc++.so.6 in NEEDED -> C++ runtime statically linked (portable binary)",
+            "image label biocontainers/tophat:v2.1.1_cv3; driver /home/biodocker/bin/tophat is a Python script, tophat2 is a 166-byte wrapper",
+            "/opt/conda is a plain Python 2.7 Miniconda (no tophat package in /opt/conda/bin or conda-meta) -> only one tophat build in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (bundled with TopHat)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/samtools_0.1.18",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (vendored samtools 0.1.18 shipped inside the TopHat 2.1.1 release tarball)",
+          "compiler": "GCC (C)",
+          "compiler_version": "same prebuilt toolchain era as TopHat binaries (GCC 4.x)",
+          "evidence": [
+            "filename encodes version: /home/biodocker/bin/samtools_0.1.18",
+            "ET_EXEC amd64, interpreter /lib64/ld-linux-x86-64.so.2, NEEDED only libm/libz/libc -> no pthread, distinct linkage from the TopHat C++ tools",
+            "no RPATH/RUNPATH, no build system files in /home/biodocker/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/tophat@sha256:bd8e0a7a774d41fe279a3e9ea1ee51bf7d9c179474a405d7f816f922df12ea2d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/tophat:v2.1.1_cv3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,195 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NCBI BLAST+ 2.9.0 (blastn / makeblastdb; evigene tr2aacds step 3 alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxblast.so",
+          "libblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package ncbi-blast+ (dpkg), shared-library split build",
+          "compiler": "GNU C++ (libstdc++/libgcc_s)",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /usr/lib/ncbi-blast+ with 14 libblast*.so present there",
+            "strings: version '2.9.0'",
+            "makeblastdb linkage read separately (same RUNPATH, same NCBI C++ toolkit .so set) -> same build",
+            "no libmpi*, no libcudart/libamdhip64, no libfabric/libefa"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/ncbi-blast+ (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CD-HIT 4.8.1 (cd-hit-est / cd-hit; evigene tr2aacds step 2 clustering engine)",
+        "arch": "amd64",
+        "binary": "/usr/lib/cd-hit/cd-hit-est (symlinked as /usr/bin/cd-hit-est)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "GNU (libstdc++/libgcc_s, libgomp)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/cd-hit.list owns /usr/bin/cd-hit* and /usr/lib/cd-hit/*",
+            "strings: 'CD-HIT version' and '4.8.1'",
+            "linkage read via inspect_elf: libgomp.so.1 present -> OpenMP threaded build",
+            "no libmpi*, no libcudart/libamdhip64, no libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "EvidentialGene (evigene 23jul15) \u2014 Perl pipeline driver",
+        "arch": "amd64",
+        "binary": "/usr/bin/perl (executing /opt/evigene/scripts/prot/tr2aacds.pl, evgpipe_sra2genes.pl)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "none (interpreted Perl, tarball drop-in)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "no ELF objects anywhere under /opt/evigene (find kind=elf returned [])",
+            "no XS/.so modules; /opt/evigene/lib only holds pure-Perl Bio/",
+            "README.txt: 'Run the Perl .pl scripts from extracted evigene folder' + 'tar -xf evigene.tar'",
+            "detect_provenance(/opt/evigene) -> build_system unknown, no build artifacts",
+            "perl ELF strings show Debian/gcc/x86_64-linux-gnu distro build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Exonerate fastanrdb (evigene tr2aacds step 1 perfect-duplicate reducer)",
+        "arch": "amd64",
+        "binary": "/usr/bin/fastanrdb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libglib-2.0.so.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package exonerate (dpkg)",
+          "compiler": "GNU C (distro build)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/exonerate.list and exonerate.md5sums present",
+            "linkage read via inspect_elf: glib2 + pthreads only",
+            "no libgomp, no libmpi*, no GPU runtime libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/evidential-gene@sha256:458521d6683abb6897dfce74a28058da9bca4c0f68b35198421b426f94303974",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/evidential-gene:23jul15_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

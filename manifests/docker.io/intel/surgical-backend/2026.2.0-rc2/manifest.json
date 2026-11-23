@@ -1,0 +1,298 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "surgical-backend (OpenVINO inference runtime, Intel CPU plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/openvino/libs/libopenvino_intel_cpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libopenvino.so.2620",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (openvino-2026.2.0.dist-info)",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no GPU/accelerator library in NEEDED; TBB-threaded CPU only",
+            "scan_strings libopenvino.so.2620 -> GCC 14.2.1 Red Hat, 2026.2.0-21903-52ddc073857",
+            "app config /app/backend/config/model.yaml: pipeline.device accepts cpu|gpu|npu"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "surgical-backend (OpenVINO inference runtime, Intel GPU plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/openvino/libs/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenCL.so.1",
+          "libopenvino.so.2620",
+          "libpthread.so.0",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (openvino-2026.2.0.dist-info)",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings libopenvino.so.2620 -> 'GCC: (GNU) 14.2.1 20250110 (Red Hat 14.2.1-10)', '2026.2.0-21903-52ddc073857'",
+            "dist-info /usr/local/lib/python3.12/dist-packages/openvino-2026.2.0.dist-info",
+            "app config /app/backend/config/model.yaml: pipeline.device=gpu, export.format=openvino, half=true (FP16 IR)",
+            "GPU runtime present in image: /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so (OpenCL ICD) and libze_intel_gpu.so.1 (Level Zero)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "surgical-backend (OpenVINO inference runtime, Intel NPU plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/openvino/libs/libopenvino_intel_npu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2620",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (openvino-2026.2.0.dist-info)",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no explicit NPU lib in NEEDED - driver (libze_loader/level-zero NPU) is dlopen'ed at runtime",
+            "/usr/lib/x86_64-linux-gnu/libze_loader.so.1.21.9 present in image",
+            "app config model.yaml: pipeline.device comment 'cpu | gpu | npu'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "surgical-backend (PyTorch XPU bootstrap: YOLO11n train + OpenVINO export)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_xpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_xpu.so",
+          "libOpenCL.so.1",
+          "libsycl.so.8",
+          "libtorch_cpu.so",
+          "libccl.so.1",
+          "libtorch-xpu-ops-sycltla-mha_bwd.so",
+          "libtorch-xpu-ops-sycltla-mha_fwd.so",
+          "libmkl_sycl_blas.so.5",
+          "libmkl_sycl_dft.so.5",
+          "libmkl_sycl_lapack.so.5",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_core.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel from download.pytorch.org/whl/xpu (torch-2.12.1+xpu.dist-info)",
+          "compiler": "Intel oneAPI DPC++/C++ (SYCL) over oneAPI 2025.3.2 runtime wheels",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.12.1+xpu', cuda=None, hip=None, rocm=None, xpu='20250302'",
+            "inspect_elf libtorch_xpu.so NEEDED includes libsycl.so.8, libOpenCL.so.1, libmkl_sycl_{blas,dft,lapack}, libccl.so.1 (oneCCL)",
+            "find libcudart* over / -> [] (no CUDA runtime anywhere in image)",
+            "scan_strings libtorch-xpu-ops-sycltla-mha_fwd.so -> 'spir64', 'intel_gpu_pvc', 'intel_gpu_pvc_vg', 'intel_gpu_bmg_g21', 'intel_gpu_bmg_g31' (AOT SYCL device targets)",
+            "dist-info: torch-2.12.1+xpu, torchvision-0.27.1+xpu, intel_sycl_rt-2025.3.2, oneccl-2021.17.2, mkl-2025.3.1",
+            "model.yaml train.device=xpu, comment 'Requires torch>=2.12.1+xpu'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU/host-buffer build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt, shipped with Intel MPI runtime wheel (impi_rt-2021.17.2.dist-info)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240213)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/bin/IMB-MPI1 -> 'Intel(R) MPI Benchmarks', 'Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0'",
+            "inspect_elf: NEEDED libmpi.so.12 -> Intel MPI (MPICH ABI), no OpenMPI",
+            "scan_strings /usr/local/lib/libmpi.so.12 -> 'libfabric.so.1', 'I_MPI_OFI_PROVIDER', 'psm3', 'efa', 'verbs' (OFI providers dlopen'ed)",
+            "providers bundled: /usr/local/lib/lib{efa,mlx,psm3,verbs-1.12,tcp,shm,rxm}-fi.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, device-buffer build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt, shipped with Intel MPI runtime wheel (impi_rt-2021.17.2.dist-info)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240213)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/bin/IMB-MPI1-GPU -> 'ze_loader', 'GPU', 'Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0', '2021.10'",
+            "inspect_elf: GPU support is dlopen'ed (libze_loader not in NEEDED, only libdl.so.2)",
+            "/usr/lib/x86_64-linux-gnu/libze_loader.so.1.21.9 and libze_intel_gpu.so.1 present in image",
+            "find libcudart* -> [] : Intel Level Zero GPU, not CUDA"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/surgical-backend@sha256:4ba79e964db54b5b76375606fe8117eacf1a82d09efec66e861c6d3e537b59fc",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/surgical-backend:2026.2.0-rc2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

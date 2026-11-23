@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "a3partitioner (A3Partitioner) 0.1.0",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/A3Partitioner",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_python package)",
+          "compiler": "conda-forge gcc 13.3.0 (CPython interpreter); application itself is pure Python, not compiled",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/a3partitioner-0.1.0-pyhdfd78af_1.json: noarch=python, package_type=noarch_python, files are only .py/.pyc + bin/A3Partitioner entry point",
+            "/usr/local/bin/A3Partitioner is a 228-byte python shebang script calling a3partitioner.cli:main",
+            "inspect_elf on /usr/local/bin/python3.13: NEEDED only libpthread/libdl/libutil/libm/libc; no libcudart, libamdhip64, libmpi, libfabric",
+            "find for lib{cudart,amdhip64,mpi,fabric}* under /usr/local/lib returned no results",
+            "scan_strings python3.13: 'GCC: (conda-forge gcc 13.3.0-1)', -march=nocona"
+          ],
+          "flags": [
+            "-O3/-O2",
+            "-march=nocona (conda-forge baseline x86-64)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/a3partitioner@sha256:7ce54950ab4b7b431466f81fbabc9e5a82a55959b0add1ac529d8dcab9225b0f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/a3partitioner:0.1.0--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

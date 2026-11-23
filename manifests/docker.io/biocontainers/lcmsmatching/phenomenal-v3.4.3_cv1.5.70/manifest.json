@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "lcmsmatching (PhenoMeNal v3.4.3_cv1.5.70) \u2014 R interpreter runtime",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/configure + make (Debian dpkg package r-base-core)",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran",
+          "compiler_version": "",
+          "evidence": [
+            "/etc/R/Makeconf (records exact configure call, CC/CXX/FC and flags)",
+            "/var/lib/dpkg/info/r-base-core.list + .conffiles (Debian-packaged R, not source-built in image)",
+            "inspect_elf /usr/lib/R/bin/exec/R -> NEEDED libR.so",
+            "inspect_elf /usr/lib/R/lib/libR.so -> libblas.so.3, libgomp.so.1",
+            "/files/lcmsmatching/Makefile (Galaxy/planemo tool packaging only; no compilation)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.19",
+      "os_codename": "",
+      "os_id": "ubuntu",
+      "os_version_id": "14.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/lcmsmatching@sha256:37cc8e0512bc4e007e4c023951c6c41ef3ae7618299ddfceed5463ba3b7c63ec",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/lcmsmatching:phenomenal-v3.4.3_cv1.5.70",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

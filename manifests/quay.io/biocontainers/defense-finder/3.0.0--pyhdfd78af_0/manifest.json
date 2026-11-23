@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "defense-finder (HMMER 3.4 search engine, MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.3.0-2 (GCC: string in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json",
+            "/usr/local/conda-meta (conda prefix)",
+            "inspect_elf hmmsearch NEEDED libmpi.so.40",
+            "/usr/local/lib/libmpi.so.40.30.6 SONAME libmpi.so.40",
+            "find for *fabric* under /usr/local/lib returned none"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "defense-finder (pyhmmer embedded HMMER/Easel, non-MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pyhmmer/plan7.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblibhmmer.so",
+          "liblibeasel.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) python extension",
+          "compiler": "conda toolchain (x86_64-conda-linux-gnu present in prefix)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pyhmmer-0.12.0-py313h8c92656_1.json",
+            "inspect_elf plan7.abi3.so NEEDED has no libmpi",
+            "inspect_elf /usr/local/lib/python3.13/site-packages/pyhmmer.libs/liblibhmmer.so NEEDED = liblibeasel.so, libc.so.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../pyhmmer.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "defense-finder (pyrodigal gene caller, SIMD-dispatched CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pyrodigal/lib.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) python extension",
+          "compiler": "conda toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "find *.so under site-packages/pyrodigal lists impl/{generic,swar64,sse2,avx2,avx512}",
+            "inspect_elf avx512 module NEEDED = libc.so.6 only, no device_code",
+            "inspect_elf lib.cpython-313 NEEDED = libc.so.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/defense-finder@sha256:daf59f3d18103f0749e5c0dc7e138979f4fd96740f3f033a087c8255907f4d8f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/defense-finder:3.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

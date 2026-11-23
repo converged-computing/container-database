@@ -1,0 +1,228 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Smart City Solution (OpenVINO CPU plugin / MKLDNN-oneDNN backend)",
+        "arch": "amd64",
+        "binary": "/opt/intel/openvino_2021.4.752/deployment_tools/inference_engine/lib/intel64/libMKLDNNPlugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtbb.so.2",
+          "libinference_engine.so",
+          "libinference_engine_lp_transformations.so",
+          "libdl.so.2",
+          "libinference_engine_transformations.so",
+          "libngraph.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt Intel OpenVINO binary distribution",
+          "compiler": "GCC 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04)",
+          "compiler_version": "",
+          "evidence": [
+            "plugins.xml: <plugin name=\"CPU\" location=\"libMKLDNNPlugin.so\">",
+            "strings: dnnl, mkl-dnn, oneDNN, avx512, avx2, sse4, 2021.4.2",
+            "strings: GCC: (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0",
+            "no CUDA/HIP/OpenCL linkage -> pure CPU variant"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Smart City Solution (DL Streamer gvadetect inference element)",
+        "arch": "amd64",
+        "binary": "/opt/intel/openvino_2021.4.752/data_processing/dl_streamer/lib/libgstvideoanalytics.so.1.5.3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libopencv_gapi.so.4.5",
+          "libgstaudio-1.0.so.0",
+          "libpaho-mqtt3a.so.1",
+          "libuuid.so.1",
+          "librdkafka.so.1",
+          "libgstvideoanalyticsmeta.so.1",
+          "libglib-2.0.so.0",
+          "libgstvideo-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libgstallocators-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libinference_engine.so",
+          "libngraph.so",
+          "libopencv_imgproc.so.4.5",
+          "libopencv_core.so.4.5",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake",
+          "compiler": "GCC 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04)",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /root/gst-video-analytics/build/intel64/RelWithDebInfo/lib -> CMake RelWithDebInfo out-of-source build",
+            "strings: 'RelWithDebInfo', 'gst-video-analytics', '1.5.3'",
+            "strings: GCC: (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0",
+            "/opt/intel/openvino_2021.4.752/.distribution/docker -> prebuilt OpenVINO docker distribution",
+            "app /app/smartcity.py builds a gst pipeline using 'gvadetect ... device={conf[device]}'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/intel/openvino_2021/opencv/lib",
+          "/root/gst-video-analytics/build/intel64/RelWithDebInfo/lib",
+          "/opt/intel/openvino_2021/deployment_tools/inference_engine/lib/intel64",
+          "/opt/intel/openvino_2021/deployment_tools/ngraph/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Smart City Solution (OpenVINO GPU plugin / clDNN OpenCL backend)",
+        "arch": "amd64",
+        "binary": "/opt/intel/openvino_2021.4.752/deployment_tools/inference_engine/lib/intel64/libclDNNPlugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libinference_engine.so",
+          "libinference_engine_lp_transformations.so",
+          "libtbb.so.2",
+          "libOpenCL.so.1",
+          "libdl.so.2",
+          "libinference_engine_transformations.so",
+          "libngraph.so"
+        ],
+        "provenance": {
+          "build_system": "prebuilt Intel OpenVINO binary distribution",
+          "compiler": "GCC 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04)",
+          "compiler_version": "",
+          "evidence": [
+            "plugins.xml: <plugin name=\"GPU\" location=\"libclDNNPlugin.so\">",
+            "NEEDED libOpenCL.so.1 -> OpenCL offload, no libcudart/libamdhip64",
+            "ICD present: /usr/local/lib/intel-opencl/libigdrcl.so (Intel Compute Runtime, NEEDED libigdgmm.so.11)",
+            "/usr/local/bin/ocloc (Intel OpenCL offline compiler) present",
+            "strings: cl_intel, gen9, xe, 2021.4.2",
+            "OpenCL kernels JIT-compiled at runtime (no embedded fatbin)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Smart City Solution (OpenVINO MYRIAD VPU plugin)",
+        "arch": "amd64",
+        "binary": "/opt/intel/openvino_2021.4.752/deployment_tools/inference_engine/lib/intel64/libmyriadPlugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libusb-1.0.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libtbb.so.2",
+          "libinference_engine_legacy.so",
+          "libinference_engine.so",
+          "libinference_engine_transformations.so",
+          "libngraph.so",
+          "libm.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt Intel OpenVINO binary distribution",
+          "compiler": "GCC 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04)",
+          "compiler_version": "",
+          "evidence": [
+            "plugins.xml: <plugin name=\"MYRIAD\" location=\"libmyriadPlugin.so\">",
+            "NEEDED libusb-1.0.so.0 -> USB-attached NCS2 stick",
+            "VPU firmware blobs alongside: usb-ma2x8x.mvcmd, pcie-ma2x8x.mvcmd",
+            "/opt/libusb-1.0.22 built into image",
+            "sibling libHDDLPlugin.so also present for HDDL VPU cards"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "intel/smart-city_solution@sha256:b177add83f2493613c756eefcd94dec4be5af17819c83562dabf6b7fd72727b9",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/smart-city_solution:2021.4.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,269 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NCBI BLAST+ (blastp) - metaprokka similarity search engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (libgcc_s.so.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED is entirely NCBI C++ toolkit shared libs + libgcc_s + libc - no libcudart, no libamdhip64, no libmpi/libmpich/libopen-pal, no libfabric/libefa",
+            "inspect_elf: device_code empty",
+            "rpath $ORIGIN/../lib/ncbi-blast+ -> relocatable conda-style install under /usr/local",
+            "/usr/local/conda-meta present; metaprokka invokes 'blastp ... -num_threads 1' under GNU parallel"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (hmmscan) - metaprokka HMM annotation engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (libgcc-ng >=12, libstdcxx-ng >=12)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: needed librt/libm/libpthread/libc only - no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "inspect_elf: device_code empty (no fatbin/CUDA sections)",
+            "/usr/local/conda-meta/hmmer-3.3.2-hdbdd923_4.json: url https://conda.anaconda.org/bioconda/linux-64/hmmer-3.3.2-hdbdd923_4.tar.bz2, depends libgcc-ng >=12",
+            "build prefix /opt/conda/conda-bld/hmmer_1684225896602 seen in packaged Makefile prefix_placeholder",
+            "scan_strings: GCC/gcc present; esl_sse/esl_avx/esl_avx512 objects shipped -> runtime SIMD dispatch via esl_cpu"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metaprokka (pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/metaprokka",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metaprokka-1.15.0-pl5321hdfd78af_0.json: \"noarch\": \"generic\", depends perl >=5.32.1, prodigal-gv >=2.11.0, prokka 1.14.6.*",
+            "/usr/local/bin/metaprokka shebang #!/usr/bin/env perl, $VERSION = 1.15.0",
+            "no compiled code; orchestrates external tools via shell (BLASTPCMD, HMMER3CMD, prodigal, aragorn, GNU parallel)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Prodigal-gv - metaprokka viral gene prediction engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal-gv",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: needed libm/libz/libc only - no libcudart/libamdhip64, no MPI, no libfabric",
+            "inspect_elf: device_code empty",
+            "/usr/local/conda-meta/metaprokka-1.15.0-pl5321hdfd78af_0.json depends: prodigal-gv >=2.11.0",
+            "distinct build from /usr/local/bin/prodigal (adds libz linkage) -> separate variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Prodigal - metaprokka gene prediction engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: needed only libm/libc - no GPU runtime, no MPI, no interconnect libs",
+            "inspect_elf: device_code empty",
+            "rpath $ORIGIN/../lib (conda relocatable); /usr/local/conda-meta is the install database",
+            "metaprokka requires prodigal >= 2.6 and runs it single-threaded ('-p meta'/'-p single')"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Aragorn - metaprokka tRNA/tmRNA prediction engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/aragorn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: needed libc.so.6 only - no GPU runtime, no MPI, no interconnect libs",
+            "inspect_elf: device_code empty",
+            "rpath $ORIGIN/../lib (conda relocatable layout under /usr/local)",
+            "metaprokka requires aragorn >= 1.2 (compulsory tool)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/metaprokka@sha256:1a900076d10232daee13c215a31b4a5a15e705e573df5ee66126e4aed1f314c6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/metaprokka:1.15.0--pl5321hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

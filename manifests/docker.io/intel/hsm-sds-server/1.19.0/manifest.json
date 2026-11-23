@@ -1,0 +1,104 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hsm-sds-server (Istio SDS server, Intel SGX-backed key management)",
+        "arch": "amd64",
+        "binary": "/sds/sds-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libresolv.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "go build (CGO-enabled, dynamically linked ET_EXEC)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC with interpreter /lib64/ld-linux-x86-64.so.2 and only libc/libdl/libpthread/libresolv NEEDED - typical cgo Go binary",
+            "strings contain 'golang', 'istio', 'vendor/', 'hsm-sds', 'sgx'",
+            "148 MB single static-ish Go binary at /sds/sds-server",
+            "no CMake/autotools/spack metadata in /sds (detect_provenance: unknown)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Crypto API Toolkit for SGX (PKCS#11 provider libp11sgx)",
+        "arch": "amd64",
+        "binary": "/home/istio-proxy/tmplibsgx/libp11sgx.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsgx_dcap_ql.so.1",
+          "libsgx_urts.so.2",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make, built in-image)",
+          "compiler": "gcc/g++ 9.4.0 (Ubuntu 9.4.0-1ubuntu1~20.04.2)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/intel/crypto-api-toolkit/config.log: '$ ./configure --enable-dcap --prefix=/home/istio-proxy/sgx'",
+            "config.log: gcc version 9.4.0, CFLAGS='-g -O2', CXXFLAGS='-g -O2'",
+            "detect_provenance on /opt/intel/crypto-api-toolkit -> autotools (config.log, configure, Makefile)",
+            "build tree objects present: src/p11/untrusted/.libs/libp11sgx.so.0.0.0",
+            "GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0 in .comment"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "intel/hsm-sds-server@sha256:5c66afadcad35611515b324f59bb2ea1a4982ca005b18630be263f6bc2330c53",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hsm-sds-server:1.19.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

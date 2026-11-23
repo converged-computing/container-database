@@ -1,0 +1,158 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R interpreter / runtime (r-base 3.3.2) - host for Rtsne + ggplot2",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge)",
+          "compiler": "GCC 4.8.5 (x86_64-pc-linux-gnu / x86_64-unknown-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-base-3.3.2-5.json",
+            "scan_strings libR.so -> 'GCC: (GNU) 4.8.5', 'x86_64-pc-linux-gnu'",
+            "inspect_elf exec/R NEEDED includes libgomp.so.1 (OpenMP) and libRblas (bundled reference BLAS)",
+            "Rscript wrapper at /usr/local/bin/Rscript rpath $ORIGIN/../lib/R/lib",
+            "no libcudart/libamdhip64 found anywhere: find / '*libcudart*' -> []",
+            "no MPI or libfabric: find / '*libmpi*' -> [], '*libfabric*' -> []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Rtsne (Barnes-Hut t-SNE R package, r-rtsne 0.13)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/Rtsne/libs/Rtsne.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libRlapack.so",
+          "libRblas.so",
+          "libquadmath.so.0",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 4.8.2 20140120 (Red Hat 4.8.2-15); bootstrap objects from GCC 4.4.7 (CentOS 6 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-rtsne-0.13-r3.3.2_0.json lists lib/R/library/Rtsne/libs/Rtsne.so",
+            "/usr/local/conda-meta/history: install specs r-rtsne 0.13*, r-ggplot2 2.2.1*",
+            "scan_strings .comment -> 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)'",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf device_code: [] (no fatbin/embedded device code)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ggplot2 plotting stack (r-ggplot2 2.2.1) - compiled component reshape2",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/reshape2/libs/reshape2.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-ggplot2-2.2.1-r3.3.2_0.json file list contains no .so -> ggplot2 itself is pure R; native code lives in its deps",
+            "/usr/local/conda-meta/r-reshape2-1.4.2-r3.3.2_0.json",
+            "scan_strings reshape2.so -> 'GCC: (GNU) 4.8.5', 'Rcpp'",
+            "inspect_elf NEEDED: no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf device_code: []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-b756334a3c5ab2f915959827ac4f1e2cb0c9d389@sha256:fd5c994294bfccc7627019dc4329cd9055c4f53c329d317fbcc1f1bcb7a6be27",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-b756334a3c5ab2f915959827ac4f1e2cb0c9d389:391b2c55c4381135533ae38b73840489973d668a-2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "alien-hunter",
+        "arch": "amd64",
+        "binary": "/usr/bin/alien_hunter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1",
+          "libz.so.1",
+          "libjli.so"
+        ],
+        "provenance": {
+          "build_system": "debian package (biocontainers deb_cv2 image)",
+          "compiler": "none - not a compiled application",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/alien_hunter is a /bin/sh wrapper that sets CLASSPATH=/usr/share/alien_hunter and execs 'perl /usr/share/alien_hunter/alien_hunter.pl'",
+            "/usr/share/alien_hunter contains only Perl source (alien_hunter.pl) and Java bytecode (ChangepointLeft.class, ChangepointRight.class) - no ELF objects found under that tree",
+            "detect_provenance on /usr/share/alien_hunter and /usr/bin returned no build-system/compiler evidence",
+            "Debian packaging metadata present: /usr/share/doc/alien-hunter/{changelog.Debian.gz,copyright}, man page /usr/share/man/man1/alien_hunter.1.gz",
+            "linkage read from the interpreters that actually execute it: /usr/bin/perl (amd64, ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libdl/libm/libpthread/libc/libcrypt, no RPATH) and /usr/lib/jvm/java-11-openjdk-amd64/bin/java (amd64, NEEDED libz/libpthread/libjli/libdl/libc, RUNPATH $ORIGIN/../lib/jli:$ORIGIN/../lib)",
+            "no libcudart/libamdhip64 (no GPU), no libmpi/libmpich/libopen-pal (no MPI), no libfabric/libefa (no high-speed interconnect) in any linkage read"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/alien-hunter@sha256:33374b086c3ba2baab5b84719253b4b865bbc48d796f98b902ed2d98d7f0a8a4",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/alien-hunter:v1.7-7-deb_cv2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

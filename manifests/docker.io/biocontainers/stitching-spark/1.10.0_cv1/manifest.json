@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "stitching-spark",
+        "arch": "amd64",
+        "binary": "/app/app.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6",
+          "libjvm.so (libstdc++.so.6, libm.so.6)"
+        ],
+        "provenance": {
+          "build_system": "java_fatjar_on_spark",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/buildinfo: date + commit",
+            "/app/app.jar 135 MB shaded/uber jar, no native .so payload matched",
+            "/opt/spark/VERSION = 3.1.3, /opt/spark/jars/*scala_2.12*",
+            "runtime ELF = /usr/local/openjdk-11/bin/java (OpenJDK 11, amd64)",
+            "/opt/scripts/runapp.sh submits via org.apache.spark.deploy.SparkSubmit with --master ${spark_uri}, --class ${main_class}",
+            "/opt/entrypoint.sh supports Spark-on-k8s driver/executor roles under tini",
+            "no libcudart/libamdhip64/libmpi/libfabric found anywhere under / (find kind=elf)",
+            "detect_provenance on /app and /opt/spark: no C/C++ build system, compiler or flags (not a native build)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "biocontainers/stitching-spark@sha256:4e2507c4b28a7673452c25011bd048346a467ce94366ca6a197fea9323f78a83",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/stitching-spark:1.10.0_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

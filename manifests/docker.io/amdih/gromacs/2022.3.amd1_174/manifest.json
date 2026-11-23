@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GROMACS 2022.3 (AMD amd1 fork, gmx + libgromacs.so.8)",
+        "arch": "amd64",
+        "binary": "/usr/local/gromacs/bin/gmx",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgromacs.so.8",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libfftw3f.so.3",
+          "libpthread.so.0",
+          "libmuparser.so.2",
+          "libamdhip64.so.5",
+          "libm.so.6",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "CMake 3.22.2 (Unix Makefiles), cache at /Gromacs/build/CMakeCache.txt (built in /tmp/Gromacs/build)",
+          "compiler": "host: /usr/bin/g++ GCC 9.4.0 (Ubuntu 20.04); device: hipcc / AMD clang 15.0.0 (roc-5.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/gromacs/bin/gmx -> NEEDED libgromacs.so.8; RUNPATH $ORIGIN/../lib:/opt/rocm-5.3.0/lib",
+            "inspect_elf libgromacs.so.8 -> NEEDED libamdhip64.so.5, libfftw3f.so.3, libgomp.so.1; device_code .hip_fatbin/.hipFatBinSegment",
+            "CMakeCache.txt: GMX_GPU:STRING=hip, GMX_MPI:BOOL=off, GMX_THREAD_MPI:BOOL=ON, GMX_SIMD:STRING=AVX2_256"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/opt/rocm-5.3.0/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/gromacs@sha256:3def3e37a32b014a80620e588f16241e23d4043b6a0a022f09a3d856cda72ee3",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/gromacs:2022.3.amd1_174",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,178 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FastGA (whole-genome aligner engine used by panteraGA)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastGA",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.4.0-4",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fastga-1.5.20260729-h118bc1c_0.json",
+            "strings: 'GCC: (conda-forge gcc 14.4.0-4)'",
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric; device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "panteraGA (driver, R/Rscript pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/panteraGA",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/panteraga-1.4.0-hdfd78af_0.json lists bin/panteraGA as a softlink to share/panteraga-1.4.0/panteraGA",
+            "file is a #!/usr/bin/env Rscript script (not ELF)",
+            "executed by /usr/local/bin/Rscript (ELF amd64, NEEDED libc.so.6, RPATH $ORIGIN/../lib/R/lib)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "cd-hit-est (clustering engine used by panteraGA)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cd-hit-est",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf shows libgomp.so.1 -> OpenMP build",
+            "invoked by panteraGA with '-T 1' inside mclapply workers",
+            "no CUDA/HIP/MPI/libfabric linkage; device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "svfind / ALNtools (polymorphic-segment extractor used by panteraGA)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/svfind",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.4.0-7",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/alntools-1.0-h118bc1c_0.json",
+            "strings: 'GCC: (conda-forge gcc 14.4.0-7)'",
+            "called by panteraGA via system2(\"svfind\", ...) and ONEview"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/panteraga@sha256:2241c2f073321d2846feee6b974b6c32142f78a6056a9553f2a8c4da4d9f646c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/panteraga:1.4.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

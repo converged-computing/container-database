@@ -1,0 +1,131 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AmpliconNoise (PyroNoise/SeqNoise MPI stage)",
+        "arch": "amd64",
+        "binary": "/usr/bin/PyroNoise",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: ampliconnoise, Version: 1.29, Depends: libc6, libgsl23, libgslcblas0, libopenmpi3, mafft",
+            "/usr/share/doc/ampliconnoise/copyright: Upstream-Name AmpliconNoise, debian/* by Tim Booth",
+            "/usr/share/doc/ampliconnoise/README.Debian"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AmpliconNoise (Perseus chimera removal, serial+GSL)",
+        "arch": "amd64",
+        "binary": "/usr/bin/Perseus",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgsl.so.23",
+          "libgslcblas.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status Depends: libgsl23 (>= 2.5), libgslcblas0 (>= 2.4)",
+            "inspect_elf shows no libmpi linkage, unlike PyroNoise/SeqNoise"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AmpliconNoise (serial utilities: FCluster/FastaUnique/SplitCluster*)",
+        "arch": "amd64",
+        "binary": "/usr/bin/FCluster",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: only libm/libc - no MPI, no GSL, no GPU runtime",
+            "same /usr/bin install prefix and dpkg package as MPI tools"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ampliconnoise@sha256:93d82c574993a7a52068b4e70edeae1a3d87c794b757b98f37a10c49b4c0bf0a",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ampliconnoise:v1.29-8-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

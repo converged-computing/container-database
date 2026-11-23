@@ -1,0 +1,121 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tachyon (VMD bundled ray tracer helper)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/tachyon_LINUXAMD64",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary shipped inside the VMD LINUXAMD64 distribution",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'Tachyon Parallel/Multiprocessor Ray Tracer   Version'",
+            "launched by /usr/local/bin/vmd via TACHYON_BIN=$VMDDIR/tachyon_$ARCH",
+            "/usr/local/conda-meta/history conda install line for vmd=1.9.3",
+            "no MPI/CUDA/OpenMP strings matched in binary"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vmd",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/vmd_LINUXAMD64",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libGL.so.1",
+          "libX11.so.6",
+          "libXinerama.so.1",
+          "libXi.so.6",
+          "liboptixu.so.1",
+          "liboptix.so.1",
+          "libospray.so.0",
+          "libospray_common.so.0",
+          "libembree.so.2",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary (VMD LINUXAMD64 tarball) repackaged by conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: 'conda install -c conda-forge -c bioconda vmd=1.9.3 -p /usr/local --copy --yes --quiet'",
+            "/usr/local/conda-meta/vmd-1.9.3-hf484d3e_1.json present",
+            "/usr/local/bin/vmd is upstream vmd.sh launcher (RCS Revision 1.18) selecting ${VMDDIR}/vmd_LINUXAMD64",
+            "strings: 'VMD for LINUXAMD64, version'",
+            "strings: GCC 4.4.7 / 3.4.x (Red Hat) comment sections => old upstream build toolchain, plus 'Intel'/'icc' runtime refs from bundled OSPRay/Embree",
+            "no CMakeCache.txt / spack manifest found; detect_provenance on /usr/local/lib returned no build system"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/vmd@sha256:c8ccfdd9efd621cee192c7b58ee986f030c251b89b203b68dd830938f67b0d28",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/vmd:1.9.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

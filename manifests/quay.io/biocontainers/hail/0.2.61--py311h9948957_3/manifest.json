@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hail 0.2.61 (JVM/Spark compute backend - hail-all-spark.jar on OpenJDK 8 JRE)",
+        "arch": "amd64",
+        "binary": "/usr/local/jre/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (openjdk 8 dependency of the hail conda package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "hail conda json depends on 'openjdk 8.*'; JRE installed at /usr/local/jre",
+            "/usr/local/jre/lib/amd64/server/libjvm.so: NEEDED libm/libdl/libpthread/libc, rpath $ORIGIN/../../../../lib, no CUDA/HIP, device_code empty",
+            "Hail compute kernels ship as JVM bytecode inside /usr/local/lib/python3.11/site-packages/hail/backend/hail-all-spark.jar",
+            "Spark launcher scripts present in /usr/local/bin (spark-submit, pyspark, spark-class)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hail 0.2.61 (Python/Spark driver, CPU-only)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hail-0.2.61-py311h9948957_3.json: channel file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64, build py311h9948957_3, timestamp 1755682584000",
+            "conda build prefix placeholder /opt/conda/conda-bld/hail_1755682173845/_h_env_placehold...",
+            "depends: python >=3.11,<3.12, openjdk 8.*, pyspark, numpy >=1.23.5,<2.0a0, scipy, libgcc >=13, libstdcxx >=13",
+            "hail package contains only .py/.pyc + backend/hail-all-spark.jar (104 MB) - no native .so under site-packages/hail",
+            "entry point /usr/local/bin/hailctl is a /usr/local/bin/python3 shell-exec script",
+            "CPython built with conda toolchain (strings: x86_64-conda, GCC, -O3/-O2, march=/mtune=)",
+            "numeric stack: /usr/local/lib/libopenblasp-r0.3.30.so (pthread OpenBLAS 0.3.30, needs libgfortran.so.5)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hail@sha256:a2f269760c018028397b3ccd719b066c162acbbb21aa0b9a01dcbb2d91733a8b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hail:0.2.61--py311h9948957_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

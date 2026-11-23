@@ -1,0 +1,156 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pynve / NV-Embedding-Cache (DLRM-v3 embedding engine, ROCm port)",
+        "arch": "amd64",
+        "binary": "/opt/dlrmv3/pynve-rocm/python/pynve/nve.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnve-common.so",
+          "libamdhip64.so.7",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libhwloc.so.15",
+          "libnuma.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake 4.4.3 (Unix Makefiles), CMAKE_BUILD_TYPE=Release",
+          "compiler": "/opt/rocm-7.2.3/lib/llvm/bin/clang++ (HIP), clang version 22.0.0",
+          "compiler_version": "",
+          "evidence": "/opt/dlrmv3/pynve-rocm/build_rocm/CMakeCache.txt; build_rocm/lib/libnve-common.so (same build tree, identical HIP+OpenMPI linkage); /opt/dlrmv3/bin/dlrmv3-entrypoint asserts gcnArchName contains gfx950",
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/x86_64-linux-gnu/libhwloc.so",
+          "/usr/lib/x86_64-linux-gnu/libnuma.so",
+          "/opt/dlrmv3/pynve-rocm/build_rocm/lib",
+          "/usr/lib/x86_64-linux-gnu/openmpi/lib",
+          "/opt/rocm-7.2.3/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fbgemm_gpu (TBE embedding kernels for DLRM-v3, ROCm/HIP build)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/fbgemm_gpu/fbgemm_gpu_py.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocm_smi64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "fbgemm.so",
+          "libtbb.so.12",
+          "libtorch.so",
+          "fbgemm_gpu_sparse_async_cumsum.so",
+          "fbgemm_gpu_tbe_utils.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblas.so.3",
+          "libamdhip64.so.7",
+          "librocm_smi64.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel built from source in-image (setup.py/scikit-build), installed into /opt/venv",
+          "compiler": "ROCm clang version 22.0.0 (ROCm 7.2.3 LLVM)",
+          "compiler_version": "",
+          "evidence": "inspect_elf on fbgemm_gpu_py.so and fbgemm_gpu_tbe_inference.so (both link libtorch_hip/libc10_hip/libamdhip64 and carry .hip_fatbin); libtorch_hip.so NEEDED includes librccl.so.1, libMIOpen, librocblas, libhipblaslt",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Inference LoadGen (mlcommons_loadgen) - CPU-only harness driver",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/mlperf_loadgen.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake + pip wheel (loadgen standard build), installed into /opt/venv",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 - host GCC, NOT the ROCm clang used for the HIP components",
+          "compiler_version": "",
+          "evidence": "inspect_elf shows only libstdc++/libm/libgcc_s/libc and NO device_code sections (no .hip_fatbin, no .nv_fatbin); scan_strings found GCC 13.3.0 build ID",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/amd-mlperf@sha256:80bed61e41950501490350e42da0a2c497f6f914f2c619de7fd52e80650cf29e",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/amd-mlperf:mi355x_dlrm_inference_6.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

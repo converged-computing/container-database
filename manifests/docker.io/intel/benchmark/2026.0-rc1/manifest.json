@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel PCM (Performance Counter Monitor)",
+        "arch": "amd64",
+        "binary": "/opt/intel/pcm-bin/bin/pcm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (inferred: PCM upstream CMake project; build tree path /opt/intel/pcm/build/lib embedded in sibling RUNPATHs)",
+          "compiler": "gcc/g++",
+          "compiler_version": "14.2.0 (Ubuntu 14.2.0-19ubuntu2)",
+          "evidence": [
+            "inspect_elf /opt/intel/pcm-bin/bin/pcm -> NEEDED libstdc++/libm/libgcc_s/libc only, no RPATH/RUNPATH",
+            "scan_strings pcm -> 'GCC: (Ubuntu 14.2.0-19ubuntu2) 14.2.0'",
+            "/etc/os-release -> Ubuntu 25.04",
+            "scan_strings libpcm.so -> /opt/intel/pcm/src/*.cpp source paths",
+            "docs present: DOCKER_README.md references github.com/intel/pcm / opcm/pcm container"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel PCM (shared-library build: libpcm.so + C API examples)",
+        "arch": "amd64",
+        "binary": "/opt/intel/pcm-bin/bin/examples/c_example_shlib",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpcm.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (RUNPATH points at CMake build tree /opt/intel/pcm/build/lib)",
+          "compiler": "gcc/g++",
+          "compiler_version": "14.2.0 (Ubuntu 14.2.0-19ubuntu2)",
+          "evidence": [
+            "inspect_elf examples/c_example_shlib -> NEEDED [libpcm.so, libc.so.6], RUNPATH /opt/intel/pcm/build/lib",
+            "inspect_elf lib/libpcm.so -> SONAME libpcm.so, NEEDED libstdc++/libm/libgcc_s/libc, no CUDA/HIP/MPI",
+            "scan_strings libpcm.so -> 'GCC: (Ubuntu 14.2.0-19ubuntu2)'",
+            "sibling examples/c_example has same RUNPATH but static libpcm (NEEDED libc only)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/intel/pcm/build/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "plucky",
+      "os_id": "ubuntu",
+      "os_version_id": "25.04"
+    },
+    "reproduce": {
+      "digest": "intel/benchmark@sha256:0801c1e76fb7a61af879e2eb713f4d71dcf3b2be17f43739cba1fd514748b303",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/benchmark:2026.0-rc1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

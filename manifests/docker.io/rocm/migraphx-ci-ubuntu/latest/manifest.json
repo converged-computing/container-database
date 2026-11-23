@@ -1,0 +1,224 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROCSHMEM (rocshmem_info)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-10.1/bin/rocshmem_info",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librocm_sysdeps_numa.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libdl.so.2",
+          "libhsa-runtime64.so.1",
+          "librocm_sysdeps_numa.so.1",
+          "librocprofiler-register.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (ROCm 'rockrel'/TheRock CI, GitHub Actions workspace /__w/rockrel)",
+          "compiler": "AMD ROCm LLVM clang (hipcc)",
+          "compiler_version": "clang version 24.0.0",
+          "evidence": [
+            "inspect_elf device_code: .hip_fatbin + .hipFatBinSegment => embedded AMD GPU device code",
+            "absolute build-tree RPATHs /__w/rockrel/rockrel/build/... leak the CI build root",
+            "strings: 'clang version 24.0.0', 'amdgcn-amd-amdhsa', gfx target list"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/rockrel/rockrel/build/core/clr/dist/lib",
+          "/__w/rockrel/rockrel/build/core/ROCR-Runtime/dist/lib",
+          "/__w/rockrel/rockrel/build/third-party/sysdeps/linux/numactl/build/dist/lib/rocm_sysdeps/lib",
+          "/__w/rockrel/rockrel/build/base/rocprofiler-register/dist/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpen (MIOpenDriver benchmark/driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-10.1/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5",
+            "librocm_sysdeps_sqlite3.so"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocrand.so.1",
+          "libMIOpen.so.1",
+          "librocm_sysdeps_sqlite3.so",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (ROCm 'rockrel'/TheRock release pipeline)",
+          "compiler": "AMD ROCm LLVM clang",
+          "compiler_version": "clang version 24.0.0 (host objects also GCC 8.5.0)",
+          "evidence": [
+            "/opt/rocm/core-10.1/.info/version = 10.1.0",
+            "/opt/rocm/core-10.1/share/hip/version HIP_VERSION 7.16.26385",
+            "strings: 'clang version 24.0.0', 'rockrel'",
+            "NEEDED libamdhip64.so.7, libMIOpen.so.1, librocblas.so.5, libamd_comgr.so.3",
+            "no .hip_fatbin: device kernels are JIT-compiled at runtime via comgr"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/host-math/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hipDNN (hipdnn_list_engines)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-10.1/bin/hipdnn_list_engines",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhipdnn_backend.so",
+          "libamdhip64.so.7",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (ROCm 'rockrel'/TheRock CI)",
+          "compiler": "AMD ROCm LLVM clang (hipcc)",
+          "compiler_version": "clang version 24.0.0 (toolchain-wide)",
+          "evidence": [
+            "NEEDED libhipdnn_backend.so + libamdhip64.so.7",
+            "RPATH mixes $ORIGIN/../lib with CI build path /__w/rockrel/rockrel/build/core/clr/dist/lib",
+            "no embedded fatbin; kernels come from the hipDNN backend libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib",
+          "/__w/rockrel/rockrel/build/core/clr/dist/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RCCL (rcclras collective-comm tool)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-10.1/bin/rcclras",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librccl.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (ROCm 'rockrel'/TheRock release pipeline)",
+          "compiler": "AMD ROCm LLVM clang (hipcc)",
+          "compiler_version": "clang version 24.0.0",
+          "evidence": [
+            "NEEDED librccl.so.1 => AMD collective communications library (GPU multi-device)",
+            "NEEDED libamdhip64.so.7 => HIP runtime dynamically linked",
+            "relocatable $ORIGIN/../lib RPATHs typical of ROCm packaging",
+            "no .hip_fatbin in the driver itself; device code lives in librccl.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/migraphx-ci-ubuntu@sha256:d2679db45a5497f071bc509cc28f2efe128f9ec539ac69d1f4e0443cfc94643e",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/migraphx-ci-ubuntu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

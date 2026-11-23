@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorFlow Serving (Intel-optimized model server)",
+        "arch": "amd64",
+        "binary": "/usr/bin/tensorflow_model_server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH is a Bazel mangled solib label: $ORIGIN/../../_solib_k8/_U@org_Utensorflow_S_Sthird_Uparty_Smkl_Cmkl_Ulibs_Ulinux___Uexternal_Sllvm_Uopenmp (k8 = Bazel x86_64 CPU, @org_tensorflow//third_party/mkl:mkl_libs_linux, external/llvm_openmp)",
+            "detect_provenance on /usr/bin returned build_system=unknown with no package metadata: binary was dropped in by COPY, not installed via dpkg/apt",
+            "NEEDED libiomp5.so resolved by /usr/local/lib/libiomp5.so (Intel/LLVM OpenMP runtime shipped in image)",
+            "scan_strings matched 'mkl', 'dnnl', 'avx512', 'amx', 'bfloat16' -> oneDNN/MKL-DNN CPU backend with AVX-512 / AMX / bfloat16 ISA code paths",
+            "single 344 MB mostly-static ET_DYN executable; no libtensorflow*.so present, TF runtime linked in",
+            "version-like strings present: 2.3.4 / 2.3.3 / 2.3.2 / 2.2.5",
+            "entrypoint /usr/bin/tf_serving_entrypoint.sh runs tensorflow_model_server --port=8500 --rest_api_port=8501 with --tensorflow_intra_op_parallelism / --tensorflow_inter_op_parallelism (CPU thread tuning)"
+          ],
+          "flags": [
+            "mkl",
+            "dnnl",
+            "avx512",
+            "amx",
+            "bfloat16"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U@org_Utensorflow_S_Sthird_Uparty_Smkl_Cmkl_Ulibs_Ulinux___Uexternal_Sllvm_Uopenmp"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-optimized-tensorflow-serving@sha256:297820a475f1d626eb5e9762d6114fae0f4b83a36f4d3fec89724f12b12e253b",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-optimized-tensorflow-serving:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

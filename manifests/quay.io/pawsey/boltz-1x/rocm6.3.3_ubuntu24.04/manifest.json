@@ -1,0 +1,120 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OSU Micro-Benchmarks 7.3 (ROCm-enabled, MPICH)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.6",
+          "libmpi.so.12",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make) in base image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf on osu_bw; dockerfile text; scan_strings on libfabric.so.1",
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib64",
+          "/opt/rocm/lib",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Boltz-1 (boltz CLI, PyTorch ROCm/HIP backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so",
+            "librccl.so",
+            "librocblas.so"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so",
+          "libhiprtc.so",
+          "libhipblas.so",
+          "libhipfft.so",
+          "libhiprand.so",
+          "libhipsparse.so",
+          "libhipsolver.so",
+          "libaotriton_v2.so.0.9.2",
+          "librccl.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libpthread.so.0",
+          "librocblas.so",
+          "libhipblaslt.so",
+          "libamdhip64.so",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 75.8.2, manylinux_2_28_x86_64, cp312) installed into /usr/local/lib/python3.12/dist-packages",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf linkage of libtorch_hip.so/libtorch_python.so; torch/version.py; dist-info WHEEL/INSTALLER; dockerfile",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/boltz-1x@sha256:d1c2187e6cea05426082c20628d0416d1c2828c0e339e875f5f652e9d4c515e0",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/boltz-1x:rocm6.3.3_ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

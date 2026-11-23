@@ -1,0 +1,173 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AMD OpenVX runvx (MIVisionX graph runner)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.3.0/bin/runvx",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvx.so.1",
+          "libcrypto.so.3",
+          "libamdhip64.so.6",
+          "libopencv_highgui.so.4.5d",
+          "libopencv_videoio.so.4.5d",
+          "libopencv_imgcodecs.so.4.5d",
+          "libopencv_imgproc.so.4.5d",
+          "libopencv_core.so.4.5d",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor dpkg packages (ROCm apt repo)",
+          "compiler": "ROCm clang (amdclang++) 18.0.0 with hipcc offload",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.3.0/.info/version = 6.3.0-39",
+            "dpkg lists under /var/lib/dpkg/info/rocm*6.3.0.list",
+            "embedded string 'clang version 18.0.0'",
+            "embedded gfx targets in .hip_fatbin: gfx908, gfx90a, gfx942, gfx1030/1031/1032, gfx1100/1101/1102"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpen (MIOpenDriver benchmark/driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.3.0/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor dpkg packages (ROCm apt repo)",
+          "compiler": "ROCm clang (amdclang++) 18.0.0",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.3.0/.info/version = 6.3.0-39",
+            "dpkg file lists e.g. /var/lib/dpkg/info/rocm-ml-libraries6.3.0.list, rocm-hip-runtime6.3.0.list",
+            "embedded string 'clang version 18.0.0' (ROCm LLVM / amdclang)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AMD MIGraphX (migraphx-driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.3.0/bin/migraphx-driver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmigraphx_onnx.so.2011000",
+          "libmigraphx_tf.so.2011000",
+          "libmigraphx_py.so",
+          "libmigraphx_ref.so.2011000",
+          "libmigraphx_gpu.so.2011000",
+          "libhiprtc.so.6",
+          "libMIOpen.so.1",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libhipblaslt.so.0",
+          "libmigraphx.so.2011000",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor dpkg packages (ROCm apt repo)",
+          "compiler": "ROCm clang (amdclang++) 18.0.0",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.3.0/.info/version = 6.3.0-39",
+            "/var/lib/dpkg/info/rocm-ml-libraries6.3.0.list",
+            "embedded string 'clang version 18.0.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/migraphx/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm6.3.0@sha256:32715bac0dad6981d3a99fb2aee5f38012dddd6b2c9a1155dcebf1486916fd72",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm6.3.0:2024.12.05",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

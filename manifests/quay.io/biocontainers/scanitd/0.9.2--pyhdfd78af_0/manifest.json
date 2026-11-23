@@ -1,0 +1,87 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "scanitd",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/scanitd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libchtslib.cpython-313-x86_64-linux-gnu.so",
+          "libcutils.cpython-313-x86_64-linux-gnu.so",
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0 (native deps)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/scanitd-0.9.2-pyhdfd78af_0.json: \"noarch\":\"python\", \"package_type\":\"noarch_python\", files are only .py/.pyc + bin/scanitd entry point -> no compiled code of its own",
+            "/usr/local/bin/scanitd is a 224-byte python shebang script importing scanitd.cli.cli:app",
+            "inspect_elf /usr/local/bin/python3.13: amd64, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, device_code []",
+            "inspect_elf pysam libchtslib/libcalignedsegment: amd64, NEEDED libz/libdeflate/liblzma/libbz2/libcurl/libcrypto, RPATH includes /opt/conda/conda-bld/pysam_1781872708062/_build_env/lib, device_code []",
+            "inspect_elf numpy _multiarray_umath: NEEDED libcblas.so.3, libstdc++, device_code []",
+            "inspect_elf ssw/alignmentmgr .so: NEEDED libc.so.6 only, device_code []",
+            "scan_strings libchtslib: 'GCC: (conda-forge gcc 14.3.0-19) 14.3.0', '-O2', '-march=x86-64'",
+            "find *cudart* under /usr/local -> none; find *mpi* -> none; find *fabric* under /usr/local/lib -> none"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/usr/local/lib",
+          "$ORIGIN",
+          "/opt/conda/conda-bld/pysam_1781872708062/_build_env/lib",
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scanitd@sha256:9b97e0e0751caa522d3281ff13d7665ae380b8597292c4f9a044fc7327f1dfdb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scanitd:0.9.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

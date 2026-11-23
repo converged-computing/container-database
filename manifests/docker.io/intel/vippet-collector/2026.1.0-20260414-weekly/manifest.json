@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "qmassa (Intel GPU telemetry collector)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/qmassa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libudev.so.1",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust)",
+          "compiler": "rustc",
+          "compiler_version": "1.88.0",
+          "evidence": [
+            "strings: 'qmassa-1.2.1', 'rustc version 1.88.0'",
+            "cargo/registry/src/index.crates.io-.../qmassa-1.2.1/src/{main,app,drm_drivers,hwmon,perf_*,proc_*,plotters}.rs",
+            "crates: ratatui-0.29.0, crossterm-0.28.1, plotters-0.3.7, clap_builder-4.5.53, udev-0.9.3, serde_json-1.0.145",
+            "aux C objects built with GCC: (Debian 12.2.0-14+deb12u1) 12.2.0 -> Debian 12 (bookworm) base image",
+            "installed into /usr/local/bin (not dpkg-managed)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Telegraf metrics agent (VIPPET collector)",
+        "arch": "amd64",
+        "binary": "/usr/bin/telegraf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain, upstream InfluxData .deb",
+          "compiler": "gc (Go)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED entries -> fully static Go binary",
+            "dpkg: /var/lib/dpkg/info/telegraf.list owns /usr/bin/telegraf, /etc/telegraf/*, /usr/lib/telegraf/scripts/telegraf.service",
+            "/var/lib/dpkg/status contains 'Package: telegraf' with maintainer 'InfluxData'",
+            "binary size 298 MB (all-plugin upstream build)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/vippet-collector@sha256:d74d0d1efd0445ff4e87788535a711d47bb9caa4a6fe15bf76079122a67ee462",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vippet-collector:2026.1.0-20260414-weekly",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

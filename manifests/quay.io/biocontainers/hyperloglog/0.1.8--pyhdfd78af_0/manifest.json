@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hyperloglog",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0 (CPython interpreter)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda build system",
+            "/usr/local/conda-meta/hyperloglog-0.1.8-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, file list contains only .py/.pyc (no .so extension modules)",
+            "no console_scripts/entry-point binary in /usr/local/bin -> executed via python -m / import",
+            "inspect_elf(/usr/local/bin/python3.14): NEEDED = libpthread/libdl/libutil/libm/libc only; no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "scan_strings(python3.14): 'GCC: (conda-forge gcc 14.3.0-19) 14.3.0'",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr -> no matches (no GPU/MPI/interconnect runtime in image)",
+            "dependency numpy 2.5.1 _multiarray_umath.so: NEEDED libcblas.so.3 (libopenblas 0.3.33 pthreads variant), device_code empty",
+            "deps per package metadata: msgpack-python, numpy, python>=3.7"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hyperloglog@sha256:ef31de872fbb99b2d6205fec07a74f562b70e3c59c78ef14cd936a1e5c461677",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hyperloglog:0.1.8--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

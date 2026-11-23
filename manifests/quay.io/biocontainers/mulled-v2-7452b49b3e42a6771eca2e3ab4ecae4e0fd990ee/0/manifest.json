@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (r-base 4.3.3) interpreter",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 10.4.0-19 (from libR.so .comment)",
+          "evidence": [
+            "/usr/local/conda-meta/history: mamba install -c conda-forge -c bioconda r-base r-igraph r-dplyr --strict-channel-priority -p /usr/local --copy --yes --quiet",
+            "/usr/local/conda-meta/r-base-4.3.3-h9967228_13.json",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.75, libreadline.so.8, libpcre2-8.so.0 (no libcudart/libamdhip64/libmpi/libfabric)",
+            "/usr/local/lib/libblas.so.3 -> libopenblasp-r0.3.27.so (SONAME libopenblas.so.0, pthreads build)",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,open-pal}*.so* under /usr returned no results"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "r-igraph 2.0.3 (R graph-analysis extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/igraph/libs/igraph.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxml2.so.2",
+          "libglpk.so.40",
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libm.so.6",
+          "libR.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 12.3.0-6 (.comment; also legacy GCC 4.4.7 Red Hat string from vendored objects)",
+          "evidence": [
+            "/usr/local/conda-meta/r-igraph-2.0.3-r43hbec7d4a_0.json",
+            "/usr/local/conda-meta/history update specs: ['r-base','r-igraph','r-dplyr']",
+            "inspect_elf NEEDED shows liblapack.so.3/libblas.so.3 (OpenBLAS) + libglpk.so.40 + libxml2.so.2, no GPU or MPI libs",
+            "device_code empty: no .nv_fatbin/CUDA or HIP fatbin sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "r-dplyr 1.1.4 (R data-manipulation extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/dplyr/libs/dplyr.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 12.4.0-0 (.comment)",
+          "evidence": [
+            "/usr/local/conda-meta/r-dplyr-1.1.4-r43h0d4f4ea_1.json",
+            "/usr/local/conda-meta/history update specs: ['r-base','r-igraph','r-dplyr']",
+            "inspect_elf NEEDED: only libR.so + libstdc++/libgcc_s/libc - no GPU, MPI, or fabric libraries",
+            "device_code empty: no CUDA/HIP fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-7452b49b3e42a6771eca2e3ab4ecae4e0fd990ee@sha256:3c870f50e72134f3854f41a0007d7e1a438f2b87a3c372cd1ad0ff42bbc8b456",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-7452b49b3e42a6771eca2e3ab4ecae4e0fd990ee:0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

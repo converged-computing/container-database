@@ -1,0 +1,57 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Kubernetes Power Manager (operator controller \"manager\", v2.3.1 for OCP 4.13)",
+        "arch": "amd64",
+        "binary": "/manager",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go1.20.3), kubebuilder-style operator layout",
+          "compiler": "gc (Go 1.20.3)",
+          "compiler_version": "",
+          "evidence": [
+            "/manager (54 MB, kind=elf) is the only application ELF in the image; /opt and /usr/local/bin are empty",
+            "inspect_elf: arch=amd64, type=ET_EXEC, interpreter='', needed=[], rpath=[], no device_code/fatbin sections",
+            "scan_strings: go1.20.3, GOARCH/GOOS/GOAMD64/CGO_ENABLED build metadata, intel/kubernetes-power-manager, intel/power-optimization-library",
+            "/power-manifests/power-node-agent-ds.yaml references intel/power-node-agent_ocp-4.13:v2.3.1 -> confirms Intel Power Operator v2.3.1 on OpenShift 4.13",
+            "no libcudart/libamdhip64/libfabric/libefa/MPI runtime present anywhere; /usr/lib64 holds only RHEL/UBI base libs",
+            "workload nature: host power/frequency control via cpufreq, uncore and msr interfaces (strings), privileged DaemonSet with /sys/devices/system/cpu hostPath"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.2"
+    },
+    "reproduce": {
+      "digest": "intel/power-operator_ocp-4.13@sha256:16d4f71174f82f11a40998d772763bbefb323aaf53e4be8cbfbdf8152acd38f4",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/power-operator_ocp-4.13:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

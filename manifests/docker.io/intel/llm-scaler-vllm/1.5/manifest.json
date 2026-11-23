@@ -1,0 +1,208 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM custom ESIMD kernels (llm-scaler)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/custom_esimd_kernels_vllm/custom_esimd_kernels.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libc10_xpu.so",
+          "libtorch_cpu.so",
+          "libsycl.so.8",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools + torch.utils.cpp_extension.SyclExtension, ninja (BuildExtension)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2025.3.3",
+          "evidence": [
+            "/llm-scaler/vllm/custom-esimd-kernels-vllm/setup_sycl.py: SyclExtension entries with -fsycl-targets=spir64_gen, -Xs '-device bmg', -O3 -ffast-math -fsycl-device-code-split=per_kernel, cmdclass BuildExtension.with_options(use_ninja=True)",
+            "strings in esimd_topk_v2...so: 'spir64_gen', 'esimd', 'oneAPI DPC++/C++ Compiler 2025.3.3'",
+            "runpath $ORIGIN/../../torch/lib matches extra_link_args in setup_sycl.py",
+            "installed modules: custom_esimd_kernels, custom_esimd_kernels_lgrf, custom_esimd_kernels_moe, custom_esimd_kernels_gemm, esimd_topk_v2"
+          ],
+          "flags": [
+            "-O3",
+            "-std=c++17 / c++20",
+            "-ffast-math",
+            "-fsycl",
+            "-fsycl-device-code-split=per_kernel",
+            "-fsycl-targets=spir64_gen",
+            "-Xs '-device bmg'"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (XPU/SYCL kernels)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm_xpu_kernels/_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libze_loader.so.1",
+          "libtorch.so",
+          "libc10.so",
+          "libc10_xpu.so",
+          "libtorch_xpu.so",
+          "libtorch_cpu.so",
+          "libsycl.so.8",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake wheel (pip-installed local wheel)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2025.3.3 (2025.3.3.20260319)",
+          "evidence": [
+            "dist-info direct_url.json: file:///wheels/vllm-0.26.1.dev0+g568afb3a1.d20260907.xpu-cp312-cp312-linux_x86_64.whl",
+            "WHEEL Generator: setuptools (78.1.0), Tag cp312-cp312-linux_x86_64",
+            "strings in _C.abi3.so: 'Intel(R) oneAPI DPC++/C++ Compiler 2025.3.3 (2025.3.3.20260319)', 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0', many 'sycl-spir64_gen-unknown-unknown._ZTSN4vllm...' kernel symbols",
+            "strings in _xpu_C.abi3.so: spir64, pvc, bmg, xe2, arl",
+            "source tree present at /llm-scaler/vllm/vllm-xpu-kernels",
+            "sibling extensions _xpu_C, _moe_C, _vllm_fa2_C share the same linkage/toolchain"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt, shipped with Intel MPI redistributable installed into /opt/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'Intel(R) MPI', '2021.10', 'IMB 3'",
+            "NEEDED libmpi.so.12 => Intel MPI (MPICH ABI) flavor",
+            "Intel MPI launcher stack present: mpiexec.hydra, hydra_pmi_proxy, impi_info in /opt/venv/bin",
+            "libfabric providers in /opt/venv/lib: libefa-fi.so, libverbs-1.12-fi.so, libmlx-fi.so, libpsm3-fi.so, librxm-fi.so, libtcp-fi.so, libshm-fi.so",
+            "oneAPI MPI component at /opt/intel/oneapi/mpi"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, GPU-aware)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt, shipped with Intel MPI redistributable installed into /opt/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libmpi.so.12 only; no libze_loader/libsycl/libcudart in DT_NEEDED (device access via dlopen at runtime, so GPU use cannot be proven from linkage)",
+            "separate GPU-variant binaries present alongside CPU ones: IMB-MPI1-GPU, IMB-RMA-GPU",
+            "NEEDED libdl.so.2 consistent with runtime dlopen of a device backend",
+            "Intel MPI 2021.10 stack, libfabric providers incl. libefa-fi.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/llm-scaler-vllm@sha256:52218ad85513ab6686d4c090c83c2bd8c5b02423c63aa4dabd41837fe641fe3b",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/llm-scaler-vllm:1.5",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

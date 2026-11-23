@@ -1,0 +1,104 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "smudgeplot 0.2.5 (interpreted Python/R driver)",
+        "arch": "noarch (script; runs on amd64 CPython 3.9 + R 4.1 from this env)",
+        "binary": "/usr/local/bin/smudgeplot.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "/usr/local/bin/python3.9 (ELF amd64: libpthread.so.0, libdl.so.2, libutil.so.1, librt.so.1, libm.so.6, libc.so.6)",
+          "numpy/scipy -> libopenblas.so.0 (libopenblasp-r0.3.20.so, pthreaded OpenBLAS: libm.so.6, libpthread.so.0, libgfortran.so.5, libc.so.6)",
+          "/usr/local/bin/Rscript (R 4.1 for smudgeplot_plot.R)"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda channel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/smudgeplot-0.2.5-py39r41hbf8eff0_0.json (files: bin/smudgeplot.py, bin/smudgeplot_plot.R, lib/R/library/smudgeplot/*)",
+            "read_text /usr/local/bin/smudgeplot.py -> '#!/usr/bin/env python3', imports numpy + scipy.signal, shells out to smudgeplot_plot.R",
+            "inspect_elf /usr/local/bin/python3.9",
+            "inspect_elf /usr/local/lib/libopenblasp-r0.3.20.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kmer-jellyfish (Jellyfish k-mer counter) 2.3.0",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/jellyfish",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjellyfish-2.0.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda channel, conda-build)",
+          "compiler": "GCC 10.3.0 (conda x86_64-conda-linux-gnu toolchain; GCC: (GNU) 10.3.0 note in libjellyfish)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kmer-jellyfish-2.3.0-h9f5acd7_3.json",
+            "inspect_elf /usr/local/bin/jellyfish",
+            "inspect_elf /usr/local/lib/libjellyfish-2.0.so.2.0.0 (soname libjellyfish-2.0.so.2)",
+            "scan_strings libjellyfish: 'GCC: (GNU) 10.3.0'",
+            "/usr/local/conda-meta (detect_provenance -> conda)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-43ae9088764289ae4b59805a3dddde08ecdefbf7@sha256:5e3001e59d672e4c313bf6fe69ec16c852e35790791a18119dfef9e9ec2d0cf1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-43ae9088764289ae4b59805a3dddde08ecdefbf7:b9c5f79fedb78a7cd86a13c454cfa9ac97542f89-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "megadepth",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/megadepth",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libhts.so.3",
+          "libBigWig.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (libgcc/libstdcxx >=13 per conda deps; GCC/GLIBCXX strings in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda build system",
+            "/usr/local/conda-meta/megadepth-1.2.0-h5ca1c30_7.json lists files: bin/megadepth",
+            "inspect_elf /usr/local/bin/megadepth NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "device_code empty -> no embedded fatbin/GPU kernels",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned no results",
+            "dependency libs libhts.so.3 and libBigWig.so are also CPU-only (no GPU/MPI NEEDED)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/megadepth@sha256:e05d4fcc9a2cd10d81e338b0e3df303e5028d9bdfe208ad2481c90c3723457e6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/megadepth:1.2.0--h5ca1c30_7",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

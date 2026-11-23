@@ -1,0 +1,115 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OPEA retriever-milvus numerical stack (numpy 2.5.4 / scipy-openblas)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscipy_openblas64_-f48b354e.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux) installed into python:3.12-slim base",
+          "compiler": "gcc (manylinux wheel toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: numpy-2.5.4.dist-info",
+            "NEEDED libscipy_openblas64_-f48b354e.so bundled in numpy.libs/ (separate ILP64 OpenBLAS build, distinct from faiss_cpu.libs OpenBLAS 0.3.15 OpenMP build)",
+            "RPATH $ORIGIN/../../numpy.libs",
+            "no CUDA/HIP/MPI/libfabric linkage; no fatbin/device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../numpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OPEA retriever-milvus vector search engine (faiss-cpu 1.15.1 via milvus-lite/pymilvus)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/faiss/libfaiss.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenblaso-r0-d77a1985.3.15.so",
+          "libgomp-e985bcbb.so.1.0.0",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux, cibuildwheel) installed into python:3.12-slim base",
+          "compiler": "gcc",
+          "compiler_version": "14.2.1 20250110 (Red Hat 14.2.1-11)",
+          "evidence": [
+            "/home/user/retriever/src/Dockerfile: FROM python:3.12-slim + pip install -r requirements.txt (pymilvus==2.5.8 -> milvus-lite -> faiss-cpu)",
+            "dist-info: faiss_cpu-1.15.1.dist-info",
+            "libfaiss.so .comment: 'GCC: (GNU) 14.2.1 20250110 (Red Hat 14.2.1-11)' => manylinux wheel builder, not built in-image",
+            "bundled BLAS: faiss_cpu.libs/libopenblaso-r0-d77a1985.3.15.so (OpenBLAS 0.3.15, OpenMP 'o' flavor, kernels for Haswell/SkylakeX/Zen) + libgomp, libgfortran, libquadmath",
+            "RPATH $ORIGIN/../faiss_cpu.libs confirms wheel-local library bundling",
+            "python extension /usr/local/lib/python3.12/site-packages/faiss/_swigfaiss.abi3.so NEEDED libfaiss.so (no _swigfaiss_avx2/avx512 variant .so present => single generic dispatch build)",
+            "milvus_lite 3.2.2 is pure Python (no ELF under milvus_lite/) - faiss is the only native vector-search kernel",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere under /usr (find returned empty)"
+          ],
+          "flags": [
+            "OpenMP (libgomp)",
+            "runtime SIMD dispatch strings avx2/avx512 present in libfaiss.so"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../faiss_cpu.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/retriever-milvus@sha256:618fb0c862f280a6364415350e2634cefea71a41d3445f635fd235120c6a0860",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/retriever-milvus:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

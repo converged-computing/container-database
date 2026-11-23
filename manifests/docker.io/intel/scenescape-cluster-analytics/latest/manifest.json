@@ -1,0 +1,114 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "scenescape-cluster-analytics (fast_geometry native extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/fast_geometry/fast_geometry.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pybind11 python extension built from source in-image (no dist-info/wheel metadata present)",
+          "compiler": "gcc",
+          "compiler_version": "12.2.0 (Debian 12.2.0-14+deb12u1)",
+          "evidence": [
+            "scan_strings: 'GCC: (Debian 12.2.0-14+deb12u1)' and 'pybind11' in fast_geometry .so",
+            "inspect_elf: NEEDED has only libstdc++/libm/libgcc_s/libc - no libcudart, no libamdhip64, no MPI, no libfabric",
+            "inspect_elf: device_code [] (no .nv_fatbin / HIP fatbin sections)",
+            "find: no lib*cud*/lib*hip*/lib*ze_*/lib*mpi*/libfabric* anywhere in image (only libicudata matched the cuda glob)",
+            "no openvino package present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "scenescape-cluster-analytics (numerics/vision runtime: OpenCV headless + OpenBLAS)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/cv2/cv2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libavif-3b21aa2d.so.16.3.0",
+          "libpng16-bd5c241b.so.16.53.0",
+          "libavcodec-f34387fd.so.62.11.100",
+          "libavformat-3b50f3e1.so.62.3.100",
+          "libavutil-725d6688.so.60.8.100",
+          "libswscale-4da61192.so.9.1.100",
+          "libz.so.1",
+          "libopenblasp-r0-37b5f859.3.3.so",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt manylinux PyPI wheels installed with pip",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "list_dir: dist-info dirs for each wheel; vendored .libs dirs with hash-suffixed sonames (auditwheel repair signature)",
+            "inspect_elf cv2.abi3.so: RPATH $ORIGIN/../opencv_python_headless.libs, links bundled ffmpeg + libopenblasp (pthread/OpenMP-capable), device_code []",
+            "inspect_elf libscipy_openblas64_: RPATH $ORIGIN, links libgfortran only - no GPU runtime",
+            "only OpenMP runtime in image is scikit_learn.libs/libgomp-e985bcbb.so.1.0.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../opencv_python_headless.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/scenescape-cluster-analytics@sha256:a452605699b94de7c0f87609e4f80f9e08372eee967c7d05454dd01b18594fce",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/scenescape-cluster-analytics:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

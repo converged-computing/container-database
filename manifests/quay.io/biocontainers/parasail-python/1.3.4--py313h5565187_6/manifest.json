@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "parasail-python (parasail SIMD pairwise alignment library)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/parasail/libparasail.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe, pip/setuptools wheel wrapping CMake-built libparasail)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "inspect_elf NEEDED = libm.so.6, libz.so.1, libc.so.6 - no libcudart/libamdhip64, no libmpi*, no libfabric/libefa",
+            "inspect_elf device_code = [] - no CUDA fatbin / HIP offload bundle",
+            "scan_strings matched sse2, sse41, avx2, avx512 ISA dispatch tokens",
+            "scan_strings matched 'GCC: (conda-forge gcc 14.3.0-18)' comment",
+            "/usr/local/conda-meta/parasail-python-1.3.4-py313h5565187_6.json gives package, channel, deps, license",
+            "find / for *libcudart*, *mpi*, *parasail* returned only the single libparasail.so - no second variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/parasail-python@sha256:a6c111e1313d7c9bd0e48c16a07239a7c6aa1f693e164c7de38d2758a8b4fa82",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/parasail-python:1.3.4--py313h5565187_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

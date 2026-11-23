@@ -1,0 +1,135 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Comet (TPP 5.2 bundled search engine) \u2014 statically linked build",
+        "arch": "amd64",
+        "binary": "/usr/local/tpp/bin/comet",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "unknown (prebuilt binary shipped in TPP5.2_ubuntu.tgz)",
+          "compiler": "GCC",
+          "compiler_version": "5.4.0 20160609 (Ubuntu 5.4.0-6ubuntu1~16.04.11)",
+          "evidence": [
+            "inspect_elf: ET_EXEC with NO interpreter and NO NEEDED entries => fully static link (libpthread/libstdc++/libm/libc archives folded in, confirmed by embedded libpthread/libstdc++/libm/libc stapsdt notes)",
+            "scan_strings: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.11) 5.4.0 20160609'",
+            "scan_strings: '-O2', '-O3' in .comment/strings",
+            "scan_strings: 'Comet version \"%s\"' present; parameter string 'num_threads' => pthread-based intra-node threading",
+            "no MPI_Init / libmpi / GOMP_parallel / omp_get_max_threads symbols found; no CUDA/HIP fatbin device code"
+          ],
+          "flags": [
+            "-O2",
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Kojak 1.5.5 (TPP 5.2 bundled cross-link search engine) \u2014 separate static build",
+        "arch": "amd64",
+        "binary": "/usr/local/tpp/bin/Kojak",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "unknown (third-party prebuilt binary redistributed inside TPP5.2_ubuntu.tgz)",
+          "compiler": "GCC",
+          "compiler_version": "4.4.7 20120313 (Red Hat 4.4.7-17)",
+          "evidence": [
+            "inspect_elf: ET_EXEC with NO interpreter and NO NEEDED entries => fully static link",
+            "scan_strings: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-17)' \u2014 different toolchain/distro than the rest of TPP (Ubuntu 16.04 GCC 5.4), so a distinct build",
+            "scan_strings: 'Kojak version 1.5.5' build date 'May 4 2017'",
+            "no MPI_Init / GOMP / omp_get_max_threads strings; no CUDA/HIP fatbin device code"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TPP (Trans-Proteomic Pipeline) 5.2 \u2014 dynamically linked tool suite (msconvert/X!Tandem/SpectraST/xinteract/*Prophet)",
+        "arch": "amd64",
+        "binary": "/usr/local/tpp/bin/msconvert",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt vendor tarball /usr/local/TPP5.2_ubuntu.tgz unpacked into /usr/local/tpp)",
+          "compiler": "GCC",
+          "compiler_version": "5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11)",
+          "evidence": [
+            "scan_strings /usr/local/tpp/bin/msconvert: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.11)'",
+            "scan_strings: 'ProteoWizard release:' / 'Build date: Apr 25 2019 23:37:32'",
+            "embedded source path '/usr/local/svn/trans_proteomic_pipeline/extern/ProteoWizard/pwiz-src/libraries/boost_1_56_0' (boost 1.56 statically linked)",
+            "inspect_elf: ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libz/librt/libpthread/libstdc++/libm/libgcc_s/libc only \u2014 no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "same linkage pattern for /usr/local/tpp/bin/tandem, spectrast, xinteract and the 21 cgi-bin executables",
+            "/usr/local/TPP5.2_ubuntu.tgz (260 MB) present; no Dockerfile/CMakeCache/spack spec in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/tpp@sha256:67a0453b89084fd75550e90198f1df8d63de29e58a9f31e560439c682759e462",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/tpp:v5.2_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

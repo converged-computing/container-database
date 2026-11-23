@@ -1,0 +1,87 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROCm k8s GPU DRA driver (admission webhook)",
+        "arch": "amd64",
+        "binary": "/usr/bin/webhook",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (go build)",
+          "compiler": "gc",
+          "compiler_version": "go1.26.5",
+          "evidence": [
+            "inspect_elf: type ET_EXEC, interpreter empty, needed [], rpath [], device_code []",
+            "scan_strings: go1.26.5, buildinfo for cmd/webhook, build -buildmode=exe / -compiler=gc / -ldflags",
+            "find / -name *rocm*: empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ROCm k8s GPU DRA driver (gpu-kubeletplugin)",
+        "arch": "amd64",
+        "binary": "/usr/bin/gpu-kubeletplugin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (go build)",
+          "compiler": "gc",
+          "compiler_version": "go1.26.5",
+          "evidence": [
+            "inspect_elf: type ET_EXEC, interpreter empty, needed [], rpath [], device_code []",
+            "scan_strings: go1.26.5, full go module buildinfo blob, build -buildmode=exe / -compiler=gc / -ldflags",
+            "scan_strings: github.com/ROCm/k8s-gpu-dra-driver/pkg/amdgpu.* symbols",
+            "find / -name *rocm*: empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "rocm/k8s-gpu-dra-driver@sha256:f173c8e78bc819e2b8adc15192afefaf69a11307d49fca5382bda82885975830",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/k8s-gpu-dra-driver:v1.0.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

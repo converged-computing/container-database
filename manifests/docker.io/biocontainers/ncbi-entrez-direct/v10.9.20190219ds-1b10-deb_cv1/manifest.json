@@ -1,0 +1,92 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ncbi-entrez-direct (EDirect) \u2014 xtract",
+        "arch": "amd64",
+        "binary": "/usr/bin/xtract",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) from biocontainers deb_cv1 image",
+          "compiler": "Go (gc) toolchain go1.11.5",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/bin/xtract -> go1.11.5, GOROOT, golang, /build/",
+            "/usr/share/doc/ncbi-entrez-direct/{copyright,changelog.Debian.amd64.gz} present -> Debian-packaged",
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2, only libpthread+libc NEEDED (typical Go static-ish link)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ncbi-entrez-direct (EDirect) \u2014 rchive",
+        "arch": "amd64",
+        "binary": "/usr/bin/rchive",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) from biocontainers deb_cv1 image",
+          "compiler": "Go (gc) toolchain go1.11.5",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/bin/rchive -> go1.11.5, GOROOT",
+            "inspect_elf -> ET_EXEC amd64, NEEDED libpthread.so.0 + libc.so.6 only, no RPATH/RUNPATH",
+            "substrings 'mpi'/'cuda' appear only incidentally; no libmpi/libcudart linkage and no fatbin device code"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ncbi-entrez-direct@sha256:4d9f1396047682a2f890117158ee115584f9ea6efc1f6ecbd813da859594beea",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ncbi-entrez-direct:v10.9.20190219ds-1b10-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

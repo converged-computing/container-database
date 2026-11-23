@@ -1,0 +1,104 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "biopython 1.65 (Bio C extensions, CPython 2.7)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/Bio/cpairwise2.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "python setup.py build_ext / pip install from source sdist",
+          "compiler": "gcc",
+          "compiler_version": "8.3.0 (Debian 8.3.0-6)",
+          "evidence": [
+            "/usr/local/lib/python2.7/site-packages/biopython-1.65-py2.7.egg-info/PKG-INFO: Name: biopython, Version: 1.65, Metadata-Version 1.1 (setuptools egg-info, not a wheel .dist-info)",
+            "egg-info contains SOURCES.txt + installed-files.txt => built/installed from source tree in-image",
+            "no /opt and no conda-meta anywhere => not a conda/bioconda install despite biocontainers tag",
+            "GCC: (Debian 8.3.0-6) in cpairwise2.so and Bio/Cluster/cluster.so => compiled on Debian 10 buster with system gcc 8.3",
+            "strings show -O2/-O3, no -march= target => generic x86-64 baseline",
+            "interpreter /usr/local/bin/python2.7 links libpython2.7.so.1.0 from /usr/local/lib (python:2.7 Docker base layout)"
+          ],
+          "flags": [
+            "-O2",
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "numpy 1.16.6 (biopython's compiled numerical dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/numpy/core/_multiarray_umath.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenblasp-r0-34a18dc3.3.7.so",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt manylinux wheel installed by pip",
+          "compiler": "gcc (manylinux toolchain, distinct from in-image Debian gcc 8.3)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python2.7/site-packages/numpy-1.16.6.dist-info present (wheel install, distinct from biopython's egg-info source install)",
+            "RPATH $ORIGIN/../.libs with vendored /usr/local/lib/python2.7/site-packages/numpy/.libs/libopenblasp-r0-34a18dc3.3.7.so => manylinux auditwheel-repaired wheel",
+            "NEEDED libopenblasp-* ('p' = pthread-threaded OpenBLAS build), self-contained, no system BLAS dependency"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/biopython@sha256:767facd4c2fea92f23591c543e558b8b2ab7cfa38227d148a02ce0a61cdfa08a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/biopython:1.65",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

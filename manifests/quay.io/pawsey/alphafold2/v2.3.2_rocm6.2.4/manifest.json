@@ -1,0 +1,197 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AlphaFold2 v2.3.2 (JAX ROCm GPU backend)",
+        "arch": "amd64",
+        "binary": "/opt/miniforge3/lib/python3.11/site-packages/jax_plugins/xla_rocm60/xla_rocm_plugin.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librccl.so.1",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocsolver.so.0",
+          "libhipsolver.so.0",
+          "librccl.so.1",
+          "libhipfft.so.0",
+          "libMIOpen.so.1",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel (XLA/JAX upstream wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.6/librocblas/libMIOpen/librccl",
+            "inspect_elf device_code .hip_fatbin",
+            "Dockerfile pip install of ROCm jax wheels"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/...rocm...lib",
+          "../local_config_rocm/rocm/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AlphaFold2 v2.3.2 (jaxlib XLA host core, CPU execution path)",
+        "arch": "amd64",
+        "binary": "/opt/miniforge3/lib/python3.11/site-packages/jaxlib/xla_extension.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel (XLA/JAX upstream wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code [] (no .hip_fatbin)",
+            "no HIP math libs (rocblas/MIOpen) in NEEDED",
+            "jaxlib-0.4.34.dist-info present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../_solib_local/...rocm...lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER jackhmmer (AlphaFold2 MSA stage, CPU)",
+        "arch": "amd64",
+        "binary": "/usr/bin/jackhmmer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian/Ubuntu apt package (autotools upstream)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: only libm/libc NEEDED - no MPI (libmpich absent), no pthread, no GPU libs",
+            "scan_strings: SSE vector implementation present",
+            "installed to /usr/bin by apt, not built in-image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HH-suite 3.3.0 hhblits (AlphaFold2 MSA stage, CPU/OpenMP)",
+        "arch": "amd64",
+        "binary": "/opt/miniforge3/bin/hhblits",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-forge/bioconda package (cmake upstream)",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0', version string 3.3.0",
+            "inspect_elf NEEDED libgomp.so.1 => OpenMP threaded, no MPI, no GPU libs",
+            "RPATH $ORIGIN/../lib (conda prefix relocatable)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/alphafold2@sha256:cf6a6a991337222086ebdde7a6c955db22e01f5c55fd941ad2f2c61c01d87e34",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/alphafold2:v2.3.2_rocm6.2.4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "qualitymetrics (Workflow4Metabolomics / PhenoMeNal Galaxy tool, v2.2.11) \u2014 R 3.4.4 interpreter stack",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/configure + make (Debian/Ubuntu r-base-core package, R 3.4.4, built 2018-03-16)",
+          "compiler": "gcc (CC='gcc -std=gnu99'), g++, gfortran",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf records the exact configure call: '--prefix=/usr --with-blas --with-lapack --enable-R-shlib --without-recommended-packages --build x86_64-linux-gnu' with CC/CXX/F77 and CFLAGS as listed (distro-style hardening flags => Debian/Ubuntu package build, not from source in-image)",
+            "/usr/lib/R/library/base/DESCRIPTION: 'Version: 3.4.4; Built: R 3.4.4; 2018-03-16 20:53:17 UTC; unix'",
+            "inspect_elf /usr/lib/R/bin/exec/R -> NEEDED libR.so, libpthread.so.0, libc.so.6; interp /lib64/ld-linux-x86-64.so.2; no RPATH/RUNPATH; device_code empty",
+            "inspect_elf /usr/lib/R/lib/libR.so -> NEEDED libblas.so.3, libgomp.so.1, libreadline.so.6, libpcre.so.3, liblzma.so.5, libbz2.so.1.0, libz.so.1, librt.so.1, libdl.so.2, libpthread.so.0, libc.so.6 => OpenMP (libgomp) shared-memory threading only",
+            "inspect_elf /usr/lib/R/modules/lapack.so -> NEEDED liblapack.so.3; BLAS provider is Debian reference netlib /usr/lib/libblas/libblas.so.3.6.0 (no libopenblas/MKL present)",
+            "NO GPU runtime anywhere: find for libcudart/libamdhip64 implied by inspect_elf shows none; no fatbin/device_code in any ELF",
+            "NO MPI: find '/ libmpi*' returned [] (no MPICH/OpenMPI/Intel MPI); no libfabric/libefa => single-node only, no high-speed interconnect usage",
+            "Application payload is interpreted R, not a compiled binary: /files/qualitymetrics/{qualitymetrics_wrapper.R,qualitymetrics_script.R,qualitymetrics_config.xml} (git checkout, README 'A Galaxy module from the Workflow4metabolomics infrastructure')",
+            "R dependencies in /usr/local/lib/R/site-library: ropls, batch, Biobase, BiocGenerics, BiocInstaller; only compiled object is Biobase.so (NEEDED libR.so, libm, libc; no GPU/MPI)",
+            "/usr/local/bin/runTest1.R is the PhenoMeNal container smoke test (serial pi computation)"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-Wformat",
+            "-Werror=format-security",
+            "-Wdate-time",
+            "-D_FORTIFY_SOURCE=2",
+            "-fopenmp (MAIN_LDFLAGS/DYLIB_LDFLAGS)",
+            "-Wl,-Bsymbolic-functions",
+            "-Wl,-z,relro"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/qualitymetrics@sha256:b59ad980d4a5384b01beec5cb5505073fd541e45b2a5574bba3429d3b2a760c9",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/qualitymetrics:phenomenal-v2.2.11_cv1.0.11",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

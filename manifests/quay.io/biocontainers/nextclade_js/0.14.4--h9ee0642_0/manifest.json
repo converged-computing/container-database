@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nextclade_js",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nextclade",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnode.so.88",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libz.so.1",
+          "libcrypto.so.1.1",
+          "libssl.so.1.1",
+          "libicui18n.so.68",
+          "libicuuc.so.68",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 9.3.0 (crosstool-NG 1.24.0.133_b0863d8_dirty, conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/nextclade_js-0.14.4-h9ee0642_0.json lists only bin/nextclade, bin/nextclade.js and lib/node_modules/@neherlab/nextclade/dist/*.js - no compiled objects",
+            "/usr/local/bin/nextclade is a 4.1MB JavaScript bundle (softlink to dist/nextclade.js), not an ELF",
+            "find for ELF named *nextclade* across / returned no results",
+            "/usr/local/bin/node is a 17KB ET_DYN shim with NEEDED libnode.so.88",
+            "inspect_elf /usr/local/lib/libnode.so.88 NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty) 9.3.0 in libnode.so.88 strings"
+          ],
+          "flags": [
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/lib/",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/nextclade_js@sha256:899170bbcc4629cad8043498244bd621b939779472a0db851801bde590801aa9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/nextclade_js:0.14.4--h9ee0642_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

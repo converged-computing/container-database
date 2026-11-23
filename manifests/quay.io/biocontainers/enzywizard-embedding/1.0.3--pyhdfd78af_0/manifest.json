@@ -1,0 +1,85 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "enzywizard-embedding",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/enzywizard-embedding",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env",
+            "/usr/local/conda-meta/enzywizard-embedding-1.0.3-pyhdfd78af_0.json: noarch python, depends on pytorch/fair-esm/biopython/numpy/scipy",
+            "inspect_elf libtorch.so -> NEEDED [libtorch_cpu.so] only",
+            "inspect_elf libtorch_cpu.so -> MKL + libomp/libgomp, no CUDA/HIP, device_code []",
+            "inspect_elf libtorch_python.so -> libtorch_cpu.so, device_code []",
+            "find libcudart*/libamdhip64* under /usr/local -> []",
+            "find libtorch_cuda* under / -> []",
+            "find *cud* ELF under / -> only libicudata (ICU, false positive)",
+            "find lib{mpi,fabric,efa}* -> []",
+            "conda-meta build strings contain 'cpu_mkl'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/enzywizard-embedding@sha256:f21193872306b98df90f8f0ef8baf8c03caedb9c851ad0978f5921b34a51c467",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/enzywizard-embedding:1.0.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

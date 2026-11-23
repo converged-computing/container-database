@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nginx (Intel Asynchronous Mode NGINX 2.0.0, QAT-accelerated)",
+        "arch": "amd64",
+        "binary": "/usr/bin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libcrypt.so.1",
+          "libpcre2-8.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nginx auto/configure (custom source build, not distro package)",
+          "compiler": "gcc",
+          "compiler_version": "15.2.0 (Ubuntu 15.2.0-16ubuntu1)",
+          "evidence": [
+            "inspect_elf /usr/bin/nginx",
+            "scan_strings nginx: 'nginx version: nginx/1.29.3', 'built by gcc 15.2.0', 'built with OpenSSL 3.5.7', full configure arguments",
+            "inspect_elf of both dynamic modules and QAT libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.43",
+      "os_codename": "resolute",
+      "os_id": "ubuntu",
+      "os_version_id": "26.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-async-mode-nginx@sha256:b7f299c0232deb117dbb2da228be65c14a7a4ab056179a4fc5ab70e3576b8f91",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-async-mode-nginx:2.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

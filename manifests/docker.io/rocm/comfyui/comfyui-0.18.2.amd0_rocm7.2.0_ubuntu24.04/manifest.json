@@ -1,0 +1,231 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ComfyUI (PyTorch ROCm/HIP backend)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.11.1",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "PyTorch setup.py/CMake wheel (ROCm build), installed into venv /opt/venv (python 3.12.3)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtorch_hip.so",
+            "inspect_elf libtorch_cpu.so",
+            "read_text torch/version.py",
+            "read_text /opt/rocm-7.2.0/.info/version",
+            "inspect_elf /opt/ompi/lib/libmpi.so.40"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/rocm-7.2.0/lib",
+          "/usr/lib/x86_64-linux-gnu/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "comfy_kitchen CUDA backend extension (prebuilt NVIDIA wheel)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/comfy_kitchen/backends/cuda/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt Python wheel comfy_kitchen 0.2.8 (dist-info present), CPython abi3 extension built with nvcc",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf comfy_kitchen/backends/cuda/_C.abi3.so (.nv_fatbin)",
+            "scan_strings sm_80/sm_89/sm_90/sm_100/sm_120",
+            "list_dir /usr/local shows no cuda dir"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-13.0/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Primus-Turbo HIP kernel library (ComfyUI accelerator)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/primus_turbo/lib/libprimus_turbo_kernels.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "source build from /workspace/Primus-Turbo (3rdparty/composable_kernel present), installed as wheel primus_turbo 0.2.0+45fe919",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libprimus_turbo_kernels.so (.hip_fatbin)",
+            "scan_strings gfx942, gfx950",
+            "dist-info primus_turbo-0.2.0+45fe919",
+            "find /workspace/Primus-Turbo source tree"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib",
+          "/opt/rocm-7.2.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Transformer Engine (ROCm/HIP build)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/transformer_engine/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libroctx64.so.4",
+          "libhiprtc.so.7",
+          "libhipblaslt.so.1",
+          "libck_fused_attn.so",
+          "libamdhip64.so.7",
+          "libaotriton_TEprivate_v2.so.0.11.1",
+          "libmha_fwd.so",
+          "libmha_bwd.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "ROCm fork of NVIDIA Transformer Engine, built from source with hipified CK fused-attention + private AOTriton (libck_fused_attn.so, libmha_fwd/bwd.so, libaotriton_TEprivate_v2.so.0.11.1 bundled in package lib/)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtransformer_engine.so (.hip_fatbin)",
+            "scan_strings gfx942/gfx950",
+            "find libaotriton_TEprivate_v2.so.0.11.1 in transformer_engine/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/lib",
+          "$ORIGIN/transformer_engine/lib",
+          "/opt/rocm-7.2.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/comfyui@sha256:06c77fc20cebc8da81816ca534a2234a68cb9c83ecf6b005fd9ad23d741b0a78",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/comfyui:comfyui-0.18.2.amd0_rocm7.2.0_ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

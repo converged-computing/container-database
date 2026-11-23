@@ -1,0 +1,154 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm (vLLM 0.26.0+cpu CPU kernels, baseline/AMX-capable build)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake wheel (vllm 0.26.0+cpu, local-version '+cpu' CPU-only wheel)",
+          "compiler": "GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/venv/lib/python3.12/site-packages/vllm-0.26.0+cpu.dist-info/METADATA declares torch==2.11.0+cpu, intel-openmp==2024.2.1 (x86_64)",
+            "scan_strings on _C.abi3.so -> 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)', 'amx', 'vnni', 'avx512', 'dnnl'",
+            "inspect_elf: NEEDED has libtorch_cpu.so/libc10.so/libnuma.so.1 and NO libcudart/libamdhip64; device_code empty",
+            "torch/lib contains only libtorch_cpu.so, libc10.so, libgomp.so.1 - no libtorch_cuda/libcudart",
+            "/opt/venv/lib/python3.12/site-packages/vllm/vllm_flash_attn has no compiled .so (CUDA FA absent)",
+            "install via uv venv: /opt/venv/pyvenv.cfg 'uv = 0.11.32', python 3.12.13",
+            "/workspace/requirements/cpu.txt pins torch==2.11.0+cpu",
+            "no MPI/libfabric/libefa anywhere in image (find for lib*{mpi,fabric,ccl,efa}* returned [])"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm (vLLM 0.26.0+cpu CPU kernels, AVX512 build)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX512.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake wheel (vllm 0.26.0+cpu) - separate AVX512 ISA target",
+          "compiler": "GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "distinct object, 91,571,944 bytes vs 122,068,240 (_C) and 74,493,760 (_C_AVX2) -> separately compiled ISA variant",
+            "scan_strings -> 'avx512', 'amx', 'AMX', 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)'",
+            "vllm/platforms/cpu.py contains '_C_AVX', 'AVX512', 'AVX2', 'amx' -> runtime ISA dispatch picks this library",
+            "inspect_elf: CPU-only linkage (libtorch_cpu.so, libnuma.so.1); no libcudart/libamdhip64; device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm (vLLM 0.26.0+cpu CPU kernels, AVX2 build)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake wheel (vllm 0.26.0+cpu) - separate AVX2 ISA target",
+          "compiler": "GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "distinct object, 74,493,760 bytes -> separately compiled ISA variant",
+            "scan_strings -> 'avx2', '-mavx', 'DNNL', 'onednn', 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)'",
+            "inspect_elf: CPU-only linkage (libtorch_cpu.so, libnuma.so.1); no GPU runtime; device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/inference-xeon-qwen-qwen3-vl-30b-a3b-instruct@sha256:2c8a4430d129f9de9fbded572af223ecb8c41f1c29fac5af4267b07c326da399",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/inference-xeon-qwen-qwen3-vl-30b-a3b-instruct:0.1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

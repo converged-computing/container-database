@@ -1,0 +1,208 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MPICH (MPI runtime / launcher)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/mpi/view/bin/mpiexec -> /opt/mpi/pkgs/mpich-4.3.1/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack environment (/opt/mpi)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.1 (gcc-toolset-13, external at /opt/rh/gcc-toolset-13)",
+          "evidence": [
+            "/opt/mpi/spack.yaml: specs: mpich@4.3.1~hwloc~wrapperrpath; view: /opt/mpi/view; packages:all:require target=x86_64_v3",
+            "/opt/mpi/concretize.log: mpich@4.3.1~argobots~cuda+fortran~hwloc+hydra~level_zero+libxml2+pci~rocm+romio~slurm~vci~verbs~wrapperrpath device=ch4 netmod=ofi pmi=default arch=linux-rocky9-x86_64_v3 %gcc@13.3.1",
+            "/opt/mpi/concretize.log: libfabric@2.3.1~cuda~level_zero~rocm fabrics:=rxm,sockets,tcp,udp",
+            "/opt/mpi/concretize.log: yaksa@0.4~cuda~level_zero~rocm",
+            "/opt/mpi/build-and-install-mpich.sh: spack install --cache-only from s3 buildcache, install_tree root $MPICH_PATH/pkgs, projections {name}-{version}",
+            "libmpi.so.12.5.1 NEEDED: libyaksa.so.0, libfabric.so.1 (no libcudart/libamdhip64)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-4.3.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.1/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.2.4/lib",
+          "/opt/mpi/pkgs/xz-5.6.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/yaksa-0.4/lib",
+          "/opt/mpi/pkgs/libxml2-2.13.5/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.3.1/lib",
+          "/opt/rh/gcc-toolset-13/root/usr/lib/gcc/x86_64-redhat-linux/13"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA Demo Suite - deviceQuery (CUDA 12.9.1 toolkit)",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-12.9/extras/demo_suite/deviceQuery",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA CUDA toolkit runfile install (prebuilt vendor binary)",
+          "compiler": "nvcc (vendor build)",
+          "compiler_version": "CUDA 12.9.86",
+          "evidence": [
+            "/usr/local/cuda-12.9/version.json: CUDA SDK 12.9.20250531, cuda_cudart 12.9.79, cuda_nvcc 12.9.86, cuda_demo_suite 12.9.79, nvidia_driver 575.57.08",
+            "/usr/local/cuda -> cuda-12.9 (default toolkit, matches image tag v12.9.1)",
+            "inspect_elf: no libcudart.so in NEEDED => statically linked CUDA runtime; .nv_fatbin present => embedded device code",
+            "/usr/local/cuda-12.9/bin contains nvcc, ptxas, nvdisasm (full toolkit present for in-image GPU builds)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA Demo Suite - deviceQuery (CUDA 12.8 toolkit, second co-installed toolkit)",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-12.8/extras/demo_suite/deviceQuery",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA CUDA toolkit runfile install (prebuilt vendor binary)",
+          "compiler": "nvcc (vendor build)",
+          "compiler_version": "CUDA 12.8",
+          "evidence": [
+            "/usr/local/cuda-12.8 exists alongside /usr/local/cuda-12.9; image carries two CUDA toolkits",
+            "inspect_elf: identical linkage to 12.9 build, no libcudart.so in NEEDED (static cudart), .nv_fatbin present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA Demo Suite - nbody (GPU + OpenGL variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-12.9/extras/demo_suite/nbody",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libGL.so.1",
+          "libGLU.so.1",
+          "libX11.so.6",
+          "libglut.so.3",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA CUDA toolkit runfile install (prebuilt vendor binary)",
+          "compiler": "nvcc (vendor build)",
+          "compiler_version": "CUDA 12.9.79 (cuda_demo_suite)",
+          "evidence": [
+            "/usr/local/cuda-12.9/version.json: cuda_demo_suite 12.9.79",
+            "inspect_elf: .nvFatBinSegment + .nv_fatbin device code, static CUDA runtime (no libcudart.so NEEDED)",
+            "NEEDED includes libGL/libGLU/libX11/libglut -> requires GL/X11 libs not in base image for graphics mode; -benchmark CLI path still GPU-only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rocky",
+      "os_version_id": "9.6"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-mpi-cuda-rocky9.6-x86_64@sha256:af9cb4e9e7a1b62333a05f0945f923d76cbb1778c91049c5bdb28911496ef687",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-mpi-cuda-rocky9.6-x86_64:v4.3.1-v12.9.1-1762392689",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

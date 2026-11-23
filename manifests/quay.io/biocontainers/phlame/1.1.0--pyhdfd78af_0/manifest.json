@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "phlame",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/phlame",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libcblas.so.3",
+          "libopenblas.so.0",
+          "libgfortran.so.5",
+          "libstdc++.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/phlame-1.1.0-pyhdfd78af_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/phlame is a #!/usr/local/bin/python text script, not an ELF",
+            "detect_provenance on /usr/local -> build_system=conda (evidence /usr/local/conda-meta)",
+            "interpreter /usr/local/bin/python -> ELF /usr/local/bin/python3.12, amd64, ET_DYN, interp /lib64/ld-linux-x86-64.so.2",
+            "python3.12 strings: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0', -march=nocona -mtune=haswell (conda-forge generic x86-64 baseline)",
+            "numpy/_core/_multiarray_umath.cpython-312 NEEDED libcblas.so.3 -> /usr/local/lib/libopenblas.so.0 -> libopenblasp-r0.3.30.so",
+            "libopenblasp-r0.3.30.so NEEDED libpthread.so.0 + libgfortran.so.5; strings: 'OpenBLAS 0.3.30', DYNAMIC_ARCH, Haswell/SkylakeX/Zen kernels",
+            "find for lib{mpi,cudart,amdhip64,fabric}*.so* over / returned [] -> no MPI, no CUDA, no HIP, no libfabric/EFA in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/phlame@sha256:4a0f9fccd7d5ed7bd28c48d87414495822aab4c3265ff723c3ba4eda9132a49c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/phlame:1.1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mapDamage",
+        "arch": "amd64",
+        "binary": "/usr/bin/mapDamage",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg)",
+          "compiler": "unknown (Debian default gcc, no .comment evidence recovered)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/mapDamage is a CPython 2.7 script (#! /usr/bin/python2), not an ELF",
+            "/usr/share/doc/mapdamage/{copyright,changelog.Debian.gz} with 'Files: debian/*' Copyright 2016 Andreas Tille -> Debian packaging",
+            "copyright Files-Excluded: */seqtk -> bundled seqtk stripped, replaced by Debian /usr/bin/seqtk",
+            "pure-python modules in /usr/lib/python2.7/dist-packages/mapdamage (.py + .pyc)",
+            "compiled core reached via pysam C extensions: /usr/lib/python2.7/dist-packages/pysam/libchtslib.x86_64-linux-gnu.so (NEEDED libhts.so.2, RUNPATH $ORIGIN)",
+            "system htslib /usr/lib/x86_64-linux-gnu/libhts.so.1.9 (soname libhts.so.2) NEEDED libdeflate, liblzma, libbz2, libz, libcurl-gnutls, libcrypto",
+            "no libmpi*, no libcudart/libamdhip64, no libfabric found anywhere under /usr"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "seqtk (mapDamage helper)",
+        "arch": "amd64",
+        "binary": "/usr/bin/seqtk",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg)",
+          "compiler": "unknown (no GCC comment strings matched)",
+          "compiler_version": "",
+          "evidence": [
+            "ELF ET_DYN (PIE), interpreter /lib64/ld-linux-x86-64.so.2, x86-64",
+            "NEEDED only libz.so.1, libm.so.6, libc.so.6; no RPATH/RUNPATH",
+            "hard-coded in /usr/bin/mapDamage: fpath_seqtk = '/usr/bin/seqtk' with executable check",
+            "/usr/share/doc/mapdamage/copyright Files-Excluded: */seqtk confirms the distro binary is used",
+            "no GPU/MPI/fabric linkage; no fatbin/device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/mapdamage@sha256:fbc42cd11b4ef603000b496071b56562a2d6184e84bd8dff16f87af609316560",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/mapdamage:v2.0.9dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

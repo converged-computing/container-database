@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "radiant (KronaTools / Krona) \u2014 Perl scripts executed by system perl",
+        "arch": "amd64",
+        "binary": "/usr/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) from debian-med; biocontainers image v2.7dfsg-2-deb_cv1",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/radiant.list lists only Perl scripts, JS, images and data under /usr/bin/kt*, /usr/share/perl5/KronaTools, /usr/share/javascript/kronatools",
+            "/usr/share/doc/radiant/copyright: Upstream-Name: KronaTools, renamed 'radiant' for Debian (ITP #832613), packaged by Andreas Tille",
+            "find / -name *radiant* returned only dpkg metadata: no ELF binary named radiant exists in the image",
+            "/usr/bin/ktImportTaxonomy begins with #!/usr/bin/perl and 'use lib .../../lib; use KronaTools' - pure interpreted Perl",
+            "inspect_elf /usr/bin/perl: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libdl/libm/libpthread/libc/libcrypt, no RPATH/RUNPATH, no device_code",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere in linkage; detect_provenance found no compiler/build-system markers (no compiled payload)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/radiant@sha256:802074d665cab0afccb29b82481948b087df365410ce147c9b945c79c6810ecd",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/radiant:v2.7dfsg-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

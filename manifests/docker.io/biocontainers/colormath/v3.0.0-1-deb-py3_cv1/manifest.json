@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "colormath",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg/apt), biocontainers deb rebuild tag v3.0.0-1-deb-py3_cv1",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/python3/dist-packages/colormath contains only .py sources - pure Python, no compiled extension module",
+            "/usr/lib/python3/dist-packages/colormath-3.0.0.egg-info/PKG-INFO: Name colormath, Version 3.0.0, Platform Independent, requires numpy/NetworkX",
+            "/var/lib/dpkg/status lists python3-colormath (Version: 3.0.0), python3-numpy, libblas3 -> installed as Debian packages, not source-built",
+            "/usr/bin/python3.7 inspect_elf: ET_EXEC amd64, interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH, no device_code",
+            "numpy backing module /usr/lib/python3/dist-packages/numpy/core/_multiarray_umath.cpython-37m-x86_64-linux-gnu.so NEEDED: libblas.so.3, libm, libpthread, libc (reference netlib BLAS 3.8.0 via /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.8.0)",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] -> no GPU runtime, no MPI, no high-speed fabric libraries present",
+            "/opt empty; /usr/local/bin empty -> no second (e.g. CUDA) build in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/colormath@sha256:430f39707736da8bfbc813255c50d2997c278c1c5726e478906222bab4c3616f",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/colormath:v3.0.0-1-deb-py3_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

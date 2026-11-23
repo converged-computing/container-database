@@ -1,0 +1,132 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OpenSSL (Intel Crypto Reference Stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/openssl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "OpenSSL Configure (perl)",
+          "compiler": "gcc",
+          "compiler_version": "8.3.1 20191121 (Red Hat 8.3.1-5)",
+          "evidence": [
+            "Full 'compiler:'/'built on:'/'OpenSSL 1.1.1j' version block embedded in libcrypto.so.1.1",
+            "avx512/avx512vl runtime-dispatch strings in libcrypto.so.1.1",
+            "inspect_elf NEEDED read directly: no GPU runtime, no MPI, no libfabric",
+            "distinct from the system RHEL OpenSSL 1.1.1g at /usr/lib64/libcrypto.so.1.1.1g"
+          ],
+          "flags": [
+            "-fPIC",
+            "-pthread",
+            "-m64",
+            "-O3",
+            "-DOPENSSL_USE_NODELETE",
+            "-DOPENSSL_PIC",
+            "-DOPENSSL_CPUID_OBJ",
+            "-DOPENSSL_IA32_SSE2",
+            "-DOPENSSL_BN_ASM_MONT5",
+            "-DAESNI_ASM",
+            "-DVPAES_ASM",
+            "-DGHASH_ASM",
+            "-DECP_NISTZ256_ASM",
+            "-DX25519_ASM",
+            "-DPOLY1305_ASM",
+            "-DSHA1_ASM",
+            "-DSHA256_ASM",
+            "-DSHA512_ASM",
+            "-DKECCAK1600_ASM",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nginx (Intel Crypto Reference Stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypt.so.1",
+          "libpcre.so.1",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf (nginx configure script)",
+          "compiler": "gcc",
+          "compiler_version": "8.3.1 20191121 (Red Hat 8.3.1-5)",
+          "evidence": [
+            "nginx -V string: 'nginx/1.18.0' + full configure arguments embedded in binary",
+            "GCC: (GNU) 8.3.1 20191121 (Red Hat 8.3.1-5) in .comment",
+            "inspect_elf NEEDED list read directly (no libcudart/libamdhip64, no libmpi, no libfabric)",
+            "find / -name '*qat*' -> qatengine.so, ngx_ssl_engine_qat_module.so only; no QAT hardware driver libs"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-DNGX_SECURE_MEM",
+            "-Wno-error=deprecated-declarations",
+            "-Wimplicit-fallthrough=0"
+          ]
+        },
+        "rpath": [
+          "/usr/local/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "",
+      "os_id": "centos",
+      "os_version_id": "8"
+    },
+    "reproduce": {
+      "digest": "intel/crypto-reference-stack@sha256:e9e3d7a8c7f60bb88a64e05d2d8a2eb989309d85b10b5f348844c2ef81145c59",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/crypto-reference-stack:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

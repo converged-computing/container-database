@@ -1,0 +1,147 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "contatester",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/contatester",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/contatester-1.0.0-py311r44he3b539c_4.json",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64 (bioconda)",
+            "package files are only .py/.pyc/.sh/.R + share/ data - no compiled objects",
+            "entry script shebang #!/usr/local/bin/python -> /usr/local/bin/python3.11 (ELF amd64, no GPU/MPI linkage)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bcftools (contatester compute backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libm.so.6",
+          "libdl.so.2",
+          "libgsl.so.25",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-1)",
+          "evidence": [
+            "/usr/local/conda-meta/bcftools-1.21-h3a4d415_1.json",
+            "strings: 'GCC: (conda-forge gcc 13.3.0-1)'",
+            "libhts.so.3 -> libhts.so.1.21 (htslib, needs libdeflate/liblzma/libbz2/libz)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "openmpi runtime (contatester dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mpirun",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libopen-pal.so.40",
+            "libopen-rte.so.40"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopen-rte.so.40",
+          "libopen-pal.so.40",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "mpirun is a symlink/alias of orterun; libmpi.so.40.30.6 => Open MPI 4.1.6 ABI",
+            "contatester conda-meta depends on 'openmpi >=4.1.6,<5.0a0'",
+            "libmpi/libopen-pal NEEDED lists contain no libfabric/libefa/libucp - no OFI/EFA provider in image",
+            "MCA plugins present: mca_btl_tcp, vader/sm (shared mem), mca_btl_openib -> librdmacm.so.1 + libibverbs.so.1 (InfiniBand verbs)",
+            "mca_btl_openib and mca_btl_smcuda NEED libmca_common_cuda.so.40 (CUDA-aware MPI hooks, libcuda loaded at runtime via dlopen)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/contatester@sha256:08d2a8a50b31d978fcae0da976b036df48fda9b4aa39ea43b283255925c33ec1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/contatester:1.0.0--py311r44he3b539c_4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

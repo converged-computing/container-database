@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "scar",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/scar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libprotobuf.so.25.3.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env)",
+            "/usr/local/conda-meta/scar-0.7.0-pyhdfd78af_0.json",
+            "/usr/local/conda-meta/pytorch-2.3.1-cpu_mkl_py312h3b258cc_100.json",
+            "/usr/local/bin/scar is a /bin/sh+python shim calling scar.main.__main__:main",
+            "inspect_elf libtorch_cpu.so NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "torch/lib contains no libtorch_cuda.so",
+            "torch/version.py cuda=None hip=None",
+            "find for lib{cudart,cuda,amdhip64,mpi,fabric,nccl}*.so* under /usr/local returned empty",
+            "no fatbin/device_code in any torch ELF",
+            "/opt is empty - only one conda env in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scar@sha256:7d2dbda2d1119abeeecbb82d92891143a850479e338917fd8593a28d32ce24c9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scar:0.7.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

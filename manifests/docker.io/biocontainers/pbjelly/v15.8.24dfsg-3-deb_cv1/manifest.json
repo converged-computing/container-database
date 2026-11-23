@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "blasr-utils sawriter (suffix-array indexer used by PBJelly setup)",
+        "arch": "amd64",
+        "binary": "/usr/bin/sawriter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblasr.so",
+          "libpbdata.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg), g++ / shared-library build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/sawriter: ET_DYN, interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "shares libblasr.so/libpbdata.so with /usr/bin/blasr -> same blasr suite build",
+            "/usr/share/doc/pbjelly/copyright lists bin/sawriter as Files-Excluded, i.e. supplied by the packaged blasr suite instead of upstream bundle"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pbjelly (PBSuite Jelly driver)",
+        "arch": "noarch",
+        "binary": "/usr/bin/Jelly.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/Jelly and /usr/bin/Jelly.py are #!/usr/bin/python scripts, not ELF",
+            "python modules installed to /usr/lib/python2.7/dist-packages/pbsuite/{jelly,utils} (Debian dist-packages layout)",
+            "/usr/share/doc/pbjelly/copyright: Upstream-Name: pbsuite, debian/* Copyright 2015-2016 Afif Elghraoui, Files-Excluded: bin/pbdagcon, bin/sawriter",
+            "/usr/share/man/man1/Jelly.py.1.gz + changelog.Debian.gz present",
+            "image tag v15.8.24dfsg-3-deb_cv1 matches Debian 'dfsg' source revision"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blasr (alignment engine used by PBJelly mapping stage)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blasr",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5_cpp.so.103",
+          "libpbbam.so.0.19.0",
+          "libblasr.so",
+          "libpbdata.so",
+          "libpbihdf.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg), g++ / shared-library build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/blasr: ET_DYN (PIE), interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH -> system lib resolution",
+            "links distro shared libs libblasr.so, libpbdata.so, libpbihdf.so, libpbbam.so.0.19.0, libhdf5_cpp.so.103 in /usr/lib/x86_64-linux-gnu",
+            "strings contain 'blasr.debug' + build-id debug link -> stripped Debian binary with dbgsym",
+            "help text references BLASR v5.1/5.2 conventions; version string 5.3.2 found",
+            "/usr/share/doc/blasr/{copyright,changelog.Debian.gz,NEWS.Debian.gz} present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/pbjelly@sha256:79a9c4e3177ec6b76b7ed941ba95ca7c413f1193ed9890daf9afb4edcf45ef3e",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/pbjelly:v15.8.24dfsg-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

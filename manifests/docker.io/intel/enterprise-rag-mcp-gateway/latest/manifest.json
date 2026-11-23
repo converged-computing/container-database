@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG MCP Gateway (v3.0.0, pure-Python service on CPython 3.11)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro/upstream docker python:3.11-slim-trixie base image; application deps installed as PyPI wheels into a uv-managed venv (/home/user/.venv)",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19 (from GCC: (Debian 14.2.0-19) note in python3.11)",
+          "evidence": [
+            "/opt empty; no HPC install tree anywhere",
+            "/compliance/components-list.csv lists base python:3.11-slim-trixie, astral-sh/uv, and intel-enterprise-rag-mcp-gateway from PyPI",
+            "/home/user/pyproject.toml: name=Intel-Enterprise-RAG-MCP_Gateway version=3.0.0, deps uvicorn/starlette/httpx/mcp only",
+            "app source is interpreted Python: /home/user/mcp_gateway/mcp_gateway.py",
+            "inspect_elf python3.11: NEEDED libpython3.11.so.1.0, libc.so.6; RUNPATH $ORIGIN/../lib; no device_code",
+            "only native extensions are _cffi_backend, rpds, cryptography _rust.abi3, _pydantic_core - all NEEDED glibc/libgcc_s only, no device_code",
+            "find for lib*{cudart,amdhip64,fabric,mpi,ze_loader,sycl,efa}* over / returned zero results",
+            "detect_provenance on /home/user found no compiled build system (no CMake/Spack/Makefile)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-mcp-gateway@sha256:fc640807814fe930f8c8b81b1462db503850af01e730e72a2963738b620854ac",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-mcp-gateway:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

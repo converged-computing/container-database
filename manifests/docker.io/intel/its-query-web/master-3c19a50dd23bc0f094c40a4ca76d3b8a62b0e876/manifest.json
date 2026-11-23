@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "its-query-web (nginx static web frontend, Debian nginx 1.22.1)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpcre2-8.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (apt) - stock distro build, not built in image",
+          "compiler": "unknown (binary stripped, no GCC comment/DWARF retained)",
+          "compiler_version": "",
+          "evidence": [
+            "/etc/os-release: Debian GNU/Linux 12 (bookworm)",
+            "strings /usr/sbin/nginx -> 'nginx/1.22.1' (bookworm package version)",
+            "embedded 'configure arguments' with full Debian module set (--with-compat, --with-http_ssl_module, --with-http_perl_module, --with-stream, --with-mail ...)",
+            "/usr/share/doc/nginx/changelog.Debian.gz + copyright present => installed from .deb",
+            "detect_provenance on / and /usr/sbin: build_system=unknown, no CMakeCache/spack/build logs anywhere in image",
+            "no -march/-mtune/x86-64-v* or AVX tuning strings => generic baseline x86-64"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/its-query-web@sha256:7384176b1cec5ee4058b47cf3b1d54e631b149cbc982a1df4665a2c1f4f022a6",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/its-query-web:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

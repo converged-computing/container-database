@@ -1,0 +1,248 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NIXL (transfer library, CUDA 13 build) - LIBFABRIC/EFA plugin",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/.nixl_cu13.mesonpy.libs/plugins/libplugin_LIBFABRIC.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_common.so",
+          "libserdes.so",
+          "libfabric.so.1",
+          "libdl.so.2",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libhwloc.so.15",
+          "libnuma-3387f5e3.so.1.0.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson-python wheel (nixl_cu13, auditwheel-mangled deps)",
+          "compiler": "GCC (GNU) 14.2.1",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libfabric.so.1 + libcudart.so.13",
+            "inspect_elf /opt/amazon/efa/lib/libfabric.so.1 NEEDED libefa.so.1",
+            "scan_strings: 'efa', 'GCC: (GNU) 14.2.1'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/..",
+          "$ORIGIN/../../nixl_cu13.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C_stable_libtorch.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake wheel (pip/uv install)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info WHEEL/direct_url.json",
+            "scan_strings: 'release 13.0', sm_* targets in .nv_fatbin",
+            "inspect_elf NEEDED libcudart.so.13/libcuda.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NIXL core (CUDA 13 build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/.nixl_cu13.mesonpy.libs/libnixl.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_build.so",
+          "libserdes.so",
+          "libstream.so",
+          "libnixl_common.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libgrpc-fd21975d.so.48.0.0",
+          "libetcd-cpp-api-core-ca3e2c47.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson-python wheel (nixl_cu13)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no CUDA/fabric in core; transports are dlopen'd plugins under plugins/",
+            "SONAME libnixl.so, RPATH $ORIGIN"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN/../nixl_cu13.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA Dynamo runtime (ai-dynamo-runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/dynamo/_core.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libavutil_dynamo.so.61",
+          "libavformat_dynamo.so.63",
+          "libswscale_dynamo.so.10",
+          "libavcodec_dynamo.so.63",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "maturin/Rust abi3 wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/dynamo/wheelhouse/ai_dynamo_runtime-1.7.0.dev20261103-cp311-abi3-manylinux_2_28_x86_64.whl",
+            "inspect_elf: no libcudart/libcuda, no fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm-rs (Rust vLLM CLI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vllm-rs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Cargo/rustc",
+          "compiler": "",
+          "compiler_version": "rustc 1.95.0",
+          "evidence": [
+            "scan_strings: 'rustc version 1.95.0'; no libcudart/libcuda strings",
+            "inspect_elf: dynamic PIE, no CUDA NEEDED, no .nv_fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/ai-dynamo/vllm-runtime-nightly@sha256:0c0f5fc0d45947fd1df87812ec96abbb63006463bcc42396bc4ea05d0125032d",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/ai-dynamo/vllm-runtime-nightly:latest-efa",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

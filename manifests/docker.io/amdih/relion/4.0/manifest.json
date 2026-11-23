@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "RELION 4.0 (ROCm/HIP GPU build)",
+        "arch": "amd64",
+        "binary": "/opt/relion/bin/relion_refine_mpi",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libmpi.so.40",
+          "libdl.so.2",
+          "libtiff.so.5",
+          "libfftw3f.so.3",
+          "libfftw3.so.3",
+          "libhiprand.so.1",
+          "libamdhip64.so.5",
+          "libpng16.so.16",
+          "libjpeg.so.8",
+          "libhipfft.so",
+          "libstdc++.so.6",
+          "libomp.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "hipcc/clang (ROCm) + gcc host",
+          "compiler_version": "clang 15.0.0 (ROCm 5.3.0); GCC 9.4.0 (Ubuntu 20.04)",
+          "evidence": [
+            "inspect_elf: NEEDED libamdhip64.so.5, libhipfft.so, libhiprand.so.1 -> AMD GPU build",
+            "inspect_elf: .hip_fatbin/.hipFatBinSegment sections = embedded AMD device code",
+            "RUNPATH /opt/rocm-5.3.0/lib, /opt/rocm/lib, /opt/relion/lib",
+            "scan_strings: gfx900/gfx906/gfx908/gfx90a, amdgcn, 'clang version 15.0.0', 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0', 'relion-4.0'",
+            "NEEDED libmpi.so.40 resolved from /usr/local/lib/libmpi.so.40.30.4 (Open MPI 4.1.x, ucx strings)",
+            "/opt/relion/lib/cmake present; no CMakeCache.txt retained in image",
+            "no libcudart/libcuda present -> not a CUDA build",
+            "no libfabric/libefa linkage -> no EFA/OFI interconnect dependency in the binary"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/relion/lib",
+          "/opt/rocm-5.3.0/lib",
+          "/opt/rocm/lib",
+          "/opt/rocm-5.3.0/llvm/bin/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/relion@sha256:2cd9310a288dce74f0949e4274825ba33f7a818d20e034c4f556aa4f87ad6124",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/relion:4.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

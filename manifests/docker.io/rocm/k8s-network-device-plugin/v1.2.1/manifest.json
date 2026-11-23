@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sriov-network-device-plugin (sriovdp)",
+        "arch": "amd64",
+        "binary": "/usr/bin/sriovdp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go build, module/vendor tree)",
+          "compiler": "go1.25.9",
+          "compiler_version": "",
+          "evidence": [
+            "ELF ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libresolv.so.2, libc.so.6] (no MPI, no libfabric/libefa, no libcudart/libamdhip64)",
+            "strings: go1.25.9, CGO_ENABLED=1, GOARCH=amd64, GOEXPERIMENT=cgocheck, build -tags=no...",
+            "strings: vcs.revision=f0ae3bf798ac48c6064c2ae4097cc87e12a57171",
+            "vendored deps: sriov-network-device-plugin, k8s.io/kubelet, containernetworking, vishvananda(netlink), jaypipes(ghw), golang-fips (FIPS crypto, RHEL 'redhat' Go toolchain)",
+            "host OS: RHEL 9.6 (Plow) per /etc/os-release",
+            "entrypoint /entrypoint.sh execs /usr/bin/sriovdp with --resource-prefix/--config-file/--use-cdi"
+          ],
+          "flags": [
+            "CGO_ENABLED=1",
+            "dynamic (glibc) link",
+            "GOEXPERIMENT=cgocheck"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nicctl (AMD Pensando NIC control utility) - bootstrap build 1.117.5-a-147",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nicctl-bootstrap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpci.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Pensando/AMD in-tree NIC SDK build (vendor prebuilt binary, leaked build-tree RPATH)",
+          "compiler": "C/C++ toolchain, glibc (GLIBC_2.2.5-2.17 symbol versions)",
+          "compiler_version": "",
+          "evidence": [
+            "ELF ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2",
+            "NEEDED includes libpci.so.3 + libstdc++/libgcc_s/libpthread -> C++ userspace tool doing raw PCI enumeration",
+            "RPATH /usr/src/github.com/pensando/sw/nic/build/x86_64/hw/rudra/salina/lib (Pensando 'sw' repo, rudra/salina HW target)",
+            "strings: nicctl, pensando, salina, 1.117.5",
+            "no libcudart/libamdhip64/libfabric/libefa/MPI in NEEDED; no embedded fatbin/device code",
+            "/opt/bootstrap-version.txt = 1.117.5-a-147 matches this bootstrap binary"
+          ],
+          "flags": [
+            "dynamic glibc link",
+            "GLIBC_2.17 max symbol version"
+          ]
+        },
+        "rpath": [
+          "/usr/src/github.com/pensando/sw/nic/build/x86_64/hw/rudra/salina/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.6"
+    },
+    "reproduce": {
+      "digest": "rocm/k8s-network-device-plugin@sha256:fd0adb74dd30a75c5bc9d72f9b8123ebfe82939a6b4213aaeac5a7f044ef4407",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/k8s-network-device-plugin:v1.2.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

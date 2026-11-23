@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "progenomes",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/progenomes",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/progenomes-0.3.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python, bin/progenomes as unix_python_entry_point",
+            "/usr/local/bin/progenomes is a 225-byte '#!/usr/local/bin/python3.14' shebang script importing progenomes.cli.main",
+            "inspect_elf(/usr/local/bin/python3.14): NEEDED libpthread/libdl/libutil/libm/libc only, RPATH $ORIGIN/../lib, no GPU or MPI libs",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned no matches",
+            "inspect_elf(_polars_runtime_32.abi3.so): no libcudart NEEDED, device_code empty; 'cuda'/'avx512' strings are runtime feature-detection tables, not linkage",
+            "detect_provenance(/usr/local): build_system=conda, evidence /usr/local/conda-meta",
+            "find for *progenomes* across / found only one install (no second CPU/GPU build)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/progenomes@sha256:2c8449dbaa544392a619d9df10c15741f1b53ab584c83628835ec3d107899da5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/progenomes:0.3.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

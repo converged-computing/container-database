@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "dlstreamer-pipeline-server-k8s-controller (CPython 3.11 interpreted service)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (CPython configure/make, Debian bullseye base, python:3.11 style image)",
+          "compiler": "gcc",
+          "compiler_version": "10.2.1 20210110 (Debian 10.2.1-6)",
+          "evidence": [
+            "/usr/local/lib/python3.11/config-3.11-x86_64-linux-gnu/Makefile (detect_provenance: build_system=make)",
+            "/usr/local/bin/python-config: OPT=\"-DNDEBUG -g -fwrapv -O3 -Wall\", BASECFLAGS=\" -Wsign-compare\", PY_ENABLE_SHARED=1",
+            "scan_strings /usr/local/lib/libpython3.11.so.1.0: 'GCC: (Debian 10.2.1-6) 10.2.1 20210110'",
+            "/app/run.sh: exec 'python /app/controller.py'",
+            "/app/requirements.txt: paho-mqtt, requests, tornado, kubernetes (pure-Python deps)",
+            "find for libcudart/libamdhip64/libfabric/libmpi/libze_loader/libOpenCL under /: no matches",
+            "inspect_elf: no fatbin/device_code sections; no GPU or MPI entries in NEEDED"
+          ],
+          "flags": [
+            "-DNDEBUG",
+            "-g",
+            "-fwrapv",
+            "-O3",
+            "-Wall",
+            "-Wsign-compare",
+            "--enable-shared (PY_ENABLE_SHARED=1)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "intel/dlstreamer-pipeline-server-k8s-controller@sha256:d921bb75215fd74b21bb0fa87f96854f16147be1a9c634b1846f4e0e63933805",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/dlstreamer-pipeline-server-k8s-controller:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

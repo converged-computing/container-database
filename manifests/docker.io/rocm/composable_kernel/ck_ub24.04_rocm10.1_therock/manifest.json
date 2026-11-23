@@ -1,0 +1,336 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hipTensor (Composable Kernel consumer) contraction tests",
+        "arch": "amd64",
+        "binary": "/opt/rocm/bin/bilinear_contraction_test_m1n1k1",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocm_sysdeps_z.so.1",
+            "librocm_sysdeps_zstd.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhiptensor.so.0",
+          "libamdhip64.so.7",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "librocm_sysdeps_z.so.1",
+          "librocm_sysdeps_zstd.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (TheRock monorepo build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm/share/therock/therock_manifest.json",
+            "/opt/rocm/.info/version = 10.1.0",
+            "CK installed header+static-lib only: /opt/rocm/lib/cmake/composable_kernel/*Targets-release.cmake -> libdevice_{contraction,conv,reduction,other}_operations.a",
+            "hipTensor links CK static device_contraction_operations"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib",
+          "/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocWMMA GEMM validation/benchmark suite",
+        "arch": "amd64",
+        "binary": "/opt/rocm/bin/gemm_PGR1_LB2_MP0_MB_CP_WG-validate",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocblas.so.5",
+          "libomp.so",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (TheRock monorepo build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm/share/therock/therock_manifest.json",
+            "runpath $ORIGIN/../lib/llvm/lib and host-math/lib typical of TheRock layout"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/host-math/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocSHMEM functional tests / info tool",
+        "arch": "amd64",
+        "binary": "/opt/rocm/bin/rocshmem_functional_tests",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librocm_sysdeps_numa.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhiprtc.so.7",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libdl.so.2",
+          "libhsa-runtime64.so.1",
+          "librocm_sysdeps_numa.so.1",
+          "librocprofiler-register.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (TheRock monorepo build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm/share/therock/therock_manifest.json",
+            "sibling /opt/rocm/bin/rocshmem_info has absolute CI runpaths /__w/rockrel/rockrel/build/... proving GitHub-Actions TheRock build tree",
+            "no libmpi/libfabric present; only 'ibverbs' string, no NEEDED verbs lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RCCL collective performance tests (rccl-tests)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librccl.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (TheRock monorepo build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm/share/therock/therock_manifest.json",
+            "no libmpi*/libfabric* anywhere in image (find returned empty) -> built WITHOUT MPI, single-node multi-GPU only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocBLAS benchmark client (rocblas-bench)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/bin/rocblas-bench",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5",
+            "librocm-openblas64.so.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocblas.so.5",
+          "librocm-openblas64.so.0",
+          "libomp.so",
+          "libamd_smi.so.27",
+          "libm.so.6",
+          "libamdhip64.so.7",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libhipblaslt.so.1",
+          "libgfortran.so.5",
+          "libquadmath.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (TheRock monorepo build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm/share/therock/therock_manifest.json",
+            "runpath contains /opt/rh/gcc-toolset-13/root/usr/lib64 -> built in RHEL/AlmaLinux manylinux container with gcc-toolset-13 host compiler",
+            "Tensile kernel libraries present: /opt/rocm/lib/rocblas/library/TensileLibrary_*_gfx*.hsaco"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/host-math/lib",
+          "/opt/rh/gcc-toolset-13/root/usr/lib64",
+          "/opt/rh/gcc-toolset-13/root/usr/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpenDriver (MIOpen convolution driver, JIT/runtime-compiled kernels)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5",
+            "librocm_sysdeps_sqlite3.so"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocrand.so.1",
+          "libMIOpen.so.1",
+          "librocm_sysdeps_sqlite3.so",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (TheRock monorepo build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm/share/therock/therock_manifest.json",
+            "no .hip_fatbin section in the driver itself; device code comes from libMIOpen.so.1 + runtime compilation through libamd_comgr.so.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/host-math/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/composable_kernel@sha256:facfb93280b8b57a37b3bc1334164e07a802f27862b938218c89a8995976fc81",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/composable_kernel:ck_ub24.04_rocm10.1_therock",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

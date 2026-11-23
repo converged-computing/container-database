@@ -1,0 +1,168 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel SceneScape Controller (fast_geometry native extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/fast_geometry/fast_geometry.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pybind11 / setuptools in-image source build",
+          "compiler": "gcc",
+          "compiler_version": "Debian 12.2.0-14+deb12u1",
+          "evidence": [
+            "GCC: (Debian 12.2.0-14+deb12u1) in .comment",
+            "pybind11 string present",
+            "no .dist-info for fast_geometry -> built and installed from source, not a wheel",
+            "empty RPATH/RUNPATH; only libstdc++/libm/libgcc/libc linked -> self-contained CPU scalar extension",
+            "no libgomp/TBB -> single-threaded",
+            "no device code sections (no CUDA fatbin / HIP bundle)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel SceneScape Controller (robot_vision native tracking extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/robot_vision/extensions/tracking.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libRobotVision.so",
+          "libpython3.11.so.1.0",
+          "libopencv_stitching.so.406",
+          "libopencv_core.so.406",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pybind11 / setuptools in-image source build",
+          "compiler": "gcc",
+          "compiler_version": "Debian 12.2.0-14+deb12u1",
+          "evidence": [
+            "GCC: (Debian 12.2.0-14+deb12u1) in .comment of tracking.so and libRobotVision.so",
+            "pybind11 string present in tracking.so",
+            "C++ sources tracking.cpp and types.cpp shipped next to the built .so (built during image build)",
+            "no .dist-info / wheel metadata for robot_vision -> not a PyPI wheel",
+            "RUNPATH $ORIGIN resolves sibling libRobotVision.so",
+            "libRobotVision.so NEEDED libopencv_tracking.so.406/libopencv_calib3d.so.406 -> system apt OpenCV 4.6 at /usr/lib/x86_64-linux-gnu",
+            "libRobotVision.so NEEDED libgomp.so.1 -> OpenMP (GOMP symbol present) shared-memory threading",
+            "no libcudart/libamdhip64/libOpenCL/libopenvino anywhere in image",
+            "no libmpi*/libfabric anywhere in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Open3D 0.19.0 (CPU-only build, bundled 3D geometry engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/open3d/cpu/pybind.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libX11.so.6",
+          "libudev.so.1",
+          "libtbb.so.12",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libc++.so.1",
+          "libGL.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (upstream open3d-cpu PyPI wheel)",
+          "compiler": "upstream wheel toolchain (gnu 9.4 cxx17 release per RPATH), libc++ bundled",
+          "compiler_version": "",
+          "evidence": [
+            "open3d/_build_config.py: BUILD_CUDA_MODULE=False, BUILD_SYCL_MODULE=False, CUDA_VERSION='', CUDA_GENCODES=''",
+            "package directory is open3d/cpu (no open3d/cuda tree)",
+            "dist-info name is open3d_cpu-0.19.0 -> explicitly the CPU wheel",
+            "NEEDED has no libcudart/libcublas; parallelism via libtbb.so.12 + libgomp.so.1 (OpenMP, WITH_OPENMP=True)",
+            "RPATH $ORIGIN/../../../../gnu_9.4_cxx17_64_release, /usr/lib/llvm-10/lib (upstream wheel build paths)",
+            "no device code sections",
+            "Pytorch_VERSION 2.2.2+cpu in build config"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../../gnu_9.4_cxx17_64_release",
+          "/usr/lib/llvm-10/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/scenescape-controller@sha256:45c55ac9ec061424af33d5bd6dc517a26e932465c78a0ec081decbdcf5645ee1",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/scenescape-controller:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

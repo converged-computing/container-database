@@ -1,0 +1,58 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-user-oob-client-for-azure (Open AMT rpc-go client)",
+        "arch": "amd64",
+        "binary": "/rpc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (static link, no build system metadata)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.17 (go1.13 string also present)",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interpreter empty, NEEDED=[], no RPATH/RUNPATH -> fully static binary",
+            "scan_strings /rpc: 'go1.17', 'go1.13', '/go/src/runtime/*.go' Go runtime source paths",
+            "scan_strings /rpc: github.com/sirupsen/logrus, github.com/gorilla/websocket (Open AMT rpc-go deps)",
+            "scan_strings /rpc: 'AMT', 'MEI', 'LMS', 'activate', 'RPC'",
+            "/src/uob_client_linux.py invokes '/rpc amtinfo' and '/rpc activate -u wss://...' and documents Open AMT Cloud Toolkit 2.4 / RPC Client 2.3",
+            "detect_provenance on / and /src: no CMake/Spack/autotools evidence",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere in linkage (NEEDED empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "intel/user-oob-client-for-azure@sha256:86f81268a5e2a26e6338bedd66c4e39c0896bd00b786296847e1fc25d65aba3a",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/user-oob-client-for-azure:v0.7",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

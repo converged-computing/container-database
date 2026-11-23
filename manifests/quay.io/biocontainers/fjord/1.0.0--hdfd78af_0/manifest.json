@@ -1,0 +1,235 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vsearch (fjord clustering step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.3.0-18",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric in NEEDED",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18)', x86 sse/avx dispatch strings",
+            "/usr/local/conda-meta/vsearch-2.30.5-h0bb26bb_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fjord (ONT 16S amplicon pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/fjord",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_python)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fjord-1.0.0-hdfd78af_0.json: noarch=python, files=[bin/fjord]",
+            "/usr/local/bin/fjord is a bash script (#!/usr/bin/env bash), not ELF",
+            "depends: bash>=3.2, biopython, blast, python>=3.8, samtools>=1.15, vsearch, x-mapper"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (fjord consensus/BAM step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic link to conda libhts.so.3 via RPATH $ORIGIN/../lib; no GPU/MPI/libfabric libs",
+            "/usr/local/conda-meta/samtools-1.23.1-ha83d96e_0.json and htslib-1.23.1-h633afcb_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blastn / NCBI BLAST+ (fjord taxonomy step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NCBI C++ toolkit shared libs resolved via RPATH $ORIGIN/../lib/ncbi-blast+; no libcudart/libamdhip64/libmpi/libfabric",
+            "/usr/local/conda-meta/blast-2.17.0-h66d330f_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "x-mapper (fjord read-mapping step, JVM)",
+        "arch": "noarch (JVM bytecode) on amd64 JRE",
+        "binary": "/usr/local/share/x-mapper-1.2.1-/x-mapper.jar (launcher /usr/local/bin/x-mapper; JVM /usr/local/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_generic jar) + conda-forge openjdk 21.0.0",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/x-mapper-1.2.1-hdfd78af_0.json: noarch=generic, files=[bin/x-mapper, share/x-mapper-1.2.1-/x-mapper.jar], depends openjdk >=8,<=21",
+            "inspect_elf /usr/local/bin/java -> /usr/local/lib/jvm/bin/java, amd64, NEEDED libjli.so+libc only",
+            "/usr/local/conda-meta/openjdk-21.0.0-haa376d0_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/fjord@sha256:53d582dd3c979056d0f66035ec7a619e2d64dbcab28521e6da5801f9313ff16f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/fjord:1.0.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

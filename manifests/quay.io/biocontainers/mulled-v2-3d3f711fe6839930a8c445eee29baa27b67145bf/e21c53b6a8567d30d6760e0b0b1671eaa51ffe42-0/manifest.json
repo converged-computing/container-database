@@ -1,0 +1,146 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ray-core-raylet (SuperDSM distributed/parallel runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/ray/core/src/ray/raylet/raylet",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge feedstock, Bazel-built upstream)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf raylet: RUNPATH points at conda feedstock _build_env (stale build-time path)",
+            "inspect_elf ray/_raylet.so: identical NEEDED set and RUNPATH",
+            "scan_strings found grpc/redis/plasma -> TCP/gRPC-based transport, statically linked",
+            "no libmpi*, no libfabric* anywhere under /usr"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/conda/feedstock_root/build_artifacts/ray-packages_1629838020814/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "superdsm",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/superdsm-0.2.0-pyhdfd78af_0.json declares noarch: python, package_type noarch_python",
+            "/usr/local/conda-meta/created_at",
+            "inspect_elf on /usr/local/bin/python3.9 shows libc-only NEEDED, no GPU/MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "superdsm-numeric-core-numpy-scipy-mkl",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/numpy/core/_multiarray_umath.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcblas.so.3",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf numpy _multiarray_umath -> NEEDED libcblas.so.3",
+            "inspect_elf scipy/linalg/_fblas.so -> NEEDED liblapack.so.3, libblas.so.3, libcblas.so.3",
+            "inspect_elf scipy/linalg/cython_lapack.so -> NEEDED liblapack.so.3, libcblas.so.3",
+            "/usr/local/lib/libblas.so.3 resolves to /usr/local/lib/libmkl_rt.so (NEEDED: libdl.so.2 only)",
+            "/usr/local/lib/libiomp5.so present",
+            "superdsm metadata pins 'blas * mkl' and bundles superdsm/_libs/sparse_dot_mkl which calls libmkl_rt directly"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-3d3f711fe6839930a8c445eee29baa27b67145bf@sha256:e4edde0aaacb473fa073ea4c794b600ec497566ebe6ba13b14d0a5206c3720f5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-3d3f711fe6839930a8c445eee29baa27b67145bf:e21c53b6a8567d30d6760e0b0b1671eaa51ffe42-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

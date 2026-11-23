@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/opt/mpi/pkgs/mpich-4.3.2/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "/opt/mpi/spack.yaml spec: mpich@4.3.2~hwloc~wrapperrpath, view=/opt/mpi/view, all: require target=x86_64_v3",
+            "/opt/mpi/concretize.log: mpich@4.3.2~argobots~cuda+fortran~hwloc+hydra~level_zero+libxml2+pci~rocm+romio~slurm~vci~verbs~wrapperrpath device=ch4 netmod=ofi pmi=default os=ubuntu24.04 target=x86_64_v3 %gcc@13.3.0",
+            "/opt/mpi/concretize.log: ^libfabric@2.5.1~cuda~level_zero~rocm fabrics:=rxm,sockets,tcp,udp",
+            "/opt/mpi/concretize.log: ^yaksa@0.4~cuda~level_zero~rocm (no GPU datatype engine)",
+            "/opt/mpi/build-and-install-mpich.sh: spack env activate, spack buildcache (s3 mirror), install into /opt/mpi/pkgs with view /opt/mpi/view",
+            "gcc@13.3.0 registered as external (prefix /usr), glibc@2.39 external",
+            "/opt/mpi/pkgs/mpich-4.3.2 spack build residue (detect_provenance: build_system=spack)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-4.3.2/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/yaksa-0.4/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.1/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-base-cuda@sha256:0ec4eba0878abfeb8a4df16d325c05f2ea49643889bc9ac827f441aecfc8fc85",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-base-cuda:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

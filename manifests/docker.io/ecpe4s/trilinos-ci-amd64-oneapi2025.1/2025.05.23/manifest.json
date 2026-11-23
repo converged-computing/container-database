@@ -1,0 +1,127 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kokkos-kernels",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos-kernels/lib/libkokkoskernels.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libkokkoscontainers.so.4.6",
+          "libkokkoscore.so.4.6",
+          "libiomp5.so",
+          "libkokkossimd.so.4.6",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "oneapi",
+          "compiler_version": "2025.1.0",
+          "evidence": [
+            "spack build residue under /usr/local/ci/pkgs/kokkos-kernels",
+            "links libsycl.so.8 and libiomp5.so, inherits SYCL+OpenMP backends from kokkos",
+            "RPATH chains into /usr/local/ci/pkgs/kokkos/lib and /opt/intel/oneapi/compiler/2025.1/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos-kernels/lib",
+          "/usr/local/ci/pkgs/kokkos/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/intel-oneapi-runtime/lib",
+          "/opt/intel/oneapi/compiler/2025.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kokkos",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos/lib/libkokkoscore.so.4.6.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libiomp5.so",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "oneapi",
+          "compiler_version": "2025.1.0 (icx/icpx/ifx from /opt/intel/oneapi/compiler/2025.1/bin)",
+          "evidence": [
+            "spack build residue under /usr/local/ci/pkgs/kokkos",
+            "spack.yaml require: target=x86_64_v3 %oneapi; specs: ... ^kokkos +sycl +openmp cxxstd=17",
+            "spack.lock: intel_gpu_arch\":\"none\" (JIT SPIR-V, no AOT GPU arch)",
+            "DT_NEEDED libsycl.so.8 -> Intel SYCL/oneAPI GPU runtime",
+            "DT_NEEDED libiomp5.so -> OpenMP host backend",
+            "strings: SYCL, spir64, level_zero, ze_, Intel(R) oneAPI DPC++ 2025.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos/lib",
+          "/usr/local/ci/pkgs/gcc-runtime/lib",
+          "/usr/local/ci/pkgs/intel-oneapi-runtime/lib",
+          "/opt/intel/oneapi/compiler/2025.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/trilinos-ci-amd64-oneapi2025.1@sha256:822a661113095770af2059ef894818235f1858f7b27f213738a21eec151ee631",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/trilinos-ci-amd64-oneapi2025.1:2025.05.23",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

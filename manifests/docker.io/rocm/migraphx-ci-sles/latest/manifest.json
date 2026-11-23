@@ -1,0 +1,125 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rocSHMEM (rocshmem_info)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-7.14/bin/rocshmem_info",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libdl.so.2",
+          "libhsa-runtime64.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "ROCm release CI pipeline (vendor-built); stale build RUNPATH /__w/rockrel/rockrel/build/core/... (GitHub Actions workspace)",
+          "compiler": "ROCm LLVM/clang (hipcc)",
+          "compiler_version": "clang version (string present)",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH/device_code",
+            "scan_strings gfx targets + 'rocshmem'",
+            "find librocshmem* -> empty (static link)",
+            "find libmpi* -> empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/rockrel/rockrel/build/core/clr/dist/lib",
+          "/__w/rockrel/rockrel/build/core/ROCR-Runtime/dist/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpen (MIOpenDriver benchmark/driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-7.14/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5",
+            "librocm_sysdeps_sqlite3.so"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocrand.so.1",
+          "libMIOpen.so.1",
+          "librocm_sysdeps_sqlite3.so",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "ROCm distribution package (vendor-built, installed under /opt/rocm/core-7.14)",
+          "compiler": "ROCm LLVM/clang",
+          "compiler_version": "clang version 23.0.0 (string in binary)",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH of MIOpenDriver",
+            "/opt/rocm/core-7.14/.info/version = 7.14.1",
+            "miopen/version.h = 3.5.2",
+            "find libmigraphx* -> empty",
+            "find libmpi*/libfabric* -> empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/host-math/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.38",
+      "os_codename": "",
+      "os_id": "sles",
+      "os_version_id": "15.6"
+    },
+    "reproduce": {
+      "digest": "rocm/migraphx-ci-sles@sha256:95e84ada5a1dcd5cf295940465fba430399e6cf32288d9895319ab7a08e5c772",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/migraphx-ci-sles:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

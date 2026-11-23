@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minio-store (Intel object-store 1.1.1 \u2014 FastAPI/MinIO object storage & ingestion service)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "poetry (pyproject.toml + poetry.lock), pure-Python app; interpreter from official Debian-based python image",
+          "compiler": "gcc",
+          "compiler_version": "Debian 12.2.0-14",
+          "evidence": [
+            "/app/pyproject.toml: name=minio-store version=0.1.0, deps minio 7.2.10 / fastapi / uvicorn / gunicorn / pydantic",
+            "/opt/projsetup/{pyproject.toml,poetry.lock,.venv} -> poetry-managed virtualenv",
+            "App code is pure Python: /app/minio_store/{app,store,schema,util}.py",
+            "scan_strings /usr/local/bin/python3.11 -> 'GCC: (Debian 12.2.0-14)'",
+            "inspect_elf: NEEDED = libpython3.11.so.1.0, libc.so.6; RUNPATH=$ORIGIN/../lib; no device_code",
+            "No libcudart/libamdhip64/libmpi/libfabric found anywhere under /opt or /usr",
+            "Only other ELFs are CPython C/Rust extensions (pycryptodome, pydantic_core, cffi) - all plain libc/libm/libgcc_s"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/object-store@sha256:6a315551572336e38be7423993856745a568a7516dc26269599148148abf7e70",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/object-store:1.1.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (r-base interpreter hosting BSgenome.Rnorvegicus.UCSC.rn4)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-build / conda-forge feedstock)",
+          "compiler": "gcc",
+          "compiler_version": "10.4.0 (conda-forge gcc 10.4.0-19)",
+          "evidence": [
+            "inspect_elf /usr/local/lib/R/bin/exec/R -> NEEDED [libR.so, libc.so.6]",
+            "inspect_elf /usr/local/lib/R/lib/libR.so -> NEEDED libblas.so.3, libgomp.so.1, libicuuc.so.78, libreadline.so.8, libpcre2-8.so.0; no CUDA/HIP/MPI",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib -> empty",
+            "scan_strings libR.so -> 'GCC: (conda-forge gcc 10.4.0-19)', '-O2', '-march=x86-64', '-mtune=generic'",
+            "read_text /usr/local/conda-meta/r-base-4.5.2-h1fbe982_4.json -> conda-forge/linux-64, depends gcc_impl_linux-64 >=10, libblas/liblapack >=3.9.0",
+            "conda prefix_placeholder /home/conda/feedstock_root/build_artifacts/r-base-split_1771898340574"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bioconductor native stack for BSgenome.Rnorvegicus.UCSC.rn4 (Biostrings/XVector/IRanges/S4Vectors sequence engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/Biostrings/libs/Biostrings.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-build / bioconda recipe, R CMD INSTALL SHLIB)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "find *.so under /usr/local/lib/R/library -> 42 native objects (Biostrings, XVector, IRanges, S4Vectors, GenomicRanges, Rsamtools, Rhtslib/libhts.so, BiocParallel, ...)",
+            "list_dir /usr/local/lib/R/library/BSgenome.Rnorvegicus.UCSC.rn4 -> no libs/ subdirectory",
+            "read_text DESCRIPTION -> Depends BSgenome, Built: R 4.5.2; unix",
+            "inspect_elf Biostrings.so -> NEEDED [libR.so, libc.so.6], device_code []",
+            "scan_strings Biostrings.so -> 'GCC: (conda-forge gcc 14.3.0-18)', no cuda match",
+            "read_text conda-meta json -> noarch: generic, package_type noarch_generic, depends r-base >=4.5,<4.6.0a0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-bsgenome.rnorvegicus.ucsc.rn4@sha256:4bfb0d791d6059b611e8eec8affc99e4fe109ee31b157362eb0ce7ec2ef20b59",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-bsgenome.rnorvegicus.ucsc.rn4:1.4.0--r45hdfd78af_14",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

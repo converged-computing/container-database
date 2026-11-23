@@ -1,0 +1,166 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Tinker-HP (GPU) 2021.03 \u2014 double precision",
+        "arch": "amd64",
+        "binary": "/usr/local/tinker-hp/bin/dynamic",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcublaslt.so.11",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libopenblas.so.0",
+          "libstdc++.so.6",
+          "libcusolver.so.11",
+          "libmpi_usempif08.so.40",
+          "libmpi_usempi_ignore_tkr.so.40",
+          "libmpi_mpifh.so.40",
+          "libmpi.so.40",
+          "libcufft.so.10",
+          "libcudaforwraprand.so",
+          "libcurand.so.10",
+          "libcublas.so.11",
+          "libcublasLt.so.11",
+          "libcudart.so.11.0",
+          "libcudafor101.so",
+          "libcudafor.so",
+          "libcudaforwrapblas.so",
+          "libacchost.so",
+          "libacccuda.so",
+          "libdl.so.2",
+          "libcudadevice.so",
+          "libcudafor2.so",
+          "libnvf.so",
+          "libnvomp.so",
+          "libnvhpcatm.so",
+          "libpthread.so.0",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "librt.so.1",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Makefile (tinker-hp GPU source/Makefile, patched) via HPCCM-generated Dockerfile",
+          "compiler": "NVIDIA HPC SDK 20.11 (nvfortran/nvc/nvc++), OpenACC + CUDA Fortran",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": "-fast -Mipa=fast,inline -tp=haswell (Makefile sed), make -j6 default prec (double)"
+        },
+        "rpath": [
+          "/usr/local/openmpi/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/20.11/compilers/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/20.11/math_libs/11.1/lib64",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/20.11/cuda/11.1/lib64",
+          "/usr/lib/gcc/x86_64-linux-gnu/8/../../../../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Tinker-HP (GPU) 2021.03 \u2014 mixed precision (prec=m)",
+        "arch": "amd64",
+        "binary": "/usr/local/tinker-hp/bin/dynamic.mixed",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcublaslt.so.11",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libopenblas.so.0",
+          "libstdc++.so.6",
+          "libcusolver.so.11",
+          "libmpi_usempif08.so.40",
+          "libmpi_usempi_ignore_tkr.so.40",
+          "libmpi_mpifh.so.40",
+          "libmpi.so.40",
+          "libcufft.so.10",
+          "libcudaforwraprand.so",
+          "libcurand.so.10",
+          "libcublas.so.11",
+          "libcublasLt.so.11",
+          "libcudart.so.11.0",
+          "libcudafor101.so",
+          "libcudafor.so",
+          "libcudaforwrapblas.so",
+          "libacchost.so",
+          "libacccuda.so",
+          "libdl.so.2",
+          "libcudadevice.so",
+          "libcudafor2.so",
+          "libnvf.so",
+          "libnvomp.so",
+          "libnvhpcatm.so",
+          "libpthread.so.0",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "librt.so.1",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Makefile (tinker-hp GPU source/Makefile, patched) via HPCCM-generated Dockerfile",
+          "compiler": "NVIDIA HPC SDK 20.11 (nvfortran/nvc/nvc++), OpenACC + CUDA Fortran",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": "second pass: 2decomp_fft_rebuild_single then 'make prec=m prog_suffix=.mixed compute_capability=60,70,75,80 cuda_version=11.1'; -fast -Mipa=fast,inline -tp=haswell"
+        },
+        "rpath": [
+          "/usr/local/openmpi/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/20.11/compilers/lib",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/20.11/math_libs/11.1/lib64",
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/20.11/cuda/11.1/lib64",
+          "/usr/lib/gcc/x86_64-linux-gnu/8/../../../../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/hpc/tinkerhp@sha256:66ad1b4dba3cca6fa92742c2868025d469c85651e111520111f55a0c3cb9d034",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/hpc/tinkerhp:2021.03",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

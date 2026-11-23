@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rTASSEL (r-rtassel 0.1.2019.07.25, R/Java front-end to TASSEL)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/rJava/libs/rJava.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjvm.so",
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build, noarch_generic package r-rtassel-0.1.2019.07.25-r44h9ee0642_6)",
+          "compiler": "gcc (conda-forge) 12.3.0 for rJava JNI shim; rTASSEL itself interpreted R + JVM bytecode",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-rtassel-0.1.2019.07.25-r44h9ee0642_6.json: name=r-rtassel, version=0.1.2019.07.25, build=r44h9ee0642_6, noarch=generic, channel=file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "package payload is pure R code + Java jars (sTASSEL.jar + java/lib/*.jar); no compiled .so shipped by rTASSEL itself",
+            "/usr/local/lib/R/library/rTASSEL/DESCRIPTION: rTASSEL 0.9.8, 'Built: R 4.4.2; ; 2024-12-22 11:51:27 UTC; unix' (no Arch field => no native code in package)",
+            "native execution path is R + rJava JNI bridge: r-rjava-1.0_11-r44hb1dbf0f_2",
+            "scan_strings rJava.so: 'GCC: (conda-forge gcc 12.3.0-13)'",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.75 ... (OpenMP-threaded, BLAS via /usr/local/lib/libblas.so.3 -> libopenblasp-r0.3.28.so, SONAME libopenblas.so.0)",
+            "inspect_elf /usr/local/lib/jvm/lib/server/libjvm.so present (OpenJDK, x86-64) satisfying rJava's libjvm.so",
+            "find for lib{cudart,amdhip64,mpi,fabric}* under /usr/local returned [] => no GPU runtime, no MPI, no libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib",
+          "$ORIGIN/../../../../server",
+          "$ORIGIN/../../../../jvm/lib/server"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-rtassel@sha256:040a4ee26f984586e2291b2de3394ead4ace3332da4cc07b2877a0ec3b3f7d62",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-rtassel:0.1.2019.07.25--r44h9ee0642_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

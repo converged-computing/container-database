@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "transformation (Workflow4Metabolomics / PhenoMeNal Galaxy module, v2.2.2) \u2014 R interpreter runtime",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libblas.so.3 (transitive via libR.so)",
+          "libgomp.so.1 (transitive via libR.so)",
+          "libreadline.so.6 (transitive)",
+          "libpcre.so.3 (transitive)",
+          "liblzma.so.5 (transitive)",
+          "libbz2.so.1.0 (transitive)",
+          "libz.so.1 (transitive)",
+          "librt.so.1 (transitive)",
+          "libdl.so.2 (transitive)",
+          "libm.so.6 (transitive)"
+        ],
+        "provenance": {
+          "build_system": "autotools (R configure) via Debian/Ubuntu package r-base-core",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf: configure '--prefix=/usr' ... '--with-blas' '--with-lapack' '--enable-R-shlib' '--build' 'x86_64-linux-gnu' with CC/CXX/F77 and CFLAGS as recorded",
+            "/usr/lib/R/library/base/DESCRIPTION: Version 3.4.3; Built: R 3.4.3; unix",
+            "inspect_elf /usr/lib/R/bin/exec/R -> NEEDED libR.so, libpthread, libc; no RPATH/RUNPATH; no device code",
+            "inspect_elf /usr/lib/R/lib/libR.so -> NEEDED libblas.so.3, libgomp.so.1 (reference BLAS + OpenMP); no libcudart/libamdhip64/libmpi/libfabric",
+            "Makeconf BLAS_LIBS=-lblas, LAPACK_LIBS=-llapack (reference netlib BLAS/LAPACK, not MKL/OpenBLAS)",
+            "Tool payload is pure R: /files/transformation/transformation_wrapper.R + transformation_script.R (Galaxy config transformation_config.xml); no compiled tool-specific .so in /usr/local/lib/R/site-library (RUnit, batch)",
+            "Entrypoint helper /usr/local/bin/runTest1.R is an Rscript smoke test (serial pi loop)"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-Wformat",
+            "-Werror=format-security",
+            "-fopenmp (MAIN_LDFLAGS/DYLIB_LDFLAGS)",
+            "LDFLAGS=-Wl,-Bsymbolic-functions -Wl,-z,relro"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/transformation@sha256:f46f08f8eebfb8eaa703b600c0d94f8678eee26832bb04c77cb8cc9673b8c93a",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/transformation:phenomenal-v2.2.2_cv1.2.8",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

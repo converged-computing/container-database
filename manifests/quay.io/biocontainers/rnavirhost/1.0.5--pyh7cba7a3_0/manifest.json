@@ -1,0 +1,205 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rnavirhost",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/rnavirhost",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rnavirhost-1.0.5-pyh7cba7a3_0.json: package_type=noarch_python, bin/rnavirhost = unix_python_entry_point",
+            "/usr/local/bin/rnavirhost shebang #!/usr/local/bin/python3.12 -> from rnavirhost.rnavirhost import main",
+            "/usr/local/conda-meta/python-3.12.3-hab00c5b_0_cpython.json",
+            "declared deps: biopython>=1.83, blast>=2.12.0, numpy, pandas, prodigal>=2.6.3, scikit-learn, xgboost>=1.7.4"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blast (NCBI BLAST+ 2.15.0, blastn - used by rnavirhost)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 10.4.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.15.0-pl5321h6f7f691_1.json",
+            "scan_strings /usr/local/bin/blastn: 'GCC: (conda-forge gcc 10.4.0-19)'",
+            "inspect_elf: only NCBI C++ toolkit sonames + libc/libgcc; no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "xgboost (2.0.3 CPU build - ML inference backend of rnavirhost)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/xgboost",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge/bioconda)",
+          "compiler": "conda-forge gcc 12.3.0-5 (from libxgboost.so)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/libxgboost-2.0.3-cpu_h7afb2cf_4.json, xgboost-2.0.3-cpu_pyhb8f9a19_4.json, py-xgboost-2.0.3-cpu_pyh995e691_4.json",
+            "/usr/local/conda-meta/_py-xgboost-mutex-2.0-cpu_0.json pins the CPU variant",
+            "inspect_elf /usr/local/lib/libxgboost.so: NEEDED libgomp only; no libcudart/libnccl; device_code empty (no fatbin)",
+            "find libcudart*/libamdhip64* under /usr/local/lib: none"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "prodigal (2.6.3 - gene calling step of rnavirhost)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/prodigal-2.6.3-h031d066_8.json",
+            "inspect_elf: NEEDED only libm/libc - single-threaded CPU, no OpenMP, no GPU, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rnavirhost@sha256:f922b050d9858502fe9cf3910789307b0020b99a40106fd70fa2181acefc750c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rnavirhost:1.0.5--pyh7cba7a3_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

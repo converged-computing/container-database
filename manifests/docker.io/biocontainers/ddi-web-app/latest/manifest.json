@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ddi-web-app (OmicsDI Datasets Discovery Index web frontend, org.omicsdi.springmvc)",
+        "arch": "amd64",
+        "binary": "/usr/local/tomcat/webapps/ROOT (Spring MVC WAR) executed by /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt JVM bytecode webapp; no native build metadata)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt is empty; only install tree is /usr/local/tomcat (Apache Tomcat 8 servlet container)",
+            "App deployed as exploded WAR at /usr/local/tomcat/webapps/ROOT with WEB-INF/{classes,lib,views}",
+            "Application classes under WEB-INF/classes/org/omicsdi/springmvc/{controller,configuration,http} -> identifies OmicsDI/DDI web app",
+            "WEB-INF/lib shows Spring 4.3.1.RELEASE (core/beans/context/web/webmvc/aop/expression), Jackson 2.7.x, json-20160810, jstl-1.2, javax.servlet-api-3.1.0, commons-logging-1.2",
+            "No compiled native application binary anywhere; detect_provenance on /usr/local/tomcat and webapps/ROOT returned no build system, compiler or flags",
+            "Execution engine is OpenJDK 8 (/usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java, strings: openjdk, 1.8.0); /usr/bin/java resolves to java-7-openjdk-amd64",
+            "Only native shared object in the tree is optional Tomcat APR accelerator /usr/local/tomcat/native-jni-lib/libtcnative-1.so.0.2.10 -> NEEDED libssl.so.1.0.2, libcrypto.so.1.0.2, libapr-1.so.0, libpthread, libc (no RPATH)",
+            "No GPU runtime: find for lib{cudart,amdhip64}* under /usr returned nothing; device_code empty on all inspected ELFs (no fatbin/CUDA/HIP sections)",
+            "No MPI and no high-speed interconnect: find for libmpi*, libfabric*, libefa* under /usr returned nothing"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.19",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "8"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ddi-web-app@sha256:da89087ed0d80323f14e30d287457d7d8a953855b270c733f8955d7067551ff1",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ddi-web-app:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

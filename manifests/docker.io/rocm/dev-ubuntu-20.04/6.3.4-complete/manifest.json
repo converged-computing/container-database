@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MIOpenDriver (ROCm MIOpen benchmark/validation driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.3.4/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.4",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (vendor dpkg/ROCm distribution package)",
+          "compiler": "AMD ROCm clang (hipcc)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.3.4/.info/version = 6.3.4-76",
+            "detect_provenance on /opt/rocm-6.3.4 found no build-system artifacts (no CMakeCache/spack) -> prebuilt vendor packages",
+            "scan_strings on MIOpenDriver matched 'clang version'",
+            "ET_EXEC, dynamically linked to ROCm libs via RUNPATH $ORIGIN/../lib",
+            "GPU kernels live in libMIOpen.so.1.0.60304 which carries .hip_fatbin/.hipFatBinSegment for gfx900/906/908/90a/940/941/942, gfx1010-1036, gfx1100-1151, gfx1200/1201"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "rocm/dev-ubuntu-20.04@sha256:dcce682d6a2f16cf9341f7f926d80259a9db698fb064876825bbbb35e4076f58",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/dev-ubuntu-20.04:6.3.4-complete",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

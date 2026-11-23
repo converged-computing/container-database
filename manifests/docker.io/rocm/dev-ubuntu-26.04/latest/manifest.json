@@ -1,0 +1,179 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rocminfo (ROCm 10.1.0 HSA agent enumerator)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-10.1/bin/rocminfo",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt AMD ROCm distribution package)",
+          "compiler": "AMD clang (ROCm/llvm-project)",
+          "compiler_version": "24.0.0git (d6f6cb691863e9258034ab48c1dfce21689d5606)",
+          "evidence": [
+            "scan_strings: 'AMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)'",
+            "scan_strings: 'GCC: (GNU) 13.3.1 20240611 (Red Hat 13.3.1-2)' (sysdeps objects)",
+            "/opt/rocm/core-10.1/.info/version = 10.1.0",
+            "relocatable $ORIGIN rpath typical of ROCm packaging",
+            "no MPI/libfabric anywhere in image (find libmpi*/lib*fabric* -> empty)",
+            "/usr/local/bin/smoke_rocm.sh validates /opt/rocm/bin/rocminfo and GPU tier via /dev/kfd"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/rocm_sysdeps/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocshmem_info (rocSHMEM device-library info/diagnostic tool, ROCm 10.1.0)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-10.1/bin/rocshmem_info",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librocm_sysdeps_numa.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libdl.so.2",
+          "libhsa-runtime64.so.1",
+          "librocm_sysdeps_numa.so.1",
+          "librocprofiler-register.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (rocshmem-config-version.cmake present) / AMD rockrel CI",
+          "compiler": "AMD clang / hipcc (ROCm/llvm-project)",
+          "compiler_version": "24.0.0git",
+          "evidence": [
+            "inspect_elf: NEEDED libamdhip64.so.7 + libhsa-runtime64.so.1 -> HIP/ROCm GPU runtime",
+            "inspect_elf: device_code sections .hip_fatbin/.hipFatBinSegment -> embedded AMD GPU code",
+            "scan_strings: amdgcn-amd-amdhsa + 28 gfx targets listed",
+            "scan_strings: clang version 24.0.0",
+            "build-host rpath leak /__w/rockrel/rockrel/build/... = GitHub Actions AMD 'rockrel' release pipeline",
+            "no librocshmem.so in image and 100MB binary -> rocSHMEM linked statically",
+            "no libmpi / libfabric in image -> single-node, no off-node interconnect"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/rockrel/rockrel/build/core/clr/dist/lib",
+          "/__w/rockrel/rockrel/build/core/ROCR-Runtime/dist/lib",
+          "/__w/rockrel/rockrel/build/third-party/sysdeps/linux/numactl/build/dist/lib/rocm_sysdeps/lib",
+          "/__w/rockrel/rockrel/build/base/rocprofiler-register/dist/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpenDriver (MIOpen conv/GEMM benchmark driver, ROCm 10.1.0)",
+        "arch": "amd64",
+        "binary": "/opt/rocm/core-10.1/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5",
+            "librocm_sysdeps_sqlite3.so"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocrand.so.1",
+          "libMIOpen.so.1",
+          "librocm_sysdeps_sqlite3.so",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libpthread.so.0",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (miopen-config-version.cmake present) / AMD rockrel CI",
+          "compiler": "AMD clang / hipcc (ROCm/llvm-project)",
+          "compiler_version": "24.0.0git (d6f6cb691863e9258034ab48c1dfce21689d5606)",
+          "evidence": [
+            "inspect_elf: NEEDED libamdhip64.so.7 (HIP runtime, dynamic) + libMIOpen.so.1 + librocblas.so.5 + librocrand.so.1 + libamd_comgr.so.3",
+            "inspect_elf: no .hip_fatbin in the driver itself - device kernels live in libMIOpen/rocBLAS and are JIT'd via libamd_comgr",
+            "scan_strings: 'AMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)'",
+            "$ORIGIN-relative rpath into ../lib, ../lib/llvm/lib, ../lib/rocm_sysdeps/lib, ../lib/host-math/lib",
+            "no libmpi / libfabric present in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/rocm_sysdeps/lib",
+          "$ORIGIN/../lib/llvm/lib",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/host-math/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.43",
+      "os_codename": "resolute",
+      "os_id": "ubuntu",
+      "os_version_id": "26.04"
+    },
+    "reproduce": {
+      "digest": "rocm/dev-ubuntu-26.04@sha256:4f5ed1bf6532a4b9920400401b0ad0f706af356dae61e40afefbfd6c8073f0ce",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/dev-ubuntu-26.04:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

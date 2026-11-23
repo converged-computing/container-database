@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-clustree 0.5.1 (R 4.3.2 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge / biocontainers mulled image)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 10.4.0-19",
+          "evidence": [
+            "/usr/local/conda-meta/r-clustree-0.5.1-r43hc72bb7e_0.json: name=r-clustree, version=0.5.1, build=r43hc72bb7e_0, package_type=noarch_generic, depends r-base >=4.3,<4.4.0a0, requested_spec=r-clustree=0.5.1",
+            "clustree DESCRIPTION: 'NeedsCompilation: no'; 'Built: R 4.3.2; ; 2023-11-05 22:29:30 UTC; unix' -> package is pure R bytecode, no compiled object of its own",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libR.so + libc.so.6, RPATH $ORIGIN/../../.. and $ORIGIN/../../lib, device_code empty",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED libblas.so.3, libgomp.so.1, libreadline.so.8, libpcre2-8.so.0, libicuuc.so.73, libicui18n.so.73, liblzma, libbz2, libz, librt, libdl, libiconv, libpthread, libc -> OpenMP (libgomp) threading, no MPI, no CUDA/HIP",
+            "inspect_elf /usr/local/lib/R/library/igraph/libs/igraph.so (compiled dependency doing clustree's graph work): NEEDED libxml2, libglpk.so.40, liblapack.so.3, libblas.so.3, libR.so, libstdc++, libgcc_s, libc -> CPU BLAS/LAPACK only",
+            "/usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.25.so (SONAME libopenblas.so.0), pthread-threaded OpenBLAS; NEEDED libgfortran.so.5",
+            "find libcudart* / libmpi* under /usr -> no matches; no libamdhip64, no libfabric/libefa anywhere -> no GPU and no interconnect/MPI linkage",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', '-march=x86', '-mtune=generic' -> generic x86-64 baseline, no arch-specific tuning",
+            "/opt is empty; single conda prefix at /usr/local -> only one build present in image"
+          ],
+          "flags": [
+            "-march=x86",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-clustree@sha256:878416fce524d6288208f2cc59fd10a878df012830f047ac53d39de06cf65e24",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-clustree:0.5.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

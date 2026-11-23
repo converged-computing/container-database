@@ -1,0 +1,178 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes 3.13.0 (bundled assembler used by AquilaSV step2/3)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/bin/SPAdes-3.13.0-Linux/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "prebuilt upstream binary tarball (SPAdes-3.13.0-Linux), vendored inside the noarch conda package",
+          "compiler": "GCC 5.3.1 20160406 (Red Hat 5.3.1-6) with glibc objects from GCC 4.4.7 (RHEL devtoolset-style build)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: type ET_EXEC, interpreter empty, needed []",
+            "scan_strings spades-core: 'GCC: (GNU) 5.3.1 20160406 (Red Hat 5.3.1-6)', 'libgomp', 'GOMP_'",
+            "/usr/local/conda-meta/aquila_sv-1.0-pyhdfd78af_0.json lists site-packages/bin/SPAdes-3.13.0-Linux/bin/spades-core etc. as package files",
+            "share/spades/VERSION present"
+          ],
+          "flags": [
+            "OpenMP runtime statically linked (libgomp / GOMP_ symbols present)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AquilaSV (aquila_sv 1.0) pipeline driver",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/aquila_sv-1.0-pyhdfd78af_0.json (noarch: python, package_type noarch_python)",
+            "/usr/local/bin/AquilaSV_step1|2|3 are setuptools console_script wrappers with shebang #!/usr/local/bin/python",
+            "conda build prefix placeholder /opt/conda/conda-bld/aquila_sv_1627099090903/_h_env_placehold..."
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (BAM utility dependency of AquilaSV)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_DYN, interpreter /lib64/ld-linux-x86-64.so.2, rpath $ORIGIN/../lib",
+            "dynamically linked to in-image libhts.so.3 (htslib conda package)",
+            "declared as a runtime dependency in /usr/local/conda-meta/aquila_sv-1.0-pyhdfd78af_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 2.21-r1071 (aligner dependency of AquilaSV)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC crosstool-NG 1.24.0.133_b0863d8_dirty (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic ET_DYN, rpath $ORIGIN/../lib, needed libz/libpthread/libm/libc",
+            "scan_strings: version string '2.21-r1071', 'GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty)', SIMD string 'sse4'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/aquila_sv@sha256:b03d2d163a13ed0f201f6e8cf73582b90e2a403a5e212eeb20438ced3b2e64a9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/aquila_sv:1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

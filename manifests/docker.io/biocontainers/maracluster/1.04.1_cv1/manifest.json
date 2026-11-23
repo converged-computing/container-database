@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MaRaCluster",
+        "arch": "amd64",
+        "binary": "/usr/bin/maracluster",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg package (biocontainers 'cv1' Debian/Ubuntu packaging)",
+          "compiler": "gcc/g++",
+          "compiler_version": "Ubuntu 7.5.0-3ubuntu1~18.04",
+          "evidence": [
+            "/var/lib/dpkg/info/maracluster.list lists only /usr/bin/maracluster",
+            "scan_strings: 'GCC: (Ubuntu 7.5.0-3ubuntu1~18.04)'",
+            "strings contain 'MaRaCluster', '1.04', 'boost' (Boost statically linked - no libboost_* in NEEDED)",
+            "inspect_elf: PIE ET_DYN, interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "OpenMP: libgomp.so.1 NEEDED + GOMP_/omp_get symbols",
+            "no libcudart/libamdhip64, no libmpi/libfabric/libefa in NEEDED",
+            "detect_provenance on /usr/bin found no build-system artifacts (binary-only distro install)"
+          ],
+          "flags": [
+            "-fopenmp",
+            "-fPIE/-pie"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/maracluster@sha256:74c0cd0758551d5cfa8fd43f015b6b4c8deb975b58f2de5f94cc4c493d08275c",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/maracluster:1.04.1_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

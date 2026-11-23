@@ -1,0 +1,178 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "phagefactor (MMseqs2 sequence search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda toolchain) + nvcc",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mmseqs2-18.8cc5c-hd6d6fdc_0.json",
+            "inspect_elf device_code: .nv_fatbin/.nvFatBinSegment/__nv_relfatbin",
+            "scan_strings matched sm_90, cudart, nvcc, CUDA in /usr/local/bin/mmseqs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "phagefactor (foldseek structural search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/foldseek",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda toolchain, x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/foldseek-10.941cd33-h5021889_1.json",
+            "/usr/local/conda-meta (conda prefix)",
+            "inspect_elf device_code: .nv_fatbin/.nvFatBinSegment/__nv_relfatbin",
+            "phagefactor conda pkg depends on foldseek: /usr/local/conda-meta/phagefactor-1.1.0-hdfd78af_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "phagefactor (phold/ESMFold PyTorch runtime, CPU-only)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pytorch-2.14.1-cpu_mkl_py313_h7b4a8e5_101.json (build string 'cpu_mkl')",
+            "torch/lib contains only libtorch_cpu.so - no libtorch_cuda.so, no libcudart",
+            "inspect_elf device_code: [] (no fatbin)",
+            "phagefactor depends on phold: /usr/local/conda-meta/phagefactor-1.1.0-hdfd78af_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/phagefactor@sha256:db2545e5b4480a811d402ecdfe78785cfc4b5034ea6e2f6a5a642a608874603e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/phagefactor:1.1.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,147 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OpenFOAM v2206 \u2014 ROCm/HIP GPU-offload linear-solver backend (petscFoam + PETSc 3.18.2)",
+        "arch": "amd64",
+        "binary": "/home/OpenFOAM/ThirdParty-v2206/platforms/linux64GccDPInt32/petsc-3.18.2/lib/libpetsc.so.3.018.2",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.80"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libHYPRE-2.26.0.so",
+          "libhipsparse.so.0",
+          "libhipblas.so.0",
+          "libhipsolver.so.0",
+          "libamdhip64.so.5",
+          "libmpi_mpifh.so.80",
+          "libmpi.so.80",
+          "libgfortran.so.5",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libdl.so.2",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "PETSc configure/make (OpenFOAM ThirdParty), configured --with-hip",
+          "compiler": "hipcc / AMD clang 15.0.0 (ROCm roc-5.3.3) for device code; GCC 9.4.0 (Ubuntu 20.04) host, gfortran",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libpetsc.so.3.018.2: NEEDED libamdhip64.so.5, libhipsparse.so.0, libhipblas.so.0, libhipsolver.so.0; sections .hip_fatbin/.hipFatBinSegment",
+            "strings libpetsc: gfx900, gfx906, gfx908, gfx90a, '--with-hip', 'hipcc', '-O3', 'AMD clang version 15.0.0 ... roc-5.3.3'",
+            "inspect_elf /openfoam/lib/libpetscFoam.so: NEEDED libpetsc.so.3.018, libmpi.so.80, OpenFOAM libs",
+            "/opt/rocm-5.3.3 present in image"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "/home/OpenFOAM/ThirdParty-v2206/platforms/linux64GccDPInt32/petsc-3.18.2/lib",
+          "/opt/rocm/lib",
+          "/opt/ompi/lib",
+          "/opt/ucx/lib",
+          "/opt/rocm/llvm/lib",
+          "/opt/rocm/hip/lib",
+          "/opt/rocm/hsa/lib",
+          "/usr/lib/gcc/x86_64-linux-gnu/9",
+          "/home/OpenFOAM/ThirdParty-v2206/petsc-3.18.2"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenFOAM v2206 (ESI/OpenCFD) \u2014 solver suite, CPU/MPI build",
+        "arch": "amd64",
+        "binary": "/home/OpenFOAM/OpenFOAM-v2206/platforms/linux64GccDPInt32Opt/bin/simpleFoam",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfiniteVolume.so",
+          "libfvOptions.so",
+          "libmeshTools.so",
+          "libsampling.so",
+          "libturbulenceModels.so",
+          "libincompressibleTurbulenceModels.so",
+          "libincompressibleTransportModels.so",
+          "libatmosphericModels.so",
+          "libOpenFOAM.so",
+          "libPstream.so",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "wmake (OpenFOAM native), WM_OPTIONS=linux64GccDPInt32Opt",
+          "compiler": "GCC (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf simpleFoam: needed libPstream.so, no libcudart/libamdhip64, no .hip_fatbin",
+            "inspect_elf libPstream.so: needed libmpi.so.80, runpath /opt/ompi/lib",
+            "inspect_elf libmpi.so.80.0.0: needed libucp.so.0/libucs.so.0",
+            "strings simpleFoam: 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)', 'OpenFOAM-v2206'",
+            "~250 solver/utility ELFs under platforms/linux64GccDPInt32Opt/bin, single platform dir"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/ompi/lib",
+          "/opt/ucx/lib",
+          "/opt/rocm/lib",
+          "/opt/rocm/llvm/lib",
+          "/opt/rocm/hip/lib",
+          "/opt/rocm/hsa/lib",
+          "/opt/rocm/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/openfoam@sha256:26a205957d51f88de06974b081e8eeee42b0417eed20d29d62102f95995cf6df",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/openfoam:2206.1.amd3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "beave",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/beave/beave_ext.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "14.4.0 (conda-forge gcc 14.4.0-7)",
+          "evidence": [
+            "/usr/local/conda-meta/beave-1.1.0-py313h2362204_1.json lists lib/python3.13/site-packages/beave/beave_ext.abi3.so as the only compiled object",
+            "inspect_elf: NEEDED = libstdc++.so.6, libgcc_s.so.1, libc.so.6 only; no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf: device_code = [] (no CUDA fatbin / HIP bundle sections)",
+            "scan_strings: .comment = 'GCC: (conda-forge gcc 14.4.0-7) 14.4.0'; 'nanobind' present; no openmp/omp_/cuda matches",
+            "find over / for *beave* ELF returns exactly one shared object -> single build variant",
+            "find for lib{mpi,cudart,amdhip64,fabric,efa,gomp,openblas}* under /usr/local/lib returns empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/beave@sha256:539d20abe745c8ad85a43ab37f5f565cfbd3726311d2e68f24bb080bb18e6f1f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/beave:1.1.0--py313h2362204_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

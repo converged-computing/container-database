@@ -1,0 +1,134 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Horovod 0.23.0 for TensorFlow (ROCm + OpenMPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/dist-packages/horovod-0.23.0-py3.9-linux-x86_64.egg/horovod/tensorflow/mpi_lib.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librccl.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libamdhip64.so.5",
+          "librccl.so.1",
+          "libtensorflow_framework.so.2",
+          "_pywrap_tensorflow_internal.so",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (RelWithDebInfo, via setup.py egg build)",
+          "compiler": "GCC 7.5.0 host / AMD clang 14.0.0 (roc-5.0.0) device",
+          "compiler_version": "",
+          "evidence": [
+            "/root/horovod/build/temp.linux-x86_64-3.9/RelWithDebInfo/CMakeCache.txt: CMAKE_CXX_COMPILER=/usr/bin/c++, ROCM_LIBRARIES=/opt/rocm/lib/libamdhip64.so, GPU_TARGETS=gfx900;gfx906;gfx908;gfx90a;gfx1030, NCCL:BOOL=OFF",
+            "horovod/metadata.json: {tensorflow: 2.7.0}",
+            "egg dir horovod-0.23.0-py3.9-linux-x86_64"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/openmpi/lib",
+          "/opt/rocm/lib",
+          "/opt/rocm-5.0.0/rccl/lib",
+          "/opt/rocm-5.0.0/hip/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorFlow 2.7.0 (ROCm build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/dist-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "librccl.so.1",
+          "libtensorflow_framework.so.2",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libhsa-runtime64.so.1",
+          "libamdhip64.so.5",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "AMD clang 14.0.0 (ROCm roc-5.0.0, LLVM 235b6880) for device; GCC 7.5.0 (Ubuntu 18.04) for host",
+          "compiler_version": "",
+          "evidence": [
+            "/root/tensorflow/.tf_configure.bazelrc: build --config=rocm, ROCM_PATH=/opt/rocm-5.0.0, ROCBLAS_TENSILE_LIBPATH=/opt/rocm-5.0.0/lib/library",
+            "tensorflow/python/platform/build_info.py: is_rocm_build=True, is_cuda_build=False, is_tensorrt_build=False",
+            "dist-info: tensorflow-2.7.0",
+            "source tree /root/tensorflow present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crccl___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Clibtensorflow_Uframework_Uimport_Ulib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "../local_config_rocm/rocm/rocm/lib",
+          "/opt/rocm-5.0.0/lib",
+          "/opt/rocm-5.0.0/hip/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "amdih/tensorflow@sha256:664fbd3e38234f5b4419aa54b2b81664495ed0a9715465678f2bc14ea4b7ae16",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/tensorflow:rocm5.0-tf2.7-dev",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CPython 3.7 interpreter (runtime host for bz2file)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "gcc",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2",
+            "scan_strings on /usr/bin/python3.7 shows GCC build marker; no -O/-march tuning strings -> generic distro flags",
+            "NEEDED list contains only base system libs: no libmpi/libmpich/libopen-pal, no libcudart/libamdhip64, no libfabric/libefa",
+            "/opt empty and /usr/local/bin empty -> no custom-built HPC stack in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bz2file (CPython _bz2 extension module)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python3.7/lib-dynload/_bz2.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libbz2.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) stock python3.7 build",
+          "compiler": "gcc (GCC marker in interpreter)",
+          "compiler_version": "",
+          "evidence": [
+            "bz2file 0.98 installed as pure-Python /usr/lib/python3/dist-packages/bz2file.py + bz2file-0.98.egg-info (Debian dist-packages layout, image tag v0.98-2-deb-py3)",
+            "only compiled dependency is CPython's _bz2 extension, dynamically linked to system libbz2.so.1.0 (/lib/x86_64-linux-gnu/libbz2.so.1.0.4)",
+            "detect_provenance found no build system metadata (no CMake/Spack/make logs) -> distro-packaged binary",
+            "no RPATH/RUNPATH; resolves via default loader paths"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bz2file@sha256:ba2c4611700ef6204cef3d89b1e62b95eaf5c1952c9977564bb4d8ac8fd94c2b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bz2file:v0.98-2-deb-py3_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

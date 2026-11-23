@@ -1,0 +1,161 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "leidenalg (native graph-clustering extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/leidenalg/_c_leiden.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblibleidenalg.so.1",
+          "libigraph.so.4",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/leidenalg-0.12.0-py313h7033f15_0.json",
+            "/usr/local/conda-meta/history lists leidenalg=0.12.0 as an explicit mulled spec",
+            "NEEDED: liblibleidenalg.so.1 + libigraph.so.4, pure CPU C++ libs",
+            "arpack-3.9.1-nompi build (serial, no MPI)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tangram-sc (PyTorch CPU/MKL compute engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: conda create -c conda-forge -c bioconda --strict-channel-priority tangram-sc=1.0.4 anndata=0.13.4 tissue-sc=1.0.1 harmonypy=2.1.0 leidenalg=0.12.0 -p /usr/local --copy",
+            "/usr/local/conda-meta/libtorch-2.14.1-cpu_mkl_hc3c961d_101.json",
+            "conda build string 'cpu_mkl' also present as string in libtorch_cpu.so",
+            "NEEDED shows libmkl_intel_lp64/libmkl_core/libmkl_gnu_thread (Intel MKL BLAS/LAPACK)",
+            "threading via libomp.so + libgomp.so.1 (llvm-openmp 23.1.4, _openmp_mutex 8_kmp_llvm)",
+            "no libcudart/libamdhip64 anywhere under /usr/local; empty fatbin/device_code",
+            "no libmpi/libfabric/libefa present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "numpy/scipy numerical core (MKL BLAS)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/numpy/_core/_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/numpy-2.5.4-py313hb5f73ae_0.json",
+            "libblas-3.11.0-11_h5875eb1_mkl / libcblas-3.11.0-11_hfef963f_mkl / liblapack-3.11.0-11_h5e43f62_mkl (MKL-provided BLAS slot)",
+            "NEEDED libcblas.so.3 resolves to the MKL netlib shim via rpath $ORIGIN/../../../..",
+            "mkl-2026.1.0 installed; also libopenblas-0.3.34 present as a secondary provider"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-456f4b16ca146ad4429e39c2346c1cc9b3b16e00@sha256:d0c78df79d175766330d9cbcf0ac29400c78e840837c2ad76ff235eab03fe877",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-456f4b16ca146ad4429e39c2346c1cc9b3b16e00:6dbaeaf65b238428ef802f12cd9185d3538de455-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

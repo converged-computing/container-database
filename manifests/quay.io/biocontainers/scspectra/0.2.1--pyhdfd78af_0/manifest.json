@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "scSpectra 0.2.1 (Spectra, single-cell gene program discovery) \u2014 PyTorch CPU backend",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libblas.so.3",
+          "libsleef.so.3",
+          "libgomp.so.1",
+          "libprotobuf.so.28.2.0",
+          "libabsl_*.so.2407.0.0 (many)",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, biocontainers image)",
+          "compiler": "conda-forge GCC toolchain (x86_64-conda-linux-gnu present in /usr/local)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix at /usr/local",
+            "/usr/local/conda-meta/scspectra-0.2.1-pyhdfd78af_0.json: noarch python package, package_type noarch_python, channel file:///opt/mambaforge/envs/bioconda/conda-bld/noarch, depends pytorch >=2.0.0,<3.0.0",
+            "scspectra ships only .py/.pyc (Spectra/*.py incl. Spectra_gpu.py) - no compiled extension of its own",
+            "/usr/local/conda-meta/pytorch-2.5.1-cpu_generic_py312h2b7556c_3.json and libtorch-2.5.1-cpu_generic_h00f31c6_3.json (conda-forge linux-64), constrains 'pytorch-gpu 99999999' => GPU variant excluded",
+            "inspect_elf(libtorch_cpu.so): NEEDED has no libcudart/libcublas/libamdhip64; device_code empty (no fatbin)",
+            "torch/lib contains only libc10/libtorch/libtorch_cpu/libshm/libtorch_global_deps - no libtorch_cuda.so",
+            "find libcudart* under /usr/local -> none",
+            "BLAS via generic libblas/libcblas/liblapack .so.3 (conda netlib/openblas switch), OpenMP via libgomp",
+            "scan_strings libtorch_cpu.so: 'avx512' kernels present (runtime dispatch)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scspectra@sha256:a3596ca9af0ebd98e3102fe55fe7adb9eb2e4b46d312839a1c0b5fc3fcd093f7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scspectra:0.2.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

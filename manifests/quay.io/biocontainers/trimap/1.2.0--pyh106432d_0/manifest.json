@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "trimap",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env install rooted at /usr/local",
+            "/usr/local/conda-meta/trimap-1.2.0-pyh106432d_0.json: noarch=python, package_type=noarch_python, depends numba>=0.57, numpy>=1.23, python-annoy>=1.17.3, pytorch>=2.1, scikit-learn>=1.2",
+            "trimap package files are only .py/.pyc -> no ELF shipped by the app itself",
+            "conda-meta names pytorch-2.13.0-cpu_mkl_py314_* and libtorch-2.13.0-cpu_mkl_* ",
+            "inspect_elf libtorch_cpu.so NEEDED has libmkl_*/libomp/libsleef and NO libcudart/libamdhip64/libmpi/libfabric; device_code empty (no fatbin)",
+            "torch/lib contains only libtorch_cpu.so - no libtorch_cuda.so / libtorch_hip.so",
+            "find libcudart* -> [] ; find libamdhip64* -> [] ; find libmpi* -> [] ; find libfabric* -> []",
+            "trimap/torch_trimap.py mentions 'cuda'/'mps' device strings, but no CUDA runtime exists in image -> CPU execution only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/trimap@sha256:e46286bb075661800b68edd06cacdce815a30240529cd69ceec1e854271ff7f4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/trimap:1.2.0--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

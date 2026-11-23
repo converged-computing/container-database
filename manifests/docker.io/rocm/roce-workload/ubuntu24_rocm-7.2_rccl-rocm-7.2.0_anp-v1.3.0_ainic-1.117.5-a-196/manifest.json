@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rccl-tests",
+        "arch": "amd64",
+        "binary": "/root/rocm-systems/projects/rccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libmpi.so.40",
+          "librccl.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "amdclang++ (ROCm 7.2.0, clang 22.0.0) via hipified make build",
+          "compiler_version": "",
+          "evidence": [
+            "/root/rocm-systems/projects/rccl-tests/Makefile (detect_provenance: build_system=make)",
+            "/root/rccl-tests -> /root/rocm-systems/projects/rccl-tests; binaries in build/ alongside .o objects (in-tree make build)",
+            "RUNPATH /root/rccl/build/release points at source-built RCCL (librccl.so.1)",
+            "/root/rccl/build/release/CMakeCache.txt: rccl built with CMAKE_CXX_COMPILER=/opt/rocm/bin/amdclang++, CMAKE_BUILD_TYPE=Release (-O3 -DNDEBUG), GPU_TARGETS=gfx90a;gfx942;gfx950, ROCM_PLATFORM_VERSION=7.2.0, COLLTRACE=ON, ROCTX=ON, ENABLE_MSCCL_KERNEL=OFF",
+            "strings in binary: 'clang version 22.0.0' (ROCm 7.2 amdclang), 'amdgcn-amd-amdhsa', offload bundles amdhsa--gfx90a/gfx942/gfx950",
+            "MPI: libmpi.so.40 resolved from source-built Open MPI at /root/ompi/install (libmpi.so.40.30.6, strings '4.1.6'); launcher /root/ompi/install/bin/mpirun used by /usr/local/bin/run_rccl.sh",
+            "Network plugin selected at runtime via NCCL_NET_PLUGIN=librccl-anp.so (/root/amd-anp/build/librccl-anp.so -> NEEDED libionic.so.1 -> libibverbs.so.1): AMD AI-NIC / RoCE (ionic) transport, not libfabric/EFA",
+            "ROCm install present at /opt/rocm -> /opt/rocm-7.2.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/root/rccl/build/release"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/roce-workload@sha256:8301f8dfc93666b3ab9d8dc3a74d01e9bf5a5e0a271986b68a237a780692ab13",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/roce-workload:ubuntu24_rocm-7.2_rccl-rocm-7.2.0_anp-v1.3.0_ainic-1.117.5-a-196",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

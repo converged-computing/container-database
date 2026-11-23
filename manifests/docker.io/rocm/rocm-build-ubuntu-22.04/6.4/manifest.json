@@ -1,0 +1,188 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AOCL 4.2.0 ScaLAPACK (AMD-optimized distributed dense linear algebra)",
+        "arch": "amd64",
+        "binary": "/opt/AMD/aocl/aocl-linux-gcc-4.2.0/gcc/lib_LP64/libscalapack.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libflame.so",
+          "libaoclutils.so",
+          "libblis-mt.so.4",
+          "libmpi_usempif08.so.40",
+          "libmpi_usempi_ignore_tkr.so.40",
+          "libmpi_mpifh.so.40",
+          "libmpi.so.40",
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt AOCL tarball (AMD Jenkins), not built in image",
+          "compiler": "GCC 13.1.1 20230614 (Red Hat 13.1.1-4)",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'GCC: (GNU) 13.1.1 20230614 (Red Hat 13.1.1-4)', 'openmpi-4.1.5', 'ompi'",
+            "RUNPATH /home/amd/openmpi-4.1.5/gcc/lib (vendor build host path, absent in image)",
+            "sibling libfftw3_mpi RUNPATH /home/amd/jenkins/workspace/AOCL_Month_Release_Package_Genoa/...",
+            "install layout /opt/AMD/aocl/aocl-linux-gcc-4.2.0 + amd-libs.cfg env script"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/amd/openmpi-4.1.5/gcc/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Mellanox SHARP in-network collectives (sharp_hello / sharp_cmd / sharp_am)",
+        "arch": "amd64",
+        "binary": "/opt/mellanox/sharp/bin/sharp_hello",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsharp_coll.so.5",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt NVIDIA/Mellanox SHARP package installed under /opt/mellanox/sharp",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH $ORIGIN/../lib:/opt/mellanox/sharp/lib (relocatable vendor layout)",
+            "libsharp_coll.so.5.0.1 NEEDED: libsharp.so.6, libucs.so.0, libibverbs.so.1, libmlx5.so.1, libibumad.so.3",
+            "libsharp.so.6.1.0 / libsharp_coll.so.5.0.1 versioned vendor sonames"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/opt/mellanox/sharp/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MPICH (mpiexec/hydra launcher + libmpich)",
+        "arch": "amd64",
+        "binary": "/usr/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhwloc.so.15",
+          "libslurm.so.37",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian/apt package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/mpich.list present -> Ubuntu 22.04 'mpich' deb",
+            "libmpich.so.12.2.0 soname libmpich.so.12 (MPICH 4.0.x series)",
+            "libmpich NEEDED: libfabric.so.1 + libhwloc.so.15 -> ch4:ofi netmod (strings 'ch4:ofi','ch3:' present)",
+            "mpiexec.hydra NEEDED libslurm.so.37 -> SLURM-aware launcher"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AOCL 4.2.0 BLIS multithreaded BLAS (CPU/OpenMP, serial-MPI-free variant)",
+        "arch": "amd64",
+        "binary": "/opt/AMD/aocl/aocl-linux-gcc-4.2.0/gcc/lib_LP64/libblis-mt.so.4.2.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libgomp.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt AOCL tarball",
+          "compiler": "GCC 13.1.1 20230614 (Red Hat 13.1.1-4)",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'BLIS 4.2.0', 'GCC: (GNU) 13.1.1 20230614 (Red Hat 13.1.1-4)'",
+            "no MPI in NEEDED -> shared-memory OpenMP only (libgomp)",
+            "AOCL release targeted at AMD Zen (Genoa) per sibling Jenkins workspace path"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/rocm-build-ubuntu-22.04@sha256:418c302bda22fec4b462632d232b8c5121c80320b4a576b7557293d2f19f8396",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/rocm-build-ubuntu-22.04:6.4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

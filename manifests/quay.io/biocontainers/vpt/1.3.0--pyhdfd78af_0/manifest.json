@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vpt (Vizgen Post-processing Tool)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vpt",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/vpt-1.3.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python, files are only .py/.pyc + bin/vpt unix_python_entry_point",
+            "/usr/local/bin/vpt is a 247-byte python shebang script -> /usr/local/bin/python3.10",
+            "inspect_elf(/usr/local/bin/python3.10): NEEDED libpthread/libdl/libutil/libm/libc only, RPATH $ORIGIN/../lib, no GPU/MPI libs",
+            "No .so files in vpt or vpt_core site-packages dirs (pure Python)",
+            "torch/lib contains only libtorch.so, libtorch_cpu.so, libc10.so, libshm.so, libtorch_global_deps.so - no libtorch_cuda.so / libc10_cuda.so",
+            "inspect_elf(libtorch_cpu.so): NEEDED lapack/cblas/blas/sleef/libgomp/protobuf/absl, device_code=[] (no fatbin)",
+            "/usr/local/conda-meta/pytorch-2.4.1-cpu_generic_py310hcbfaffa_0.json (cpu_generic build string)",
+            "torch/version.py: cuda=None, hip=None",
+            "find libcudart* -> none; libamdhip64* -> none; libmpi.so* -> none; libfabric* -> none (image-wide)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/vpt@sha256:2dd7450752aa47e9c9478ae413c38d941701d12da0bfc89ab12ae1b0b20f4fe5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/vpt:1.3.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

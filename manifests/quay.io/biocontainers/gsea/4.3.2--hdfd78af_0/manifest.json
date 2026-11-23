@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GSEA (Gene Set Enrichment Analysis) 4.3.2",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gsea-cli (shell launcher) -> JVM /usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gsea-4.3.2-hdfd78af_0.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\", depends=[openjdk]",
+            "/usr/local/bin/gsea-cli: exec java --module-path=/usr/local/share/gsea-4.3.2-0/modules --module=org.gsea_msigdb.gsea/xapps.gsea.CLI",
+            "inspect_elf /usr/local/bin/java -> NEEDED libjli.so, libc.so.6 only",
+            "inspect_elf libjvm.so -> NEEDED libdl/libpthread/librt/libstdc++/libm/libc; no libcudart/libamdhip64",
+            "find libcudart*/ *mpi* under /usr -> [] (no GPU runtime, no MPI in image)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gsea@sha256:0010041fff53d3b4b73911e86c1337ff9f509787356470a6aa06640c86164dee",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gsea:4.3.2--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

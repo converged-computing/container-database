@@ -1,0 +1,159 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hmmer (HMMER 3.4 marker-gene search used by COMEBin, MPI-enabled build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-h7d74f8d_5.json",
+            "inspect_elf /usr/local/bin/hmmsearch NEEDED libmpi.so.40 -> OpenMPI 4.x ABI",
+            "/usr/local/lib/libmpi.so.40 -> real file libmpi.so.40.30.6 (OpenMPI 4.1.x), NEEDED libopen-rte.so.40 + libopen-pal.so.40",
+            "libopen-pal.so.40.30.3 NEEDED has no libfabric/libefa/libucp -> no high-speed-fabric transport linked; TCP/shared-memory BTL only",
+            "/usr/local/bin/mpirun, ompi_info, .openmpi-post-link.sh present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "comebin (COMEBin 1.1.0 \u2014 PyTorch CPU/MKL backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, biocontainers image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env at /usr/local",
+            "/usr/local/conda-meta/comebin-1.1.0-hdfd78af_2.json: noarch python package, channel conda-bld/noarch, depends pytorch >=2.13,<2.14",
+            "/usr/local/conda-meta/pytorch-2.13.0-cpu_mkl_py313_h80c0f76_102.json -> build string 'cpu_mkl' (CPU-only MKL variant)",
+            "torch/version.py: __version__='2.13.0', cuda=None, hip=None, rocm=None, xpu=None",
+            "no libtorch_cuda.so / libcudart / libamdhip64 anywhere under /usr/local (find returned empty for libcud*)",
+            "libtorch_cpu.so NEEDED shows Intel MKL + libomp/libgomp, no GPU runtime",
+            "strings contain 'avx512' -> runtime-dispatched x86 vector kernels"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "comebin helper toolchain (bwa 0.7.x \u2014 plain CPU/pthreads build; same pattern as samtools/bedtools/prodigal)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env), comebin json depends on bwa >=0.7.17,<0.8, samtools >=1.20, bedtools, prodigal, fraggenescan",
+            "inspect_elf /usr/local/bin/bwa: pthreads only, no MPI, no GPU runtime",
+            "inspect_elf /usr/local/bin/samtools: libhts.so.3 + ncurses, pthreads only",
+            "rpath $ORIGIN/../lib -> resolves inside /usr/local/lib conda env"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/comebin@sha256:32ce04758ca5d19450809d2423f2b4a28e50687c7a9f565affa759ba247f9c6f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/comebin:1.1.0--hdfd78af_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

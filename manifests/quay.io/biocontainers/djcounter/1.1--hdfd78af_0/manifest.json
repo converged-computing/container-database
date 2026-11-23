@@ -1,0 +1,148 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "meryl",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/meryl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcurl.so.4",
+          "liblzma.so.5",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-19)",
+          "evidence": [
+            "inspect_elf NEEDED list contains libgomp.so.1 and no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings: GCC: (conda-forge gcc 14.3.0-19), conda-linux-gnu, -O2/-O4",
+            "/usr/local/conda-meta/meryl-1.4.2-hd19868c_0.json",
+            "device_code empty: no embedded fatbin/PTX"
+          ],
+          "flags": [
+            "-O2",
+            "-O4"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-19)",
+          "evidence": [
+            "inspect_elf NEEDED list: libhts.so.3 + ncurses, no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings: GCC: (conda-forge gcc 14.3.0-19), conda-linux-gnu, -O2",
+            "/usr/local/conda-meta/samtools-1.24-h9dcdb79_1.json",
+            "device_code empty: no embedded fatbin/PTX"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "djcounter",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/djcounter-kmer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/djcounter-1.1-hdfd78af_0.json shows noarch_generic, only bin/ + share/ script and data files",
+            "inspect_elf on both bin entries returns is_elf=false (821 and 913 bytes)",
+            "read_text shows pure bash dispatcher wrappers calling exec on shell scripts"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/djcounter@sha256:11c9b5dbc57837114975a5f4e5e49dc2952cafa93a62149727fbbf6befa4cecc",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/djcounter:1.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

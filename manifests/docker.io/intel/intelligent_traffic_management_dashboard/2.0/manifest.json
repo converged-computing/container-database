@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-intelligent-traffic-management-dashboard (Flask web service, CPython 3.10 interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (Ubuntu 22.04 jammy python3.10) + pip install of requirements.txt",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/etc/os-release: Ubuntu 22.04 LTS (jammy)",
+            "/app/server.py + /app/requirements.txt (Flask==1.1.2, influxdb==5.3.0, psycopg2-binary==2.9.2) - pure-Python application, no compiled HPC kernel",
+            "/opt is empty; /usr/local/bin holds only pip console scripts (flask, normalizer)",
+            "no CMakeCache.txt / spack spec / build log found; detect_provenance returned build_system=unknown for /app and dist-packages",
+            "only native extensions present: markupsafe/_speedups and psycopg2/_psycopg (NEEDED libpq-30c1c89d.so.5.14, RPATH $ORIGIN/../psycopg2_binary.libs -> manylinux wheel)",
+            "find for *cudart*, *mpi*, *fabric* ELFs returned no matches anywhere in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intelligent_traffic_management_dashboard@sha256:5d4fbab68ee2fa2577d8f93227039d1f8501676a853e2c0a2c5cc7d2ea1d94ee",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intelligent_traffic_management_dashboard:2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

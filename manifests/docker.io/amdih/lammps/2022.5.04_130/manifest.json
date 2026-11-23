@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "LAMMPS (Kokkos/HIP, AMD ROCm build)",
+        "arch": "amd64",
+        "binary": "/opt/lammps/bin/lmp",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libamdhip64.so.5",
+          "libhwloc.so.15",
+          "libdl.so.2",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake + Kokkos (installed KokkosConfig in /opt/lammps/lib/cmake/Kokkos)",
+          "compiler": "/opt/rocm-5.1.0/hip/bin/hipcc (HIPCC / clang)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /opt/lammps/bin/lmp: NEEDED libamdhip64.so.5, libmpi.so.40; RUNPATH /opt/rocm-5.1.0/{hip/lib,lib}, /opt/lammps/tpl/openmpi/lib; sections .hip_fatbin/.hipFatBinSegment",
+            "read_text /opt/lammps/lib/cmake/Kokkos/KokkosConfigCommon.cmake: Kokkos_DEVICES SERIAL;HIP, Kokkos_ARCH VEGA906, Kokkos_CXX_COMPILER hipcc",
+            "scan_strings lmp: 'hipv4-amdgcn-amd-amdhsa--gfx900/906/908/90a', 'LAMMPS version', '4 May 2022', 'rocm-5.1.0', 'KOKKOS'",
+            "find: only one lmp ELF in image; /opt/lammps/lib has libkokkoscore.a/libkokkoscontainers.a",
+            "inspect_elf mca_pml_ucx.so -> libucp/libucs; find libuct_* -> only rocm & cma"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-5.1.0/hip/lib",
+          "/opt/rocm-5.1.0/lib",
+          "/opt/lammps/tpl/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/lammps@sha256:d885a385d8d8c54e1ed82a6ca601f3f5db0781aa2439c01879998984e9e85b69",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/lammps:2022.5.04_130",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

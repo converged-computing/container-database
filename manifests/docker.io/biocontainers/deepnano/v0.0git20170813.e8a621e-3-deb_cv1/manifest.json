@@ -1,0 +1,139 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "DeepNano (align_2d helper)",
+        "arch": "amd64",
+        "binary": "/usr/lib/deepnano/align_2d",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (debhelper/dh_python2), dpkg-installed",
+          "compiler": "g++ (GNU C++, inferred from libstdc++/libgcc_s linkage)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/deepnano.list lists /usr/lib/deepnano/align_2d",
+            "/usr/share/doc/deepnano/copyright: Upstream-Name: DeepNano, Debian BSD-3-clause packaging",
+            "/var/lib/dpkg/info/deepnano.postinst contains dh_python2 pycompile stanza",
+            "inspect_elf: NEEDED libstdc++.so.6 + libgcc_s.so.1, no RPATH/RUNPATH, binary stripped (no .comment strings)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DeepNano (realign helper)",
+        "arch": "amd64",
+        "binary": "/usr/lib/deepnano/realign",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (debhelper/dh_python2), dpkg-installed",
+          "compiler": "g++ (GNU C++, inferred from libstdc++/libgcc_s linkage)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/deepnano.list lists /usr/lib/deepnano/realign",
+            "/usr/share/doc/deepnano/copyright: Files-Excluded: training/realign (repacked source)",
+            "inspect_elf: NEEDED libstdc++.so.6 + libgcc_s.so.1, no RPATH/RUNPATH, stripped"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DeepNano basecaller (Python2/Theano runtime stack)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg); entry points are /bin/sh wrappers -> Python scripts",
+          "compiler": "gcc (Debian stock python2.7); Theano JIT-compiles C via g++ at runtime",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/deepnano_basecall is a /bin/sh wrapper exec'ing /usr/share/deepnano/basecall.py",
+            "/usr/share/deepnano/rnn_fin.py imports theano, theano.tensor, numpy",
+            "/usr/lib/python2.7/dist-packages/theano contains NO compiled .so and no pygpu/gpuarray -> CPU-only Theano backend",
+            "no libcudart/libcuda/libamdhip64 anywhere under /usr (find for *cuda* matched only libicudata)",
+            "numpy/core/_multiarray_umath.so NEEDED libblas.so.3; numpy/linalg/_umath_linalg.so NEEDED liblapack.so.3 + libblas.so.3",
+            "h5py/h5.so and h5py/defs.so NEEDED libhdf5_serial.so.103 (serial HDF5, no MPI)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/deepnano@sha256:3d57cf0d5ca3538bc27d2861eea0604d6dcf5271a2fb5027fb7429e42f850d6d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/deepnano:v0.0git20170813.e8a621e-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

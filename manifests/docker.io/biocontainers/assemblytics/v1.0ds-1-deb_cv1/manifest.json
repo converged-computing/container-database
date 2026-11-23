@@ -1,0 +1,132 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MUMmer - C++ delta/coords utilities (delta-filter, show-coords, show-snps, show-aligns, show-diff, show-tiling, delta2maf, delta2blocks, mummer-annotate)",
+        "arch": "amd64",
+        "binary": "/usr/bin/delta-filter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), g++ 8 (buster default toolchain)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ELF ET_DYN (PIE) amd64, interp /lib64/ld-linux-x86-64.so.2",
+            "inspect_elf NEEDED = libstdc++/libm/libgcc_s/libc -> plain C++ build",
+            "identical linkage on show-coords, show-snps, delta2maf, mummer-annotate -> one build of the package",
+            "no libmpi/libcudart/libamdhip64/libfabric/libefa/libgomp in NEEDED",
+            "no RPATH/RUNPATH",
+            "/usr/share/doc/mummer Debian changelog + dpkg 'Package: mummer'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MUMmer - mummer (maximal-exact-match engine; Assemblytics alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/mummer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), debhelper/make",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ELF ET_DYN (PIE) amd64, interp /lib64/ld-linux-x86-64.so.2",
+            "inspect_elf NEEDED = [libc.so.6] only; no libmpi*, no libcudart/libamdhip64, no libfabric/libefa, no libgomp",
+            "no RPATH/RUNPATH -> resolves against system /lib/x86_64-linux-gnu",
+            "/usr/share/doc/mummer/{changelog.Debian.gz,README.Debian,copyright} -> Debian-packaged MUMmer 3.x",
+            "dpkg status lists 'Package: mummer'",
+            "scan_strings found only GLIBC_ version tags; no -fopenmp/arch strings"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Assemblytics (pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/bin/Assemblytics",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/Assemblytics is a #!/bin/bash wrapper that prepends /usr/share/assemblytics/bin to PATH and exec's web_pipeline",
+            "/usr/share/assemblytics/bin contains only interpreted stages: *.py (Python 2), *.pl (Perl), *.R (Rscript), web_pipeline (bash)",
+            "/usr/share/doc/assemblytics/{changelog.Debian.gz,copyright} present",
+            "dpkg status: 'Package: assemblytics' 'Version: 1.0+ds-1', Architecture: all"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/assemblytics@sha256:48524b7d3244777f296f4251d035e199ee0b7dd376e9d739c0ab45de480ba09b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/assemblytics:v1.0ds-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

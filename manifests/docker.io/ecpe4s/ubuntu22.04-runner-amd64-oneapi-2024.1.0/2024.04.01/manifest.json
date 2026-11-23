@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, GPU-offload)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.12/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI apt package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "same Intel MPI 2021.12 package as IMB-MPI1, separate GPU-enabled executable",
+            "strings in binary: 'zeInit', 'zeMemAllocDevice', 'ze_api', 'level_zero', 'ZE_' and also 'cudaMalloc' -> device buffers obtained through dlopen'd runtimes, no DT_NEEDED on any GPU runtime",
+            "libmpi.so.12 strings include 'libze_loader' and 'I_MPI_OFFLOAD' -> Intel MPI GPU-aware (Level Zero) path",
+            "Level Zero loader present in image: /usr/lib/x86_64-linux-gnu/libze_loader.so.1.14.0 from /etc/apt/sources.list.d/intel-graphics.list (jammy/lts/2350 unified)",
+            "SYCL runtime available: /opt/intel/oneapi/compiler/2024.1/lib/libsycl.so.7"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.12/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI apt package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/etc/apt/sources.list.d/oneAPI.list -> deb https://apt.repos.intel.com/oneapi all main",
+            "installed under /opt/intel/oneapi/mpi/2021.12 (oneAPI 2024.1 layout, also exposed via /opt/intel/oneapi/2024.1/bin)",
+            "detect_provenance on /opt/intel/oneapi/mpi/2021.12: no build_system/CMakeCache evidence -> binary distribution",
+            "strings: 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-39/-44)' = Intel's RHEL-based build host, not built in this image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-oneapi-2024.1.0@sha256:7545fb4f37f62f7e85b5cfbbbbafb485172e46bcb2cc91620b43d83696efb76f",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-oneapi-2024.1.0:2024.04.01",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

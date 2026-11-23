@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel SceneScape Analytics (scene analytics/tracking service; native fast_geometry pybind11 extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/fast_geometry/fast_geometry.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pybind11 / pip-installed C++ extension (no dist-info, installed into site-packages)",
+          "compiler": "gcc",
+          "compiler_version": "12.2.0 (Debian 12.2.0-14+deb12u1)",
+          "evidence": [
+            "scan_strings: 'GCC: (Debian 12.2.0-14+deb12u1)', 'pybind11', 'GLIBCXX_'",
+            "inspect_elf NEEDED contains only libstdc++/libm/libgcc_s/libc - no GPU, no MPI, no fabric",
+            "find libcudart* / libamdhip64* / libOpenCL* / libze_* across / returned empty",
+            "find libopenvino* returned empty -> no inference accelerator runtime in this image",
+            "/opt is empty; app code lives in /usr/local/lib/python3.11/site-packages/{analytics,scene_common,fast_geometry} and /home/scenescape/Scenescape"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/scenescape-analytics@sha256:4e61af35033e554cb9af700252615b532b9cad868b765ac7e9c176b5bae07c19",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/scenescape-analytics:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

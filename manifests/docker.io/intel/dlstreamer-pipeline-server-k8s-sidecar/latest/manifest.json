@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "dlstreamer-pipeline-server-k8s-sidecar (CPython 3.11 MQTT sidecar)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CPython configure/make (official python:3.11 Debian bullseye base image)",
+          "compiler": "gcc",
+          "compiler_version": "Debian 10.2.1-6",
+          "evidence": [
+            "/usr/local/bin/python3.11 ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libpython3.11.so.1.0, libc.so.6], no RPATH/RUNPATH",
+            "/usr/local/lib/libpython3.11.so.1.0 NEEDED=[libpthread, libdl, libutil, libm, libc] only; SONAME libpython3.11.so.1.0",
+            "scan_strings on libpython3.11.so.1.0: 'GCC: (Debian 10.2.1-6)', version string '3.11.0'",
+            "payload is pure Python: /app/sidecar.py (Intel Corp 2022, BSD-3-Clause) + /app/requirements.txt 'paho-mqtt==1.6.1'",
+            "site-packages contains only paho (1.6.1), pip, setuptools, wheel - no compiled extensions, no numpy",
+            "no libcudart/libamdhip64/libOpenCL/level-zero, no libmpi/libfabric/libefa/libucp anywhere under / (full *.so* sweep)",
+            "/opt empty; no other application ELF outside base-OS utilities"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "intel/dlstreamer-pipeline-server-k8s-sidecar@sha256:98769d7d01813d008df3ec7cdbbb65680b355c0f0af744a3cb931700b4846121",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/dlstreamer-pipeline-server-k8s-sidecar:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

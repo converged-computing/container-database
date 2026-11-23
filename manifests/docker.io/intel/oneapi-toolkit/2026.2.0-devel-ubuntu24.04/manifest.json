@@ -1,0 +1,331 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB) - GPU-enabled build (Level Zero + CUDA, dlopen)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.19/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "handwritten Makefile (IMB src_cpp, GPU target)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler (icpx, --driver-mode=g++ --intel)",
+          "compiler_version": "2026.0.0 (2026.0.0.20260331)",
+          "evidence": [
+            "inspect_elf: no libze_loader/libcudart in DT_NEEDED; libdl.so.2 present -> runtime dlopen",
+            "strings: 'libze_loader.so.1', 'zeInit', 'zeMemAllocDevice', 'zeCommandQueue'",
+            "strings: 'libcudart.so', 'cudaMalloc', 'cudaMemcpy', 'cudaFree'",
+            "strings: '-D GPU_ENABLE -I /p/pdsd/scratch/jenkins/artefacts_impi_2019/cuda/12.0.0/include -D CUDA_INCLUDE_DIR -I /build/impi/src/mpl/src/gpu/intel/include/ze/api -D ZE_INCLUDE_DIR'",
+            "no fatbin/offload section found -> host-side GPU driver API only",
+            "sibling: IMB-RMA-GPU with identical linkage"
+          ],
+          "flags": [
+            "-D GPU_ENABLE",
+            "-D CUDA_INCLUDE_DIR",
+            "-D ZE_INCLUDE_DIR",
+            "-g",
+            "-O0",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-D MPI1",
+            "-fveclib=SVML"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB) - CPU build",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.19/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "handwritten Makefile (IMB src_cpp)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler (icpx, --driver-mode=g++ --intel)",
+          "compiler_version": "2026.0.0 (2026.0.0.20260331)",
+          "evidence": [
+            "ELF DT_NEEDED read via inspect_elf: libmpi.so.12, no GPU runtime",
+            "strings: 'Intel(R) oneAPI DPC++/C++ Compiler 2026.0.0 (2026.0.0.20260331)'",
+            "strings: '--driver-mode=g++ --intel -I /build/impi/_package/raw/x86_64/include -D MPI1 -g -O0 -Wall -Wextra -Werror -c -o MPI1/CPU/MPI1_suite.o'",
+            "sibling CPU binaries: IMB-NBC, IMB-RMA, IMB-P2P, IMB-MT (IMB-MT adds libiomp5.so)"
+          ],
+          "flags": [
+            "-g",
+            "-O0",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-D MPI1",
+            "-fveclib=SVML"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Distribution for LINPACK (HPL / mp_linpack) - Intel GPU offload build",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2026.2/share/mkl/benchmarks/mp_linpack/xhpl_intel64_dynamic_gpu",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Intel internal release build (Jenkins stash path in RUNPATH)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler 2026.2.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libze_loader/libsycl in DT_NEEDED; libdl.so.2 present -> dlopen",
+            "strings: 'libze_loader.so.1', 'libze_loader.so', 'libOpenCL' -> Intel GPU via Level Zero / OpenCL at runtime",
+            "no CUDA/HIP strings and no fatbin section -> Intel GPU only",
+            "RUNPATH '/mnt/cache/cache/stash/intel-mpi/2021.17.0-RC_l339_w336/lnx/package/mpi/2021.17/lib'",
+            "sibling: xhpl-ai_intel64_dynamic_gpu (same linkage)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/mnt/cache/cache/stash/intel-mpi/2021.17.0-RC_l339_w336/lnx/package/mpi/2021.17/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Distribution for LINPACK (HPL / mp_linpack) - CPU build",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2026.2/share/mkl/benchmarks/mp_linpack/xhpl_intel64_dynamic",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Intel internal release build (Jenkins stash path in RUNPATH)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2026.2.0 (2026.2.0.20260910)",
+          "evidence": [
+            "inspect_elf: PIE ET_DYN, DT_NEEDED libmpifort.so.12 + libmpi.so.12, no GPU runtime library",
+            "RUNPATH '/mnt/cache/cache/stash/intel-mpi/2021.17.0-RC_l339_w336/lnx/package/mpi/2021.17/lib' -> built against Intel MPI 2021.17 build machine path (stale, resolved via image MPI)",
+            "strings: 'Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20260910)'",
+            "strings: oneMKL runtime dispatch libs libmkl_def/avx2/avx512/avx10.so.3 -> MKL ISA kernels dlopened at runtime",
+            "strings: 'LINPACK Benchmark for Clusters is optimized for and runs on only genuine Intel'",
+            "sibling: xhpl-ai_intel64_dynamic (same linkage)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/mnt/cache/cache/stash/intel-mpi/2021.17.0-RC_l339_w336/lnx/package/mpi/2021.17/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Optimized HPCG - CPU build (AVX-512; ISA-dispatch family)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2026.2/share/mkl/benchmarks/hpcg/hpcg_cpu/bin/xhpcg_avx512",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libiomp5.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_intel_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libmpicxx.so.12",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Intel internal release build (Jenkins stash path in RUNPATH)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2026.2.0 (2026.2.0.20260910)",
+          "evidence": [
+            "inspect_elf: explicit MKL linkage libmkl_intel_lp64/intel_thread/core.so.3 + OpenMP libiomp5.so; no GPU runtime",
+            "inspect_elf: Intel MPI C++/Fortran bindings libmpicxx.so.12, libmpifort.so.12, libmpi.so.12",
+            "RUNPATH '$ORIGIN/lib' and '/mnt/cache/cache/stash/intel-mpi/2021.17.0-RC_l339_w336/lnx/package/mpi/2021.17/lib'",
+            "strings: 'Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20260910)'",
+            "strings: HPCG driver text ('HPCG result is VALID with a GFLOP/s rating of', '-DHPCG_ILP64')",
+            "ISA-specific siblings in same dir: xhpcg_sse42, xhpcg_avx2, xhpcg_skx, xhpcg_avx512 and _int64 (ILP64) variants - identical linkage, different CPU ISA target"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/lib",
+          "/mnt/cache/cache/stash/intel-mpi/2021.17.0-RC_l339_w336/lnx/package/mpi/2021.17/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Optimized HPCG - SYCL Intel GPU build (Ponte Vecchio / Data Center GPU Max)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2026.2/share/mkl/benchmarks/hpcg/hpcg_gpu/bin/xhpcg_impi_pvc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsycl.so.9",
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libhpcg_kernels_impi_pvc.so",
+          "libmpicxx.so.12",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Intel internal release build (Jenkins stash path in RUNPATH)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler (icpx -fsycl)",
+          "compiler_version": "2026.2.0 (2026.2.0.20260910)",
+          "evidence": [
+            "inspect_elf: DT_NEEDED libsycl.so.9 -> SYCL runtime (present at /opt/intel/oneapi/compiler/2026.2/lib/libsycl.so.9)",
+            "inspect_elf: device kernel library libhpcg_kernels_impi_pvc.so in DT_NEEDED, RUNPATH $ORIGIN",
+            "strings in libhpcg_kernels_impi_pvc.so: '__CLANG_OFFLOAD_BUNDLE', 'spir64_gen', 'sycl-device' -> ahead-of-time Intel GPU device code",
+            "RUNPATH '/mnt/cache/cache/stash/intel-mpi/2021.19.0-preRC_l500_w501/lnx/package/mpi/2021.19/lib' -> Intel MPI 2021.19",
+            "binary name suffix 'pvc' = Intel Data Center GPU Max (Ponte Vecchio)",
+            "no libcudart/libamdhip64 anywhere -> not NVIDIA/AMD capable"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/mnt/cache/cache/stash/intel-mpi/2021.19.0-preRC_l500_w501/lnx/package/mpi/2021.19/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/oneapi-toolkit@sha256:299d2ec0f5f376ccdf2c6eb981aa6db7ce332d089be7a529b6d9f023d06a53f5",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/oneapi-toolkit:2026.2.0-devel-ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,217 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vlm-openvino-serving (OpenVINO Runtime 2026.3.0 - Intel GPU plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenCL.so.1",
+          "libopenvino.so.2630",
+          "libpthread.so.0",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/poetry wheel (prebuilt PyPI openvino 2026.3.0) + apt/dpkg Intel compute-runtime from GitHub releases",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10); also GCC 8.5.0 objects",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libOpenCL.so.1 (Intel GPU via OpenCL ICD)",
+            "/usr/lib/x86_64-linux-gnu/libOpenCL.so.1.0.0 (ocl-icd-libopencl1)",
+            "/usr/lib/x86_64-linux-gnu/libze_intel_gpu.so.1.15.38308 (Level Zero GPU driver)",
+            "/usr/local/lib/libigc.so.2.34.4, libigdfcl.so.2.34.4, libiga64.so.2.34.4 (Intel Graphics Compiler 2.34.4+21428)",
+            "/app/docker/Dockerfile: ARG INSTALL_DRIVER_VERSION=26.18.38308",
+            "/app/scripts/install_ubuntu_gpu_drivers.sh case 26.18.38308 -> libze-intel-gpu1 26.18.38308.1, intel-opencl-icd 26.18.38308.1, libigdgmm12 22.10.0, intel-ocloc, intel-igc-core-2/opencl-2 v2.34.4",
+            "strings: oneDNN, xe_, dg2, bmg"
+          ],
+          "flags": [
+            "Intel GPU targets present in plugin: xe_, dg2, bmg (JIT via IGC/ocloc, no AOT fatbin)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vlm-openvino-serving (OpenVINO Runtime 2026.3.0 - CPU plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_cpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libopenvino.so.2630",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/poetry wheel (prebuilt PyPI openvino 2026.3.0)",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/openvino-2026.3.0.dist-info/METADATA",
+            "/app/pyproject.toml: openvino = \"^2026.1.0\"",
+            "/app/docker/Dockerfile: poetry install --no-root --only=main in python:3.12-slim build stage",
+            "scan_strings .comment -> GCC: (GNU) 14.2.1 20250110 (Red Hat 14.2.1-10)",
+            "strings: oneDNN, avx512, amx"
+          ],
+          "flags": [
+            "oneDNN/oneTBB threading",
+            "x86 runtime ISA dispatch: avx512 + amx"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vlm-openvino-serving (OpenVINO Runtime 2026.3.0 - Intel NPU plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_npu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2630",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/poetry wheel (prebuilt PyPI openvino 2026.3.0) + dpkg linux-npu-driver v1.35.0 tarball + level-zero-loader PPA deb",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-10)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/x86_64-linux-gnu/libze_intel_npu.so.1.35.0 (Intel NPU Level Zero driver)",
+            "/usr/lib/x86_64-linux-gnu/libze_loader.so.1.28.2 (oneAPI Level Zero loader, libze1)",
+            "/app/docker/Dockerfile: NPU_DRIVER_VERSION=1.35.0, NPU_DRIVER_BUILD=v1.35.0.20260722-29947505341-ubuntu2404, LEVEL_ZERO_VERSION=1.28.2-1~24.04~ppa1",
+            "/app/docker/Dockerfile: test -e /usr/lib/x86_64-linux-gnu/libze_loader.so.1",
+            "/app/pyproject.toml comment: transformers pinned 4.51.3 to support NPU"
+          ],
+          "flags": [
+            "Level Zero loader dlopen'd at runtime (not in NEEDED)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vlm-openvino-serving (PyTorch 2.13.0+cpu model-conversion backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/poetry wheel from download.pytorch.org/whl/cpu",
+          "compiler": "upstream PyTorch manylinux GCC toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/torch-2.13.0+cpu.dist-info/METADATA -> Version: 2.13.0+cpu",
+            "/usr/local/lib/python3.12/site-packages/torchvision-0.28.0+cpu.dist-info",
+            "/app/pyproject.toml: torch = { version = \"^2.12.0\", source = \"pytorch-cpu\" } with [[tool.poetry.source]] url = https://download.pytorch.org/whl/cpu",
+            "inspect_elf libtorch_cpu.so NEEDED has libgomp.so.1 only; no libcudart/libc10_cuda/libamdhip64"
+          ],
+          "flags": [
+            "OpenMP (libgomp) threading",
+            "no CUDA, no ROCm, no XPU"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/vlm-openvino-serving@sha256:13e43ed1aa47148c0bcfc8b576d01b488e86b702cfc7187301b19430343605c0",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vlm-openvino-serving:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

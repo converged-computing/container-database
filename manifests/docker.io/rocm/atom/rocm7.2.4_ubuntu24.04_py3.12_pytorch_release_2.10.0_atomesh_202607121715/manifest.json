@@ -1,0 +1,375 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AITER (AMD ROCm kernel library, prebuilt JIT modules)",
+        "arch": "amd64",
+        "binary": "/app/aiter-test/aiter/jit/module_attention.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libc10_hip.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libtorch_python.so",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setup.py develop (editable), PREBUILD_KERNELS=1, GPU_ARCHS=gfx942;gfx950",
+          "compiler": "clang 22.0.0git (RadeonOpenCompute/llvm-project roc-7.2.4 26084 f58b06dce1f9c15707c5f808fd002e18c2accf7e) / hipcc",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile stage build_aiter: git clone https://github.com/ROCm/aiter.git /app/aiter-test; GPU_ARCHS=$GPU_ARCH_LIST python3 setup.py develop",
+            "ARG GPU_ARCH=\"gfx942;gfx950\"",
+            "scan_strings on module: gfx942, gfx950 + clang version 22.0.0git roc-7.2.4",
+            ".hip_fatbin present; ~130 prebuilt module_*.so in aiter/jit"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (ROCm) \u2014 ATOM base runtime",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5",
+            "librocm_smi64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.11.1",
+          "librccl.so.1",
+          "librocm_smi64.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libmagma.so",
+          "libstdc++.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (ROCm PyTorch base image rocm/pytorch)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.10.0+rocm7.2.4.git3d3aa833', hip='7.2.53211', rocm='7.2.4', cuda=None",
+            "NEEDED libamdhip64.so.7 + librccl.so.1 (ROCm, not CUDA)",
+            "device_code sections .hip_fatbin/.hipFatBinSegment present",
+            "/app/ATOM/docker/Dockerfile: BASE_IMAGE=rocm/pytorch:latest, ENV PYTORCH_ROCM_ARCH=gfx942;gfx950"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MORI (AMD multi-GPU IO/collectives library)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/mori/libmori_io.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmori_application.so",
+          "libamdhip64.so.7",
+          "libhsa-runtime64.so.1",
+          "libpci.so.3",
+          "libdrm.so.2",
+          "libdrm_amdgpu.so.1",
+          "libnuma.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt PyPI nightly wheel (pip install --pre amd-mori-nightly)",
+          "compiler": "clang 22.0.0git (RadeonOpenCompute/llvm-project roc-7.2.4)",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile stage atom_image: pip install --pre amd-mori-nightly",
+            "dist-info amd_mori_nightly-1.2.2.dev20260711",
+            "libmori_io/libmori_shmem/libmori_ops/libmori_pybinds all NEEDED libamdhip64.so.7 + libhsa-runtime64.so.1 (ROCm)",
+            "libmori_io strings: libibverbs.so.1 + ibv_reg_dmabuf_mr/ibv_create_qp/ibv_query_gid_ex => RDMA verbs loaded via dlopen, not NEEDED",
+            "libmori_pybinds also links gRPC/protobuf/abseil for its control plane",
+            "GPU kernels are JIT-compiled at runtime (mori/_jit-sources + hiprtc), hence no .hip_fatbin in these .so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "LMCache c_ops (HIP KV-cache offload ops)",
+        "arch": "amd64",
+        "binary": "/opt/LMCache/lmcache/c_ops.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools editable (pip install -e .) with CXX=hipcc BUILD_WITH_HIP=1",
+          "compiler": "clang 22.0.0git (RadeonOpenCompute/llvm-project roc-7.2.4) via hipcc",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile: LMCACHE_TAG=v0.4.5, git clone LMCache, CXX=hipcc BUILD_WITH_HIP=1 pip install -e . --no-build-isolation",
+            "comment: PYTORCH_ROCM_ARCH inherited (gfx942;gfx950), hipcc targets both",
+            "RUNPATH /opt/rocm-7.2.4/lib; NEEDED libamdhip64.so.7",
+            "scan_strings: gfx942, gfx950; csrc_hip/ tree present",
+            ".hip_fatbin section present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-7.2.4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RCCL (ROCm collective communication, custom source build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/librccl.so.1.0",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocm_smi64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libroctx64.so.4",
+          "librocm_smi64.so.1",
+          "libamdhip64.so.7",
+          "librocprofiler-register.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "RCCL install.sh -p --amdgpu_targets=gfx942;gfx950, packaged as .deb and dpkg -i into final image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile stage build_rccl: git clone https://github.com/ROCm/rccl.git, checkout 29e1567b95e28823b0beb1a988adc587bfab5b4f, ./install.sh -p --amdgpu_targets=$GPU_ARCH_LIST",
+            "strings: 'RCCL version 2.27.7 compiled with ROCm \"7.2.4.0-93-9...'",
+            "embedded build path /app/rccl/build/release/hipify/src/misc/ibvsymbols.cc",
+            "strings gfx942, gfx950, gfx90a, gfx908, gfx906",
+            "dlopens libibverbs.so.1 (NCCL_IB_* knobs) for IB/RoCE transport",
+            ".hip_fatbin present",
+            "consumed by libtorch_hip.so (NEEDED librccl.so.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/rccl/lib",
+          "/opt/rocm-7.2.4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Mooncake TransferEngine (KV transfer over RDMA)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/mooncake/engine.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libetcd_wrapper.so",
+          "libcurl.so.4",
+          "libglog.so.1",
+          "libibverbs.so.1",
+          "libjsoncpp.so.25",
+          "libnuma.so.1",
+          "libasio.so",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake + make install (cmake .. -DUSE_HIP=ON -DUSE_ETCD=ON)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile [MC 3/4]: cmake .. -DUSE_HIP=ON -DUSE_ETCD=ON && make -j && make install",
+            "source git clone https://github.com/Jasen2201/Mooncake.git ref fix/ionic-mr-and-qp-resource-fixes (build tree removed after install)",
+            "direct NEEDED libibverbs.so.1 => hard RDMA requirement (no libfabric)",
+            "NEEDED libamdhip64.so.7 => HIP host-side GPU-direct registration; no own device code",
+            "RUNPATH $ORIGIN:/opt/rocm/lib",
+            "apt: librdmacm-dev libibverbs-dev rdma-core + AMD Pensando ionic provider libionic1_54.0-149 (/etc/libibverbs.d/ionic.driver)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ATOM mesh router (atomesh) \u2014 CPU-only control plane",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/atomesh",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Cargo release build via ATOM setup.py hook (ATOM_MESH_BUILD=1 pip install -e .), Rust 1.94.0, pyo3",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile: git clone https://github.com/ROCm/ATOM.git /app/ATOM; ATOM_MESH_BUILD=1 python -m pip install -e .",
+            "Dockerfile: cd /app/ATOM/atom/mesh && strip target/release/atomesh && cp to /usr/local/bin",
+            "ARG RUST_VERSION=1.94.0 (rustup, minimal profile)",
+            "cargo artifacts /app/ATOM/atom/mesh/target/release/{atomesh,libmesh.so} with libpyo3_macros, axum, tokio deps",
+            "no HIP/CUDA in NEEDED and no device_code => CPU-only; GPU work is delegated to the Python engine (torch/aiter/mori)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/atom@sha256:301525fbd157b5418a972611c15f68413ce62b218644911d35ae1763b3ace926",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/atom:rocm7.2.4_ubuntu24.04_py3.12_pytorch_release_2.10.0_atomesh_202607121715",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

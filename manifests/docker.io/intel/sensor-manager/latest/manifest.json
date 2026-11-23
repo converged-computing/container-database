@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sensor-manager (Intel ONVIF sensor management service, Python/FastAPI)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/python3.12 (entrypoint: /app/src/__main__.py via uvicorn)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro/wheel (no source build in image)",
+          "compiler": "GCC (Debian 14.2.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/venv/pyvenv.cfg: CPython 3.12.14, uv 0.9.10, prompt=sensor-manager",
+            "/usr/local/bin/python3.12 strings: 'GCC: (Debian 14.2.0-19)'",
+            "Application is pure Python at /app/src (api/, core/), no compiled app binary found",
+            "find for lib{cudart,amdhip64,fabric,mpi,efa}* across / returned no matches -> no GPU runtime, no MPI, no libfabric/EFA"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/sensor-manager@sha256:becacd659f3f7a2b707fd4f5036a7b2a9bd408f230058e74db1ff9be66f8861c",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/sensor-manager:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

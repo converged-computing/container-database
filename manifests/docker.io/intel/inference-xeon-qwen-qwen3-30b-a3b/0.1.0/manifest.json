@@ -1,0 +1,158 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM 0.26.0+cpu (CPU engine, AVX512+BF16/AMX kernel variant \u2014 vllm/_C.abi3.so)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake/setuptools wheel built from source in container workspace",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 12.3.0-1ubuntu1~22.04.3",
+          "evidence": [
+            "vllm-0.26.0+cpu.dist-info/direct_url.json -> file:///vllm-workspace/dist/vllm-0.26.0+cpu-cp38-abi3-linux_x86_64.whl",
+            "WHEEL: Generator setuptools (77.0.3), Tag cp38-abi3-linux_x86_64, Root-Is-Purelib: false",
+            "DWARF/string paths: /vllm-workspace/csrc/cpu/*.cpp (cpu_attn.cpp, dnnl_kernels.cpp, torch_bindings.cpp, sgl-kernels/*)",
+            "AMX code paths present: /vllm-workspace/csrc/cpu/micro_gemm/cpu_micro_gemm_amx.hpp, /vllm-workspace/csrc/cpu/cpu_attn_amx.hpp",
+            "vendored oneDNN: /vllm-workspace/.deps/onednn-src/... (jit avx512_core_amx / brgemm kernels)",
+            "shared-memory TP communicator: /vllm-workspace/csrc/cpu/shm.cpp"
+          ],
+          "flags": [
+            "x86 ISA target: AVX-512 + AVX512-BF16 (AMX enabled)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM 0.26.0+cpu (CPU engine, plain AVX512 kernel variant \u2014 vllm/_C_AVX512.abi3.so)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX512.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake/setuptools wheel built from source in container workspace",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 12.3.0-1ubuntu1~22.04.3",
+          "evidence": [
+            "same wheel vllm-0.26.0+cpu (direct_url: file:///vllm-workspace/dist/vllm-0.26.0+cpu-cp38-abi3-linux_x86_64.whl)",
+            "separate 91.5 MB ELF distinct from _C.abi3.so (122 MB) and _C_AVX2.abi3.so (74.5 MB)",
+            "scan_strings: no /vllm-workspace/csrc/cpu/micro_gemm/cpu_micro_gemm_amx.hpp or cpu_attn_amx.hpp (AMX path absent); shm.cpp present",
+            "vendored oneDNN from /vllm-workspace/.deps/onednn-src"
+          ],
+          "flags": [
+            "x86 ISA target: AVX-512 without AVX512-BF16 (Skylake-SP/Cascade Lake class)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM 0.26.0+cpu (CPU engine, AVX2 fallback kernel variant \u2014 vllm/_C_AVX2.abi3.so)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake/setuptools wheel built from source in container workspace",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 12.3.0-1ubuntu1~22.04.3",
+          "evidence": [
+            "same wheel vllm-0.26.0+cpu (direct_url: file:///vllm-workspace/dist/vllm-0.26.0+cpu-cp38-abi3-linux_x86_64.whl)",
+            "distinct 74.5 MB ELF; scan_strings: no AMX source paths and no csrc/cpu/shm.cpp, only /vllm-workspace/.deps/onednn source paths",
+            "'avx2' string present"
+          ],
+          "flags": [
+            "x86 ISA target: AVX2 (no AVX-512)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/inference-xeon-qwen-qwen3-30b-a3b@sha256:0c037527449816456d08da3e361b4ce44bd6325d67c1bbb4ac85d36c91f1e81a",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/inference-xeon-qwen-qwen3-30b-a3b:0.1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

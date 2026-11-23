@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gigatyper",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/gigatyper",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gigatyper-1.0.0-hdfd78af_0.json: \"noarch\": \"python\", files=[bin/gigatyper]",
+            "/usr/local/bin/gigatyper is a text file (inspect_elf: is_elf=false), shebang '#! /usr/bin/env python3'",
+            "depends: mlst >=2.32.2, python >=3.12, rich-click"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BLAST+ (blastn, compute engine invoked by gigatyper/mlst)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda linux-64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.16.0-hc155240_3.json: url=bioconda/linux-64/blast-2.16.0-hc155240_3.tar.bz2, files include bin/blastn and lib/ncbi-blast+/*.so",
+            "prefix_placeholder '/opt/conda/conda-bld/blast_1732700204192/_h_env_placehold...' in libxncbi.so proves conda-build",
+            "scan_strings /usr/local/bin/blastn: 'GCC: ', 'conda' present",
+            "detect_provenance /usr/local -> build_system=conda (evidence /usr/local/conda-meta)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BLAST legacy (blastall) - second, independent BLAST build in image",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastall",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda linux-64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-legacy-2.2.26-hf7ff83a_5.json exists alongside blast-2.16.0-hc155240_3.json",
+            "inspect_elf /usr/local/bin/blastall: distinct, nearly statically-self-contained linkage (only libm/libpthread/libc) vs blastn's NCBI C++ toolkit shared libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gigatyper@sha256:a78607ad3ef769c53129d91f2efc2d4d463c4fafaad01340b46e64234822b4f1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gigatyper:1.0.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

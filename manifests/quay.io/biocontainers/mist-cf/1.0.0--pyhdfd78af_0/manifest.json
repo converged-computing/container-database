@@ -1,0 +1,120 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SIRIUS / CSI:FingerID 5.8.6 (bundled formula-decomposition dependency of mist-cf)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "mist_cf/decomp/sirius_decomp.py + mist-cf conda dependency on sirius-csifingerid",
+            "/usr/local/bin/sirius: sh wrapper, JAR_HOME=$CONDA_PREFIX/share/sirius-csifingerid-5.8.6-0/app, MAIN_CLASS=org.springframework.boot.loader.JarLauncher, JAVACMD=$APP_HOME/runtime/bin/java fallback java",
+            "inspect_elf /usr/local/bin/java -> amd64, NEEDED libjli.so, libc.so.6 (conda openjdk)",
+            "/usr/local/lib/jvm/lib/server/libjvm.so present",
+            "no CUDA/HIP/MPI libraries in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mist-cf (PyTorch CPU/MKL backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.35.1.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda prefix at /usr/local",
+            "/usr/local/conda-meta/mist-cf-1.0.0-pyhdfd78af_0.json: noarch_python, pure-Python files only under site-packages/mist_cf, depends on pytorch, pytorch-lightning>=2, ray-tune, rdkit, sirius-csifingerid 5.8.6",
+            "/usr/local/conda-meta/pytorch-2.13.0-cpu_mkl_py314_hf0508d8_102.json -> CPU+MKL pytorch build variant",
+            "inspect_elf libtorch_cpu.so NEEDED lists libmkl_* / libomp / libgomp, no libcudart or libamdhip64",
+            "no libtorch_cuda.so present in /usr/local/lib or torch/lib",
+            "find for lib{cudart,amdhip64,mpi,fabric,nccl}* under /usr/local/lib returned nothing",
+            "libtorch_cpu.so device_code (fatbin) empty",
+            "torch/_C.cpython-314 extension links only libtorch_python.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mist-cf@sha256:2f802f5c3fc2e56a04b5feaaeb53bb57f46b10ea1c68523cdccbb6e006d15da0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mist-cf:1.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

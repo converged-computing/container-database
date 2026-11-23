@@ -1,0 +1,296 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PhyML (MPI build, wrapper target)",
+        "arch": "amd64",
+        "binary": "/usr/lib/phyml/bin/phyml-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/apt), Debian Med biocontainer",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/phyml/{changelog.Debian.gz,README.Debian,copyright} -> distro package",
+            "README.Debian: '/usr/bin/phyml wrapper detects MPI and uses /usr/lib/phyml/bin/phyml-mpi'",
+            "/usr/bin/phyml shell wrapper runs 'mpirun -n $NCPUS /usr/lib/phyml/bin/phyml-mpi'",
+            "ELF NEEDED read: libmpi.so.40 (Debian OpenMPI 3.1.x)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML 8.2.12 (PTHREADS, baseline x86-64)",
+        "arch": "amd64",
+        "binary": "/usr/bin/raxmlHPC-PTHREADS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/apt), Debian Med biocontainer",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/raxml/README: 'Standard RAxML version 8.2.12', Makefile.PTHREADS.gcc target",
+            "/usr/share/doc/raxml/changelog.Debian.gz -> distro package",
+            "ELF NEEDED read: libpthread.so.0, no libmpi -> shared-memory threads only",
+            "/usr/bin/raxmlHPC wrapper falls back to this binary when neither avx nor sse3 is in /proc/cpuinfo"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PhyML (MPI build, /usr/bin copy)",
+        "arch": "amd64",
+        "binary": "/usr/bin/phyml-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/apt), Debian Med biocontainer",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "separate file from /usr/lib/phyml/bin/phyml-mpi (1439456 vs 1442896 bytes) -> distinct build/link",
+            "identical ELF NEEDED set including libmpi.so.40",
+            "no RPATH/RUNPATH; resolves OpenMPI from system /usr/lib/x86_64-linux-gnu"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML 8.2.12 (PTHREADS, AVX)",
+        "arch": "amd64 (requires AVX)",
+        "binary": "/usr/bin/raxmlHPC-PTHREADS-AVX",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/apt), Debian Med biocontainer",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "README documents Makefile.AVX.PTHREADS.gcc variant of RAxML 8.2.12",
+            "scan_strings found 'AVX'/'avx' in binary",
+            "/usr/bin/raxmlHPC wrapper dispatches here if 'avx' in /proc/cpuinfo and sets -T to cpu-core count",
+            "ELF NEEDED read: libpthread only, no MPI/GPU libs"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PhyML (serial build)",
+        "arch": "amd64",
+        "binary": "/usr/lib/phyml/bin/phyml",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/apt), Debian Med biocontainer",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED read: only libm/libc - no libmpi, no libpthread -> single-process serial build",
+            "/usr/bin/phyml wrapper selects this when NCPUS=1 or PHYMLMPI=no",
+            "co-installed alongside the MPI build in the same package tree"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HyPhy (hyphympi)",
+        "arch": "amd64",
+        "binary": "/usr/bin/hyphympi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypto.so.1.1",
+          "libcurl-gnutls.so.4",
+          "libssl.so.1.1",
+          "libsqlite3.so.0",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/apt), Debian Med biocontainer",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/hyphy-mpi/changelog.Debian.gz + copyright only (distro package, no upstream build tree)",
+            "image tag v2.56dfsg-4b1-deb_cv1 = Debian package version",
+            "linkage read from ELF: libmpi.so.40 + libmpi_cxx.so.40 -> Debian OpenMPI 3.1.x (libmpi.so.40.10.3)",
+            "libgomp.so.1 -> OpenMP enabled"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML 8.2.12 (PTHREADS, SSE3)",
+        "arch": "amd64 (requires SSE3)",
+        "binary": "/usr/bin/raxmlHPC-PTHREADS-SSE3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/apt), Debian Med biocontainer",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "README documents Makefile.SSE3.PTHREADS.gcc variant of RAxML 8.2.12",
+            "scan_strings found 'SSE3' in binary",
+            "/usr/bin/raxmlHPC wrapper dispatches here if 'sse3' in /proc/cpuinfo",
+            "ELF NEEDED read: libpthread only, no MPI/GPU libs"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/gbrowse-calign@sha256:79df53430e3a3c39784d744bbe4583f2e3a12c4036e4e27c9808d6abbde2dd26",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/gbrowse-calign:v2.56dfsg-4b1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

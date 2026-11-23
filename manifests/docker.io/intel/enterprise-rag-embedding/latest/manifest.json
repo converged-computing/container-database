@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG - embedding microservice (comps/embeddings, FastAPI/uvicorn service on CPython 3.11)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian-based container, CPython 3.11.16 built from source into /usr/local (runpath $ORIGIN/../lib); application deps installed as prebuilt manylinux wheels into venv /home/user/.venv",
+          "compiler": "GCC (Debian 14.2.0-19) for CPython; GCC 14.2.1 (Red Hat 14.2.1-7) for the numpy wheel extensions",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/lib/libpython3.11.so.1.0 -> 'GCC: (Debian 14.2.0-19)', version '3.11.16'",
+            "inspect_elf /usr/local/bin/python3.11 -> NEEDED libpython3.11.so.1.0, libc.so.6; RUNPATH $ORIGIN/../lib; device_code []",
+            "app entrypoint /home/user/comps/embeddings/erag_embedding_microservice.py (Intel Corporation, Apache-2.0) registers FastAPI microservice on 0.0.0.0:6000",
+            "impl/microservice/.env -> EMBEDDING_MODEL_SERVER=vllm, EMBEDDING_MODEL_SERVER_ENDPOINT=http://localhost:8108 (inference is remote, not in-process)",
+            "site-packages contains no torch / intel-extension-for-pytorch / openvino / onnxruntime; only numpy, tokenizers, pydantic_core, fastapi, langchain_core/langchain_huggingface, grpcio, PIL",
+            "find lib*.so* over whole image: no libcudart/libcuda, no libamdhip64/libhsa-runtime, no libmpi/libmpich/libopen-pal, no libfabric/libefa/libibverbs",
+            "inspect_elf numpy/_core/_multiarray_umath...so -> NEEDED libscipy_openblas64_-32a4b2a6.so, RPATH $ORIGIN/../../numpy.libs, device_code []",
+            "scan_strings libscipy_openblas64 -> 'OpenBLAS 0.3.31.188.0', DYNAMIC_ARCH with Haswell/SkylakeX/Zen kernels (runtime CPU dispatch, generic x86-64 baseline)",
+            "scan_strings _multiarray_umath -> AVX2/AVX512_SKX/AVX512_SPR runtime-dispatch feature tables",
+            "inspect_elf tokenizers/tokenizers.abi3.so -> only libstdc++/libgcc_s/libc (Rust ext, no accelerator libs)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-embedding@sha256:65b3bf5700348488cc51b0410606b6b60b0c8d7d6f1ba775474ee64ef54ea617",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-embedding:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

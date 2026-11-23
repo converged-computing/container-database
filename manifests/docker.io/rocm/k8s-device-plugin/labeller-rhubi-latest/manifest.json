@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROCm k8s-device-plugin (k8s-node-labeller)",
+        "arch": "amd64",
+        "binary": "/root/k8s-node-labeller",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdrm.so.2",
+          "libdrm_amdgpu.so.1",
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (cgo)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.27.2",
+          "evidence": [
+            "ELF ET_EXEC, dynamic interp /lib64/ld-linux-x86-64.so.2, NEEDED libdrm.so.2 + libdrm_amdgpu.so.1 + libresolv.so.2 + libc.so.6 (read via inspect_elf)",
+            "strings: go1.27.2, GOARCH, CGO_ENABLED, 'build\\t-compiler', vcs.revision -> Go build info embedded",
+            "module path github.com/ROCm/k8s-device-plugin, main pkg github.com/ROCm/k8s-device-plugin/cmd/k8s-node-labeller",
+            "cgo stubs _Cfunc_amdgpu_device_initialize / amdgpu_query_gpu_info / amdgpu_get_marketing_name in internal/pkg/amdgpu -> libdrm_amdgpu C bindings",
+            "build path /go/src/github.com/ROCm/k8s-device-plugin/... with vendored deps (k8s.io/client-go, sigs.k8s.io/controller-runtime, prometheus client_golang)",
+            "base image: /root/buildinfo/labels.json -> ubi9/ubi-minimal 9.8, arch x86_64, io.buildah.version 1.45.0, build-date 2026-10-29"
+          ],
+          "flags": [
+            "CGO_ENABLED=1 (cgo amdgpu bindings present)",
+            "dynamically linked (no static build)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "rocm/k8s-device-plugin@sha256:4ebf59e89e2b5a5b1c12cbefac9b3aa86cf53c2cf337b14687a4d232a4f46114",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/k8s-device-plugin:labeller-rhubi-latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

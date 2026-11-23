@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "picard",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/jvm/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Java bytecode (no native compile); JVM = conda-forge openjdk 21.0.0-haa376d0_0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: update specs ['macs2=2.2.9.1', 'picard=3.1.0']",
+            "/usr/local/conda-meta/picard-3.1.0-hdfd78af_0.json: noarch generic, files bin/picard + share/picard-3.1.0-0/picard.jar, depends openjdk>=17, r-base",
+            "find picard.jar -> /usr/local/share/picard-3.1.0-0/picard.jar",
+            "inspect_elf /usr/local/bin/java (-> /usr/local/lib/jvm/bin/java) NEEDED=[libjli.so, libc.so.6]",
+            "no libcudart/libamdhip64/libmpi/libfabric/libefa anywhere under /usr"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "macs2",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/MACS2/IO/CallPeakUnit.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 12.3.0 (conda-forge) via Cython; .so also carries GCC 4.4.7 (Red Hat) sysroot record",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: mamba install -c conda-forge -c bioconda macs2=2.2.9.1 picard=3.1.0 --strict-channel-priority -p /usr/local",
+            "/usr/local/conda-meta/macs2-2.2.9.1-py310h4b81fae_0.json",
+            "inspect_elf CallPeakUnit/Parser .so NEEDED=[libc.so.6], RPATH=$ORIGIN/../../../..",
+            "scan_strings: 'GCC: (conda-forge gcc 12.3.0-0)', 'cython'",
+            "find libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* under /usr -> [] (no GPU, no MPI, no fabric)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-013db591011452b95e654b1f02d83c89f80c7e93@sha256:257b21fccbc7ce277b911edcdc2117e10a59a2eb9ba435d652196b7f989af3b0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-013db591011452b95e654b1f02d83c89f80c7e93:895db4543e59374605c66ed049ee6b4cad682eed-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

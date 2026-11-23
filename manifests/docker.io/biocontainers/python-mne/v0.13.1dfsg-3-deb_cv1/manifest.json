@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "python-mne (MNE-Python 0.13.1, CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/bin/mne",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libgfortran.so.3",
+          "libquadmath.so.0",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - biocontainers debian-med image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/mne is a #!/usr/bin/python wrapper dispatching to /usr/lib/python2.7/dist-packages/mne/commands/mne_*.py (pure Python, no compiled MNE extensions)",
+            "interpreter ELF /usr/bin/python2.7: amd64, needs libpthread/libdl/libutil/libz/libm/libc only",
+            "numeric core read via inspect_elf: numpy/linalg/_umath_linalg.so -> liblapack.so.3, libblas.so.3; numpy/core/multiarray.so -> libblas.so.3; scipy/linalg/_fblas.so -> liblapack.so.3, libblas.so.3, libgfortran.so.3, libquadmath.so.0",
+            "BLAS provider is Debian reference netlib BLAS: /usr/lib/libblas/libblas.so.3.7.0 (soname libblas.so.3), itself only linked to libgfortran/libm/libquadmath - no OpenBLAS/MKL/ATLAS threaded kernel",
+            "no GPU linkage anywhere: find libcudart* under /usr returned [], no libamdhip64, no pycuda/scikits.cuda in dist-packages, so MNE's optional CUDA resample/FIR path is inactive",
+            "no device code sections in any inspected ELF"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mpi4py 2.0.0 (MPI-enabled Python stack shipped alongside MNE)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python2.7/dist-packages/mpi4py/MPI.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.20"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libmpi.so.20",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - python-mpi4py 2.0.0 on Debian 9",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/lib/python2.7/dist-packages/mpi4py/MPI.so -> NEEDED libmpi.so.20 (no rpath/runpath; resolved from default loader path)",
+            "/usr/lib/x86_64-linux-gnu/libmpi.so.20 -> libmpi.so.20.0.2, soname libmpi.so.20, NEEDED libopen-rte.so.20, libopen-pal.so.20, libhwloc.so.5 => Open MPI 2.0.x ABI, 'ompi_' symbols present in strings",
+            "interconnect: Open MPI MCA BTL plugins present at /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi/: mca_btl_tcp.so, mca_btl_vader.so, mca_btl_sm.so, mca_btl_self.so and mca_btl_openib.so; mca_btl_openib.so -> NEEDED libibverbs.so.1 + libmca_common_verbs.so.20 => InfiniBand/verbs capable if host exposes verbs devices, else TCP/shared-memory",
+            "libfabric.so.1.2.1 present in /usr/lib/x86_64-linux-gnu (OFI available to Open MPI), no libefa found",
+            "no GPU: no libcudart/libamdhip64 linkage, no fatbin/device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/python-mne@sha256:219a9367efa781c6c2e2ef1fe3d20925ae02d6996fd51d44db430b7e8efff2e7",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/python-mne:v0.13.1dfsg-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

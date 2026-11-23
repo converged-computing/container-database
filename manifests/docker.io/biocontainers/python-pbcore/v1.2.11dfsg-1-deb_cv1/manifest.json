@@ -1,0 +1,137 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "python-pbcore (pysam/htslib BAM-I/O extension stack)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python2.7/dist-packages/pysam/libchtslib.x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libhts.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg (debhelper/dh_python2)",
+          "compiler": "GCC 6 (inferred from gcc-6-base; .so stripped)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/python-pysam and pysam-0.10.0.egg-info present",
+            "NEEDED libhts.so.1 -> links shared system htslib (/usr/share/doc/libhts1), not vendored static",
+            "no libmpi, no libcudart/libamdhip64, no libfabric in NEEDED -> plain CPU serial",
+            "all 11 pysam .so modules share identical linkage (libcalignmentfile.so verified)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "python-pbcore (h5py/HDF5 extension stack)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python2.7/dist-packages/h5py/h5.x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5_serial.so.100",
+          "libhdf5_serial_hl.so.100",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg (debhelper/dh_python2)",
+          "compiler": "GCC 6 (inferred from gcc-6-base; .so stripped of .comment)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/python-h5py present -> distro package, not source build",
+            "/usr/share/doc/libhdf5-100 + NEEDED libhdf5_serial.so.100 -> Debian serial HDF5 runtime",
+            "NEEDED contains no libmpi/libmpich -> serial, non-MPI parallel HDF5 build",
+            "h5py-2.7.0.egg-info in /usr/lib/python2.7/dist-packages",
+            "string 'mpi' present but is h5py.get_config().mpi attribute, contradicted by absent libmpi in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "python-pbcore (numpy BLAS/LAPACK extension stack)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python2.7/dist-packages/numpy/linalg/_umath_linalg.x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg (debhelper/dh_python2/dh_numpy)",
+          "compiler": "GCC 6 + gfortran (libgfortran3 present)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/python-numpy and numpy-1.12.1.egg-info present",
+            "NEEDED liblapack.so.3 + libblas.so.3 resolved via Debian alternatives to libblas3/liblapack3 reference BLAS (/usr/share/doc/libblas3, liblapack3)",
+            "no OpenBLAS/ATLAS/MKL doc dirs -> generic unoptimized reference BLAS, no AVX-specific tuning",
+            "numpy/core/multiarray.so NEEDED libblas.so.3 only, no GPU or MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/python-pbcore@sha256:5f75ab0a3857c6e86eb362024efaa07673840003bed3525d8ac13913247175c9",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/python-pbcore:v1.2.11dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

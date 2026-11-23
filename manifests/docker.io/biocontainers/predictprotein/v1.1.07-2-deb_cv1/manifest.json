@@ -1,0 +1,312 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "predictprotein pipeline - NCBI BLAST+ (psiblast/blastp profile stage)",
+        "arch": "amd64",
+        "binary": "/usr/bin/psiblast",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libblast.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseqset.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper, debian-med); biocontainers image tag v1.1.07-2-deb_cv1",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/predictprotein is a Perl driver (version 1.1.07) that drives /usr/share/predictprotein/MakefilePP.mk",
+            "/usr/share/doc/predictprotein/{copyright,changelog.Debian.gz} present -> dpkg install",
+            "psiblast strings contain BLAST version 2.6.0",
+            "DT_RUNPATH=/usr/lib/ncbi-blast+ matches Debian ncbi-blast+ packaging"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/ncbi-blast+ (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "predictprotein pipeline - HMMER3 (hmm3pfam stage: hmmscan/hmmsearch/jackhmmer)",
+        "arch": "amd64",
+        "binary": "/usr/bin/hmmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdivsufsort.so.3",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg, hmmer 3.x from debian-med)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "hmmscan/hmmsearch/jackhmmer link only libdivsufsort, libm, libpthread, libc -> pthreads-only, no libmpi",
+            "strings contain 'HMMER' and 'sse' -> SSE2 vector implementation compiled in"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "predictprotein pipeline - HMMER2 (hmm2pfam stage, PVM-parallel build)",
+        "arch": "amd64",
+        "binary": "/usr/bin/hmm2pfam",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpvm3.so.3",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg, hmmer2 from debian-med)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/hmmer2/hmmpfam resolves to /usr/bin/hmm2pfam",
+            "NEEDED libpvm3.so.3 -> built with PVM cluster support (--enable-pvm), distinct from the HMMER3 build",
+            "no libmpi linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "predictprotein pipeline - PROFphd neural nets (prof/phd/isis/bval/norsnet)",
+        "arch": "amd64",
+        "binary": "/usr/bin/profphd_net",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libquadmath.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg, profphd/profnet from debian-med)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libgfortran.so.3 + libquadmath.so.0 -> Fortran code built with GCC 6 gfortran (Debian stretch)",
+            "same linkage for /usr/bin/profnet_prof, profnet_isis, profnet_bval, profnet_norsnet",
+            "no BLAS/LAPACK, no threading library -> serial"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "predictprotein pipeline - DISULFINDER (disulfide bridge prediction)",
+        "arch": "amd64",
+        "binary": "/usr/bin/disulfinder",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg, disulfinder from debian-med)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "plain C++ dynamic executable, only libstdc++/libm/libgcc_s/libc",
+            "no accelerator or communication libraries linked"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "predictprotein pipeline - PROFtmb (beta-barrel TM prediction)",
+        "arch": "amd64",
+        "binary": "/usr/bin/proftmb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.19",
+          "libgslcblas.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg, proftmb from debian-med)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libgsl.so.19 + libgslcblas.so.0 -> GNU Scientific Library with its reference CBLAS (not OpenBLAS/MKL)",
+            "C++ build (libstdc++.so.6), serial: no pthread/OpenMP linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HyPhy (MPI build, pulled in as image dependency - only MPI-linked binary present)",
+        "arch": "amd64",
+        "binary": "/usr/bin/hyphympi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.20"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypto.so.1.1",
+          "libcurl-gnutls.so.4",
+          "libssl.so.1.1",
+          "libsqlite3.so.0",
+          "libmpi_cxx.so.20",
+          "libmpi.so.20",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg, hyphy-mpi from debian-med)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libmpi.so.20 + libmpi_cxx.so.20 -> Open MPI 2.x ABI (Debian stretch libopenmpi2); resolved by /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so.20.0.2",
+            "/usr/bin/mpirun.openmpi, mpiexec.openmpi, ompi_info present -> Open MPI runtime in image",
+            "/usr/lib/x86_64-linux-gnu/libfabric.so.1 present (Open MPI dependency) but NOT linked by any application binary",
+            "the predictprotein tools themselves link no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/predictprotein@sha256:3f030e28820bd76afed3f28d6e287d1d1c9473a57cbccd9e7a6a195cbb307a40",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/predictprotein:v1.1.07-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

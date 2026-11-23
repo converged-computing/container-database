@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-hgu95a.db 3.13.0 (R 4.5.2 runtime; noarch annotation data package)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge BioContainer image)",
+          "compiler": "gcc",
+          "compiler_version": "10.4.0 (conda-forge gcc 10.4.0-19)",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-hgu95a.db-3.13.0-r45hdfd78af_6.json: name=bioconductor-hgu95a.db, version=3.13.0, build=r45hdfd78af_6, noarch=generic, package_type=noarch_generic, files=[bin/.post-link.sh, bin/.pre-unlink.sh] -> no compiled code in the named package itself",
+            "package depends: r-base >=4.5,<4.6.0a0, bioconductor-annotationdbi, bioconductor-org.hs.eg.db, curl",
+            "/usr/local/lib/R/library/hgu95a.db contains only DESCRIPTION/R/extdata/Meta (no libs/ dir) -> pure R + SQLite data",
+            "/usr/local/conda-meta/r-base-4.5.2-h1fbe982_4.json: channel=conda-forge/linux-64, provides lib/R/bin/exec/R and lib/R/lib/libR.so",
+            "scan_strings(libR.so): 'GCC: (conda-forge gcc 10.4.0-19)', '-O2', '-mtune=generic', 'conda-linux-gnu'",
+            "inspect_elf(libR.so) NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.78, libreadline, libpcre2-8, libz/bz2/lzma/zstd/deflate -> CPU-only math via BLAS + OpenMP",
+            "/usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread variant) -> OpenBLAS CPU BLAS",
+            "inspect_elf(RSQLite.so) NEEDED: libR.so, libstdc++, libm, libgcc_s -> the .db query engine is CPU-only",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,open-pal,nccl}* under /usr/local returned [] -> no GPU runtime, no MPI, no libfabric/EFA in image",
+            "interpreter /lib64/ld-linux-x86-64.so.2; no device_code/fatbin sections in any inspected ELF"
+          ],
+          "flags": [
+            "-O2",
+            "-mtune=generic",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-hgu95a.db@sha256:293043e3e80245cdfe86ddb1742a17162f4a37b81944889a43726af8f3d86b0a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-hgu95a.db:3.13.0--r45hdfd78af_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

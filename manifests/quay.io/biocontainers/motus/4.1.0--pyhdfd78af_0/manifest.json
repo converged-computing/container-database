@@ -1,0 +1,194 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bwa (read aligner invoked by mOTUs)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-2)",
+          "evidence": [
+            "/usr/local/conda-meta/bwa-0.7.19-h577a1d6_1.json",
+            "strings: 'GCC: (conda-forge gcc 13.3.0-2)'",
+            "strings: '-march=nocona' (conda x86-64 baseline, SSE3 only)",
+            "ELF NEEDED read via inspect_elf: pthreads only, no MPI/GPU libs"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-O2/-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pysam/htslib+samtools CPython extension (BAM handling in mOTUs)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pysam/libcsamtools.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libchtslib.cpython-313-x86_64-linux-gnu.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pysam-0.24.0-py313h4b224ce_1.json",
+            "leftover build-time RPATH /opt/conda/conda-bld/pysam_1781872708062/_build_env/lib proves conda-build",
+            "ELF NEEDED read via inspect_elf: htslib compression/curl stack only; no GPU or MPI libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "$ORIGIN",
+          "/opt/conda/conda-bld/pysam_1781872708062/_build_env/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vsearch (sequence search/clustering invoked by mOTUs)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "g++",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "/usr/local/conda-meta/vsearch-2.31.0-hd2be7a0_0.json",
+            "strings: 'GCC: (conda-forge gcc 14.3.0-18) 14.3.0'",
+            "ELF NEEDED read via inspect_elf: libstdc++ + pthreads, no libgomp, no libcudart/libamdhip64, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "motus (mOTUs 4.1.0 driver, noarch Python entry point)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/motus -> /usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/motus-4.1.0-pyhdfd78af_0.json",
+            "noarch: python, package_type noarch_python",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "/usr/local/bin/motus is a /bin/sh+python shim exec'ing /usr/local/bin/python",
+            "depends: bwa>=0.7.19, vsearch>=2.30.4, pysam>=0.23.3, fetchmgs, polars, rapidfuzz, biopython, python>=3.12"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/motus@sha256:7458136c46bd8256dfd1dc9677617f6d98acd1d58d7d1daf1a7da82e739c5bec",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/motus:4.1.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

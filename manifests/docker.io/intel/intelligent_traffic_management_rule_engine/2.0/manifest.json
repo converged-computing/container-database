@@ -1,0 +1,98 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intelligent_traffic_management_rule_engine",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (distro-packaged CPython 3.10; app layer is pure Python at /app)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app contains only Python sources: main.py, filter.py, formatter.py, common/ (no ELF found under /app)",
+            "/app/requirements.txt pins pure-Python deps: rule-engine==3.3.1, jsonschema==3.2.0, paho-mqtt==1.6.1, ply==3.11, pyrsistent==0.18.1",
+            "inspect_elf /usr/bin/python3.10: NEEDED libm/libexpat/libz/libc only; no rpath/runpath; no device_code",
+            "find for libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* under /usr returned []",
+            "only native extension in the image: /usr/local/lib/python3.10/dist-packages/pvectorc.cpython-310-x86_64-linux-gnu.so (pyrsistent accelerator)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "intelligent_traffic_management_rule_engine (pyrsistent native accelerator)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/pvectorc.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "python setuptools C extension (pip wheel/build)",
+          "compiler": "GCC",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_DYN amd64, NEEDED libpthread.so.0, libc.so.6; no rpath/runpath; device_code []",
+            "scan_strings matched 'GCC' and '-O3' (generic x86-64, no -march= pinning observed)",
+            "located under dist-packages as the only compiled dependency of the Python app"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intelligent_traffic_management_rule_engine@sha256:a0c2f2079ee2abbabdbeb7a02e521b4d0a8ed1e5139a69d1611fdabc08e2be3b",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intelligent_traffic_management_rule_engine:2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

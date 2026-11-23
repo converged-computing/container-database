@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-vision (VISION 2.0.0 R package)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/VISION/libs/VISION.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "gcc 13.3.0 (conda-forge gcc 13.3.0-1)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-vision-2.0.0-r44h9948957_8.json: name=r-vision, version=2.0.0, build=r44h9948957_8, subdir=linux-64, depends=[libgcc>=13, libstdcxx>=13, r-base>=4.4,<4.5.0a0, r-rcpp, ...]",
+            "scan_strings VISION.so .comment: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0'",
+            "scan_strings VISION.so: 'Rcpp' symbol present -> Rcpp/C++ extension to R",
+            "inspect_elf VISION.so NEEDED: libR.so, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6 - no libcudart/libamdhip64, no libmpi, no libfabric",
+            "inspect_elf VISION.so: no fatbin/device_code sections",
+            "no GOMP/libgomp in VISION.so -> no OpenMP in the package itself",
+            "R runtime /usr/local/lib/R/lib/libR.so NEEDED includes libblas.so.3 + libgomp.so.1",
+            "/usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.28.so (SONAME libopenblas.so.0) - pthread-parallel OpenBLAS provides intra-node threading",
+            "find under /usr/local/lib for lib{mpi,cudart,amdhip64,fabric,openblas}* returned no MPI/CUDA/HIP/libfabric libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-vision@sha256:3578b2c18a4aefd1ce4688c8ccadd62b5bf105fd3f89e8eaf8b9d82ec1cd52e5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-vision:2.0.0--r44h9948957_8",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FFmpeg (transcoder/RTSP publisher invoked by start.sh as FFMPEG_BIN)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ffmpeg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libavdevice.so.61",
+          "libavfilter.so.10",
+          "libavformat.so.61",
+          "libavcodec.so.61",
+          "libpostproc.so.58",
+          "libswresample.so.5",
+          "libswscale.so.8",
+          "libavutil.so.59",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/ffmpeg: NEEDED list above, rpath/runpath empty",
+            "inspect_elf libavcodec.so.61.19.101: libva.so.2, libvpl.so.2 in NEEDED",
+            "find lib{mpi,fabric,cudart,amdhip64}* over / -> []",
+            "find *_drv_video.so over /usr -> []",
+            "scan_strings: --prefix=/usr, --enable-libvpl; dpkg status Version: 7:7.1.5-0+deb13u1"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MediaMTX (RTSP/RTMP/HLS/WebRTC/SRT media server)",
+        "arch": "amd64",
+        "binary": "/opt/rtsp-streamer/mediamtx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go build)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.23",
+          "evidence": [
+            "inspect_elf: needed=[], interpreter='', type=ET_EXEC",
+            "scan_strings buildinfo: CGO_ENABLED=0, GOAMD64=v1, -buildmode=exe",
+            "mediamtx.yml comments reference MediaMTX v1.11.3"
+          ],
+          "flags": [
+            "-buildmode=exe",
+            "-compiler=gc",
+            "CGO_ENABLED=0",
+            "GOARCH=amd64",
+            "GOOS=linux",
+            "GOAMD64=v1"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/rtsp-streamer@sha256:4eee4484ac893f2e6e612b43d9bccf9c8fe71557ff281ec6786c4b67e61de4ce",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/rtsp-streamer:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

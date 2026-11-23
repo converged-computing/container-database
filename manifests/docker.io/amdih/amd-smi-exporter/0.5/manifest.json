@@ -1,0 +1,97 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "amd-smi-exporter (AMD SMI Prometheus exporter)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/amd_smi_exporter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgoamdsmi_shim64.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "go build (cgo enabled)",
+          "compiler": "Go 1.21.6 + gcc (Ubuntu 11.4.0-1ubuntu1~22.04) for cgo shim",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC dynamic, interp /lib64/ld-linux-x86-64.so.2",
+            "strings: go1.21.6, GOROOT, CGO, gcc; .go.buildinfo section",
+            "source paths /home/jorge/projects/k8/repos/amd_smi_exporter/src/main.go, cpu_data.go, collect/cpustat.go (developer workstation build, not Spack/CMake/distro package)",
+            "module deps: github.com/amd/go_amd_smi@v1.0.1-0.20240429142628-414ab0a63d68, prometheus/client_golang@v1.19.1, prometheus/common@v0.48.0, protobuf@v1.33.0",
+            "no RPATH/RUNPATH: resolves libgoamdsmi_shim64.so.1 via ldconfig/LD_LIBRARY_PATH -> /opt/goamdsmi/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AMD E-SMI (EPYC System Management Interface) CLI tool",
+        "arch": "amd64",
+        "binary": "/opt/e-sms/e_smi/bin/e_smi_tool",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libe_smi64.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "from-source build of esmi_ib_library (CMake-style out-of-tree 'build' dir baked into RUNPATH)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "ET_DYN PIE executable with interp /lib64/ld-linux-x86-64.so.2",
+            "RUNPATH /home/jorge/projects/k8/repos/esmi_ib_library/build - stale developer build path, same workstation as the exporter build",
+            "strings: 'E-SMI', version 2.2.5, 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0'",
+            "installed library alongside: libe_smi64.so.3.0.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/jorge/projects/k8/repos/esmi_ib_library/build"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "amdih/amd-smi-exporter@sha256:4669cb9dbd779d64bc3a086f481f860ae4e9dc82082b36a43fe289fa2a354a45",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/amd-smi-exporter:0.5",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

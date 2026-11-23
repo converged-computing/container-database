@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "annonars",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/annonars",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "rustc (commit hash 58cf8f9c35b355199727627d07ae34a4e2846d67) + conda-forge gcc 14.4.0 for C/C++ deps",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env install",
+            "conda-meta json: name=annonars version=0.45.2 build=h3628714_0, channel conda-bld/linux-64, files=[bin/annonars], license Apache-2.0",
+            "conda depends: libgcc>=14, libstdcxx>=14, libprotobuf>=6.31.1, libsqlite>=3.54.1, libzlib, openssl>=3.5.9, __glibc>=2.17 (no cuda/hip/mpi runtime deps)",
+            "inspect_elf NEEDED: only libstdc++/libgcc_s/librt/libpthread/libm/libdl/libc -> no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "inspect_elf device_code: [] -> no embedded fatbin/PTX/HIP device code",
+            "strings: rustc/58cf8f9c35b355199727627d07ae34a4e2846d67, cargo/registry, x86_64-unknown-linux-gnu -> statically-linked Rust cargo build",
+            "strings: GCC: (conda-forge gcc 14.4.0-7) 14.4.0 -> conda-forge toolchain",
+            "static linkage of protobuf/sqlite/openssl into 47MB binary; rpath $ORIGIN/../lib for conda libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/annonars@sha256:def0a94c114881b9918daaa3210aa942b47e82ab007c6a531d3727caf72d1a23",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/annonars:0.45.2--h3628714_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

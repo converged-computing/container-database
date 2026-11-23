@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "chromeister",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/CHROMEISTER",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe, scikit-build in deps)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-1)",
+          "evidence": [
+            "/usr/local/conda-meta/chromeister-1.5.a-h7b50bb2_6.json lists bin/CHROMEISTER as the only ELF payload (sha256 4eace4e3...), version 1.5.a, build_number 6, license GPL-3.0, timestamp 1734189383000",
+            "inspect_elf: ET_DYN PIE amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libm.so.6, libpthread.so.0, libc.so.6], RPATH=$ORIGIN/../lib, no device_code/fatbin sections",
+            "scan_strings .comment: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0' (plus GCC 4.8.5 from glibc CRT objects)",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED -> CPU-only, non-MPI, no interconnect offload",
+            "conda deps: libgcc>=13, python>=3, numpy, opencv, r-base, r-ape -> Python/R post-processing scripts (compute_score.R, plot.R, detect_events.py) accompany the C binary"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/chromeister@sha256:943b19d2e96e27d3bc2069c8f1e9f621b3b06bd62784407be88cbd40d854cf4c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/chromeister:1.5.a--h7b50bb2_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

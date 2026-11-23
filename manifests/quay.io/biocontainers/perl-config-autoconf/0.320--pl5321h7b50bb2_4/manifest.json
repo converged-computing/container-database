@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perl-config-autoconf",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 12.3.0 (conda-forge) for libperl.so; some objects GCC 4.4.7 (Red Hat)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/history records the exact conda create command and channels",
+            "perl-config-autoconf-0.320-pl5321h7b50bb2_4.json files[] = only lib/perl5/site_perl/Config/AutoConf.pm, a .packlist and man3 page -> pure-Perl, NO compiled code",
+            "inspect_elf /usr/local/bin/perl -> NEEDED libperl.so, libc.so.6; rpath $ORIGIN/../lib",
+            "inspect_elf libperl.so -> NEEDED libpthread, libdl, libm, libcrypt.so.2, libc only; rpath includes conda feedstock _build_env/lib",
+            "scan_strings libperl.so -> 'GCC: (conda-forge gcc 12.3.0-3)'",
+            "device_code empty on perl and libperl.so -> no CUDA fatbin/PTX",
+            "image-wide find for libcudart*/libamdhip*/*mpi*/libfabric* returned empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/perl-config-autoconf@sha256:543d343a8da467227f9d578e376d0df3d6939352f3a799307b96d9c81cc05b2e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/perl-config-autoconf:0.320--pl5321h7b50bb2_4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

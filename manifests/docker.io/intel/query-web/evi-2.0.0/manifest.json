@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nginx (serving \"EVI\" query-web static frontend)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypt.so.1",
+          "libpcre.so.3",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian/Ubuntu package build (dpkg-buildpackage), autotools-style configure",
+          "compiler": "gcc (Ubuntu focal toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/sbin/nginx -> 'nginx/1.18.0', \"--with-cc-opt='-g -O2 -fdebug-prefix-map=/build/nginx-7KvRN5/nginx-1.18.0=. -fstack-protector-strong -Wformat -Werror=format-security'\", '--prefix=/usr/share/nginx'",
+            "/build/nginx-... debug prefix map is the Launchpad/dpkg builder path => distro package, not a site/HPC build",
+            "/etc/os-release = Ubuntu 20.04.5 LTS",
+            "/etc/nginx/conf.d/default.conf: listen 8088, root /usr/share/nginx/html",
+            "/usr/share/nginx/html/index.html: <title>EVI</title> + /static/js/{manifest,vendor,app}.*.js (webpack/Vue+Element-UI SPA)",
+            "detect_provenance on /usr/sbin and /usr/share/nginx/html found no build system, no CMakeCache/spack manifests"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-Wformat",
+            "-Werror=format-security",
+            "-fdebug-prefix-map=/build/nginx-7KvRN5/nginx-1.18.0=."
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "intel/query-web@sha256:5c62ad8d2119179a2523be08d552ea9b60177dd4d6fba2337725b51bc99ef02e",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/query-web:evi-2.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "trackastra-galaxy",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.33.5.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1",
+          "libabsl_* (many Abseil/protobuf support libs)"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/trackastra-galaxy-1.0.1-pyhdfd78af_0.json: noarch_python, no compiled files",
+            "/usr/local/conda-meta/pytorch-2.10.0-cpu_mkl_py312_hca44ed5_103.json: 'cpu_mkl' build string",
+            "torch/lib contains only libtorch_cpu/libtorch/libc10/libshm/libtorch_python/libtorch_global_deps - NO libtorch_cuda.so",
+            "inspect_elf(libtorch_cpu.so): NEEDED has libmkl_* + libomp/libgomp, no libcudart/libcudnn/libamdhip64; device_code empty",
+            "find libcudart* -> [] ; find libamdhip64* -> []",
+            "find libmpi* -> only libmpiseq.so (MUMPS serial stub, not an MPI implementation)",
+            "find libfabric* -> [] (no OFI/EFA interconnect)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/trackastra-galaxy@sha256:d0d200bdebe4431ac47f88258f15c1fc0cf3d41336d09b612686f203d89859ab",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/trackastra-galaxy:1.0.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

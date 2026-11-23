@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "EMBOSS",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/_needle",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libhpdf.so.2.4",
+          "libgd.so.3",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (libgcc >=13 runtime dep)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/emboss-6.6.0-h0f19ade_14.json: subdir linux-64, url https://conda.anaconda.org/bioconda/linux-64/emboss-6.6.0-h0f19ade_14.conda",
+            "depends: libgcc >=13, libgd, libharu, libpng, libzlib -> graphics/compression only",
+            "prefix_placeholder /opt/conda/conda-bld/emboss_1758847823739 embedded in binaries confirms conda-build",
+            "inspect_elf on /usr/local/bin/_needle and /usr/local/bin/_water: identical linkage, no GPU/MPI/fabric libraries",
+            "wrappers in bin/ (needle, water, ...) are 200-byte shell shims that exec the _-prefixed ELF",
+            "satisfies the 'emboss' runtime dependency of selenzy_wrapper (Selenzy calls needle/water for alignment)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "selenzy_wrapper",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/selenzy_wrapper-0.3.3-pyhdfd78af_0.json declares \"noarch\": \"python\", \"subdir\": \"noarch\", \"package_type\": \"noarch_python\" - no compiled code of its own",
+            "payload is pure .py/.pyc under /usr/local/lib/python3.14/site-packages/selenzy_wrapper/",
+            "declared depends: biopython, brs_utils, emboss, pandas, python >=3.7, rplibs >=6.9.7",
+            "/usr/local/conda-meta provenance marker (conda env rooted at /usr/local)",
+            "numeric stack read: numpy _multiarray_umath.so NEEDED libcblas.so.3 (libopenblas-0.3.34-pthreads_hf13c14d_2), libstdc++, no GPU libs",
+            "no libcudart/libamdhip64/libmpi/libfabric/libefa found under /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/selenzy_wrapper@sha256:a3dad950930abbfe0d50e16c64e453cfc7e8f04f42ad0f253630304323ed1067",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/selenzy_wrapper:0.3.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,241 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CoreGeneBuilder (Prodigal - gene prediction)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (upstream Prodigal Makefile)",
+          "compiler": "GCC",
+          "compiler_version": "5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11)",
+          "evidence": [
+            "scan_strings .comment: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.11)'",
+            "optimization string '-O7' embedded",
+            "NEEDED only libm/libc - no OpenMP, no MPI, no CUDA/HIP",
+            "ET_EXEC, no RPATH/RUNPATH"
+          ],
+          "flags": [
+            "-O3 (upstream default; '-O7' string present in binary)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CoreGeneBuilder (opscan - BBH ortholog scan)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/opscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (pre-built binary shipped with CoreGeneBuilder)",
+          "compiler": "GCC",
+          "compiler_version": "4.8.4 (Ubuntu 4.8.4-2ubuntu1~14.04.1) / 4.8.2-19ubuntu1",
+          "evidence": [
+            "scan_strings .comment: 'GCC: (Ubuntu 4.8.4-2ubuntu1~14.04.1) 4.8.4' and 'GCC: (Ubuntu 4.8.2-19ubuntu1)'",
+            "compiler generation predates the Ubuntu 16.04 base image => vendored prebuilt binary, not built in this image",
+            "NEEDED only libm/libc; no threading, MPI or GPU runtime",
+            "ET_EXEC, no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CoreGeneBuilder (andi - genome distance estimation)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/andi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (source build in container)",
+          "compiler": "GCC",
+          "compiler_version": "5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11)",
+          "evidence": [
+            "scan_strings .comment: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.11)'",
+            "strings contain '-O2', 'march=', 'openmp'",
+            "NEEDED libgomp.so.1 => OpenMP shared-memory threading",
+            "ET_EXEC, dynamic interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH"
+          ],
+          "flags": [
+            "-O2",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CoreGeneBuilder (NCBI BLAST+ dependency)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libxblastformat.so",
+          "libxblast.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libxformat.so",
+          "libncbi_xloader_blastdb.so",
+          "libxalgoblastdbindex.so",
+          "libxcleanup.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libxobjmgr.so",
+          "libscoremat.so",
+          "libsubmit.so",
+          "libmlacli.so",
+          "libmla.so",
+          "libseq.so",
+          "libpubmed.so",
+          "libmedlars.so",
+          "libmedline.so",
+          "libvalid.so",
+          "libgbseq.so",
+          "libblast.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian/Ubuntu package (ncbi-blast+), installed via apt",
+          "compiler": "GCC (distro toolchain)",
+          "compiler_version": "Ubuntu 16.04 archive build",
+          "evidence": [
+            "ET_DYN PIE executable with DT_RUNPATH=/usr/lib/ncbi-blast+ (distro multi-lib layout)",
+            "shared C++ Toolkit libraries under /usr/lib/ncbi-blast+ (libblast.so, libxblast.so, ...)",
+            "located in /usr/bin alongside other apt-managed binaries, not in /usr/local/bin where CoreGeneBuilder installs its own tools",
+            "no libmpi/libcudart/libamdhip64/libfabric in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/ncbi-blast+ (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CoreGeneBuilder (fasta2agp - GCJ-compiled Java utility)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fasta2agp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libgcj.so.16",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GCJ ahead-of-time Java compilation (gcj)",
+          "compiler": "GCJ (GNU Compiler for Java)",
+          "compiler_version": "libgcj ABI 16 (GCC 4.x/5.x era)",
+          "evidence": [
+            "NEEDED libgcj.so.16 => natively compiled Java via gcj, not a JVM launcher",
+            "dependency resolvable: /usr/lib/x86_64-linux-gnu/libgcj.so.16 present in image",
+            "ET_EXEC, no RPATH/RUNPATH",
+            "no libgomp/libmpi/libcudart in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/coregenebuilder@sha256:6f3748aaa6e1b446a81efd66b23089930e2dc5a5fd0b0a4de884233a3a9011f8",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/coregenebuilder:v1.0_cv2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

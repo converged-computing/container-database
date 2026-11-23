@@ -1,0 +1,125 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "telescoper",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/telescoper/preprocessData101",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "handwritten GNU makefile (/home/biodocker/bin/telescoper/makefile)",
+          "compiler": "g++ (Ubuntu 5.4.0-6ubuntu1~16.04.11) 5.4.0 20160609",
+          "compiler_version": "",
+          "evidence": [
+            "makefile target preprocessData$(TELE_VAL): $(CC) $(FINALFLAGS) -DTELE_L=101 preprocessData.cpp ReadStorageHelper.cpp -o preprocessData101 (single-step compile+link, distinct from Telescoper101 object-file build)",
+            "DWARF producer string: 'GNU C++ 5.4.0 20160609 -m64 -mtune=generic -march=x86-64 -g -O3 -p -fstack-protector-strong'",
+            "comment string: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.11) 5.4.0 20160609'",
+            "compilation dir embedded: /home/biodocker/bin/telescoper",
+            "NEEDED lacks libm.so.6 (no FP math pulled in) -> genuinely separate link line from Telescoper101",
+            "no boost symbols, no -fopenmp, no libgomp/libmpi/libcudart/libamdhip64",
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH"
+          ],
+          "flags": [
+            "-O3",
+            "-m64",
+            "-g",
+            "-pg",
+            "-DTELE_L=101",
+            "-I /usr/include/boost/",
+            "-mtune=generic",
+            "-march=x86-64",
+            "-fstack-protector-strong"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "telescoper",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/telescoper/Telescoper101",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "handwritten GNU makefile (/home/biodocker/bin/telescoper/makefile)",
+          "compiler": "g++ (Ubuntu 5.4.0-6ubuntu1~16.04.11) 5.4.0 20160609",
+          "compiler_version": "",
+          "evidence": [
+            "makefile: CC=g++, CFLAGS=-c -O3 -m64 -g -pg -DTELE_L=101 -I /usr/include/boost/, FINALFLAGS=-g -O3 -pg -m64; target Telescoper$(TELE_VAL) links $(OBJS)",
+            "DWARF producer string in binary: 'GNU C++ 5.4.0 20160609 -m64 -mtune=generic -march=x86-64 -g -O3 -p -fstack-protector-strong'",
+            "comment string: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.11) 5.4.0 20160609'",
+            "compilation dir embedded: /home/biodocker/bin/telescoper; sources + .o files + .git present in-place (built from git checkout inside image)",
+            "boost header-only usage: boost::basic_format / boost::math::normal_distribution symbols inlined, no libboost_* in NEEDED",
+            "no -fopenmp, no libgomp/libmpi/libcudart/libamdhip64 in NEEDED",
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "note: -pg means profiling instrumentation is compiled in"
+          ],
+          "flags": [
+            "-c",
+            "-O3",
+            "-m64",
+            "-g",
+            "-pg",
+            "-DTELE_L=101",
+            "-I /usr/include/boost/",
+            "-mtune=generic",
+            "-march=x86-64",
+            "-fstack-protector-strong"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/telescoper@sha256:32daaad25e5229a54b0904abfe32d580d657ecac7edb88c50a0f57d2ad72d6da",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/telescoper:v1.0.0_cv3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

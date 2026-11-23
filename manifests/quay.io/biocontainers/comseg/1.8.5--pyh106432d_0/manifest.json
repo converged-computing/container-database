@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "comseg",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0-19 (native deps, e.g. leidenalg _c_leiden.abi3.so)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/comseg-1.8.5-pyh106432d_0.json declares noarch:python, package_type noarch_python",
+            "comseg files are .py/.pyc only under /usr/local/lib/python3.14/site-packages/comseg - no compiled extension shipped by comseg",
+            "no comseg console-script in /usr/local/bin; imported as a Python library",
+            "detect_provenance on /usr/local -> build_system=conda, evidence /usr/local/conda-meta",
+            "inspect_elf /usr/local/bin/python3.14: NEEDED only libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, no device_code",
+            "find libcudart* / libamdhip64* under /usr/local -> empty (no CUDA, no HIP)",
+            "find lib*mpi* under /usr/local -> empty (no MPI)",
+            "find libfabric* under /usr -> empty (no OFI/EFA interconnect)",
+            "numba >=0.55.2 present as dep but no CUDA runtime in image, so JIT is CPU-only",
+            "CPU math via /usr/local/lib/libopenblasp-r0.3.33.so (pthread-threaded OpenBLAS, NEEDED libgfortran/libpthread, no GPU)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/comseg@sha256:3cbd4e0fa5403973fb100eb04143311675613ed296e179d07cebfe3fab01698b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/comseg:1.8.5--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "galaxy-k8s-runtime (Galaxy 18.01, PhenoMeNal pheno-isa_cv1.7.289)",
+        "arch": "amd64",
+        "binary": "/galaxy/.venv/lib/python2.7/site-packages/uwsgi.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libcrypt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make + pip/virtualenv (Galaxy Makefile)",
+          "compiler": "gcc",
+          "compiler_version": "4.8.2",
+          "evidence": [
+            "/galaxy/Makefile",
+            "/galaxy/lib/galaxy/version.py => VERSION_MAJOR 18.01",
+            "uwsgi.so strings: uWSGI 2.0.15, GCC 4.8.2",
+            "/galaxy/.venv/bin/python2.7 = CPython 2.7.6 (distro interpreter, Ubuntu 14.04-era toolchain)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "galaxy-k8s-runtime scientific extension stack (numpy/h5py/pysam wheels)",
+        "arch": "amd64",
+        "binary": "/galaxy/.venv/lib/python2.7/site-packages/numpy/core/_dotblas.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libptf77blas-536e8f3e.so.3.0",
+          "libptcblas-f940d3f1.so.3.0",
+          "libatlas-dd66cbe8.so.3.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip (prebuilt manylinux wheels)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "bundled vendored libs with mangled hashes in numpy/.libs (libatlas, libptf77blas, libgfortran), h5py/.libs/libhdf5-b2d0cb23.so.10.2.1, pysam/libz-a147dcb0.so.1.2.3",
+            "RPATH $ORIGIN/../.libs and $ORIGIN/. typical of auditwheel repair"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.19",
+      "os_codename": "",
+      "os_id": "ubuntu",
+      "os_version_id": "14.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/galaxy-k8s-runtime@sha256:ffa7697af6f65109f33e813191346a52a736a4be1e2a479bc78d646f05fd4529",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/galaxy-k8s-runtime:phenomenal-v18.01-pheno-isa_cv1.7.289",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

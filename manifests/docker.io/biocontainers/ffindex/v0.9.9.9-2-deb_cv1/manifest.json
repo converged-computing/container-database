@@ -1,0 +1,99 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ffindex (serial tools: ffindex_build/get/modify/unpack/from_fasta/from_tsv/apply)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ffindex_build",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libffindex.so.2.0.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/make)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/ffindex.list lists all 8 /usr/bin/ffindex_* binaries -> installed from Debian .deb",
+            "/usr/share/doc/ffindex/changelog.Debian.gz + copyright present",
+            "README documents 'cd src; make' upstream build, HAVE_MPI=1 optional",
+            "inspect_elf: no MPI, no GPU runtime in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ffindex (MPI-parallel tool: ffindex_apply_mpi)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ffindex_apply_mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libffindex.so.2.0.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/make with HAVE_MPI=1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libmpi.so.40 (Open MPI 4.x ABI); MPICH would be libmpi.so.12",
+            "libmpi.so.40.10.3 resolves to Debian openmpi under /usr/lib/x86_64-linux-gnu/openmpi/lib; NEEDED libopen-rte.so.40/libopen-pal.so.40 confirm Open MPI",
+            "scan_strings on binary matched 'ompi'",
+            "/var/lib/dpkg/info/ffindex.list includes /usr/bin/ffindex_apply_mpi",
+            "libfabric.so.1.9.15 present in image (OFI transport available); no libefa/libucp"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ffindex@sha256:979fee48b05aa423cc2b6375ba3b49bd2438709336337a024c4a0a380de3e745",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ffindex:v0.9.9.9-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

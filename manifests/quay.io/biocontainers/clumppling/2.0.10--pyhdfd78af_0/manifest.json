@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "clumppling",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 11.3.0-19 (native deps, e.g. numpy)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/clumppling-2.0.10-pyhdfd78af_0.json (noarch_python, package_type noarch_python)",
+            "/usr/local/bin/alignAcrossK is a python shim: 'from clumppling.alignAcrossK.__main__ import main'",
+            "inspect_elf /usr/local/bin/python3.11 -> needed: libpthread/libdl/libutil/libm/libc only",
+            "inspect_elf numpy _multiarray_umath -> libcblas.so.3, no CUDA",
+            "inspect_elf libopenblasp-r0.3.25.so -> libgfortran.so.5, soname libopenblas.so.0",
+            "inspect_elf osqp ext_builtin -> libosqp.so, libstdc++",
+            "find libcudart*/libfabric*/*mpi* under /usr/local -> empty"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/clumppling@sha256:bf09ab0dec752f5152bdd4b98c7a00d945b9c7c5e6f543b6a93f420847228f13",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/clumppling:2.0.10--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

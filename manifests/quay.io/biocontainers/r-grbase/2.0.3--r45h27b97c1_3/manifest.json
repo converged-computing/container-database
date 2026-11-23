@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-gRbase",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/gRbase/libs/gRbase.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "inspect_elf NEEDED shows no libcudart/libamdhip64 and no fatbin/device_code -> CPU-only",
+            "inspect_elf NEEDED shows no libmpi/libmpich/libopenmpi and no lib*mpi* present under /usr/local/lib -> serial, single-node",
+            "no libfabric/libefa/libibverbs in linkage -> no high-performance interconnect",
+            "liblapack.so.3 resolves to /usr/local/lib/libopenblasp-r0.3.32.so (SONAME libopenblas.so.0), pthread-threaded OpenBLAS -> shared-memory thread parallelism only",
+            "GCC: (conda-forge gcc 14.3.0-18) string in .so; conda-meta JSON confirms bioconda conda-build provenance",
+            "R package shared object loaded via libR.so; no standalone executable (only R interpreter in /usr/local/bin)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-grbase@sha256:918cf909ba8a63dde6a27bd8cf5efe801c291cf688f6b1f555c84f20a384a521",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-grbase:2.0.3--r45h27b97c1_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

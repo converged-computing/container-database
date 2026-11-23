@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ssake-tqs",
+        "arch": "noarch (Python 2 script -> /usr/share/ssake/TQS.py; executed by /usr/bin/python2.7, ELF amd64/x86-64)",
+        "binary": "/usr/bin/tqs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - same 'ssake' package, read-trimming helper TQS",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/tqs resolves to /usr/share/ssake/TQS.py, is_elf=false -> interpreted Python 2 script",
+            "/var/lib/dpkg/info/ssake.list contains /usr/bin/tqs and /usr/share/ssake/TQS.py, TQSfastq.py/.pl",
+            "/usr/share/doc/ssake/TQS.readme shipped by the same package",
+            "Interpreter linkage read from /usr/bin/python2.7: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libz/libm/libc, no RPATH/RUNPATH, device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ssake",
+        "arch": "noarch (Perl script; executed by /usr/bin/perl, ELF amd64/x86-64)",
+        "binary": "/usr/bin/ssake",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) from the Debian Med 'ssake' package, repackaged by BioContainers (tag v4.0-2-deb_cv1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/ssake is not ELF (inspect_elf: is_elf=false); first line '#!/usr/bin/perl'",
+            "/var/lib/dpkg/info/ssake.list lists /usr/bin/ssake, /usr/bin/tqs, /usr/share/ssake/*.pl|*.py, /usr/share/doc/ssake/* -> installed via dpkg, no compiled objects",
+            "/usr/share/doc/ssake/README.Debian signed by Andreas Tille <tille@debian.org> (Debian Med packaging)",
+            "detect_provenance on /usr/share/ssake and /usr/bin: build_system=unknown, no compiler/flag evidence (nothing was compiled)",
+            "Interpreter linkage read from /usr/bin/perl: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libdl/libm/libpthread/libc/libcrypt, no RPATH/RUNPATH, device_code empty",
+            "No MPI and no GPU runtime anywhere in image: find for *mpi* (elf) and libcudart* under /usr returned []; no libamdhip64/libfabric present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ssake@sha256:29c57065c45b81741ff82570544d3f1815638d3574d4e41ca390df4d61b8b5e6",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ssake:v4.0-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

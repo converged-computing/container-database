@@ -1,0 +1,120 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROCm/MIOpen driver+benchmark tool (MIOpenDriver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-5.7.1/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librocblas.so.3"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.3",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor distro packages (AMD ROCm apt repo), not spack",
+          "compiler": "AMD ROCm clang (amdclang/hipcc shipped in same tree)",
+          "compiler_version": "ROCm 5.7.1",
+          "evidence": [
+            "/opt/rocm-5.7.1 versioned vendor tree with /opt/rocm symlink and /opt/amdgpu present (image tag: rocm5.7.1)",
+            "detect_provenance(/opt/rocm-5.7.1): no spack/cmake build residue -> prebuilt vendor install",
+            "inspect_elf: NEEDED libamdhip64.so.5 (HIP runtime, dynamic) + librocblas.so.3 + libMIOpen.so.1; RUNPATH $ORIGIN/../lib:/opt/rocm-5.7.1/lib",
+            "sibling /opt/rocm-5.7.1/bin/rocminfo: NEEDED libhsa-runtime64.so.1 (ROCr runtime)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/opt/rocm-5.7.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MPICH (MPI runtime / launcher)",
+        "arch": "amd64",
+        "binary": "/usr/local/mpich/install/mpich/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/mpich/spack.yaml + /spack.yaml: e4s-24.05 @ 74640987c7d80961d804b8603ffcce6711aa55a6 (eugeneswalker/spack), specs: [mpich], view /usr/local/mpich/view, install_tree /usr/local/mpich/install",
+            "/usr/local/mpich/concretize.log: mpich@4.1.2%gcc@11.4.0~argobots~cuda+fortran~hwloc+hydra+libxml2+pci~rocm+romio~slurm~wrapperrpath device=ch4 netmod=ofi pmi=default arch=linux-ubuntu22.04-x86_64",
+            "/usr/local/mpich/concretize.log: ^libfabric@1.20.1 fabrics=rxm,sockets,tcp,udp ; ^yaksa@0.3~cuda~rocm",
+            "detect_provenance(/usr/local/mpich/install/mpich): spack build residue",
+            "strings mpichversion: GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpich/install/mpich/lib",
+          "/usr/local/mpich/install/yaksa/lib",
+          "/usr/local/mpich/install/libxml2/lib",
+          "/usr/local/mpich/install/zlib-ng/lib",
+          "/usr/local/mpich/install/xz/lib",
+          "/usr/local/mpich/install/libpciaccess/lib",
+          "/usr/local/mpich/install/libiconv/lib",
+          "/usr/local/mpich/install/libfabric/lib",
+          "/usr/local/mpich/install/gcc-runtime/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm5.7.1-mpi-base@sha256:9ada7f8d2649f85a7097ad718da74d73cb3d7036ef5ffcde91dde10d5309766f",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm5.7.1-mpi-base:2024.04.26",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

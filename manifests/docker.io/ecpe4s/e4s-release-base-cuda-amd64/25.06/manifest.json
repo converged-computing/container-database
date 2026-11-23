@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/usr/local/mpich/install/mpich/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/mpich/spack.yaml (spack env, specs: mpich, require target=x86_64_v3 %gcc@11.4.0, mpi::mpich, mpich ~wrapperrpath ~hwloc, libfabric fabrics=sockets,tcp,udp,rxm, mirror https://cache.e4s.io/25.06/mpi-base)",
+            "/usr/local/mpich/concretize.log: mpich@4.3.0~argobots~cuda+fortran~hwloc+hydra~level_zero+libxml2+pci~rocm+romio~slurm~vci~verbs~wrapperrpath~xpmem device=ch4 netmod=ofi pmi=default arch=linux-ubuntu22.04-x86_64_v3 %gcc@11.4.0",
+            "concretize.log: ^libfabric@1.22.0~cuda~level_zero fabrics=rxm,sockets,tcp,udp; ^yaksa@0.3~cuda~level_zero~rocm",
+            "detect_provenance(/usr/local/mpich/install/mpich) -> spack build residue",
+            "strings libmpi.so.12.5.0: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0'",
+            "inspect_elf libmpi.so.12.5.0 NEEDED: libfabric.so.1, libyaksa.so.0 (no libcudart/libamdhip64)",
+            "libfabric.so.1.25.0 NEEDED: libc.so.6 only (no libefa/libibverbs)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpich/install/mpich/lib",
+          "/usr/local/mpich/install/gcc-runtime/lib",
+          "/usr/local/mpich/install/zlib-ng/lib",
+          "/usr/local/mpich/install/xz/lib",
+          "/usr/local/mpich/install/libiconv/lib",
+          "/usr/local/mpich/install/yaksa/lib",
+          "/usr/local/mpich/install/libxml2/lib",
+          "/usr/local/mpich/install/libpciaccess/lib",
+          "/usr/local/mpich/install/libfabric/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-release-base-cuda-amd64@sha256:5a5b890c1998372cd7b1f39026bada6b6ccf6aafb36355eaad4f74b8f9d3540e",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-release-base-cuda-amd64:25.06",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

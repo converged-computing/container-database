@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gfapy",
+        "arch": "amd64",
+        "binary": "/usr/bin/gfapy-validate (Python script; executed by /usr/bin/python3.7)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - python3-gfapy 1.0.0dfsg-3, Debian Med / BioContainers image",
+          "compiler": "none for the application itself (pure Python); CPython 3.7 interpreter built with GCC by Debian",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/gfapy-validate, gfapy-convert, gfapy-mergelinear are #!/usr/bin/python3 scripts, not ELF",
+            "Package payload /usr/lib/python3/dist-packages/gfapy + gfapy-1.0.0.egg-info is pure Python (find for *.so under dist-packages returned zero ELF extension modules)",
+            "/usr/share/lintian/overrides/python3-gfapy confirms Debian packaging of python3-gfapy",
+            "inspect_elf /usr/bin/python3.7: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED = libcrypt/libpthread/libdl/libutil/libexpat/libz/libm/libc only; no RPATH/RUNPATH, no device_code",
+            "No libcudart/libamdhip64 (find lib*cuda* under /usr = empty) and no MPI (find lib*mpi* under /usr = empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/gfapy@sha256:46d3d4a19ec70e8fe1abc7010048e988ff59e0a74944d8854307c37b966fbf1b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/gfapy:v1.0.0dfsg-3-deb-py3_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,177 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER (hmmsearch) - scgbinner marker-gene search engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0-19 (from .comment in hmmsearch)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libmpi.so.40 -> MPI-enabled HMMER build",
+            "/usr/local/conda-meta/hmmer-3.4-h7d74f8d_5.json depends: openmpi >=4.1.6,<5.0a0, libblas, gsl",
+            "package ships share/easel/esl_mpi.{c,h,o} and m4/ax_prog_cc_mpi.m4 (--enable-mpi configure path)",
+            "conda-bld prefix placeholder /opt/conda/conda-bld/hmmer_1784803219441"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "scgbinner",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/scgbinner",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/scgbinner-1.0.5-pyh106432d_0.json declares noarch:python, package_type noarch_python",
+            "/usr/local/bin/scgbinner is a 227-byte sh/python shim exec'ing /usr/local/bin/python -> SCGBinner.wrapper:main",
+            "no compiled objects in package file list; only .py/.pyc + markers.hmm"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools - scgbinner coverage/abundance stage",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-1",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: compression + libstdc++ only; no libmpi, no libcudart, no libfabric",
+            "scan_strings .comment: GCC: (conda-forge gcc 13.3.0-1)",
+            "invoked from SCGBinner/scripts/gen_cov_file.sh for per-contig coverage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FragGeneScan - scgbinner gene prediction stage",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FragGeneScan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-5",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: only libm/libpthread/libc -> no MPI, no GPU, no fabric",
+            "/usr/local/conda-meta/fraggenescan-1.32-h7b50bb2_1.json",
+            "scan_strings .comment: GCC: (conda-forge gcc 13.4.0-5)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scgbinner@sha256:e5e5607386add4a06c231a4de57b2af4e478d480ead2abb4bde11d2acc2eecd5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scgbinner:1.0.5--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

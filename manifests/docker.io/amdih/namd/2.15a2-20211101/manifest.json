@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NAMD 2.15a2 (HIP/ROCm)",
+        "arch": "amd64",
+        "binary": "/opt/namd/bin/namd2",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libamdhip64.so.4",
+          "librocfft.so.0",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NAMD Make.config (charm++ 6.10.2)",
+          "compiler": "hipcc (ROCm clang)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/namd/bin/Make.config: NAMD_PLATFORM = $(NAMD_ARCH)-multicore-HIP",
+            "/opt/namd/bin/Make.config: CHARMARCH = multicore-linux-x86_64 (no MPI layer)",
+            "/opt/namd/bin/Make.config: AMDGPUTARGETS = gfx906,gfx908,gfx90a",
+            "/opt/namd/bin/Make.config: ROCM_DIR=/opt/rocm, HIPDIR=/opt/rocm, rocfft/hipcub/rocprim includes",
+            "/opt/namd/bin/Make.config: HIPCCOPTS/CXXOPTS/COPTS += -mavx2 -mfma -fPIE",
+            "image carries /opt/rocm-4.5.0 matching NEEDED libamdhip64.so.4",
+            "namd2 strings: gfx906, gfx908, gfx90a; 'clang version'; -O2",
+            "inspect_elf: .hip_fatbin + .hipFatBinSegment sections present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/namd@sha256:b85122abb64ed3db9ee2981eadb88ef6262eaa7f116cdadbe7f35df12be4f3c0",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/namd:2.15a2-20211101",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

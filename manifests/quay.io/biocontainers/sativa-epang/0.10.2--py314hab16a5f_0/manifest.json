@@ -1,0 +1,219 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "epa-ng",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/epa-ng",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "13.4.0 (conda-forge)",
+          "evidence": [
+            "/usr/local/conda-meta/epa-ng-0.3.8-h077b44d_7.json lists files bin/epa-ng, depends libgcc>=13/libstdcxx>=13/libzlib",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-14)', -O2",
+            "inspect_elf NEEDED includes libgomp.so.1, no GPU or MPI libs"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML (SATIVA bundled, SSE3 PTHREADS)",
+        "arch": "amd64 (requires SSE3)",
+        "binary": "/usr/local/share/sativa-epang-0.10.2-0/raxml/raxmlHPC8-SSE3.PTHREADS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (RAxML Makefile.SSE3.PTHREADS.gcc) inside conda package sativa-epang-0.10.2-py314hab16a5f_0",
+          "compiler": "gcc",
+          "compiler_version": "14.4.0 (conda-forge)",
+          "evidence": [
+            "raxml/Makefile default VERSIONS := SSE3.PTHREADS PTHREADS (always built)",
+            "scan_strings: 'GCC: (conda-forge gcc 14.4.0-7) 14.4.0'",
+            "run_raxml.sh: cpu_has_feature sse3 -> raxmlHPC8-SSE3.PTHREADS"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML (SATIVA bundled, AVX PTHREADS)",
+        "arch": "amd64 (requires AVX)",
+        "binary": "/usr/local/share/sativa-epang-0.10.2-0/raxml/raxmlHPC8-AVX.PTHREADS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (RAxML Makefile.AVX.PTHREADS.gcc) inside conda package sativa-epang-0.10.2-py314hab16a5f_0",
+          "compiler": "gcc",
+          "compiler_version": "14.4.0 (conda-forge)",
+          "evidence": [
+            "raxml/Makefile builds VERSIONS += AVX.PTHREADS when USE_AVX=yes",
+            "run_raxml.sh: cpu_has_feature avx -> raxmlHPC8-AVX.PTHREADS",
+            "inspect_elf shows no GPU/MPI linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML (SATIVA bundled, AVX2 PTHREADS)",
+        "arch": "amd64 (requires AVX2)",
+        "binary": "/usr/local/share/sativa-epang-0.10.2-0/raxml/raxmlHPC8-AVX2.PTHREADS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (RAxML Makefile.AVX2.PTHREADS.gcc) inside conda package sativa-epang-0.10.2-py314hab16a5f_0",
+          "compiler": "gcc",
+          "compiler_version": "14.4.0 (conda-forge)",
+          "evidence": [
+            "raxml/Makefile builds VERSIONS += AVX2.PTHREADS when USE_AVX2=yes, from sativa-RAxML-8.*.tgz, with -march=native stripped via sed",
+            "scan_strings: 'GCC: (conda-forge gcc 14.4.0-7) 14.4.0'",
+            "run_raxml.sh: cpu_has_feature avx2 -> raxmlHPC8-AVX2.PTHREADS"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML (SATIVA bundled, generic PTHREADS fallback)",
+        "arch": "amd64 (baseline, no SIMD requirement)",
+        "binary": "/usr/local/share/sativa-epang-0.10.2-0/raxml/raxmlHPC8-PTHREADS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (RAxML Makefile.PTHREADS.gcc) inside conda package sativa-epang-0.10.2-py314hab16a5f_0",
+          "compiler": "gcc",
+          "compiler_version": "14.4.0 (conda-forge)",
+          "evidence": [
+            "raxml/Makefile default VERSIONS := SSE3.PTHREADS PTHREADS",
+            "run_raxml.sh final elif can_run raxmlHPC8-PTHREADS",
+            "inspect_elf shows no GPU/MPI linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sativa-epang@sha256:be4420ef7a99c208e53ebe499d31ac305186b8bf1a5df291dda6458000b12921",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sativa-epang:0.10.2--py314hab16a5f_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

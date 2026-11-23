@@ -1,0 +1,155 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm (CPU backend, AVX512+BF16/AMX kernels)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools+CMake wheel (vLLM VLLM_TARGET_DEVICE=cpu)",
+          "compiler": "GCC",
+          "compiler_version": "12.3.0 (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "evidence": [
+            "dist-info dir vllm-0.22.1+cpu.dist-info with WHEEL Generator: setuptools (77.0.3), Tag cp38-abi3-linux_x86_64",
+            "direct_url.json: file:///vllm-workspace/dist/vllm-0.22.1+cpu-cp38-abi3-linux_x86_64.whl (built in-image from source)",
+            "strings: 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)'",
+            "/workspace/requirements/cpu.txt pins torch==2.11.0+cpu, extra-index download.pytorch.org/whl/cpu",
+            "vllm/platforms/cpu.py import_kernels(): imports vllm._C when torch.cpu._is_avx512_supported() and _is_avx512_bf16_supported()",
+            "oneDNN ISA strings present incl. avx512_core_bf16, avx512_core_amx, amx_tile",
+            "no libcudart/libamdhip64/libfabric/libmpi anywhere in image (find over /)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm (CPU backend, AVX512 w/o BF16 kernels)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX512.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools+CMake wheel (vLLM VLLM_TARGET_DEVICE=cpu), multi-ISA kernel library",
+          "compiler": "GCC",
+          "compiler_version": "12.3.0 (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "evidence": [
+            "same wheel vllm-0.22.1+cpu, separate ISA-specific shared object",
+            "strings: 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)'",
+            "vllm/platforms/cpu.py: imports vllm._C_AVX512 when AVX512 supported but AVX512-BF16 absent",
+            "avx512_core* oneDNN strings present",
+            "no CUDA/HIP/fabric libraries linked"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm (CPU backend, AVX2 fallback kernels)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools+CMake wheel (vLLM VLLM_TARGET_DEVICE=cpu), multi-ISA kernel library",
+          "compiler": "GCC",
+          "compiler_version": "12.3.0 (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "evidence": [
+            "same wheel vllm-0.22.1+cpu, separate ISA-specific shared object",
+            "strings: 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)', avx2_vnni",
+            "vllm/platforms/cpu.py: imports vllm._C_AVX2 when AVX512 is NOT supported",
+            "no CUDA/HIP/fabric libraries linked"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-vllm-audio@sha256:21bc9b4797b9b0c37999b4982eb1517d0171b5f85fc9faa6a62144355b03b836",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-vllm-audio:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

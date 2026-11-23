@@ -1,0 +1,201 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (TD2/psauron inference backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libfmt.so.12",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.31.1.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pytorch-2.9.1-cpu_mkl_py312_hd3d05ca_101.json",
+            "build string 'cpu_mkl' = CPU-only variant",
+            "no libtorch_cuda.so present in torch/lib (find libtorch*.so*)",
+            "NEEDED has zero libcudart/libcublas; math via libmkl_* + libomp/libgomp",
+            "no .nv_fatbin section"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TD2",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/TD2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/td2-1.0.7-pyhdfd78af_0.json",
+            "bin/TD2 is a unix_python_entry_point shebang #!/usr/local/bin/python3.12 importing TD2.help",
+            "package_type: noarch_python -> no compiled code of its own"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Kaldi (CUDA build, co-installed dependency stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/batched-wav-nnet3-cuda",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcufft.so.11",
+          "libcurand.so.10",
+          "libcusolver.so.11",
+          "libcusparse.so.12",
+          "libnvtx3interop.so.1",
+          "libfst.so.26",
+          "libkaldi-cudadecoder.so",
+          "libkaldi-cudafeat.so",
+          "libkaldi-online2.so",
+          "libkaldi-nnet3.so",
+          "libkaldi-chain.so",
+          "libkaldi-nnet2.so",
+          "libkaldi-cudamatrix.so",
+          "libkaldi-decoder.so",
+          "libkaldi-lat.so",
+          "libkaldi-fstext.so",
+          "libkaldi-hmm.so",
+          "libkaldi-ivector.so",
+          "libkaldi-feat.so",
+          "libkaldi-transform.so",
+          "libkaldi-gmm.so",
+          "libkaldi-tree.so",
+          "libkaldi-util.so",
+          "libkaldi-matrix.so",
+          "libkaldi-base.so",
+          "libblas.so.3",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libcublasLt.so.12",
+          "libcuda.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kaldi-5.5.1172-cuda129hd86434a_3.json",
+            "build string 'cuda129' = CUDA 12.9 variant",
+            "NEEDED includes libcudart.so.12, libcublas.so.12, libcufft/curand/cusolver/cusparse, libcublasLt.so.12",
+            "NEEDED libcuda.so.1 -> requires NVIDIA driver injected from host",
+            "libkaldi-cudamatrix.so carries .nv_fatbin + .nvFatBinSegment device code",
+            "whole install is one CUDA build: even non-cuda tools (compute-mfcc-feats) link libcudart/libcuda; no separate CPU-only Kaldi variant exists"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN",
+          "$ORIGIN/../../tools/openfst/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/td2@sha256:317f37a5ebc08db93e4fa0193696e1349e5a6f09145c63a6a4403e59d452c307",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/td2:1.0.7--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

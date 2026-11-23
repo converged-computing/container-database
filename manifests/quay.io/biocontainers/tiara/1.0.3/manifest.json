@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tiara",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tiara (Python entry point; compiled payload /usr/local/lib/python3.8/site-packages/torch/lib/libtorch_cpu.so)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so",
+          "libmkl_gnu_thread.so",
+          "libmkl_core.so",
+          "libm.so.6",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda/biocontainer install rooted at /usr/local",
+            "/usr/local/conda-meta/tiara-1.0.3-pyhd8ed1ab_0.json -> noarch 'pyhd8ed1ab' build, no compiled code of its own",
+            "/usr/local/bin/tiara is a 247-byte python shim calling tiara.main:main",
+            "/usr/local/conda-meta/pytorch-1.7.1-cpu_py38h36eccb8_2.json build string literally 'cpu_py38...'",
+            "pytorch json constrains: ['pytorch-cpu = 1.7.1=*_2', 'pytorch-gpu = 99999999'] -> GPU variant explicitly excluded by solver",
+            "pytorch json depends: 'libblas * *_mkl', 'mkl >=2020.4,<2021.0a0', '_openmp_mutex >=4.5' -> MKL BLAS + OpenMP",
+            "torch/lib contains libtorch_cpu.so but NO libtorch_cuda.so",
+            "inspect_elf(libtorch_cpu.so): NEEDED has libmkl_intel_lp64/libmkl_gnu_thread/libmkl_core + libgomp.so.1; no libcudart/libamdhip64; device_code empty (no .nv_fatbin/fatbin)",
+            "inspect_elf(libtorch.so / libtorch_python.so): device_code empty, no CUDA/HIP NEEDED entries",
+            "find '*cud*' kind=elf under /usr/local -> [] (no CUDA runtime, cuDNN, NCCL anywhere in image)",
+            "find '*mpi*' kind=elf -> only libmkl_blacs_{openmpi,intelmpi}_{lp64,ilp64}.so, which are MKL BLACS shims NOT referenced in libtorch_cpu.so NEEDED -> no usable MPI",
+            "no libfabric/libefa present -> no high-speed interconnect linkage",
+            "python3.8 ELF: interpreter /lib64/ld-linux-x86-64.so.2, rpath $ORIGIN/../lib, generic x86-64"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/tiara@sha256:49c5364104094e2efb4d0cd76cb2abb5d4e21927cf9f0c52cfb7465b076d04c6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/tiara:1.0.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

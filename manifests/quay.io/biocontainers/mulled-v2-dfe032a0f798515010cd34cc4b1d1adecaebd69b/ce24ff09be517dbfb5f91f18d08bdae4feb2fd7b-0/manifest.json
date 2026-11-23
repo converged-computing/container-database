@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "yq/jq (CLI JSON-YAML processor, second mulled component)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/jq",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libonig.so.5",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge)",
+          "compiler": "conda-forge gcc toolchain (x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/jq-1.7.1-hd590300_0.json",
+            "/usr/local/conda-meta/yq-3.2.3-pyhd8ed1ab_0.json (noarch python wrapper; /usr/local/bin/yq, xq, tomlq are scripts)",
+            "/usr/local/conda-meta/oniguruma-6.9.9-hd590300_0.json matches libonig.so.5 NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "lineagespot (Bioconductor 1.6.0, on R 4.3.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, mulled-v2 multi-package image)",
+          "compiler": "gcc 13.2.0 conda-forge toolchain (x86_64-conda-linux-gnu-cc/c++/gfortran; gcc_impl_linux-64-13.2.0-h338b0a0_5)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> detect_provenance reports build_system=conda",
+            "/usr/local/conda-meta/bioconductor-lineagespot-1.6.0-r43hdfd78af_0.json: noarch_generic, channel bioconda/noarch, requested_spec bioconductor-lineagespot=1.6.0",
+            "lineagespot file list is pure R (lineagespot.rdb/rdx, no libs/*.so) -> compiled substrate is R itself + native deps",
+            "/usr/local/lib/R/etc/Makeconf: configure --prefix=/usr/local --host=x86_64-conda-linux-gnu --enable-R-shlib --with-blas=-lblas --with-lapack=-llapack"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O2",
+            "-ftree-vectorize",
+            "-fPIC",
+            "-fstack-protector-strong",
+            "-DNDEBUG",
+            "-D_FORTIFY_SOURCE=2",
+            "SHLIB_OPENMP_CFLAGS=-fopenmp",
+            "MAIN_LDFLAGS=-Wl,--export-dynamic -fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-dfe032a0f798515010cd34cc4b1d1adecaebd69b@sha256:070256e74a282829de28f543caab7e6042711625b5d90cba7dbc75ed71a90d3d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-dfe032a0f798515010cd34cc4b1d1adecaebd69b:ce24ff09be517dbfb5f91f18d08bdae4feb2fd7b-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

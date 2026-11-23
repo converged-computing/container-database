@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "blobtk",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blobtk",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo/rust (maturin), packaged by conda-build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blobtk-0.8.0-py310h1f63034_0.json lists bin/blobtk",
+            "strings: rustc, cargo, GCC:",
+            "inspect_elf NEEDED shows only libc/libm/libgcc_s/pthread/rt/dl - no CUDA, HIP, MPI or libfabric",
+            "rpath $ORIGIN/../lib (relocatable conda prefix)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blobtk (Python extension module)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/blobtk/blobtk.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl-cd1d6220.so.10",
+          "libcrypto-d3570994.so.10",
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "maturin 1.12.6 (Rust/PyO3 wheel), auditwheel-repaired",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info/WHEEL: Generator maturin (1.12.6), manylinux2014 tag",
+            "dist-info/direct_url.json points to maturin-built wheel in conda build tree",
+            "auditwheel hash-suffixed libs bundled in blobtk.libs/ with rpath $ORIGIN/../blobtk.libs",
+            "inspect_elf NEEDED has no libcudart, libamdhip64, MPI or libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../blobtk.libs",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/blobtk@sha256:498fdb1c2450c96d67bfb86b5a42beee5d5c0e28f13d316e135973153d69f352",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/blobtk:0.8.0--py310h1f63034_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

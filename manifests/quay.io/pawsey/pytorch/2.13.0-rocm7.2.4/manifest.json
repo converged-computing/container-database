@@ -1,0 +1,177 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "torchvision 0.28.0 (CPU-only extension, source build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Docker (git clone v0.28.0 + python3 setup.py install)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf torchvision/_C.so",
+            "scan_strings found no gfx targets",
+            "read_text pytorch.dockerfile"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchaudio (prebuilt upstream CUDA wheel - MISMATCHED with this ROCm image)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torchaudio/lib/libtorchaudio.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libcudart.so.13",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip install torchaudio (prebuilt PyPI wheel, not built in-image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtorchaudio.abi3.so",
+            "find libcudart.so* over / -> []",
+            "read_text pytorch.dockerfile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_23408961945/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.13.0a0+gitcf30153 (ROCm/HIP)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5",
+            "librocm_smi64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.12.0",
+          "librccl.so.1",
+          "librocm_smi64.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Docker (source build via setup.py/CMake)",
+          "compiler": "gcc/g++ (CC=gcc, CXX=g++, CXXFLAGS=-std=c++17); HIP device code via ROCm clang",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtorch_hip.so / libtorch_cpu.so / libtorch_python.so",
+            "read_text pytorch.dockerfile",
+            "read_text torch/version.py",
+            "scan_strings gfx90a, rocm-7.2.4"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/rocm-7.2.4/lib",
+          "/opt/rocm/lib",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/pytorch@sha256:b8b05e6da51502685bf4e6c950e93b22c3b2242f17ec43bedb36f08d6865211a",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/pytorch:2.13.0-rocm7.2.4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

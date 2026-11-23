@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Raster3D (render)",
+        "arch": "amd64",
+        "binary": "/usr/lib/raster3d/render.real",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libtiff.so.5",
+          "libgd.so.3",
+          "libgcc_s.so.1",
+          "libquadmath.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - biocontainers deb image",
+          "compiler": "GNU Fortran (gfortran), libgfortran5 => GCC 8.x, Debian buster toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/raster3d.list lists /usr/lib/raster3d/render.real, /usr/bin/{render,normal3d,balls,rastep,ribbon,rings3d,rods,avs2ps}",
+            "dpkg status: 'Package: raster3d', 'Version: 3.0-3-5', Depends: libc6 (>= 2.27), libgfortran5 (>= 8), libquadmath0, libgd3, libtiff5, imagemagick, ghostscript",
+            "/usr/bin/render is a shell wrapper setting R3D_LIB=/usr/share/raster3d/materials then exec'ing /usr/lib/raster3d/render.real",
+            "/usr/share/doc/raster3d/README.Debian (Debian-patched upstream, diffs.tar.gz)",
+            "no CMake/Spack/configure artifacts present; /opt empty, /usr/local empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Raster3D (geometry preprocessors: normal3d, balls, rastep, ribbon, rings3d, rods)",
+        "arch": "amd64",
+        "binary": "/usr/lib/raster3d/normal3d.real",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libquadmath.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - same raster3d 3.0-3-5 build as render",
+          "compiler": "GNU Fortran (gfortran), libgfortran5 => GCC 8.x",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf on /usr/lib/raster3d/normal3d.real and /usr/bin/{balls,rastep,ribbon,rings3d,rods}: identical NEEDED set libgfortran.so.5, libm, libgcc_s, libquadmath, libc; no rpath/runpath",
+            "/usr/bin/avs2ps links only libm+libc (C helper of same package)",
+            "all files owned by /var/lib/dpkg/info/raster3d.list"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/raster3d@sha256:e2b676da02e60750680697cc754d5d5826d8b61ad7167d22bf320793bea69b2e",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/raster3d:v3.0-3-5-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

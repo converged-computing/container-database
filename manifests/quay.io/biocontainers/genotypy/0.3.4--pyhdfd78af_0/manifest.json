@@ -1,0 +1,202 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bowtie2 (small-index aligner, genotypy dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libzstd.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta",
+            "GCC: (conda-forge gcc 13.3.0-1) 13.3.0",
+            "-march=nocona -msse2 -O3 strings",
+            "SIMD string present"
+          ],
+          "flags": [
+            "-O3",
+            "-march=nocona",
+            "-msse2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools/htslib (genotypy dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta",
+            "GCC: (conda-forge gcc 13.3.0-1) string in samtools",
+            "genotypy depends: samtools >=1.21"
+          ],
+          "flags": [
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie2 (large-index aligner variant, 64-bit index)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libzstd.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "separate ELF from bowtie2-align-s, identical linkage",
+            "bowtie2 wrapper selects -s/-l at runtime",
+            "/usr/local/bin/scripts/bowtie2-hbb.sh"
+          ],
+          "flags": [
+            "-O3",
+            "-march=nocona",
+            "-msse2",
+            "large (64-bit) index build"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "genotypy",
+        "arch": "noarch (python entry point; CPython 3.11 interpreter is amd64/x86-64)",
+        "binary": "/usr/local/bin/genotypy",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "python3.11 (ELF amd64: libpthread.so.0, libdl.so.2, libutil.so.1, libm.so.6, libc.so.6)",
+          "pysam (libcalignedsegment.cpython-311-x86_64-linux-gnu.so -> libchtslib, libdeflate.so.0, liblzma.so.5, libbz2.so.1.0, libz.so.1, libcurl.so.4, libcrypto.so.3)"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/genotypy-0.3.4-pyhdfd78af_0.json",
+            "package_type=noarch_python",
+            "bin/genotypy path_type=unix_python_entry_point",
+            "depends: bowtie2>=2.5.4, levenshtein>=0.26, pysam>=0.22, python>=3.10,<3.12, samtools>=1.21"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib (python3.11)",
+          "/usr/local/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/genotypy@sha256:0f26e249bb77fab2fda1651e2eab8993007df8ddb1d695f1c1bf57ecdcc7f6b5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/genotypy:0.3.4--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

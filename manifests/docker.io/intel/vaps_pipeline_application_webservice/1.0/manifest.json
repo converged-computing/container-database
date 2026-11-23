@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FFmpeg (RTSP-to-HLS transcoding helper used by rtsp-to-hls.py)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ffmpeg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libavdevice.so.60",
+          "libavfilter.so.9",
+          "libavformat.so.60",
+          "libavcodec.so.60",
+          "libpostproc.so.57",
+          "libswresample.so.5",
+          "libswscale.so.7",
+          "libavutil.so.58",
+          "libc.musl-x86_64.so.1"
+        ],
+        "provenance": {
+          "build_system": "Alpine apk package (ffmpeg configure script)",
+          "compiler": "GCC (Alpine 12.2.1_git20220924-r10)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/bin/ffmpeg -> ffmpeg configuration string with --enable-* flags and 'GCC: (Alpine 12.2.1_git20220924-r10)'",
+            "inspect_elf: only libav* + libc.musl needed, no CUDA/NVENC/HIP libs",
+            "called via subprocess from /home/rpbs/PipelineApplicationWebService/rtsp-to-hls.py (cmd = 'ffmpeg ...')"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Pipeline Application Web Service (CPython 3.10 runtime host)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libc.musl-x86_64.so.1"
+        ],
+        "provenance": {
+          "build_system": "unknown (source-built CPython, python:3.10-alpine style image)",
+          "compiler": "GCC (Alpine 12.2.1_git20220924-r10)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings libpython3.10.so.1.0 -> 'GCC: (Alpine 12.2.1_git20220924-r10)', 'musl'",
+            "/etc/os-release VERSION_ID=3.18.6",
+            "inspect_elf interpreter=/lib/ld-musl-x86_64.so.1, rpath=$ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "",
+      "libc_version": "",
+      "os_codename": "",
+      "os_id": "alpine",
+      "os_version_id": "3.18.6"
+    },
+    "reproduce": {
+      "digest": "intel/vaps_pipeline_application_webservice@sha256:ec9c5a08a2a45c768a000b5bbc84d487359cd20db129ef1a588d38e8583e3e13",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vaps_pipeline_application_webservice:1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

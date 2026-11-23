@@ -1,0 +1,195 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "progressiveCactus (HAL toolkit, C++/HDF5 binaries)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/progressiveCactus/submodules/hal/bin/hal2maf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (in-tree, bundled hdf5 1.8.9 built under submodules/hdf5)",
+          "compiler": "g++",
+          "compiler_version": "Ubuntu 5.4.0-6ubuntu1~16.04.5",
+          "evidence": [
+            "\"HDF5 library version: 1.8.9\" embedded in binary",
+            "GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.5)",
+            "RPATH /submodules/hdf5/lib but HDF5 linked statically (no libhdf5.so in NEEDED)",
+            "/home/biodocker/bin/progressiveCactus/submodules/Makefile"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "/home/biodocker/bin/progressiveCactus/submodules/hdf5/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "progressiveCactus (cactus core aligner, C binaries)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/progressiveCactus/submodules/cactus/bin/cactus_caf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtokyocabinet.so.9",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libkyototycoon.so.2",
+          "libkyotocabinet.so.16",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (in-tree git checkout, submodules/Makefile + include.mk)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 5.4.0-6ubuntu1~16.04.5",
+          "evidence": [
+            "/home/biodocker/bin/progressiveCactus/Makefile",
+            "/home/biodocker/bin/progressiveCactus/submodules/include.mk",
+            "GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.5) in cactus_caf strings",
+            "RPATH points at bundled submodule libs (build tree == install tree)"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "/home/biodocker/bin/progressiveCactus/submodules/tokyocabinet/lib",
+          "/home/biodocker/bin/progressiveCactus/submodules/kyototycoon/lib",
+          "/home/biodocker/bin/progressiveCactus/submodules/kyotocabinet/lib",
+          "/home/biodocker/bin/progressiveCactus/submodules/zlib/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "progressiveCactus (bundled KyotoTycoon database server, ktserver)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/progressiveCactus/submodules/kyototycoon/bin/ktserver",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libkyotocabinet.so.16",
+          "libkyototycoon.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools configure/make inside submodules/kyototycoon (driven by submodules/Makefile)",
+          "compiler": "g++ (Ubuntu 5.4 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/home/biodocker/bin/progressiveCactus/submodules/include.mk defines ktlinkingflags / kyotoTycoonLib",
+            "object files (.o) and bin/ in same tree"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "progressiveCactus (cactus2hal bridge)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/progressiveCactus/submodules/cactus2hal/bin/halAppendCactusSubtree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (in-tree submodule cactus2hal)",
+          "compiler": "g++",
+          "compiler_version": "Ubuntu 5.4.0-6ubuntu1~16.04.5 (same toolchain as cactus/hal)",
+          "evidence": [
+            "/home/biodocker/bin/progressiveCactus/submodules/Makefile",
+            "halAppendCactusSubtree.o present next to bin/ (built in place)",
+            "RPATH /submodules/hdf5/lib, static HDF5+sonLib"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "/home/biodocker/bin/progressiveCactus/submodules/hdf5/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/progressivecactus@sha256:cea7928ce683fb6469a40d105db781a3d9d7ad7848cf3d013273afb58c385e8f",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/progressivecactus:0.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

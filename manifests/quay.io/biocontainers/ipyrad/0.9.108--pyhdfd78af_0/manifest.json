@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ipyrad",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/mpi4py/MPI.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ipyrad conda deps include 'mpi4py >=3.0' and 'ipyparallel >=6.0.2' (ipyrad --MPI cluster mode)",
+            "mpi4py MPI.so NEEDED libmpi.so.12 (read via inspect_elf)",
+            "/usr/local/conda-meta/impi_rt-2021.13.1-ha770c72_769.json",
+            "/usr/local/lib/libmpi.so.12.0.0 soname libmpi.so.12, rpath $ORIGIN/.",
+            "mpi4py strings contain 'Intel(R) MPI' and 'MPICH'",
+            "Intel MPI launcher present: mpiexec/mpiexec.hydra, hydra_pmi_proxy, hydra_bstrap_proxy, impi_info, IMB-* benchmarks",
+            "interconnect: /usr/local/lib/libfabric/libfabric.so.1 with providers libefa-fi, libmlx-fi, libpsm3-fi, libpsmx2-fi, libverbs-*, librxm, libshm, libtcp",
+            "no libcudart/libamdhip64 found under /usr or /usr/local; IMB-MPI1-GPU has no fatbin/device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../../release"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ipyrad",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ipyrad",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ipyrad-0.9.108-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, subdir=noarch",
+            "/usr/local/bin/ipyrad is a #!/usr/local/bin/python3.12 entry point calling ipyrad.__main__:main",
+            "interpreter ELF /usr/local/bin/python3.12 linkage read via inspect_elf (CPU-only: no libcudart/libamdhip64)",
+            "compiled worker tools shelled out by ipyrad: vsearch, muscle, bwa, samtools, bedtools - all amd64 CPU-only, rpath $ORIGIN/../lib",
+            "vsearch strings: GCC (conda-forge gcc 13.4.0-16) 13.4.0, runtime avx/avx2/sse dispatch"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ipyrad@sha256:da02279f1a899934c9bcf88861032853489d6c1b347fe6bf924c6823dbbed94b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ipyrad:0.9.108--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

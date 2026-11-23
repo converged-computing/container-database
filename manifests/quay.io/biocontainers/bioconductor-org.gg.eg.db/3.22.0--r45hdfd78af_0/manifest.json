@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (bioconductor-org.Gg.eg.db 3.22.0 annotation DB; payload is noarch data, R 4.5.2 is the compiled engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6",
+          "libblas.so.3",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "libicuuc.so.78",
+          "libicui18n.so.78",
+          "libiconv.so.2",
+          "libdeflate.so.0",
+          "libzstd.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge/bioconda build, Miniforge-style prefix at /usr/local)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 10.4.0-19 (x86_64-conda-linux-gnu toolchain)",
+          "evidence": [
+            "/usr/local/conda-meta present -> detect_provenance build_system=conda",
+            "/usr/local/conda-meta/bioconductor-org.gg.eg.db-3.22.0-r45hdfd78af_0.json: noarch=generic, package_type=noarch_generic, files=[bin/.post-link.sh, bin/.pre-unlink.sh] only -> payload ships NO compiled code, only R/SQLite data",
+            "package depends: bioconductor-annotationdbi, bioconductor-data-packages, curl, r-base >=4.5,<4.6.0a0",
+            "/usr/local/lib/R/library/org.Gg.eg.db has no libs/ dir and no .so -> pure R + extdata SQLite",
+            "/usr/local/conda-meta/r-base-4.5.2-h1fbe982_4.json from channel conda-forge/linux-64; depends include libblas/liblapack, _openmp_mutex, gcc_impl_linux-64 >=10; build placeholder /home/conda/feedstock_root/build_artifacts/r-base-split_1771898340574",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libR.so, libc.so.6]",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED=[libblas.so.3, libm, libreadline.so.8, libpcre2-8, libdeflate, libzstd, liblzma, libbz2, libz, librt, libdl, libiconv, libicuuc.so.78, libicui18n.so.78, libgomp.so.1, libpthread, libc, ld-linux] (transitive engine linkage; libgomp.so.1 = OpenMP shared-memory threading)",
+            "libblas.so.3 resolves to /usr/local/lib/libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread 'p' variant, NEEDED libgfortran.so.5) -> OpenBLAS CPU BLAS/LAPACK",
+            "inspect_elf /usr/local/lib/R/library/RSQLite/libs/RSQLite.so: NEEDED=[libR.so, libstdc++, libm, libgcc_s, libc]; device_code=[] -> the DB access path for this package is plain CPU C/C++",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', '-march=x86-64', '-mtune=generic', '-O2'; NO matches for libcudart/libmpi/libfabric",
+            "device_code empty on exec/R, libR.so and RSQLite.so -> no CUDA fatbin / no HIP offload bundle"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../.. (libR.so)",
+          "$ORIGIN/. (libR.so)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-org.gg.eg.db@sha256:9910b99fa9355d1ea0a1953b9a36fca0994c09a31450fbd0ff6fb671a0ecbf58",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-org.gg.eg.db:3.22.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

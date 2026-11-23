@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM (CPU/Xeon inference server) - AVX2 ISA dispatch variant",
+        "arch": "amd64 (x86-64 baseline + AVX2)",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools+CMake wheel built from source in container (same vllm 0.26.0+cpu wheel)",
+          "compiler": "GCC (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "strings: '-march=x86-64', '-mavx2'",
+            "filename _C_AVX2.abi3.so",
+            "GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mavx2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (CPU/Xeon inference server) - AVX-512 ISA dispatch variant",
+        "arch": "amd64 (x86-64 + AVX-512 / AMX kernels)",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C_AVX512.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools+CMake wheel built from source in container (same vllm 0.26.0+cpu wheel)",
+          "compiler": "GCC (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "filename _C_AVX512.abi3.so alongside _C_AVX2.abi3.so",
+            "strings show avx512_core, avx512_core_vnni, avx512_core_bf16, avx512_core_fp16, avx512_core_amx, avx512_core_amx_fp16 kernel symbols",
+            "GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (CPU/Xeon inference server, Llama-3.2-3B-Instruct)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnuma.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools+CMake wheel built from source in container (vllm-0.26.0+cpu-cp38-abi3-linux_x86_64.whl)",
+          "compiler": "GCC (Ubuntu 12.3.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info direct_url.json: /vllm-workspace/dist/vllm-0.26.0+cpu...whl",
+            "INSTALLER=uv",
+            "strings: 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04.3)', 'oneDNN'/'dnnl'",
+            "no libcudart/libamdhip64/libcuda anywhere under /opt/venv",
+            "no libmpi/libfabric present in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/inference-xeon-meta-llama-llama-3.2-3b-instruct@sha256:b31a474ec3b56c061bef5cff181d522431ec7444cf5c7b10c7fea0911b56c079",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/inference-xeon-meta-llama-llama-3.2-3b-instruct:0.1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

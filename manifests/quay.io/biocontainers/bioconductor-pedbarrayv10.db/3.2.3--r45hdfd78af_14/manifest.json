@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R / Bioconductor (bioconductor-pedbarrayv10.db 3.2.3 annotation data package on R 4.5.2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, mambaforge build env)",
+          "compiler": "gcc (conda-forge) 10.4.0 toolchain, x86_64-conda-linux-gnu",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda-managed /usr/local prefix",
+            "/usr/local/conda-meta/bioconductor-pedbarrayv10.db-3.2.3-r45hdfd78af_14.json: name=bioconductor-pedbarrayv10.db, version=3.2.3, build=r45hdfd78af_14, noarch=generic, package_type=noarch_generic, channel=conda-bld/noarch, depends=[bioconductor-annotationdbi, bioconductor-org.hs.eg.db, r-base >=4.5,<4.6]",
+            "package payload is only bin/.bioconductor-pedbarrayv10.db-post-link.sh + pre-unlink.sh; /usr/local/lib/R/library/pedbarrayv10.db contains only R/, extdata/, Meta/, help/ -> pure R/SQLite annotation data, NO compiled code in the app package itself",
+            "/usr/local/conda-meta/r-base-4.5.2-h1fbe982_4.json: r-base 4.5.2 build h1fbe982_4 from conda-forge/linux-64; depends on libblas, liblapack, _openmp_mutex, gcc_impl_linux-64 >=10",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libR.so, libc.so.6], RPATH=[$ORIGIN/../../.., $ORIGIN/../../lib]",
+            "inspect_elf /usr/local/lib/R/lib/libR.so (actual R engine, loaded via RPATH): NEEDED=[libblas.so.3, libm, libreadline.so.8, libpcre2-8, libdeflate, libzstd, liblzma, libbz2, libz, librt, libdl, libiconv.so.2, libicuuc.so.78, libicui18n.so.78, libgomp.so.1, libpthread, libc, ld-linux-x86-64] -> threaded math via OpenMP (libgomp) + BLAS",
+            "libblas.so.3 resolves to /usr/local/lib/libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread build) NEEDED=[libm, libpthread, libgfortran.so.5, libc]",
+            "inspect_elf /usr/local/bin/Rscript: amd64, NEEDED=[libc.so.6], RPATH=[$ORIGIN/../lib, $ORIGIN/../lib/R/lib]",
+            "inspect_elf /usr/local/lib/R/library/RSQLite/libs/RSQLite.so: NEEDED=[libR.so, libstdc++.so.6, libm, libgcc_s, libc] -> annotation DB access is plain SQLite, CPU only",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0', '-march=x86-64', '-mtune=generic', '-O2'",
+            "find libcudart* under /usr/local -> [] ; find libmpi* under /usr/local -> [] ; find libfabric* under /usr -> [] ; no libamdhip64 -> no GPU, no MPI, no high-speed-interconnect linkage",
+            "no device_code / fatbin sections in any inspected ELF"
+          ],
+          "flags": [
+            "-O2",
+            "-mtune=generic",
+            "-march=x86-64 (generic baseline, no AVX/AVX-512 specialization)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-pedbarrayv10.db@sha256:7c2f52255046f11f33c1dbd8f26beb781e7c91d10cddb6387a62ac7b36773d42",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-pedbarrayv10.db:3.2.3--r45hdfd78af_14",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

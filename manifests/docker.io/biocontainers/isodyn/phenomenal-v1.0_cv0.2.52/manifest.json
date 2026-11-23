@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "isodyn",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/isodyn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/spack/build logs; hand-built binary dropped into /usr/local/bin)",
+          "compiler": "GCC/gfortran (mixed C++ and Fortran objects)",
+          "compiler_version": "GCC 5.4.0 20160609 (Ubuntu 5.4.0-6ubuntu1~16.04.10); older 4.8.2 / 4.4.3 objects also present",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libgfortran.so.3, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6], no RPATH/RUNPATH, device_code empty",
+            "scan_strings: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.10) 5.4.0 20160609', 'GCC: (Ubuntu 4.8.2-19ubuntu1) 4.8.2', 'GCC: (Ubuntu 4.4.3-4ubuntu5)', 'gfortran', '.cpp'",
+            "scan_strings: no matches for mpi, cuda, openmp/GOMP, -O/march flags",
+            "find / -name *isodyn*: single ELF at /usr/local/bin/isodyn; no other ELFs under /usr/local; /opt empty",
+            "/usr/local/bin/dokiso.sh wrapper invokes 'isodyn' once with positional args (no mpirun/srun)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/isodyn@sha256:08d757ff38d579aafed1f1f454218ef9a509f017fff95ef0706d2193f8c714e4",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/isodyn:phenomenal-v1.0_cv0.2.52",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

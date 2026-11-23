@@ -1,0 +1,94 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "autoclass-c (AutoClassWeb 2.2.1 backend, dmalloc debug build)",
+        "arch": "386",
+        "binary": "/app/autoclass-c/autoclass.dmalloc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libdmalloc.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary shipped in upstream NASA autoclass-c-3-3-6.tar.gz (debug-malloc link variant)",
+          "compiler": "gcc",
+          "compiler_version": "4.1.2-era (same upstream toolchain as autoclass)",
+          "evidence": [
+            "inspect_elf: ET_EXEC arch=386, interp=/lib/ld-linux.so.2, NEEDED=[libm.so.6, libdmalloc.so, libc.so.6], no RPATH/RUNPATH",
+            "/app/Dockerfile extracts the upstream tarball; no compilation step in image",
+            "distinct linkage from /app/autoclass-c/autoclass: extra libdmalloc.so dependency"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "autoclass-c (AutoClassWeb 2.2.1 backend)",
+        "arch": "386",
+        "binary": "/app/autoclass-c/autoclass",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary (upstream NASA tarball autoclass-c-3-3-6.tar.gz); source tree ships hand-written Makefiles (prog/autoclass.make.linux.gcc, CC=gcc, CFLAGS=-ansi -pedantic -Wall -O2 -fno-fast-math -g)",
+          "compiler": "gcc",
+          "compiler_version": "4.1.2 20080704 (Red Hat 4.1.2-44)",
+          "evidence": [
+            "/app/Dockerfile: FROM ubuntu:20.04; apt install -y libc6-i386; wget https://ti.arc.nasa.gov/.../autoclass-c-3-3-6.tar.gz; tar zxvf; ENV PATH /app/autoclass-c/",
+            "inspect_elf: ET_EXEC arch=386, interp=/lib/ld-linux.so.2, NEEDED=[libm.so.6, libc.so.6], no RPATH/RUNPATH",
+            "scan_strings: 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-44)' x39, GLIBC_2.0/GLIBC_2.1, version string '3.3.6'",
+            "no object files relinked in image: prog/*.o shipped in tarball; detect_provenance found no in-image build system"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/autoclassweb@sha256:281faf39ae0bf50242e7c0fe8766bd26455587b4c3132495269fb3dc5b9bbb02",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/autoclassweb:v2.2.1_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

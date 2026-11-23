@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "snpEff 5.2",
+        "arch": "amd64",
+        "binary": "/usr/local/share/snpeff-5.2-0/snpEff.jar (launched via /usr/local/bin/snpEff -> /usr/local/lib/jvm/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (mamba install into /usr/local, --copy)",
+          "compiler": "n/a - Java bytecode JAR (28.6 MB); JVM native libs from conda-forge openjdk 20",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: mamba install snpeff=5.2 tabix=1.11 -p /usr/local",
+            "/usr/local/conda-meta/snpeff-5.2-hdfd78af_0.json",
+            "/usr/local/conda-meta/openjdk-20.0.2-hfea2f88_1.json",
+            "/usr/local/bin/snpEff is a Python wrapper invoking java -jar snpEff.jar",
+            "inspect_elf /usr/local/bin/java -> /usr/local/lib/jvm/bin/java NEEDED libjli.so, libc.so.6",
+            "inspect_elf libjvm.so NEEDED libstdc++/libpthread/librt only, device_code []"
+          ],
+          "flags": [
+            "default JVM heap -Xms512m -Xmx1g set by /usr/local/bin/snpEff python wrapper"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "htslib (tabix/bgzip/htsfile/annot-tsv CLI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tabix",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (mamba install into /usr/local, --copy)",
+          "compiler": "conda-forge gcc 12.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: mamba install -c conda-forge -c bioconda snpeff=5.2 tabix=1.11 --strict-channel-priority -p /usr/local --copy",
+            "/usr/local/conda-meta/htslib-1.19.1-h81da01d_2.json",
+            "/usr/local/conda-meta/tabix-1.11-hdfd78af_0.json",
+            "strings in /usr/local/bin/tabix: 'GCC: (conda-forge gcc 12.3.0-5)', '-O2'",
+            "libhts linked statically into CLI (no libhts.so.3 in NEEDED; /usr/local/lib/libhts.a present)"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-2fe536b56916bd1d61a6a1889eb2987d9ea0cd2f@sha256:dacec0c1fb19bd6d0a30de3bdb8a36675f5aa9bad33ec59ba6ad0a9a8a743fcf",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-2fe536b56916bd1d61a6a1889eb2987d9ea0cd2f:c51b2e46bf63786b2d9a7a7d23680791163ab39a-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

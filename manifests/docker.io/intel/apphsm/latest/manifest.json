@@ -1,0 +1,120 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "KMRA AppHSM (Key Management Reference Application, SGX key-server) - pyhsm/pkcs11_hsm_app native module",
+        "arch": "amd64",
+        "binary": "/workspace/apphsm/pyhsm.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsgx_dcap_quoteverify.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make + distutils/Cython (setup.py cythonize of pyhsm.pyx, static libpkcs11_hsm_app.a)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 11.4.0-1ubuntu1~22.04 (GCC 11.4.0)",
+          "evidence": [
+            "/workspace/apphsm/Makefile",
+            "/workspace/apphsm/pkcs11_hsm_app/Makefile",
+            "/workspace/apphsm/setup.py",
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0 in .comment",
+            "README identifies Key Management Reference Application (KMRA) apphsm server",
+            "/usr/lib/x86_64-linux-gnu/libsgx_dcap_quoteverify.so.1.12.105.1 present",
+            "/opt/intel/apphsm -> /workspace/apphsm",
+            "python3.10 / Cython extension naming"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-D_FORTIFY_SOURCE=2",
+            "-fstack-protector",
+            "-std=gnu99",
+            "-Wformat",
+            "-Wformat-security",
+            "-fpie",
+            "-fPIC",
+            "-Wall",
+            "-Wextra",
+            "-DSOFTHSM_API_SO_PATH=/usr/local/lib/softhsm/libsofthsm2.so",
+            "-I/opt/intel/sgxsdk/include",
+            "-ldl -lsgx_dcap_quoteverify -lsgx_urts",
+            "-Wl,-z,relro -Wl,-z,now"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SoftHSM2 PKCS#11 token backend (bundled dependency: libsofthsm2.so + softhsm2-util/keyconv/dump-file)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/softhsm/libsofthsm2.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "autotools/libtool (libsofthsm2.la, .a and .so installed under /usr/local)",
+          "compiler": "g++/gcc",
+          "compiler_version": "Ubuntu 11.4.0-1ubuntu1~22.04 (GCC 11.4.0)",
+          "evidence": [
+            "/usr/local/lib/softhsm/libsofthsm2.la",
+            "/usr/local/lib/softhsm/libsofthsm2.a",
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) in .comment",
+            "SONAME libsofthsm2.so",
+            "SoftHSM strings; linked to OpenSSL 3 (libcrypto.so.3)",
+            "built from source into /usr/local (not distro package)"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/apphsm@sha256:5897193016365193644914f8cb626a37a7b7d0be3e81129623650619109a9c15",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/apphsm:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

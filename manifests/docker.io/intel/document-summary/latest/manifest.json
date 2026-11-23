@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-document-summary (OPEA DocSum API + Gradio UI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CPython configure/make from source (official python:3.11-slim base), application layer installed via pip/poetry wheels",
+          "compiler": "gcc",
+          "compiler_version": "14.2.0 (Debian 14.2.0-19)",
+          "evidence": [
+            "inspect_elf /usr/local/bin/python3.11 -> NEEDED libpython3.11.so.1.0, libc.so.6; RUNPATH $ORIGIN/../lib; no device code",
+            "inspect_elf numpy _multiarray_umath -> NEEDED libscipy_openblas64_, libstdc++, libm, libgcc_s, libc; RPATH $ORIGIN/../../numpy.libs; no device code",
+            "_sysconfigdata__linux_x86_64-linux-gnu.py -> CC=gcc, OPT=-O3, CONFIG_ARGS=--build=x86_64-linux-gnu",
+            "strings libpython3.11.so.1.0 -> 'GCC: (Debian 14.2.0-19) 14.2.0', '3.11.18'",
+            "find / for libcudart* -> none; lib*mpi* -> none; lib*fabric* -> none; libamdhip64* -> none; *ze_loader* -> none; libmkl* -> none",
+            "/app/app/config.py + .env -> remote LLM endpoint configuration"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/document-summary@sha256:1c60678f524f21952bc4590a79f6d4068cbcc421919fbd5c469f31f2567239bb",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/document-summary:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

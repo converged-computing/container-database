@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-biocparallel (R 3.3.3 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/configure (Debian dpkg package r-base-core 3.3.3)",
+          "compiler": "gcc -std=gnu99 / gfortran / g++",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf records the exact configure call and CFLAGS with Debian build path /build/r-base-3.3.3",
+            "inspect_elf of /usr/lib/R/bin/exec/R -> NEEDED libR.so, libgomp.so.1, libpthread.so.0, libc.so.6; no RPATH/RUNPATH",
+            "inspect_elf of /usr/lib/R/lib/libR.so -> libblas.so.3, libgfortran.so.3, libquadmath.so.0, libreadline.so.7, libicuuc.so.57, libgomp.so.1 (Debian stretch system libs)",
+            "/usr/lib/R/site-library/BiocParallel/DESCRIPTION: Version 1.8.1, NeedsCompilation: no, Built: R 3.3.2 -> pure-R package, no compiled extension",
+            "find for lib{mpi,cudart,amdhip64,fabric}* under /usr returned no results",
+            "BiocParallel/parallel.so contain no MPI symbols; parallel.so strings show fork-based multicore only"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-fdebug-prefix-map=/build/r-base-3.3.3=.",
+            "-Wl,-z,relro",
+            "-fopenmp (MAIN_LDFLAGS/SHLIB_OPENMP_*)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bioconductor-biocparallel@sha256:750ff9a638963d18775cfca8d026e67d672fb03d8313f7e0cb321b40a11bdbeb",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bioconductor-biocparallel:v1.8.1-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

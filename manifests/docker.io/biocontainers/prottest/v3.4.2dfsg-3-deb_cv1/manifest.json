@@ -1,0 +1,122 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PhyML 3.0 (serial compute engine for ProtTest)",
+        "arch": "amd64",
+        "binary": "/usr/lib/phyml/bin/phyml",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (phyml), ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED = libm.so.6, libc.so.6 only; no rpath/runpath; strings show 'PhyML 3.0.'",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ProtTest 3.4.2 (Java driver)",
+        "arch": "noarch (JVM bytecode)",
+        "binary": "/usr/bin/prottest -> /usr/share/prottest/prottest.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "java-11-openjdk-amd64 (JVM)",
+          "mpj-0.44.jar (MPJ Express, pure-Java MPI)",
+          "commons-cli.jar",
+          "log4j-1.2.jar",
+          "pal-cvs.jar"
+        ],
+        "provenance": {
+          "build_system": "Debian package (biocontainers image prottest v3.4.2dfsg-3-deb_cv1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "/usr/bin/prottest is a /bin/sh wrapper sourcing /usr/lib/java-wrappers/java-wrappers.sh and running 'run_java -Xms128M -Xmx1G -jar /usr/share/prottest/prottest.jar'; PROTTEST_HOME=/usr/share/prottest; versioned jar prottest-3.4.2.jar; jar strings reference MPJ; /usr/share/java/mpj-0.44.jar present",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PhyML 3.0 (MPI compute engine for ProtTest)",
+        "arch": "amd64",
+        "binary": "/usr/lib/phyml/bin/phyml-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (phyml-mpi), ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED includes libmpi.so.40; resolves to /usr/lib/x86_64-linux-gnu/libmpi.so.40.10.3 (soname libmpi.so.40) -> Open MPI 4.0.x",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/prottest@sha256:7ea3bf53eac690cc9b8efb7b2adb10a4d83d9e1355302abd84e7f85f44494ff3",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/prottest:v3.4.2dfsg-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

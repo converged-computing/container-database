@@ -1,0 +1,130 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "baktfold",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.33.5.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/baktfold-0.3.0-pyhdfd78af_0.json: noarch_python, depends pytorch >=2.1.2 and foldseek 10.941cd33",
+            "/usr/local/bin/baktfold is a text python entry point, not an ELF",
+            "pytorch conda build string 'cpu_mkl_py314' -> CPU-only variant",
+            "no libtorch_cuda.so present under torch/lib (find returned only libtorch, libtorch_cpu, libtorch_python, libtorch_global_deps)",
+            "inspect_elf libtorch_cpu.so: MKL + libsleef + libomp/libgomp, device_code empty, no libcudart/libamdhip64",
+            "no libmpi/libfabric/libcudart anywhere under /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "foldseek",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/foldseek",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/foldseek-10.941cd33-h5021889_1.json lists bin/foldseek as sole payload",
+            "inspect_elf: CUDA fatbin sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present",
+            "inspect_elf: no libcudart.so in NEEDED -> static CUDA runtime",
+            "libgomp.so.1 in NEEDED -> OpenMP threading",
+            "no libmpi/libfabric present in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/baktfold@sha256:4a98ac9a6ec3aafd57337c59c2ad4fdb771f1f956f62f3277f7099b8156e9060",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/baktfold:0.3.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

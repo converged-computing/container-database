@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-hitc (HiTC 1.54.0, pure-R Bioconductor package on the conda R 4.5.2 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build, noarch generic package)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 10.4.0-19 (10.4.0)",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-hitc-1.54.0-r45hdfd78af_0.json: subdir=noarch, package_type=noarch_generic, depends r-base >=4.5,<4.6.0a0",
+            "/usr/local/lib/R/library/HiTC/DESCRIPTION: NeedsCompilation: no; Built: R 4.5.2; Bioconductor 3.22; git_branch RELEASE_3_22",
+            "find *.so under /usr/local/lib/R/library/HiTC returned [] - package ships no compiled objects, it is interpreted R code",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libR.so + libc.so.6",
+            "inspect_elf /usr/local/lib/R/lib/libR.so (actual compiled runtime): NEEDED libblas.so.3, libm, libreadline.so.8, libpcre2-8, libdeflate, libzstd, liblzma, libbz2, libz, librt, libdl, libiconv, libicuuc.so.78, libicui18n.so.78, libgomp.so.1, libpthread, libc",
+            "libgomp.so.1 in libR.so => OpenMP shared-memory threading only (no MPI)",
+            "/usr/local/lib/libblas.so.3 -> libopenblasp-r0.3.30.so (soname libopenblas.so.0), pthread-threaded OpenBLAS; NEEDED libgfortran.so.5",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0', -O2, -mtune=generic, -march=x86",
+            "Negative GPU/interconnect check: find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned []",
+            "device_code empty on exec/R and libR.so - no embedded fatbin/PTX",
+            "Dependency .so sampling all CPU-only: Matrix.so -> liblapack.so.3/libblas.so.3; Biostrings.so -> libR.so only; BiocParallel.so -> librt/libstdc++/libgcc_s (fork/socket based parallelism, not MPI)",
+            "/opt is empty; single conda prefix at /usr/local => only one build present",
+            "rpath uses relocatable $ORIGIN into the conda prefix"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64 (baseline)",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-hitc@sha256:1219077cc2c79c7f82d9702883a3a53e6f3a9aae078c3ce13a542b56632599cb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-hitc:1.54.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

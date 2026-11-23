@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mapula",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mapula",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "none for mapula itself (pure Python); CPython interpreter and pysam built with gcc (crosstool-NG 1.24.0.133, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda prefix install",
+            "/usr/local/conda-meta/mapula-2.1.2-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", requested_spec mapula==2.1.2=pyhdfd78af_0",
+            "conda-meta file list contains only .py/.pyc plus bin/mapula as unix_python_entry_point - no compiled objects",
+            "/usr/local/bin/mapula is a 229-byte text console script with shebang #!/usr/local/bin/python3.9 calling mapula.main:run_main",
+            "find for *.so under site-packages/mapula returned [] - package ships no extension modules",
+            "inspect_elf /usr/local/bin/python3.9: amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/librt/libm/libc, RPATH $ORIGIN/../lib, device_code []",
+            "native dependency pysam libchtslib.cpython-39-x86_64-linux-gnu.so: NEEDED libz, libdeflate, liblzma, libbz2, libm, libcurl, libcrypto.so.1.1, libpthread, libc; RPATH /opt/conda/conda-bld/pysam_1616923775891/_build_env/lib,/usr/local/lib,$ORIGIN; device_code []",
+            "scan_strings on libchtslib: GCC (crosstool-NG 1.24.0.133_b0863d8_dirty) - conda-forge style toolchain",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local returned [] - no GPU, no MPI, no fabric libraries in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mapula@sha256:6c14ac43f1b74eea981ccc8da6ade63a72c336a9005a05a91d7171f458110a1a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mapula:2.1.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

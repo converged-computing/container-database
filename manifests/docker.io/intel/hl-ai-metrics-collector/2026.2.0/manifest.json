@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel PCM (Performance Counter Monitor) suite",
+        "arch": "amd64",
+        "binary": "/opt/intel/pcm-bin/bin/pcm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "source build in container builder stage (CMake-style layout: bin/ + lib/libpcm.so + libgtest/libgmock static libs)",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 14.2.0-19ubuntu2 (GCC 14.2.0)",
+          "evidence": [
+            "scan_strings /opt/intel/pcm-bin/bin/pcm -> 'GCC: (Ubuntu 14.2.0-19ubuntu2)'",
+            "scan_strings -> '/pcm/src/cpucounters.cpp', '/pcm/src/pcm.cpp' build-time source paths",
+            "scan_strings -> 'Intel(r) Performance Counter Monitor'",
+            "inspect_elf: no RPATH/RUNPATH; PCM core linked statically (binaries do not NEED libpcm.so)",
+            "/opt/intel/pcm-bin/lib contains libpcm.so, libgtest.a, libgmock.a",
+            "/etc/os-release -> Ubuntu 25.04"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "qmassa (GPU/DRM telemetry collector)",
+        "arch": "amd64",
+        "binary": "/root/.cargo/bin/qmassa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libudev.so.1",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo install (Rust)",
+          "compiler": "rustc 1.84.1 (e71f9a9a9 2025-01-27), LLVM 19.1.7",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /root/.cargo/.crates2.json -> qmassa 1.0.1, profile release, target x86_64-unknown-linux-gnu, rustc 1.84.1",
+            "read_text /root/.cargo/.crates.toml -> qmassa bin entry",
+            "scan_strings -> 'qmassa-1.0.1', 'rustc-1.84', 'cargo/registry'",
+            "inspect_elf: dynamic, no RPATH/RUNPATH, links only libudev + libc/libm/libgcc_s"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "plucky",
+      "os_id": "ubuntu",
+      "os_version_id": "25.04"
+    },
+    "reproduce": {
+      "digest": "intel/hl-ai-metrics-collector@sha256:72abfc9a739433fe3de6693c5221dda94f7314a8c8296cfa94bb9effc6827bcf",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hl-ai-metrics-collector:2026.2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

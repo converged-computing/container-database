@@ -1,0 +1,119 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB, GPU-aware variant)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (shipped inside Intel oneAPI MPI 2021.17 toolkit, staged into /opt/venv/bin)",
+          "compiler": "Intel (prebuilt by Intel, no local build log)",
+          "compiler_version": "oneAPI 2021.17 MPI component",
+          "evidence": [
+            "inspect_elf /opt/venv/bin/IMB-MPI1-GPU",
+            "inspect_elf /opt/venv/lib/libmpi.so.12.0.0",
+            "list_dir /opt/intel/oneapi/mpi/2021.17/opt/mpi/libfabric/lib/prov",
+            "/opt/vllm/docker/Dockerfile.xpu"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (Intel XPU / SYCL build)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/vllm_xpu_kernels/_xpu_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgrouped_gemm_xe_default.so",
+          "libgrouped_gemm_xe_2.so",
+          "libgdn_attn_kernels_xe_2.so",
+          "libmqa_logits_kernels_xe_2.so",
+          "libtorch.so",
+          "libc10.so",
+          "libc10_xpu.so",
+          "libtorch_xpu.so",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libtorch_cpu.so",
+          "libsycl.so.8",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake via uv pip (VLLM_TARGET_DEVICE=xpu); prebuilt vllm-xpu-kernels wheel",
+          "compiler": "Intel oneAPI DPC++/C++ (icpx/dpcpp)",
+          "compiler_version": "oneAPI 2025.3 (intel-oneapi-compiler-dpcpp-cpp-2025.3, pinned)",
+          "evidence": [
+            "/opt/vllm/docker/Dockerfile.xpu",
+            "/opt/venv/lib/python3.12/site-packages/vllm-0.21.1.dev18+g8df6feb7d.xpu.dist-info/METADATA",
+            "inspect_elf on _xpu_C/_C/_moe_C/_vllm_fa2_C/libattn_kernels_xe_2",
+            "scan_strings _xpu_C: spir64_gen, pvc, bmg, xe2, dpcpp",
+            "/opt/vllm/0.21.0-xpu.md"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/vllm@sha256:a76ac6b89350e0b3f5abccbfbe38474a27635666f988b4c3c181d856e51beecc",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vllm:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

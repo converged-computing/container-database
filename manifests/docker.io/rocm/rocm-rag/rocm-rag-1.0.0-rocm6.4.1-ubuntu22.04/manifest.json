@@ -1,0 +1,266 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch 2.7.0+gitf717b2a (ROCm/HIP 6.4.43483)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librccl.so.1",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.6",
+          "libhipblas.so.2",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.1",
+          "libhipsolver.so.0",
+          "libaotriton_v2.so.0.9.2",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.4",
+          "libhipblaslt.so.0",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake/setup.py source build (not an upstream PyPI wheel - local git tag +gitf717b2a)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.7.0+gitf717b2a', hip='6.4.43483-a187df25c', cuda=None",
+            "RUNPATH $ORIGIN:/opt/rocm-6.4.1/lib:/opt/rocm/lib",
+            "links librccl.so.1 (AMD collective comms) and libMIOpen/libhipblaslt/libaotriton"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/rocm-6.4.1/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM 0.10.1rc2.dev410+g6663000a3.rocm641 (ROCm/HIP)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblas.so.2",
+          "libamdhip64.so.6",
+          "libhipblaslt.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel / CMake (vLLM ROCm build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: vllm-0.10.1rc2.dev410+g6663000a3.rocm641",
+            "RUNPATH /opt/rocm-6.4.1/lib/llvm/bin/../../../lib",
+            "strings: rocm-6.4.1, amdgcn-amd-amdhsa, clang version 19.0.0 (AMD ROCm LLVM)",
+            "sibling modules _rocm_C.abi3.so and _moe_C.abi3.so link the same HIP stack",
+            "/rag-workspace/rocm-rag/docker/rocm.Dockerfile FROM rocm/vllm:rocm6.4.1_vllm_0.10.1_20250909"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-6.4.1/lib/llvm/bin/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlashAttention 2.7.4.post1 (ROCm/HIP port)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libamdhip64.so.6",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setup.py/hipify source build against ROCm PyTorch",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info flash_attn-2.7.4.post1",
+            "module name says _cuda but NEEDED is libamdhip64.so.6 + libc10_hip/libtorch_hip (HIP, not CUDA)",
+            "249MB .hip_fatbin device code",
+            "no RPATH/RUNPATH - relies on torch/lib + /opt/rocm in loader path"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision 0.21.0+7af6987 (CPU-only build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setup.py source build (local git +7af6987)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info torchvision-0.21.0+7af6987",
+            "NEEDED has libtorch_cpu.so only - no libtorch_hip/libamdhip64, no libcudart",
+            "no .hip_fatbin / no fatbin section at all"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AITER 0.1.5.dev65+g4822e675 (AMD AI Tensor Engine kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/aiter/jit/aiter_.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libc10_hip.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libtorch_python.so",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "AITER JIT (hipcc) - prebuilt into aiter/jit/build/aiter_",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info aiter-0.1.5.dev65+g4822e675",
+            "path .../aiter/jit/build/aiter_/build/aiter_.so indicates in-image JIT compile",
+            "NEEDED libamdhip64.so.6 + embedded .hip_fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/rocm-rag@sha256:e21a5abd2663b003487199729018e9af137b1bde79562975b99dec93f74f2e15",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/rocm-rag:rocm-rag-1.0.0-rocm6.4.1-ubuntu22.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

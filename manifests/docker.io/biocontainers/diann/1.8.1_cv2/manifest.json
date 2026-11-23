@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "DIA-NN",
+        "arch": "amd64",
+        "binary": "/usr/diann/1.8.1/diann",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libtimsdata.so",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt vendor binary packaged as Debian package diann-1.8.1 (dpkg metadata in /var/lib/dpkg/info/diann-1.8.1.list)",
+          "compiler": "GCC (Ubuntu 18.04 toolchain)",
+          "compiler_version": "8.4.0 (also 7.5.0 objects)",
+          "evidence": [
+            "inspect_elf: ET_DYN amd64, interpreter /lib64/ld-linux-x86-64.so.2, RUNPATH $ORIGIN/",
+            "NEEDED list contains no libcudart/libamdhip64/libmpi/libfabric -> CPU-only, no MPI, no interconnect lib",
+            "device_code empty for diann and libtorch_cpu.so -> no embedded fatbin/PTX",
+            "bundled ML runtime is CPU-only PyTorch: libtorch_cpu.so + libc10.so + libtorch.so, no libtorch_cuda",
+            "threading via bundled OpenMP runtime libgomp-52f2fd74.so.1 (NEEDED by libtorch_cpu.so)",
+            "vendor Bruker timsTOF reader libtimsdata.so bundled",
+            "scan_strings: 'GCC: (Ubuntu 8.4.0-1ubuntu1~18.04) 8.4.0', 'GCC: (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0'",
+            "detect_provenance found no CMake/Spack/build-log artifacts -> binary redistribution, not built in-image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/diann@sha256:20ff95cc6f95a39ff85118a1451e0bce1482a92adf5fb50bdc15eeba547ad39d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/diann:1.8.1_cv2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

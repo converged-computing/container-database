@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "blast2galaxy",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blast2galaxy",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "12.4.0 (conda-forge)",
+          "evidence": [
+            "/usr/local/conda-meta/blast2galaxy-1.0.0-pyhdfd78af_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\" - no compiled code in the package",
+            "/usr/local/bin/blast2galaxy is a 225-byte python entry-point script with shebang #!/usr/local/bin/python3.12",
+            "inspect_elf on /usr/local/bin/python3.12: amd64 ET_DYN, needed=[libpthread, libdl, libutil, libm, libc, ld-linux], rpath=$ORIGIN/../lib, device_code=[] (no fatbin)",
+            "scan_strings on python3.12: 'GCC: (conda-forge gcc 12.4.0-0)', -march=nocona -mtune=haswell (conda-forge x86-64 baseline)",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,nccl,rccl}* under /usr returned [] - no GPU, MPI or fabric runtime present",
+            "only compiled .so files in site-packages belong to dependencies (aiohttp, yarl, multidict, frozenlist, cffi, brotli, zstandard); each needs only libc.so.6, device_code=[]"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/blast2galaxy@sha256:6bfc4eb9d45ebe5cc69c0106d0bed96fd2c1946d8b31a39c1e39db1db50a5fc0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/blast2galaxy:1.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

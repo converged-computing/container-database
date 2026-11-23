@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (r-base 3.3.3) + Bioconductor BiocInstaller 1.24.0",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg (autotools configure) - r-base 3.3.3",
+          "compiler": "gcc/gfortran/g++ (Debian stretch toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf: configure '--prefix=/usr' ... '--with-blas' '--with-lapack' '--enable-R-shlib' '--without-recommended-packages' '--build' 'x86_64-linux-gnu'; CFLAGS contain -fdebug-prefix-map=/build/r-base-3.3.3=. (Debian buildd path)",
+            "/usr/lib/R/SVN-REVISION: Revision 72310, 2017-03-06 (R 3.3.3)",
+            "inspect_elf /usr/lib/R/lib/libR.so NEEDED: libblas.so.3, libgfortran.so.3, libquadmath.so.0, libreadline.so.7, libicuuc.so.57 (Debian 9 stretch), libgomp.so.1 - no MPI, no CUDA/HIP, no libfabric",
+            "BLAS_LIBS=-lblas / LAPACK_LIBS=-llapack resolve to reference netlib /usr/lib/libblas/libblas.so.3.7.0 (no OpenBLAS/MKL)",
+            "/usr/lib/R/site-library/BiocInstaller contains only R/, Meta/, scripts/ - pure-R package, no compiled libs/ (no second build variant)",
+            "No /opt content; /usr/local empty; only one R install found (find for R* ELF)"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-Wformat",
+            "-Werror=format-security",
+            "-fdebug-prefix-map=/build/r-base-3.3.3=.",
+            "-Wl,-z,relro",
+            "-fopenmp (MAIN_LDFLAGS/DYLIB_LDFLAGS)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bioconductor-biocinstaller@sha256:4be6aa790c51f90b0a453e70b9091d89640aaf4cd4f0c8e324de56a972ab97fe",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bioconductor-biocinstaller:v1.24.0-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,293 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "macrel",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/macrel",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/macrel-1.6.1-pyh106432d_0.json",
+            "bin/macrel is a unix_python_entry_point (222-byte script, shebang /usr/local/bin/python3.13)",
+            "depends: megahit, ngless, paladin, pyrodigal, onnxruntime <1.26, scikit-learn, pandas"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "megahit (macrel assembly stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/megahit_core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-4) 13.4.0'",
+            "NEEDED libgomp.so.1 -> OpenMP shared-memory threading",
+            "no libcudart/libamdhip64 anywhere in image",
+            "bmi2/popcnt dispatch strings present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "megahit (macrel assembly stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/megahit_core_no_hw_accel",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings on this binary: 'GCC: (conda-forge gcc 13.4.0-4) 13.4.0'",
+            "identical NEEDED set; baseline x86-64 variant",
+            "ISA tier inferred from binary name + megahit runtime CPU dispatch"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "megahit (macrel assembly stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/megahit_core_popcnt",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "identical NEEDED set to megahit_core; distinct binary (3075832 bytes vs 3067640)",
+            "ISA tier inferred from binary name + megahit runtime CPU dispatch, not from per-binary ISA strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "paladin (macrel protein alignment stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/paladin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcurl.so.4",
+          "libm.so.6",
+          "libz.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic PIE, RPATH $ORIGIN/../lib",
+            "pthreads only; libcurl implies outbound HTTP for reference fetching",
+            "no GPU or MPI linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ngless (macrel read QC/trim stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ngless-wrapped",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda); GHC/Haskell static link",
+          "compiler": "GHC 9.0.2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, empty NEEDED -> fully static binary",
+            "scan_strings: 'GHC 9.0.2'",
+            "/usr/local/bin/ngless is a bash shim exporting NGLESS_{SAMTOOLS,BWA,PRODIGAL,MEGAHIT,MINIMAP2}_BIN then exec'ing ngless-wrapped"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "prodigal (macrel ORF prediction stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic PIE, RPATH $ORIGIN/../lib",
+            "minimal libc/libm/libz linkage; no OpenMP, no GPU, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/macrel@sha256:f62baf2f198aa8535e523394ac1b504cc9a5d4a61aeb80abeb0f64c693161874",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/macrel:1.6.1--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,256 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HPL-MxP (HPL-AI mixed precision)",
+        "arch": "amd64",
+        "binary": "/workspace/hpl-mxp-linux-x86_64/xhpl_mxp",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnccl.so.2",
+          "libcudart.so.13",
+          "libcusolver.so.12",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libnvJitLink.so.13",
+          "libnvidia-ml.so.1",
+          "libdl.so.2",
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libmpi.so.40",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt; source at /workspace/source_code/hpl_mxp/hpl_mxp.zip, plus GEMMul8/cli11 deps)",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler 2025.3.0 (2025.3.0.20250923) host code + GCC 12.2.1 (Red Hat 12.2.1-7) / nvcc device code",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED/RUNPATH; scan_strings compiler banner + sm_* targets",
+          "flags": []
+        },
+        "rpath": [
+          "/opt/hpcx/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPL (HPL-NVIDIA 26.2.1)",
+        "arch": "amd64",
+        "binary": "/workspace/hpl-linux-x86_64/xhpl",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libnvidia-ml.so.1",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libnvshmem_host.so.3",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libgomp.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt NVIDIA HPC-Benchmarks release; source tarball at /workspace/source_code/hpl/hpl.tar.gz)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED list; scan_strings sm_* and version; find for libmpi.so.40",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPCG (HPCG-NVIDIA, HPCG 2.4/3.1 base)",
+        "arch": "amd64",
+        "binary": "/workspace/hpcg-linux-x86_64/xhpcg",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libcuda.so.1",
+          "libcusparse.so.12",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libnccl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt NVIDIA HPC-Benchmarks release; source at /workspace/source_code/hpcg)",
+          "compiler": "GCC 12.2.1 20221121 (Red Hat 12.2.1-7) host; nvcc device code (GCC 8.5.0 RHEL/UBI8 base also present)",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED; scan_strings GCC banner, 'HPCG 2.4', sm_* targets",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STREAM-GPU (FP64)",
+        "arch": "amd64",
+        "binary": "/workspace/stream-gpu-linux-x86_64/stream_test",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcurand.so.10",
+          "libcudart.so.13",
+          "libnvidia-ml.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt; source at /workspace/source_code/stream)",
+          "compiler": "GCC 12.2.1 20221121 (Red Hat 12.2.1-7) + nvcc",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED (no libmpi); scan_strings GCC banner and sm_* targets",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STREAM-GPU (FP32)",
+        "arch": "amd64",
+        "binary": "/workspace/stream-gpu-linux-x86_64/stream_test_fp32",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcurand.so.10",
+          "libcudart.so.13",
+          "libnvidia-ml.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt; FP32 variant of same STREAM source in /workspace/source_code/stream)",
+          "compiler": "GCC 12.2.1 / nvcc (same toolchain as FP64 build)",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED identical to stream_test; separate binary differing in precision",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/hpc-benchmarks@sha256:848d0dede0058d7fd5aff6a25d4282412090a72a7d6b524ac3aba781331524e7",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/hpc-benchmarks:26.02.01",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

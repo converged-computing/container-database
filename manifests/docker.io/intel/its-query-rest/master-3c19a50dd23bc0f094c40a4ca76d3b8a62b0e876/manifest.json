@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "its-query-rest (Intel ITS query-rest Spring Boot service)",
+        "arch": "amd64",
+        "binary": "/usr/lib/jvm/jdk-20/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libjli.so",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no native build artifacts present; payload is a prebuilt Java jar)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/service/query-rest/query-rest.jar (1.6 MB) + 150 dependency jars in /opt/service/query-rest/lib -> Spring Boot 3.2.3 / Jetty 12.0.6 / spring-data-redis / lettuce / minio REST microservice",
+            "find kind=elf under /opt returned ZERO ELF objects - no compiled native application in the image",
+            "Only ELF executables in image are the JVM: /usr/lib/jvm/jdk-20/bin/{java,javac,javap,javadoc}",
+            "/usr/lib/jvm/jdk-20/release: IMPLEMENTOR=\"Oracle Corporation\", JAVA_VERSION=\"20\", OS_ARCH=\"x86_64\", LIBC=\"gnu\", SOURCE=\".:git:82749901b149\" -> vendor-prebuilt Oracle JDK 20, not built in-image",
+            "detect_provenance on /opt/service/query-rest and /usr/lib/jvm/jdk-20 -> build_system unknown, no CMakeCache/spack/build logs",
+            "inspect_elf /usr/lib/jvm/jdk-20/bin/java NEEDED = libz, libjli, libpthread, libdl, libc; runpath $ORIGIN,$ORIGIN/../lib; device_code empty",
+            "inspect_elf lib/server/libjvm.so NEEDED = libdl,libpthread,librt,libm,libc,ld-linux - no GPU/MPI/fabric linkage",
+            "find for lib{cudart,amdhip64,mpi,fabric}* over / returned ZERO hits -> no CUDA, no ROCm/HIP, no MPI, no libfabric/EFA anywhere in image",
+            "/usr/lib/x86_64-linux-gnu contains only base Debian 12 runtime libs (glibc, libstdc++, gnutls, apt) - no HPC math/interconnect stack",
+            "/usr/local/bin empty; no /opt HPC install trees"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/its-query-rest@sha256:1a4b220bc728899feccee6bf373c4be6284520ff70070a0a3cdcb4f1c3ab551a",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/its-query-rest:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

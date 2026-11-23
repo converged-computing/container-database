@@ -1,0 +1,163 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "orthologer (core C++ engines: brhclus, findbrh, getinpar, mergeinpar, evolrate, statclus, cmpclus, extractpairs, getclus, indexdb, splitgenes)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/brhclus",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfmt.so.12",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "conda-forge gcc 14.4.0 (x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/orthologer-3.9.2-py313h9a2b161_1.json lists bin/brhclus, bin/findbrh, bin/getinpar, bin/mergeinpar, bin/evolrate, bin/statclus, bin/cmpclus, bin/extractpairs, bin/getclus, bin/indexdb, bin/splitgenes plus ORTHOLOGER-3.9.2/bin shell+python drivers",
+            "strings in brhclus: 'GCC: (conda-forge gcc 14.4.0-7)', '-march=x86-64', 'fopenmp', 'spdlog'",
+            "conda prefix_placeholder /opt/conda/conda-bld/orthologer_1792574104219/_h_env_placehold...",
+            "driver /usr/local/bin/orthologer is a bash script; pipeline orchestrated by ORTHOLOGER-3.9.2/bin/*.sh with built-in slurm/lsf/none scheduler backends"
+          ],
+          "flags": [
+            "-O2/-O3",
+            "-march=x86-64 (generic baseline)",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MMseqs2 (bundled alignment engine used by orthologer alignment_mmseqs/smmseqs stages)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "conda-forge GCC toolchain + nvcc (device code)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mmseqs2-18.8cc5c-hd6d6fdc_0.json",
+            "inspect_elf reports embedded device code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin",
+            "strings: 'sm_90', 'cudart' -> CUDA device code for Hopper, CUDA runtime linked statically (no libcudart in NEEDED)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DIAMOND (bundled alignment engine used by orthologer alignment_diamond/alignbrh_diamond stages)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "strings in diamond: 'GCC: (conda-forge gcc 14.4.0-5) 14.4.0', 'AVX2' (runtime-dispatched SIMD kernels)",
+            "listed as a runtime dependency of orthologer-3.9.2 in /usr/local/conda-meta/orthologer-3.9.2-py313h9a2b161_1.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/orthologer@sha256:44b4e801275a7348be12d99921b391b82dda8800aa4c991d9c825903c42fc19c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/orthologer:3.9.2--py313h9a2b161_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

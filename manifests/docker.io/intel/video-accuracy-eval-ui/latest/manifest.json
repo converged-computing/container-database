@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "video-summary-accuracy-analyzer-ui (Intel Video Accuracy Eval UI, Gradio front-end)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "poetry 2.x / virtualenv 20.39.1 (pyproject.toml + poetry.lock at /opt/projsetup), pre-built manylinux wheels; no source compilation in image",
+          "compiler": "GCC (Debian 14.2.0-19) for CPython; GCC (GNU) 14.2.1 20250110 (Red Hat 14.2.1-11) for numpy manylinux wheel",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/projsetup/pyproject.toml: name=video-summary-accuracy-analyzer-ui, deps gradio 6.29.0, fastapi, pandas, requests",
+            "/opt/projsetup/.venv/pyvenv.cfg: command = /opt/poetry/venv/bin/python -m virtualenv /opt/projsetup/.venv",
+            "inspect_elf /usr/local/bin/python3.12 -> NEEDED libpython3.12.so.1.0, libc.so.6; RUNPATH $ORIGIN/../lib; no GPU/MPI libs",
+            "inspect_elf numpy/_core/_multiarray_umath...so -> NEEDED libscipy_openblas64_-f48b354e.so, libstdc++, RPATH $ORIGIN/../../numpy.libs (vendored OpenBLAS, no CUDA/HIP)",
+            "scan_strings numpy ext: 'GCC: (GNU) 14.2.1 20250110 (Red Hat 14.2.1-11)', avx512 runtime-dispatch strings only",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,nccl,ze_loader,sycl}* over / -> [] (no GPU, no MPI, no libfabric anywhere in image)",
+            "/my-app/src/main.py: pure-Python Gradio UI, posts to APP_BACKEND_URL (http://localhost:9000/v1/eval) for all scoring work"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/video-accuracy-eval-ui@sha256:8e099f3674c15013446e9b8b90ee1149d27270bbcdca7229af5175e78f37990d",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/video-accuracy-eval-ui:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

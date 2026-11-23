@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "msproteomicstools 0.11.0 (OpenSWATH feature_alignment/TAPIR toolset)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda mulled-v2 multi-package image)",
+          "compiler": "gcc (conda crosstool-NG toolchain)",
+          "compiler_version": "GCC: (crosstool-NG 1.23.0.452-d158) from numpy _multiarray_umath.so; gcc_impl_linux-64 7.5.0 in prefix",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix install",
+            "/usr/local/conda-meta/history: 'conda install -c conda-forge -c bioconda msproteomicstools=0.11.0 rpy2=2.8.6 -p /usr/local --copy --yes --quiet' (conda 4.10.3, 2021-12-10)",
+            "/usr/local/conda-meta/msproteomicstools-0.11.0-py27hd44eb2e_2.json (bioconda/linux-64)",
+            "python-2.7.15-h5a48372_1011_cpython; python_abi 2.7 cp27mu",
+            "entry scripts in /usr/local/bin: feature_alignment.py, TAPIR.py, requantAlignedValues.py, spectrast2tsv.py, filterSqMass.py (shebang #!/usr/local/bin/python)",
+            "msproteomicstoolslib/ contains only .py/.pyc - no compiled extension; msproteomicstoolslib/cython/ lacks CyLightTransformationData .so, so feature_alignment.py falls back to the slower pure-Python path"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rpy2 2.8.6 / R 3.6.2 (R-backed spline RT alignment for msproteomicstools)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/rpy2/rinterface/_rinterface.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge package inside bioconda mulled-v2 image)",
+          "compiler": "gcc (conda crosstool-NG toolchain)",
+          "compiler_version": "GCC: (crosstool-NG 1.23.0.449-a04d0) embedded in _rinterface.so",
+          "evidence": [
+            "/usr/local/conda-meta/history lists 'rpy2=2.8.6' as an explicit update spec alongside msproteomicstools=0.11.0",
+            "/usr/local/conda-meta/rpy2-2.8.6-py27r36hd767a1f_2.json and r-base-3.6.2-h3a67422_0.json (conda-forge/linux-64)",
+            "_rinterface.so NEEDED libR.so with RPATH $ORIGIN/../../../../R/lib -> resolves to /usr/local/lib/R/lib/libR.so",
+            "/usr/local/lib/R/lib/libR.so NEEDED libblas.so.3 + libgomp.so.1 (OpenMP-threaded R, BLAS -> 8_openblas)",
+            "/usr/local/bin/Rscript ELF (amd64) RPATH $ORIGIN/../lib/R/lib",
+            "selected at runtime by feature_alignment.py --realign_method splineR / splineR_external"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../../R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-eb4edeeaff3425997e996fa0da01c2ed91c7e298@sha256:b5ac18bbfc61f6f01d86673aa91618e754b7d4686d3b4ed6747b92243434bf22",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-eb4edeeaff3425997e996fa0da01c2ed91c7e298:b7bc15eea643eb64aeb237c8e373d71d59d7044e-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

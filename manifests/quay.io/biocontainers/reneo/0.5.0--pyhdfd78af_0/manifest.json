@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "reneo",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/reneo",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/reneo-0.5.0-pyhdfd78af_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\" - no compiled objects in package file list",
+            "/usr/local/bin/reneo is a #!/usr/local/bin/python3.10 entry-point script calling reneo.__main__:main",
+            "ELF substrate /usr/local/bin/python3.10: interpreter /lib64/ld-linux-x86-64.so.2, NEEDED = libpthread/libdl/libutil/libm/libc only, RPATH $ORIGIN/../lib",
+            "scan_strings on python3.10: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0' and 'GCC: (GNU) 4.8.5 (Red Hat)'",
+            "find for lib{cuda*,amdhip*,mpi*,fabric*,efa*,open-pal*,pmi*}.so* over / returned zero results",
+            "declared deps are pure-Python: click, jinja2, mamba, metasnek, pyyaml, snakemake-minimal, snaketool-utils",
+            "workflow/envs/{genes,mapping,koverage,curl}.yaml indicate compute tools are provisioned by Snakemake at runtime, not baked into the image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/reneo@sha256:d3face81f63a7b6da4436f636ae5e849b47263e41131e3e3b44e31055e47462f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/reneo:0.5.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

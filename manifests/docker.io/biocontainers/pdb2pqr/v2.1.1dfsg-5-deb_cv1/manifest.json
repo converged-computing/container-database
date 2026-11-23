@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pdb2pqr",
+        "arch": "amd64",
+        "binary": "/usr/lib/pdb2pqr/pdb2pka/_pMC_mult.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), biocontainers image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/pdb2pqr.list lists only these two ELF objects; /usr/share/pdb2pqr/* are .py/.pyc + data",
+            "inspect_elf on both .so: identical NEEDED set, no RPATH/RUNPATH, no device code sections",
+            "strings in _pMC_mult.so contain 'swig' => SWIG-generated C++ extension",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere in linkage",
+            "APBS not installed (no apbs ELF under /usr); README.Debian notes PDB2PKA needs external apbs/apbslib",
+            "/opt and /usr/local/bin empty => no second (e.g. GPU) build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/pdb2pqr@sha256:6c8440d6734080c893ee4ffbc1b50b11d69b0cbbf736455489e690ff3fbad336",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/pdb2pqr:v2.1.1dfsg-5-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

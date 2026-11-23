@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "jaligner",
+        "arch": "amd64",
+        "binary": "/usr/bin/jaligner",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper, javahelper + maven-repo layout)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /usr/bin/jaligner shows JVM invocation, no native ELF for the app itself",
+            "inspect_elf /usr/lib/jvm/java-11-openjdk-amd64/bin/java: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libz/libpthread/libjli/libdl/libc, RUNPATH $ORIGIN/../lib",
+            "inspect_elf libjvm.so: NEEDED libdl/libpthread/libstdc++/libm/libgcc_s/libc, no device_code",
+            "find for lib{cudart,amdhip64,mpi,fabric}* under /usr returned [] -> no GPU, MPI or fabric linkage",
+            "/usr/share/doc/jaligner/copyright confirms Debian-packaged upstream JAligner 1.0",
+            "detect_provenance found no compiler/flag metadata (no native compilation in image)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/jaligner@sha256:245002777b1a00a133deb5ba39fb5cd2c41600cce85c1c329e1148046d058ce0",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/jaligner:v1.0dfsg-6-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

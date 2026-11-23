@@ -1,0 +1,177 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AmberTools (sander MD engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/sander",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libemil.so",
+          "libsff_fortran.so",
+          "libkmmd.so",
+          "libquick.so",
+          "libcew.so",
+          "libdl.so.2",
+          "libfftw3.so.3",
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libarpack.so.2",
+          "libm.so.6",
+          "libnetcdff.so.7",
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libgfortran.so.5",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC / gfortran (libgfortran.so.5, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ambertools-23.6-cuda_None_nompi_py312h41aabf6_105.json",
+            "inspect_elf NEEDED of /usr/local/bin/sander (no MPI, no CUDA/HIP)",
+            "find libmpi* under /usr/local/lib returned []",
+            "find libcudart* returned only vendored /usr/local/lib/vmd/libcudart.so.6.5 (VMD-private)",
+            "cpptraj and gem.pmemd share the same serial CPU linkage profile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GROMACS (gromacs_mddb)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gmx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgromacs.so.10",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gromacs_mddb-2025.3-h61c8354_3.json",
+            "libgromacs.so.10 NEEDED has no libcudart/libamdhip64/libmpi; libgomp.so.1 present",
+            "strings: 'GPU support:           disabled', 'MPI library:         thread_mpi', 'AVX2_256', 'conda-linux-gnu', '-O3', '2025.3'",
+            "no device_code sections in gmx or libgromacs.so.10"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VMD (bundled visualization/analysis engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/vmd/vmd_LINUXAMD64",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libGL.so.1",
+          "libX11.so.6",
+          "libXinerama.so.1",
+          "libXi.so.6",
+          "liboptixu.so.1",
+          "liboptix.so.1",
+          "libospray.so.0",
+          "libospray_common.so.0",
+          "libembree.so.2",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt VMD binary vendored into conda prefix (ET_EXEC, not conda-toolchain style ET_DYN)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code: .nvFatBinSegment + .nv_fatbin => embedded CUDA device code",
+            "NEEDED liboptix.so.1 / liboptixu.so.1 => NVIDIA OptiX GPU ray tracing",
+            "NEEDED libospray/libembree/libtbb => CPU ray tracing fallback",
+            "vendored /usr/local/lib/vmd/libcudart.so.6.5 (CUDA 6.5 era)",
+            "rpath $ORIGIN/.. resolves the vendored GPU/renderer libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mddb_workflow@sha256:78d74650652ea9dae39566bbb10dcc4af1b49dc206a8909573c2077e4c7425b3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mddb_workflow:0.1.10--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

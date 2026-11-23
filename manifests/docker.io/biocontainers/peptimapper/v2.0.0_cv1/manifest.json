@@ -1,0 +1,177 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PepNovo+ 3.1b (bundled de novo tagger, replaces Taggor)",
+        "arch": "amd64",
+        "binary": "/EctoLine/ports/x386-linux/bin/PepNovo_bin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU make (/EctoLine/thirdparty/Makefile)",
+          "compiler": "g++ (GNU C++; NEEDED libstdc++/libgcc_s)",
+          "compiler_version": "",
+          "evidence": [
+            "/EctoLine/Dockerfile",
+            "/EctoLine/README.First",
+            "/EctoLine/thirdparty/Makefile",
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "peptimapper (EctoLine/PepLine: PMMatch, PMClust, PMTrans, Taggor)",
+        "arch": "amd64",
+        "binary": "/EctoLine/ports/x386-linux/bin/PMMatch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU make (hand-written config/*.conf + makeprog.targ)",
+          "compiler": "gcc",
+          "compiler_version": "gcc (GCC) 4.4.6 20110731 (Red Hat 4.4.6-3) per config/x386-linux.conf header",
+          "evidence": [
+            "/EctoLine/Dockerfile",
+            "/EctoLine/config/x386-linux.conf",
+            "/EctoLine/config/default.conf",
+            "/EctoLine/README.First",
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libm/libc only"
+          ],
+          "flags": [
+            "-O",
+            "-DLX_TARGET_LINUX",
+            "-lm"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PepNovo+ 3.1b (bundled de novo tagger) - 32-bit port",
+        "arch": "i386",
+        "binary": "/EctoLine/ports/i386-linux/bin/PepNovo_bin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU make (/EctoLine/thirdparty/Makefile)",
+          "compiler": "g++ (GNU C++; NEEDED libstdc++/libgcc_s)",
+          "compiler_version": "",
+          "evidence": [
+            "/EctoLine/README.First",
+            "/EctoLine/thirdparty/Makefile",
+            "inspect_elf: ET_EXEC 386, interp /lib/ld-linux.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "peptimapper (EctoLine/PepLine: PMMatch, PMClust, PMTrans, Taggor) - 32-bit port",
+        "arch": "i386",
+        "binary": "/EctoLine/ports/i386-linux/bin/PMMatch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU make (config/i386-linux.conf + default.conf)",
+          "compiler": "gcc (egcs)",
+          "compiler_version": "egcs-2.91.66 on Linux 2.2.14-5.0 RedHat per config/i386-linux.conf header",
+          "evidence": [
+            "/EctoLine/config/i386-linux.conf",
+            "/EctoLine/README.First ('i386-linux : linux 32 bits / compiled on linux RedHat - i386')",
+            "inspect_elf: ET_EXEC 386, interp /lib/ld-linux.so.2, NEEDED libm/libc only"
+          ],
+          "flags": [
+            "-O",
+            "-DLX_TARGET_LINUX",
+            "-lm"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.17",
+      "os_codename": "",
+      "os_id": "centos",
+      "os_version_id": "7"
+    },
+    "reproduce": {
+      "digest": "biocontainers/peptimapper@sha256:72501453c28152a6edd7a2ba37880f9cc0529467bdec896eea8e47fc3769e5bf",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/peptimapper:v2.0.0_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

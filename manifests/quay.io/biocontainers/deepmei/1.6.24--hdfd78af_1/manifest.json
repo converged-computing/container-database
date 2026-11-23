@@ -1,0 +1,131 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "DeepMEI \u2014 bundled SE-MEI C helper tools (extractSoftclipped / compactRepeats / compareGroups)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/DeepMEI_script/SE-MEI/extractSoftclipped",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (hand-written Makefile, prebuilt ELF shipped inside the noarch conda package)",
+          "compiler": "gcc",
+          "compiler_version": "7.5.0 / 9.3.0 (Ubuntu 18.04 / 20.04)",
+          "evidence": [
+            "/usr/local/bin/DeepMEI_script/SE-MEI/Makefile: CC = gcc, OPTS = -Wall -g, links htslib/libhts.a -lz -lpthread (static htslib)",
+            "detect_provenance -> build_system=make, evidence=SE-MEI/Makefile",
+            "scan_strings: 'GCC: (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0', 'GCC: (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0', 'GNU C11 7.5.0', 'GNU C17 9.3.0', '-O2', '-march=x86-64'",
+            "inspect_elf: only libz/libpthread/libc NEEDED (htslib linked statically), no GPU runtime, no device_code",
+            "package is noarch:python yet ships these amd64 ELFs plus .o files -> binaries were compiled upstream, not by conda-build"
+          ],
+          "flags": [
+            "-Wall",
+            "-g",
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DeepMEI (CNN mobile-element-insertion caller) \u2014 TensorFlow inference backend",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libpthread.so.0",
+          "libflatbuffers.so.2",
+          "libdl.so.2",
+          "libm.so.6",
+          "librt.so.1",
+          "libgrpc.so.25",
+          "libgpr.so.25",
+          "libgrpc++.so.1.47",
+          "libicuuc.so.70",
+          "libpng16.so.16",
+          "libsqlite3.so.0",
+          "libsnappy.so.1",
+          "libcurl.so.4",
+          "libcrypto.so.1.1",
+          "libgif.so.7",
+          "libjpeg.so.9",
+          "libz.so.1",
+          "libprotobuf.so.32",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda noarch_python package deepmei-1.6.24-hdfd78af_1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/deepmei-1.6.24-hdfd78af_1.json: noarch:python, channel conda-bld/noarch, depends tensorflow >=2.7.0,<=2.10.0, pysam 0.17.0, python >=3.8,<=3.9",
+            "/usr/local/conda-meta/tensorflow-2.10.0-cpu_py39h4655687_0.json -> conda-forge CPU-only TF build string 'cpu_py39h4655687_0'",
+            "/usr/local/bin/deepmei_build.yaml recipe pins tensorflow=2.7.0=cpu_py310hd1aba9c_0 (cpu_* variant)",
+            "inspect_elf: no libcudart/libcudnn/libamdhip64 in NEEDED; no fatbin/device_code section",
+            "find libcudart* under /usr/local -> no results",
+            "entry point /usr/local/bin/deepmei (bash driver) invokes 'python model_test_refine.py' for CNN prediction"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Clibtensorflow_Uframework_Uimport_Ulib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/deepmei@sha256:a24fefb9b24255d0cd26b3e7b2a8bc7c862f9ba95027483cac0ac82926053056",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/deepmei:1.6.24--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

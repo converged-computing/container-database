@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-amplican",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/amplican/libs/amplican.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe, R CMD INSTALL / Rcpp)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-amplican-1.32.1-r45ha27e39d_0.json: name=bioconductor-amplican, version=1.32.1, build=r45ha27e39d_0, subdir=linux-64, requested_spec=bioconductor-amplican==1.32.1=r45ha27e39d_0",
+            "scan_strings on amplican.so: 'GCC: (conda-forge gcc 14.3.0-18)' and 'Rcpp' -> Rcpp/C++ extension built by conda-forge GCC 14.3.0",
+            "inspect_elf amplican.so NEEDED = libR.so, libstdc++.so.6, libgcc_s.so.1, libc.so.6 -> no libcudart/libamdhip64 (no GPU), no libmpi (no MPI), no libfabric/libefa (no high-speed interconnect)",
+            "inspect_elf amplican.so: device_code=[] -> no embedded CUDA/HIP fatbin",
+            "conda-meta depends list: libblas/liblapack, libgcc>=14, libstdcxx>=14, r-base, r-rcpp - pure CPU dependency closure",
+            "host runtime /usr/local/lib/R/lib/libR.so NEEDED includes libblas.so.3 and libgomp.so.1 -> shared-memory OpenMP/BLAS threading only",
+            "find for *cudart* and *mpi* ELF under /usr/local returned [] -> no second GPU or MPI build in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-amplican@sha256:d32eebb4c7ebe251d81b24ad142f23f65699ccfc74b98efd24486e6021b2e4c1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-amplican:1.32.1--r45ha27e39d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

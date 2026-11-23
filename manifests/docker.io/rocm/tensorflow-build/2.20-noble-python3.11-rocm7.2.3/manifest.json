@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "jaxlib / XLA (PJRT CPU backend) 0.4.38",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/jaxlib/xla_extension.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (upstream JAX wheel), installed via pip",
+          "compiler": "not recorded in binary",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.11/site-packages/jaxlib-0.4.38.dist-info/METADATA (Name: jaxlib, Version: 0.4.38, upstream jax-ml/jax wheel)",
+            "inspect_elf shows only libc/libstdc++/libm/librt/libpthread \u2014 no libcudart, no libamdhip64, no ROCm runpath",
+            "no device_code sections (no .hip_fatbin, no .nv_fatbin)",
+            "no jax_rocm/jax_cuda PJRT plugin packages in site-packages"
+          ],
+          "flags": "CPU dispatch only (AVX strings present via cpu_feature_guard.so)"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpen (MIOpenDriver) \u2014 ROCm deep-learning primitives driver/benchmark",
+        "arch": "amd64",
+        "binary": "/opt/rocm-7.2.3/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (vendor ROCm 7.2.3 debian packages under /opt/rocm-7.2.3)",
+          "compiler": "clang (ROCm LLVM; 'clang version' string present in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /opt/rocm-7.2.3/bin/MIOpenDriver",
+            "inspect_elf /opt/rocm-7.2.3/lib/libMIOpen.so.1",
+            "read_text /opt/rocm-7.2.3/bin/target.lst",
+            "find librccl* / libmpi* / libfabric*"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/tensorflow-build@sha256:9bf553aa6f47cf810b3083f6ff3784a5fa7ee6ac7ba08f246e7dbf63b81f9621",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/tensorflow-build:2.20-noble-python3.11-rocm7.2.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

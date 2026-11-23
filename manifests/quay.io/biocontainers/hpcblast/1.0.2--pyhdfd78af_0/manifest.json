@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hpcblast (NCBI BLAST+ 2.15.0 SRA/VDB-enabled search, OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn_vdb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libncbi_xloader_wgs.so",
+          "libncbi_xloader_csra.so",
+          "libsraread.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libncbi_xloader_genbank.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libgeneral.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 10.4.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "same conda package as blastn but distinct linkage read from ELF: adds SRA/VDB loaders (libsraread, libncbi_xloader_csra, libncbi_xloader_wgs) and libgomp.so.1 (OpenMP)",
+            "/usr/local/conda-meta/blast-2.15.0-pl5321h6f7f691_1.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hpcblast (NCBI BLAST+ 2.15.0 search engine, driven by hpc-blast)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 10.4.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix",
+            "/usr/local/conda-meta/hpcblast-1.0.2-pyhdfd78af_0.json: noarch_python, depends on blast, pip, python>=3.5, runjob>=2.10.5",
+            "/usr/local/conda-meta/blast-2.15.0-pl5321h6f7f691_1.json",
+            "strings in blastn: 'GCC: (conda-forge gcc 10.4.0-19)'",
+            "/usr/local/bin/hpc-blast is a python entry point importing hpcblast.main",
+            "hpcblast/src.py: splits FASTA/FASTQ query into chunks and submits via runjob/SGE or local shell -- no MPI launch"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hpcblast@sha256:3f1723c9a98ffe0b97f74e91afb76a016ca871c3df9f7886076698e702426552",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hpcblast:1.0.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

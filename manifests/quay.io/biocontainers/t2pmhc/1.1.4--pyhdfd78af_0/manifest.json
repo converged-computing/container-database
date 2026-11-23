@@ -1,0 +1,83 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "t2pmhc",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/t2pmhc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/t2pmhc-1.1.4-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, no compiled files",
+            "entry point /usr/local/bin/t2pmhc is a #!/usr/local/bin/python3.14 script calling t2pmhc.__main__:run_t2pmhc",
+            "no .so files under site-packages/t2pmhc -> pure Python, zero native code of its own",
+            "compute substrate = PyTorch: /usr/local/conda-meta/pytorch-2.14.1-cpu_mkl_py314_h0071e89_101.json and libtorch-2.14.1-cpu_mkl_hc3c961d_101.json (build string 'cpu_mkl')",
+            "inspect_elf libtorch_cpu.so NEEDED shows libmkl_* + libomp/libgomp, no CUDA/HIP entries",
+            "no libtorch_cuda.so present; find for libcudart* and libamdhip64* under /usr/local returned []",
+            "torch/version.py: cuda=None, hip=None, rocm=None, xpu=None",
+            "find for lib{mpi,fabric,efa,ucp,open-pal}* under /usr/local returned [] -> no MPI, no high-speed interconnect"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/t2pmhc@sha256:632b880a547b258da1ccb439fd164a11a5b78d79075f95633e95b828c25bf62f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/t2pmhc:1.1.4--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

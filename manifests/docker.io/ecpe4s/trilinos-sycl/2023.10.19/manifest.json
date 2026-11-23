@@ -1,0 +1,128 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "superlu-dist (Trilinos/Amesos2 direct solver dependency)",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-ubuntu22.04-x86_64/oneapi-2023.2.1/superlu-dist-develop-ym3sim3me3gkpj4e6bzhjvivara63zh7/lib/EXAMPLE/pddrive3d",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsuperlu_dist.so.8",
+          "libopenblas.so.0",
+          "libm.so.6",
+          "libparmetis.so",
+          "libmetis.so",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "oneapi (icx/icpx) 2023.2.1",
+          "compiler_version": "",
+          "evidence": [
+            "/spack.yaml: mpi provider mpich, external mpich@4.1.2 device=ch4 netmod=ofi at /usr/local/mpich/install/mpich, all packages require %oneapi",
+            "inspect_elf pddrive3d: NEEDED libmpi.so.12 + libmpifort.so.12 with RPATH /usr/local/mpich/install/mpich/lib => MPICH ABI (not Open MPI)",
+            "inspect_elf /usr/local/mpich/install/mpich/lib/libmpi.so.12: NEEDED libfabric.so.1 (OFI/ch4) + libyaksa",
+            "scan_strings libfabric.so.1: providers efa, verbs, psm3, shm, tcp;ofi_rxm",
+            "no libcudart/libamdhip64/libsycl in this binary's linkage => CPU-only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpich/install/mpich/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/oneapi-2023.2.1/superlu-dist-develop-ym3sim3me3gkpj4e6bzhjvivara63zh7/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/oneapi-2023.2.1/openblas-0.3.24-noo4ecwpqbmfukov3nn3pelxs472e5mi/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/oneapi-2023.2.1/parmetis-4.0.3-nfxd2i3nfkmwmiu5wuh3mwhcaj5agmpl/lib",
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/oneapi-2023.2.1/metis-5.1.0-6clqfw3fsuifzoqhird75wdk63lvgltm/lib",
+          "/opt/intel/oneapi/compiler/2023.2.1/linux/compiler/lib/intel64_lin",
+          "/opt/intel/oneapi/compiler/2023.2.1/linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kokkos (Trilinos SYCL backend layer)",
+        "arch": "amd64",
+        "binary": "/spack/opt/spack/linux-ubuntu22.04-x86_64/oneapi-2023.2.1/kokkos-4.1.00-bzikgj623fawcatpofjyh7sp32wh55mk/lib/libkokkoscore.so.4.1.00",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtbb.so.12",
+          "libiomp5.so",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "oneapi (icpx) 2023.2.1",
+          "compiler_version": "",
+          "evidence": [
+            "/spack.yaml specs: trilinos@develop ... ^kokkos +sycl +openmp cxxstd=17 +tests +examples (env comment: eugeneswalker/spack @ trilinos-ctest-sycl, Trilinos develop 5f0945bd, target 'Mothra A770')",
+            "/spack/opt/.../kokkos-4.1.00-.../.spack/spec.json shows sycl:true, openmp:true, cuda:false, rocm:false, intel_gpu_arch:none, compiler oneapi@2023.2.1",
+            "detect_provenance: spack build residue in prefix",
+            "inspect_elf: NEEDED libsycl.so.6 + libiomp5/libtbb (Intel oneAPI SYCL runtime)",
+            "scan_strings libkokkoscore.so: 'SYCL', 'spir64', 'ze_' => SPIR-V/Level-Zero JIT device code, no AOT gpu-arch baked in",
+            "no libcudart / libamdhip64 anywhere in linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-ubuntu22.04-x86_64/oneapi-2023.2.1/kokkos-4.1.00-bzikgj623fawcatpofjyh7sp32wh55mk/lib",
+          "/opt/intel/oneapi/tbb/2021.10.0/lib/intel64/gcc4.8",
+          "/opt/intel/oneapi/compiler/2023.2.1/linux/compiler/lib/intel64_lin",
+          "/opt/intel/oneapi/compiler/2023.2.1/linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/trilinos-sycl@sha256:efdde82b6f3590ddc5b7019e1372bb85558e340909357b52b971c3b26ac420eb",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/trilinos-sycl:2023.10.19",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

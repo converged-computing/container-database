@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "htslib (ref-cache reference cache server)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ref-cache",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcurl.so.4",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/htslib-1.25-ha79157c_0.json lists bin/ref-cache (no prefix placeholder, so not relocated)",
+            "inspect_elf: NEEDED = libcurl.so.4, libc.so.6 only -> distinct linkage from the other htslib tools (HTTP client, no compression libs)",
+            "same conda package/compiler toolchain as bgzip"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "htslib (bgzip/tabix/htsfile/annot-tsv CLI tools)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bgzip",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/htslib-1.25-ha79157c_0.json lists bin/bgzip, bin/tabix, bin/htsfile, bin/annot-tsv, bin/ref-cache",
+            "conda prefix placeholder /opt/conda/conda-bld/htslib_1793104724132/_h_env_placehold...",
+            "strings in bgzip: 'GCC: (conda-forge gcc 14.4.0-7) 14.4.0', '-O2 -march=nocona -mtune=haswell'",
+            "ELF NEEDED read via inspect_elf: no libhts.so.3 -> libhts.a statically linked into the tools",
+            "depends: bzip2, libcurl, libdeflate, libgcc>=14, liblzma, libzlib, openssl"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/htslib@sha256:23684fce065fca67fbfd8bba5c0cb8a8efa21cdb2035d6d13c1097bd94be55f7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/htslib:1.25--ha79157c_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

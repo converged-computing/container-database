@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "eplacer",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/eplacer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libstdc++.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda x86_64-conda-linux-gnu (gcc) toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/eplacer-0.1.5-pyhdfd78af_0.json: noarch:python, package_type noarch_python, depends pytorch>=2.5, blast>=2.16, mafft, trimal, numpy, scikit-learn, shapely",
+            "/usr/local/bin/eplacer is a #!/usr/local/bin/python3.14 console script",
+            "/usr/local/conda-meta/pytorch-2.12.1-cpu_mkl_py314_h8b22790_100.json -> CPU/MKL pytorch build",
+            "inspect_elf /usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so: NEEDED libmkl_*/libomp/libgomp, no libcudart, device_code empty",
+            "torch/lib contains only libc10/libtorch/libtorch_cpu/libtorch_python/libshm - no libtorch_cuda, no libcudart/libamdhip64 anywhere under /usr/local/lib",
+            "no libmpi*/libfabric present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/eplacer@sha256:47433d823fab287da42eed7e4cbc2f032021bc2fa6e394150e7155ea024de0cc",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/eplacer:0.1.5--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

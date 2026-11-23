@@ -1,0 +1,154 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bedtools 2.31.0 (SoloTE compiled dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 12.3.0-0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RPATH read from /usr/local/bin/bedtools",
+            "scan_strings: 'GCC: (conda-forge gcc 12.3.0-0)', '-O2', '-march=x86-64'"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools 1.17 (SoloTE compiled dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 12.2.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RPATH read from /usr/local/bin/samtools",
+            "scan_strings: 'GCC: (conda-forge gcc 12.2.0-19)', '-O2', '-march=nocona'",
+            "libhts.so.1.17 (soname libhts.so.3) NEEDED: libdeflate.so.0, liblzma.so.5, libbz2.so.1.0, libz.so.1 - rpath $ORIGIN/."
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SoloTE 1.09 (pipeline entry point, noarch Python)",
+        "arch": "noarch (runs on amd64 CPython 3.10)",
+        "binary": "/usr/local/bin/SoloTE_pipeline.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "python3.10 (/usr/local/bin/python3.10: libpthread.so.0, libdl.so.2, libutil.so.1, librt.so.1, libm.so.6, libc.so.6)",
+          "pysam (libcalignmentfile.cpython-310 -> libchtslib, libdeflate.so.0, liblzma.so.5, libbz2.so.1.0, libz.so.1, libcurl.so.4, libcrypto.so.3)",
+          "pandas/numpy",
+          "external: samtools, bedtools, Rscript"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/solote-1.09-hdfd78af_0.json",
+            "files: bin/SoloTE_pipeline.py, bin/SoloTE_RepeatMasker_to_BED.py, bin/annotateBAM.py",
+            "script shebang-less Python; shutil.which() checks for samtools+bedtools in PATH",
+            "parallelism = multiprocessing.Pool(-t threads) + samtools -@ threads (single node, shared memory)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib (python3.10)",
+          "/usr/local/lib",
+          "$ORIGIN (pysam)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/solote@sha256:383fe3287fb7b3681c3c1d5959197cebe435801dce42c844ecacb9da58c043ce",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/solote:1.09--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

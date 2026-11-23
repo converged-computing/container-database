@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyamilySeq",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.15",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 15.3.0 (interpreter); application itself is not compiled",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pyamilyseq-1.5.0-pyhdfd78af_0.json declares noarch:python / package_type:noarch_python; file list contains only .py/.pyc + script shims, zero .so",
+            "find for *.so under site-packages/PyamilySeq returned empty -> no compiled extension modules",
+            "inspect_elf /usr/local/bin/python3.15: only libc/libm/libpthread/libdl/libutil/libgcc_s; no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "image-wide find for lib{cudart,amdhip64,mpi,fabric,efa}* returned empty -> no GPU runtime, no MPI, no high-speed interconnect libs present",
+            "device_code empty -> no CUDA fatbin/PTX or HIP offload bundle",
+            "detect_provenance: build_system=conda, evidence=/usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pyamilyseq@sha256:87e6edcdf57ab49e16ad21f8c1fd134735b8d1b8208016bea09d6423eee796c1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pyamilyseq:1.5.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

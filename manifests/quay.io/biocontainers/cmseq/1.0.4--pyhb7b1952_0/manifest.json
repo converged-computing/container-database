@@ -1,0 +1,160 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools (bundled runtime dependency of cmseq)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.24.0, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "relocatable conda RPATH $ORIGIN/../lib",
+            "strings: -march=nocona -mtune=haswell, GCC (crosstool-NG 1.24.0.133_b0863d8_dirty)",
+            "dynamically linked against conda libhts.so.3 (distinct from pysam's vendored htslib)"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pysam C extensions (cmseq's htslib/BAM compute backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/pysam/libchtslib.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libcurl.so.4",
+          "libcrypto.so.1.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.24.0, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "RPATH leaks builder path /opt/conda/conda-bld/pysam_1616923775891/_build_env/lib",
+            "sibling ext libcalignmentfile.so NEEDED libchtslib.cpython-39-x86_64-linux-gnu.so (htslib vendored into the extension, not libhts.so)",
+            "GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty) conda toolchain"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "/opt/conda/conda-bld/pysam_1616923775891/_build_env/lib",
+          "/usr/local/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "cmseq 1.0.4 (noarch Python; runs on bundled CPython 3.9.6)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 9.3.0 (crosstool-NG 1.24.0, conda toolchain) for the interpreter",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/cmseq-1.0.4-pyhb7b1952_0.json: noarch=python, depends=[bcbio-gff, biopython, numpy, pandas, pysam, python>=3, samtools>=1.0, scipy]",
+            "entry points are /bin/sh+python shim scripts: breadth_depth.py, consensus.py, consensus_aDNA.py, poly.py, polymut.py",
+            "conda-bld prefix placeholder /opt/conda/conda-bld/cmseq_1629784624582"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cmseq@sha256:20eb390d29d4c30a9468d0d397e78d5774a4486be297f9287496481d83e98e16",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cmseq:1.0.4--pyhb7b1952_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

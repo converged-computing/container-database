@@ -1,0 +1,193 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bwa (read aligner invoked by maegatk)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.4.0-0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/bin/bwa -> 'GCC: (conda-forge gcc 12.4.0-0)'",
+            "listed in maegatk conda depends: bwa",
+            "ELF NEEDED read via inspect_elf: no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": [
+            "-O1"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (BAM processing invoked by maegatk)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.3.0-13",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/bin/samtools -> 'GCC: (conda-forge gcc 12.3.0-13)', '-O2'",
+            "listed in maegatk conda depends: samtools",
+            "dynamic htslib libhts.so.3 resolved via RPATH $ORIGIN/../lib"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "maegatk (0.2.0) - Python/Snakemake driver on CPython 3.10",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/maegatk-0.2.0-pyhdfd78af_2.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/maegatk is a 222-byte console entry point: #!/usr/local/bin/python3.10, from maegatk.cli import main",
+            "detect_provenance on /usr/local -> conda (/usr/local/conda-meta)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "freebayes (variant caller invoked by maegatk)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/freebayes",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.3.0-0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/bin/freebayes -> 'GCC: (conda-forge gcc 12.3.0-0)'",
+            "listed in maegatk conda depends: freebayes",
+            "no MPI/GPU in NEEDED; scaling is via freebayes-parallel + GNU parallel (process-level, single node)"
+          ],
+          "flags": [
+            "-O2",
+            "-O1"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/maegatk@sha256:851b84971974790aefebd5817278aafdb4e71486baa37c8f7259ab1b1ee6d4ec",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/maegatk:0.2.0--pyhdfd78af_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

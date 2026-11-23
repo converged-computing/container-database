@@ -1,0 +1,98 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "velvet (velvetg/velveth) \u2014 serial build, driven by VelvetOptimiser",
+        "arch": "amd64",
+        "binary": "/usr/bin/velvetg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg / Debian package (debhelper), biocontainers deb_cv1 image",
+          "compiler": "gcc (Debian default; no .comment/GCC strings retained after strip)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/velvet.list lists /usr/bin/velvetg, /usr/bin/velveth, /usr/bin/velvetg_de, /usr/bin/velveth_de",
+            "/var/lib/dpkg/status: Package: velvet, Maintainer: Debian Med, Version 1.2.10+dfsg1-5",
+            "/usr/share/doc/velvet/README.Debian (Andreas Tille, Debian Med)",
+            "no /opt or /usr/local payload; everything installed under /usr by apt"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "velvet (velvetg_de/velveth_de) \u2014 OpenMP + LONGSEQUENCES/de variant build",
+        "arch": "amd64",
+        "binary": "/usr/bin/velvetg_de",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg / Debian package (debhelper) \u2014 second pass of same source with OPENMP=1, biocontainers deb_cv1 image",
+          "compiler": "gcc with -fopenmp (libgomp runtime linkage)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/velvet.list ships both plain and _de executables from one source package",
+            "/var/lib/dpkg/status: Package: velvet, Maintainer: Debian Med",
+            "inspect_elf: NEEDED libgomp.so.1 + libpthread.so.0 (absent in /usr/bin/velvetg)",
+            "scan_strings /usr/bin/velvetg_de: OPENMP and omp_ strings present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/velvetoptimiser@sha256:7a6b5280b0a5611a78f54f8ee7a0d8733b05d70bdbcfd1bc547bb1b967c7c0c7",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/velvetoptimiser:v2.2.6-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

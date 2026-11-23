@@ -1,0 +1,191 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools (BAM utility in the PBHoney pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libncurses.so.6",
+          "libtinfo.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dynamic link to distro libhts.so.2)",
+          "compiler": "GNU C (Debian toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "no RPATH/RUNPATH, system htslib SONAME libhts.so.2",
+            "shipped in /usr/bin alongside pbhoney Debian install"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pbhoney (PBSuite/Honey.py Python driver \u2014 compiled pysam/htslib core)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python2.7/dist-packages/pysam/libchtslib.x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper), biocontainers image pbhoney v15.8.24dfsg-3-deb_cv1",
+          "compiler": "Debian GCC toolchain (system python2.7 dist-packages ABI tag x86_64-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/Honey and /usr/bin/Honey.py are #!/usr/bin/python scripts importing pbsuite.honey (pure Python)",
+            "/usr/share/doc/pbhoney/README.Debian by Afif Elghraoui (Debian Med); changelog.Debian.gz present",
+            "pbsuite installed to /usr/lib/python2.7/dist-packages (Debian layout), no /opt or /usr/local build tree",
+            "system pysam extension linked against Debian libhts.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pbdagcon (consensus tool used by PBHoney 'asm'/consensus steps)",
+        "arch": "amd64",
+        "binary": "/usr/bin/pbdagcon",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libblasr.so",
+          "libpbdata.so",
+          "libpbihdf.so",
+          "libpbbam.so.0.19.0",
+          "libhdf5_cpp.so.103",
+          "libhdf5_serial.so.103",
+          "libhts.so.2",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package, PIE/ET_DYN build against system blasr_libcpp + serial HDF5 + htslib",
+          "compiler": "GNU C++ (Debian toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "explicit NEEDED libhdf5_serial.so.103 proves serial (non-MPI) HDF5",
+            "no RPATH/RUNPATH; all deps from /usr/lib/x86_64-linux-gnu",
+            "co-installed with pbhoney in the same Debian Med image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blasr (aligner invoked by PBHoney 'pie' stage)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blasr",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5_cpp.so.103",
+          "libpbbam.so.0.19.0",
+          "libblasr.so",
+          "libpbdata.so",
+          "libpbihdf.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (shared libblasr/libpbdata/libpbbam from distro), PIE/ET_DYN build",
+          "compiler": "GNU C++ (Debian gcc-8 era toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "pbsuite/honey/bampie.py shells out to 'blasr' with '--nproc'",
+            "version string 5.3.2 found in binary",
+            "links distro-versioned shared libs libpbbam.so.0.19.0, libhdf5_cpp.so.103 \u2014 no RPATH/RUNPATH, resolved from system paths",
+            "no libmpi* anywhere in image; HDF5 is the serial build (libhdf5_serial.so.103)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/pbhoney@sha256:58f4ef4d9196dfe8b6f7fdeadaf5216e7569a1b1610a047a3ec554931deda910",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/pbhoney:v15.8.24dfsg-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

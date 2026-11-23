@@ -1,0 +1,126 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perl (interpreter runtime for kalamari scripts)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libperl.so + libc.so.6, RPATH $ORIGIN relative",
+            "/usr/local/conda-meta/perl-5.32.1-10_h7cc23a3_perl5.json",
+            "history: +conda-forge/linux-64::perl-5.32.1-10_h7cc23a3_perl5"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kalamari",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/downloadKalamari.pl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kalamari-5.10.1-pl5321hcbfc158_0.json lists only bin/*.pl, bin/*.sh, bin/*.py and src/*.tsv data files - no compiled objects",
+            "\"noarch\": \"generic\", \"subdir\": \"noarch\"",
+            "depends: [__unix, entrez-direct, perl >=5.32.1,<6.0a0 *_perl5, perl-module-build]",
+            "/usr/local/conda-meta/history: conda create -c conda-forge -c bioconda kalamari=5.10.1=pl5321hcbfc158_0 -p /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "entrez-direct (xtract/rchive/transmute, required dependency of kalamari)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/xtract.Linux",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Go (gc) go1.26.5",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'go1.26.5', 'Go build', 'GOARCH', 'GOAMD64', 'amd64', 'net/http' -> statically linked Go binary",
+            "inspect_elf cannot parse dynamic section (Go section layout) - no NEEDED entries resolvable, self-contained 9.8 MB binary",
+            "/usr/local/conda-meta/entrez-direct-26.0-h1079eea_0.json",
+            "history: +bioconda/linux-64::entrez-direct-26.0-h1079eea_0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/kalamari@sha256:f2bd99479091e7b45518785ecbb3e6357c5df385b09f04344dbfd0f30874f230",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/kalamari:5.10.1--pl5321hcbfc158_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

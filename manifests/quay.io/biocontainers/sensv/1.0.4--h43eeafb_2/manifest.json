@@ -1,0 +1,275 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sensv (bundled custom minimap2 aligner, \"my_minimap2\")",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/modules/my_minimap2/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda conda-build) + upstream Makefile",
+          "compiler": "conda-forge gcc 12.2.0 (GNU C17)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/sensv-1.0.4-h43eeafb_2.json lists bin/modules/my_minimap2/minimap2",
+            "DWARF producer strings: 'GNU C17 12.2.0 -mtune=generic -march=x86-64 -g -O2', '... -msse2 ...', '... -msse4.1 ...'",
+            "comment section: 'GCC: (conda-forge gcc 12.2.0-19) 12.2.0'",
+            "build path /opt/conda/conda-bld/sensv_1684797757097/_build_env/...",
+            "Makefile: CFLAGS=-g -Wall -O2, ksw2_*_sse41/sse2 dispatch targets",
+            "config.ini [dp] my_minimap2 = my_minimap2/minimap2 (used by sensv step 1)",
+            "patched sources present: main.c/map.c/minimap.h vs *_orig (minimap2 2.15 base)"
+          ],
+          "flags": [
+            "-O2",
+            "-g",
+            "-march=x86-64",
+            "-mtune=generic",
+            "-msse2",
+            "-msse4.1 (KSW_CPU_DISPATCH runtime dispatch)",
+            "-DHAVE_KALLOC"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sensv (dp_stdin breakpoint DP kernel)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/modules/dp/dp_stdin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda conda-build) + plain Makefile",
+          "compiler": "conda-forge gcc 12.2.0",
+          "compiler_version": "",
+          "evidence": [
+            "modules/dp/Makefile: $(CC) -O3 dp_stdin_main.c dp.c -o dp_stdin",
+            "comment: 'GCC: (conda-forge gcc 12.2.0-19)'",
+            "listed in conda-meta sensv package file list",
+            "config.ini [dp] dp_exe = dp/dp_stdin"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sensv (dp_module CPython extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/modules/dpmodule/build/lib.linux-x86_64-cpython-38/dp_module.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda conda-build) + setuptools C extension",
+          "compiler": "conda gcc toolchain (x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta sensv json lists bin/modules/dpmodule/build/lib.linux-x86_64-cpython-38/dp_module.cpython-38-x86_64-linux-gnu.so with prefix_placeholder /opt/conda/conda-bld/sensv_1684797757097",
+            "ET_DYN shared object, NEEDED only libc.so.6",
+            "built for CPython 3.8 ABI (cpython-38 tag) although env python is 3.7/pypy3.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (conda dependency, v2.17)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda conda-build)",
+          "compiler": "gcc 9.3.0 conda toolchain (crosstool-NG 1.24.0.133 sysroot)",
+          "compiler_version": "",
+          "evidence": [
+            "strings: /opt/conda/conda-bld/minimap2_1616730838385/_build_env/lib/gcc/x86_64-conda-linux-gnu/9.3.0/include",
+            "comment: 'GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty)'",
+            "version string 2.17 matches conda-meta depends 'minimap2 2.17.*'",
+            "symbols ksw_extz2_sse2/sse41 + x86_simd dispatch"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "SSE2/SSE4.1 runtime dispatch"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (conda dependency, used by sensv)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda gcc toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (conda env at /usr/local)",
+            "conda-meta sensv json depends on 'samtools' and 'htslib 1.10.2.*'",
+            "dynamically linked against conda libhts.so.3 via RPATH $ORIGIN/../lib",
+            "config.ini [common] samtools = samtools; sensv shells out to it"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SURVIVOR (conda dependency, v1.0.6)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/SURVIVOR",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda conda-build)",
+          "compiler": "gcc/g++ (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'conda-bld/survivor_1550671635008/work/Debug'",
+            "version string 1.0.6 matches conda-meta depends 'survivor 1.0.6.*'",
+            "ET_EXEC, C++ runtime libstdc++"
+          ],
+          "flags": [
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sensv@sha256:9bc27ada3af9f71e572559275ae7e3d3411985e3149973f85cbba2fe33cbdfdf",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sensv:1.0.4--h43eeafb_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

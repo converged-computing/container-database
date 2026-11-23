@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OpenICE / MD PnP (mdpnp 1.5.0-SNAPSHOT) \u2014 JNI-native RTI Connext DDS layer",
+        "arch": "amd64",
+        "binary": "/opt/mdpnp/flat/libnddsjava.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnddsc.so",
+          "libnddscore.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt vendor binary, Gradle-style flat jar dependency dir)",
+          "compiler": "gcc",
+          "compiler_version": "7.3.0 (Ubuntu 7.3.0-16ubuntu3)",
+          "evidence": [
+            "/opt/mdpnp/flat contains a flattened Java classpath (1.5.0-SNAPSHOT jars: common, demo-apps, demo-devices, x73-idl-rti-dds) plus OpenICE_license.dat",
+            "detect_provenance on /opt/mdpnp found no build system metadata -> shipped as prebuilt artifacts, not compiled in-image",
+            "scan_strings libnddscore.so: 'GCC: (Ubuntu 7.3.0-16ubuntu3)' and 'RTI Connext' -> vendor-supplied RTI Connext DDS native libs",
+            "native stack is JNI-loaded by /opt/java/openjdk/bin/java (needed libjli.so, rpath $ORIGIN:$ORIGIN/../lib)",
+            "libnddssecurity.so links libssl.so.3/libcrypto.so.3 (DDS secure transport)"
+          ],
+          "flags": [
+            "RUNPATH=$ORIGIN (self-contained library dir)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.43",
+      "os_codename": "resolute",
+      "os_id": "ubuntu",
+      "os_version_id": "26.04"
+    },
+    "reproduce": {
+      "digest": "intel/hl-ai-mdpnp@sha256:41bc0acb0f3a09215fb1e7d092b64017ba7283ddc13306b24545282f55edb504",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hl-ai-mdpnp:2026.2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

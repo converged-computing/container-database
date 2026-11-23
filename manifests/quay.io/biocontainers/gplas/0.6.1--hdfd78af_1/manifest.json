@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gplas",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gplas.sh",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 9.3.0 (crosstool-NG 1.24.0.133) for the CPython engine",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gplas-0.6.1-hdfd78af_1.json declares noarch:generic with files=[bin/gplas.sh]",
+            "inspect_elf on /usr/local/bin/python3.9 shows only libc/libm/libpthread - no GPU or MPI linkage",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned empty",
+            "detect_provenance /usr/local -> conda (/usr/local/conda-meta)"
+          ],
+          "flags": [
+            "-O3",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gplas@sha256:70d5cd390f66b7efac75d78ee55ce71e0845261e2f8dff9ad745dddcf6374768",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gplas:0.6.1--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

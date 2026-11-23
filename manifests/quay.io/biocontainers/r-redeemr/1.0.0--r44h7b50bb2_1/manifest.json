@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-redeemr (redeemR 1.0 on R 4.4.2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda package r-redeemr-1.0.0-r44h7b50bb2_1 in conda-forge R env, /usr/local prefix)",
+          "compiler": "gcc",
+          "compiler_version": "10.4.0 (conda-forge)",
+          "evidence": [
+            "/usr/local/conda-meta/r-redeemr-1.0.0-r44h7b50bb2_1.json: build r44h7b50bb2_1, channel conda-bld/linux-64, subdir linux-64, requested_spec r-redeemr==1.0.0=r44h7b50bb2_1",
+            "r-redeemr file list contains ONLY lib/R/library/redeemR/*.R/.rdb/.rdx/.rda - no .so: package is pure R, architecture-independent",
+            "/usr/local/lib/R/library/redeemR/DESCRIPTION: 'Built: R 4.4.2; ; 2025-01-02 03:03:48 UTC; unix' (empty platform field = no compiled code)",
+            "no libs/ subdirectory under /usr/local/lib/R/library/redeemR",
+            "R interpreter from conda-forge r-base-4.4.2-hc737e89_2 (/usr/local/conda-meta/r-base-4.4.2-hc737e89_2.json)",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', -march=x86-64, -mtune=generic, -O2 => generic x86-64 baseline, portable to any x86-64 host",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libm, libreadline.so.8, libpcre2-8, libdeflate, liblzma, libbz2, libz, librt, libdl, libiconv, libicuuc.so.75, libicui18n.so.75, libgomp.so.1, libpthread, libc",
+            "libblas.so.3 resolves to /usr/local/lib/libopenblasp-r0.3.28.so (SONAME libopenblas.so.0) => OpenBLAS pthreads build",
+            "shared-memory parallelism only: libgomp (OpenMP) + OpenBLAS threads + R fork-based doMC/doParallel in Imports",
+            "find / for *cudart* => [] and *mpi* => [] : no CUDA, no HIP, no MPI anywhere in image",
+            "no libfabric/libefa present => no high-speed interconnect offload",
+            "GPU/interconnect capability: none - CPU-only single-node build"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-redeemr@sha256:cf7b8f90fc19cd01e9d4643a00e5e0a22ffb8710efd1c1de5db05763e8dadf69",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-redeemr:1.0.0--r44h7b50bb2_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

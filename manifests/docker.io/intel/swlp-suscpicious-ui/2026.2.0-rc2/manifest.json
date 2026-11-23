@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "swlp-suspicious-activity-ui (Storewide Loss Prevention dashboard, FastAPI/uvicorn)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "docker image layer over python:3.10 (Debian) base + pip-installed manylinux wheels",
+          "compiler": "GCC (Debian 14.2.0-19) for libpython; wheel extensions prebuilt upstream via meson",
+          "compiler_version": "",
+          "evidence": [
+            "full-image ELF scan: only CPython, Python C-extensions, and base-OS libs (libc, libcrypto, libapt, etc.)",
+            "inspect_elf on /usr/local/bin/python3.10: NEEDED=[libpython3.10.so.1.0, libc.so.6], device_code=[]",
+            "inspect_elf on numpy _multiarray_umath: NEEDED=[libscipy_openblas64, libstdc++, libm, libgcc_s, libc], device_code=[]",
+            "scan_strings libpython3.10.so.1.0 -> 'GCC: (Debian 14.2.0-19)'",
+            "/app/ui_gradio.py imports fastapi, uvicorn, paho.mqtt, PIL, pandas, requests",
+            "numpy/pandas dist-info WHEEL: Generator: meson, manylinux x86_64 tags"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/swlp-suscpicious-ui@sha256:d5ceea1d50e9bb0a99be659507d7cabc3646c32b9008af4d01895df5a70173a3",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/swlp-suscpicious-ui:2026.2.0-rc2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "galaxy-data 26.1.2 (Galaxy datatypes/model library; entrypoints galaxy-build-objects, galaxy-manage-db, galaxy-tool-test, ...)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/mulled BioContainer)",
+          "compiler": "conda-forge gcc 15.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/galaxy-data-26.1.2-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "entrypoint /usr/local/bin/galaxy-build-objects is a #!/usr/local/bin/python3.13 console script",
+            "inspect_elf(/usr/local/bin/python3.13): NEEDED = libpthread/libdl/libutil/libm/libc only; no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "find(/, libcudart*) = [] ; find(/, lib{amdhip64,mpi,fabric,efa,open-pal}*) = [] -> no GPU runtime and no MPI anywhere in image",
+            "inspect_elf(h5py/_conv...so): NEEDED = libhdf5.so.320, libc.so.6 -> serial HDF5, no MPI-IO",
+            "scan_strings(python3.13): 'GCC: (conda-forge gcc 15.3.0-7)', '-march=nocona', 'conda-linux-gnu' -> conda-forge toolchain, generic x86-64 baseline"
+          ],
+          "flags": [
+            "-march=nocona (conda x86-64 baseline)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/galaxy-data@sha256:4db4f021599f9aac950e9f0ab442c1d1d366e0465a8b1effeffbfde115bbfde8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/galaxy-data:26.1.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

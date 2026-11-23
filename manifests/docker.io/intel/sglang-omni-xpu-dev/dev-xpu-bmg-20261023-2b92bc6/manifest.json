@@ -1,0 +1,212 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch 2.14.0+xpu (libtorch XPU backend underlying sglang/sglang-omni)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_xpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_xpu.so",
+          "libsycl.so.9",
+          "libtorch_cpu.so",
+          "libccl.so.2",
+          "libtorch-xpu-ops-sycltla.so",
+          "libmkl_sycl_blas.so.6",
+          "libmkl_sycl_dft.so.6",
+          "libmkl_sycl_lapack.so.6",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_core.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyTorch XPU wheel (prebuilt)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "site-packages/torch-2.14.0+xpu.dist-info",
+            "docker/xpu.Dockerfile RUN pip install --extra-index-url ${TORCH_XPU_INDEX} torch==2.14.0+xpu ...",
+            "libtorch_xpu.so NEEDED libsycl.so.9, libc10_xpu.so, libmkl_sycl_*.so.6 (oneMKL SYCL), libccl.so.2 (oneCCL/XCCL collectives)",
+            "libtorch_cpu.so NEEDED libgomp.so.1 + libsycl.so.9 + libpti_view.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sglang (sgl-kernel-xpu SYCL operator library)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/sgl_kernel/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsgl-ops-sycl-xe_fmha_fwd_decode_page.so",
+          "libsgl-ops-sycl-xe_fmha_fwd_split_decode_page.so",
+          "libsgl-ops-sycl-GroupGemmXe20_inst.so",
+          "libsgl-ops-sycl-GroupGemmW4A16Xe20_inst.so",
+          "libsgl-ops-sycl-RMSNorm.so",
+          "libsgl-ops-sycl-flash_attention.so",
+          "libsgl-ops-sycl-mla_decode_kernel.so",
+          "(+ ~90 other libsgl-ops-sycl-*.so kernel shards)",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_xpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core 1.1.1 (wheel: sglang_kernel_xpu-0.4.0-cp310-abi3-manylinux_2_38_x86_64.whl)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info/WHEEL: Generator: scikit-build-core 1.1.1, Tag cp310-abi3-manylinux_2_38_x86_64",
+            "dist-info/direct_url.json: sgl-project/whl release v0.4.0+xpu",
+            "docker/xpu.Dockerfile: FROM intel/deep-learning-essentials:2026.1.2-devel-ubuntu24.04, pip install sglang pyproject_xpu.toml --no-build-isolation",
+            "kernel shards named *-sycl-*Xe20* / xe_fmha_* and strings contain 'spir64_gen', 'spir64', 'Xe2' => AOT SPIR-V/Xe2 (Battlemage) device code",
+            "every kernel shard NEEDED libsycl.so.9 + libc10_xpu.so (verified on libsgl-ops-sycl-xe_fmha_fwd_decode_page.so)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, GPU-buffer variant)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binaries shipped in the impi_rt Python wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "distinct ET_EXEC from IMB-MPI1 (2389824 vs 2344104 bytes), same Intel MPI linkage",
+            "no GPU library in DT_NEEDED: device buffers are reached through Level Zero / SYCL loaded at runtime by Intel MPI (libze_loader.so.1 present in /usr/lib/x86_64-linux-gnu)",
+            "IMB-RMA-GPU present alongside"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU-memory variant)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binaries shipped in the impi_rt Python wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "site-packages/impi_rt-2021.18.1.dist-info present",
+            "ET_EXEC with interpreter /lib64/ld-linux-x86-64.so.2, NEEDED libmpi.so.12 => Intel MPI (libmpi.so.12.0.0 in /opt/venv/lib)",
+            "companion launchers /opt/venv/bin/mpiexec.hydra, hydra_pmi_proxy, impi_info in the same venv/bin",
+            "no rpath/runpath: relies on venv lib dir / LD_LIBRARY_PATH from setvars"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/sglang-omni-xpu-dev@sha256:432f20b7177fa25334df75cf18ebc9e1a00abfd8c7304105cc8a652bfbdb6081",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/sglang-omni-xpu-dev:dev-xpu-bmg-20261023-2b92bc6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

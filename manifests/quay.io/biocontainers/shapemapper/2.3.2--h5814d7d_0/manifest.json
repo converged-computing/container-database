@@ -1,0 +1,193 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bowtie2 (shapemapper bundled aligner)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libzstd.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "GCC (conda-forge gcc 14.4.0-4)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libpthread only -> POSIX-threads shared-memory parallelism (-p), no TBB, no OpenMP, no MPI, no CUDA/HIP",
+            "scan_strings found -O3 and SIMD/popcnt/msse tokens",
+            "invoked by shapemapper via /usr/local/bin/bowtie2 perl wrapper and bowtie2_wrapper.sh"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "SSE/popcnt SIMD strings present"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "shapemapper",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/shapemapper_mutation_counter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_filesystem.so.1.85.0",
+          "libboost_program_options.so.1.85.0",
+          "libboost_iostreams.so.1.85.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (bin/build_binaries.sh: cmake .. -DCMAKE_PREFIX_PATH=$CONDA_PREFIX && make), packaged by conda-build/bioconda",
+          "compiler": "GCC (conda-forge gcc 14.4.0-7)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/shapemapper-2.3.2-h5814d7d_0.json lists bin/shapemapper_mutation_counter, bin/shapemapper_mutation_parser, bin/shapemapper_read_trimmer; depends: boost-cpp, bowtie2, rnastructure, python>=3, matplotlib-base, libstdcxx>=14",
+            "scan_strings GCC: (conda-forge gcc 14.4.0-7)",
+            "/usr/local/bin/build_binaries.sh shows cmake+make build inside conda env",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi*/libfabric, no libgomp -> serial CPU C++/Boost binary, relocatable via $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RNAstructure (shapemapper folding backend, OpenMP/SMP build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ShapeKnots-smp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "GCC (conda-forge gcc 14.3.0-18)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libgomp.so.1 -> GNU OpenMP threaded build (distinct from serial Fold/ShapeKnots)",
+            "scan_strings /usr/local/bin/Fold-smp: '-fopenmp' and 'omp_get' symbols present",
+            "no libcudart/libamdhip64, no libmpi*/libfabric -> shared-memory CPU only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RNAstructure (shapemapper folding backend, serial build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Fold",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "GCC (conda-forge gcc 14.3.0-18)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/Fold: no libgomp -> serial variant; no CUDA/HIP/MPI/libfabric",
+            "paired *-smp executables exist in same prefix, confirming two separate builds were shipped"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/shapemapper@sha256:dd2d42a60b4f6ea242b48fcb5dd52c93fe5ef4edb8e8a5ba7e7cdc8655e7f99d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/shapemapper:2.3.2--h5814d7d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,99 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "biosquid",
+        "arch": "amd64",
+        "binary": "/usr/bin/sreformat",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsquid.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/biosquid/{README.Debian,changelog.Debian.gz,copyright} present",
+            "dpkg status lists biosquid",
+            "binaries dynamically link distro libsquid.so.1 from /usr/lib/x86_64-linux-gnu (package libsquid1)",
+            "/usr/share/doc/gcc-8-base present -> Debian buster gcc-8 toolchain",
+            "README.Debian: built with Large File Support; 'translate' renamed 'stranslate'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hmmer",
+        "arch": "amd64",
+        "binary": "/usr/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdivsufsort.so.3",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/hmmer/{README.Debian,changelog.Debian.gz,copyright} present",
+            "dpkg status lists hmmer",
+            "links distro libdivsufsort.so.3 (package libdivsufsort3)",
+            "strings show 'sse' (SSE/VMX dispatch) and 'MPI' text but no libmpi in NEEDED -> non-MPI build",
+            "pthread-only shared-memory parallelism"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/biosquid@sha256:b5abf5e8b26a947f22a05d473927583498946dcbeb33f2965c3d012c2a53b045",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/biosquid:v1.9gcvs20050121-11-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

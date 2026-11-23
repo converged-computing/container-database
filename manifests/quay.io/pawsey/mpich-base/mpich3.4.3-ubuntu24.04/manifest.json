@@ -1,0 +1,198 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "profile_util MPI+OpenMP examples (mpi-compute, mpicomm_cpp, mpivec_cpp, mpi-io)",
+        "arch": "amd64",
+        "binary": "/opt/profile_util/examples/mpi/bin/mpi-compute",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libprofile_util_mpi_omp.so",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (build_cpu.sh + examples/mpi Makefile), git clone pelahi/profile_util",
+          "compiler": "g++ / mpic++ (GCC 13.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/docker-recipes/buildmpich.dockerfile RUN block invoking ./build_cpu.sh then make MPICXX=mpic++",
+            "/opt/profile_util/Makefile",
+            "inspect_elf NEEDED/RUNPATH of mpi-compute and libprofile_util_mpi_omp.so"
+          ],
+          "flags": [
+            "CXX=g++",
+            "MPICXX=mpic++",
+            "CPU-only variant selected via build_cpu.sh (build_cuda.sh/build_hip.sh NOT run)"
+          ]
+        },
+        "rpath": [
+          "/opt/profile_util/examples/mpi/../../lib/",
+          "/usr/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OSU Micro-Benchmarks 6.2 (MPI, CPU)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure + make)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0 via mpicc/mpicxx",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/docker-recipes/buildmpich.dockerfile (OSU_VERSION=6.2, OSU_CONFIGURE_OPTIONS)",
+            "inspect_elf NEEDED/RUNPATH",
+            "scan_strings libmpi.so.12.1.12: 3.4.3, --with-device=ch4:ofi, --enable-fast=all,O3"
+          ],
+          "flags": [
+            "--prefix=/usr/local",
+            "CC=mpicc",
+            "CXX=mpicxx",
+            "CFLAGS=-O3"
+          ]
+        },
+        "rpath": [
+          "/usr/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mpi4py (Python MPI bindings)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/mpi4py/MPI.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip (source build against in-image mpicc)",
+          "compiler": "GCC 13.3.0 / mpicc wrapper",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/docker-recipes/buildmpich.dockerfile: pip install --break-system-packages mpi4py",
+            "inspect_elf NEEDED libmpi.so.12, RUNPATH /usr/lib"
+          ],
+          "flags": [
+            "--break-system-packages (Python 3.12 / Ubuntu 24.04)"
+          ]
+        },
+        "rpath": [
+          "/usr/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "profile_util OpenMP example (openmpvec_cpp) - non-MPI",
+        "arch": "amd64",
+        "binary": "/opt/profile_util/examples/openmp/bin/openmpvec_cpp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libprofile_util_omp.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (examples/openmp Makefile)",
+          "compiler": "g++ (GCC 13.3.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/docker-recipes/buildmpich.dockerfile: 'make CXX=g++ bin/openmpvec_cpp'",
+            "inspect_elf: no libmpi.so.12 in NEEDED, links libprofile_util_omp.so"
+          ],
+          "flags": [
+            "CXX=g++"
+          ]
+        },
+        "rpath": [
+          "/opt/profile_util/examples/openmp/../../lib/"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/mpich-base@sha256:f14f6b4128f5966e50455b2c6a79ab1de87590a89654d0f8549d70d7f82b9c39",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/mpich-base:mpich3.4.3-ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

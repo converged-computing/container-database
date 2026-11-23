@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "idba_subasm (IDBA assembler suite)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/idba_subasm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "conda-forge gcc 13.3.0-1 (also GCC 4.8.5 fragment from vendored/pre-built object)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/idba_subasm-1.1.3a2-py311pl5321h8ddd9a4_9.json lists bin/idba_subasm, idba, idba_ud, idba_hybrid, idba_tran and helpers",
+            "detect_provenance: build_system=conda, evidence /usr/local/conda-meta",
+            "scan_strings on idba_subasm.o -> 'GCC: (conda-forge gcc 13.3.0-1)'",
+            "scan_strings on /usr/local/bin/Makefile -> 'march=nocona', 'fopenmp'",
+            "inspect_elf: NEEDED includes libgomp.so.1; no libcudart/libamdhip64/libmpi/libfabric; device_code empty",
+            "depends: libgcc>=13, libstdcxx>=13, perl 5.32.1, python 3.11"
+          ],
+          "flags": [
+            "-fopenmp",
+            "-march=nocona (conda-forge generic x86-64 baseline)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/idba_subasm@sha256:1125810329855152c23642153a44fa9ab98ea1693c75587412301b1d534e46ca",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/idba_subasm:1.1.3a2--py311pl5321h8ddd9a4_9",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

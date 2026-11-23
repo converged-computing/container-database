@@ -1,0 +1,167 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "svpre (SimVascular svSolver pre-processor)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/svpre.bin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "lib_simvascular_presolver.so",
+          "libz.so.1",
+          "libvtkFiltersModeling-8.1.so.1",
+          "libvtkFiltersExtraction-8.1.so.1",
+          "libvtkIOXML-8.1.so.1",
+          "lib_simvascular_solverio.so",
+          "libvtkFiltersGeometry-8.1.so.1",
+          "libvtkFiltersGeneral-8.1.so.1",
+          "libvtkFiltersCore-8.1.so.1",
+          "libvtkCommonExecutionModel-8.1.so.1",
+          "libvtkCommonDataModel-8.1.so.1",
+          "libvtkCommonTransforms-8.1.so.1",
+          "libvtkCommonCore-8.1.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "conda-forge gcc 10.4.0-16 (GNU)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/svsolver-2022.07.20-mpich_h7252990_0.json file list includes bin/svpre.bin",
+            "inspect_elf NEEDED on /usr/local/bin/svpre.bin shows no MPI library"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "svpost (SimVascular svSolver post-processor)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/svpost.bin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libvtkIOXML-8.1.so.1",
+          "lib_simvascular_solverio.so",
+          "libvtkFiltersGeometry-8.1.so.1",
+          "libvtkFiltersCore-8.1.so.1",
+          "libvtkCommonExecutionModel-8.1.so.1",
+          "libvtkCommonDataModel-8.1.so.1",
+          "libvtkCommonCore-8.1.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "conda-forge gcc 10.4.0-16 (GNU)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/svsolver-2022.07.20-mpich_h7252990_0.json file list includes bin/svpost.bin",
+            "inspect_elf NEEDED on /usr/local/bin/svpost.bin shows no MPI library"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "svsolver (SimVascular svSolver - 3D flow solver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/svsolver.bin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "lib_simvascular_threedsolver_fortran.so",
+          "libmpi.so.12",
+          "lib_simvascular_solverio.so",
+          "libvtkIOXML-8.1.so.1",
+          "libvtkCommonDataModel-8.1.so.1",
+          "libvtkCommonCore-8.1.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "conda-forge gcc 10.4.0-16 (GNU); gfortran/libgfortran5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/svsolver-2022.07.20-mpich_h7252990_0.json",
+            "inspect_elf NEEDED on /usr/local/bin/svsolver.bin",
+            "GCC: (conda-forge gcc 10.4.0-16) in .comment",
+            "launcher wrapper /usr/local/bin/svsolver sets SV_STATIC_BUILD=0, COMPILER_VERSION=GNU"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/svsolver@sha256:a918d5abb142548940b29f912f95ea84d15884c393aa2f71b6fec4ead34a1a02",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/svsolver:2022.07.20--mpich_h7252990_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

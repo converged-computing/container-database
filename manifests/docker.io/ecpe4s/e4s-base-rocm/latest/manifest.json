@@ -1,0 +1,215 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "miopen (MIOpenDriver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-7.2.3/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package install (AMD ROCm distribution, not spack)",
+          "compiler": "ROCm clang (hipcc)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-7.2.3/.info/version = 7.2.3; .info/version-hip-libraries = 7.2.3-90",
+            "/opt/rocm -> /opt/rocm-7.2.3",
+            "detect_provenance(/opt/rocm-7.2.3): no spack/cmake residue -> prebuilt vendor tree",
+            "scan_strings(MIOpenDriver): 'clang version' (ROCm LLVM/hipcc toolchain)",
+            "RUNPATH $ORIGIN/../lib resolves to /opt/rocm-7.2.3/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/opt/mpi/pkgs/mpich-4.3.2/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "/opt/mpi/spack.yaml spec: mpich@4.3.2~hwloc~wrapperrpath, require target=x86_64_v3",
+            "/opt/mpi/concretize.log: mpich@4.3.2~argobots~cuda+fortran~hwloc+hydra~level_zero+libxml2+pci~rocm+romio~slurm~wrapperrpath device=ch4 netmod=ofi pmi=default os=ubuntu24.04 target=x86_64_v3 %gcc@13.3.0",
+            "/opt/mpi/concretize.log: ^libfabric@2.5.1~cuda~rocm fabrics:=rxm,sockets,tcp,udp",
+            "detect_provenance(/opt/mpi/pkgs/mpich-4.3.2): spack build residue",
+            "/opt/mpi/build-and-install-mpich.sh: spack env + buildcache install into /opt/mpi/pkgs with view /opt/mpi/view"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-4.3.2/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/yaksa-0.4/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.1/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "migraphx (migraphx-driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-7.2.3/bin/migraphx-driver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmigraphx_onnx.so.2015000",
+          "libmigraphx_tf.so.2015000",
+          "libmigraphx_py.so",
+          "libmigraphx_ref.so.2015000",
+          "libmigraphx_gpu.so.2015000",
+          "libhiprtc.so.7",
+          "libMIOpen.so.1",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libhipblaslt.so.1",
+          "libmigraphx.so.2015000",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package install (AMD ROCm distribution, not spack)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-7.2.3/.info/version = 7.2.3",
+            "detect_provenance(/opt/rocm-7.2.3): no spack/cmake residue -> prebuilt vendor tree",
+            "links libamdhip64.so.7 + libhiprtc.so.7 (runtime HIP JIT)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/migraphx/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocminfo",
+        "arch": "amd64",
+        "binary": "/opt/rocm-7.2.3/bin/rocminfo",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package install (AMD ROCm distribution)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-7.2.3/.info/version = 7.2.3",
+            "needed libhsa-runtime64.so.1 (ROCr runtime) only, no HIP"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-base-rocm@sha256:5509b2d40306aa4c1a605d6e3b49c64561b4211baf8308877ced59973fbf4812",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-base-rocm:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

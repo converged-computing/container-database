@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Adun (UL.app GUI front end)",
+        "arch": "amd64",
+        "binary": "/usr/lib/GNUstep/Applications/UL.app/UL",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libULFramework.so.0",
+          "libAdunKernel.so.0",
+          "libMolTalk.so.3",
+          "libgnustep-gui.so.0.27",
+          "libgnustep-base.so.1.26",
+          "libobjc.so.4",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNUstep gnustep-make (gs_make) via Debian dpkg-buildpackage",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Installed as a GNUstep .app bundle under /usr/lib/GNUstep/Applications",
+            "NEEDED libgnustep-gui.so.0.27 -> GUI/AppKit build, requires X11 display",
+            "README.Debian describes starting 'the application (UL)' and its plugin dirs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/adun.app"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Adun (AdunServer job/database server)",
+        "arch": "amd64",
+        "binary": "/usr/bin/AdunServer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libULFramework.so.0",
+          "libAdunKernel.so.0",
+          "libgnustep-base.so.1.26",
+          "libobjc.so.4",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNUstep gnustep-make (gs_make) via Debian dpkg-buildpackage",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Same DT_RUNPATH=/usr/lib/adun.app as AdunCore, built in same Debian source package",
+            "Links ULFramework (/usr/lib/GNUstep/Frameworks/ULFramework.framework)",
+            "man page /usr/share/man/man1/AdunServer.1.gz shipped by the Debian package"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/adun.app"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Adun (AdunCore simulation engine)",
+        "arch": "amd64",
+        "binary": "/usr/bin/AdunCore",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libAdunKernel.so.0",
+          "libgnustep-base.so.1.26",
+          "libobjc.so.4",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNUstep gnustep-make (gs_make) via Debian dpkg-buildpackage",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/adun.app/README.Debian documents gs_make build and /usr/lib/adun.app rpath convention",
+            "/usr/share/doc/adun.app/copyright: Upstream-Name: Adun, Debian packaging by Doganov/Tille",
+            "DT_RUNPATH=/usr/lib/adun.app matches Debian private-lib layout",
+            "libAdunKernel.so.0.13 NEEDED libgsl.so.23 (Debian libgsl23)",
+            "scan_strings found -O5 in libAdunKernel (upstream optimization flag)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/adun.app"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/adun.app@sha256:fc8dfd11e950c3596105665c0b94cb4de172562d5ac31d7a6aebc141ac214175",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/adun.app:v0.81-13-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

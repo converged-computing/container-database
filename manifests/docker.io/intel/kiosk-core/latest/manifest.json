@@ -1,0 +1,152 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "onnxruntime C/C++ runtime library (libonnxruntime.so.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime.so.1.29.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux_2_28_x86_64), same wheel as pybind state module",
+          "compiler": "GCC 14.2.1 (Red Hat 14.2.1-7) / GCC 8.5.0 manylinux toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "SONAME libonnxruntime.so.1, RUNPATH $ORIGIN",
+            "no GPU runtime in NEEDED",
+            "no embedded fatbin/device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "onnxruntime (kiosk-core inference engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 83.0.0), manylinux_2_28_x86_64 cp312 tag",
+          "compiler": "GCC 14.2.1 20250110 (Red Hat 14.2.1-7) + GCC 8.5.0 (manylinux_2_28 toolchain) per embedded .comment",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/onnxruntime-1.29.0.dist-info/WHEEL Tag: cp312-cp312-manylinux_2_28_x86_64",
+            "/app/requirements.txt pins onnxruntime==1.29.0",
+            "/app/Dockerfile: pip install -r requirements.txt",
+            "capi/build_and_package_info.py: version 1.29.0, no cuda_version/rocm_version attributes (CPU wheel)",
+            "no libonnxruntime_providers_cuda.so / providers_openvino present; only libonnxruntime_providers_shared.so",
+            "scan_strings found no libcudart/ROCm linkage; EP name strings are generic enum text"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NumPy/SciPy/scikit-learn numerical stack (bundled OpenBLAS)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-56d6093b.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libgfortran-040039e1-0352e75f.so.5.0.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip manylinux wheels (numpy 2.2.6, scipy 1.17.1, scikit-learn 1.9.0)",
+          "compiler": "gfortran/gcc (bundled libgfortran.so.5, libquadmath)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/numpy.libs/ and scipy.libs/ contain vendored libscipy_openblas*.so with RPATH $ORIGIN",
+            "/usr/local/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0 (vendored OpenMP)",
+            "/app/requirements.txt pins numpy==2.2.6, scipy==1.17.1, scikit-learn==1.9.0",
+            "no MPI (no libmpi* anywhere), no libfabric/libefa"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/kiosk-core@sha256:c726918155362b6415bcca2a440f4b1f19db3339e437adcb4a06d8c22289ab0e",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/kiosk-core:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

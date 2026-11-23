@@ -1,0 +1,205 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "impute2 (IMPUTE v2.3.2, static build)",
+        "arch": "amd64",
+        "binary": "/imputeme/programs/impute_v2.3.2_x86_64_static/impute2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "vendor binary (not built in image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "Dockerfile: 'wget https://mathgen.stats.ox.ac.uk/impute/impute_v2.3.2_x86_64_static.tgz'; inspect_elf shows interpreter='' and needed=[]",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "impute2 (IMPUTE v2.3.2, dynamic build)",
+        "arch": "amd64",
+        "binary": "/imputeme/programs/impute_v2.3.2_x86_64_dynamic/impute2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libz.so.1",
+          "libbz2.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor binary (not built in image)",
+          "compiler": "GCC 4.8.3 20140911 (Red Hat 4.8.3-7)",
+          "compiler_version": "",
+          "evidence": "Dockerfile at /imputeme/code/impute-me/Dockerfile: 'wget https://mathgen.stats.ox.ac.uk/impute/impute_v2.3.2_x86_64_dynamic.tgz'; ELF .comment 'GCC: (GNU) 4.8.3 20140911 (Red Hat 4.8.3-7)'; base image FROM rocker/shiny:4.0.1",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SHAPEIT v2.r904 (haplotype phasing)",
+        "arch": "amd64",
+        "binary": "/imputeme/programs/shapeit.v2.904.3.10.0-693.11.6.el7.x86_64/bin/shapeit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor binary (not built in image), built on RHEL/CentOS 7 (dir name '3.10.0-693.11.6.el7.x86_64')",
+          "compiler": "GCC 4.8.5 20150623 (Red Hat 4.8.5-16)",
+          "compiler_version": "",
+          "evidence": "Dockerfile wget of shapeit.v2.r904.glibcv2.17.linux.tar.gz; ELF .comment 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-16)'; strings show static boost linkage",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PLINK v2.00a2.3LM (plink2, avx2 build)",
+        "arch": "amd64",
+        "binary": "/imputeme/programs/plink2/plink2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "vendor binary (not built in image)",
+          "compiler": "GCC 5.4.0 (Ubuntu 16.04); bundled libiomp5 from Intel C++ 16.0.4.258",
+          "compiler_version": "",
+          "evidence": "Dockerfile 'wget http://s3.amazonaws.com/plink2-assets/alpha2/plink2_linux_avx2.zip'; strings: 'PLINK v2.00a2.3LM', 'AVX2', 'zstd', Intel libiomp5 kmp_* comments",
+          "flags": "AVX2 build variant (requires AVX2-capable CPU), SSE4 strings also present"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PLINK v1.90 (20200103)",
+        "arch": "amd64",
+        "binary": "/imputeme/programs/plink",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "vendor binary (not built in image)",
+          "compiler": "GCC 5.4.0 (Ubuntu 16.04) for app objects; bundled libiomp5 built with Intel C++ 16.0.4.258",
+          "compiler_version": "",
+          "evidence": "Dockerfile 'wget http://s3.amazonaws.com/plink1-assets/plink_linux_x86_64_20200103.zip'; strings: 'PLINK v1.90', 'AVX2', 'SSE4', 'LAPACK', 'zlib', Intel libiomp5 kmp_* build comments with -qopenmp",
+          "flags": "AVX2 and SSE4 code paths present (runtime dispatch)"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GTOOL v0.7.5 (genotype file conversion)",
+        "arch": "amd64",
+        "binary": "/imputeme/programs/gtool",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "vendor binary (not built in image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "Dockerfile 'wget http://www.well.ox.ac.uk/~cfreeman/software/gwas/gtool_v0.7.5_x86_64.tgz'; inspect_elf interpreter='' needed=[]",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/imputeme@sha256:44a08b1b19081062e62da4cb339f217ca565063f58dff0e858ebc6b3f8c7d395",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/imputeme:vv1.0.7_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

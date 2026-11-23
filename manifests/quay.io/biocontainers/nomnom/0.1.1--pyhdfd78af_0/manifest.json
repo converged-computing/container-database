@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nomnom",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nomnom",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 14.3.0 (conda-forge) \u2014 for the compiled extension stack, not nomnom itself",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/nomnom-0.1.1-pyhdfd78af_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\"; file list contains only bin/nomnom + site-packages/NomNom.py + dist-info (no .so)",
+            "/usr/local/bin/nomnom is a 191-byte sh/python shim: exec /usr/local/bin/python \"$0\"; from NomNom import main",
+            "detect_provenance on /usr/local: build_system=conda, evidence /usr/local/conda-meta",
+            "compiled substrate = CPython 3.14 ELF /usr/local/bin/python3.14 (ET_DYN, amd64, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib)",
+            "numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so NEEDED libcblas.so.3, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6; RPATH $ORIGIN/../../../..",
+            "numpy ext comment: GCC: (conda-forge gcc 14.3.0-18) 14.3.0; runtime-dispatched AVX2/avx512 kernel strings present (generic x86-64 baseline)",
+            "no GPU/MPI/fabric: find for lib{cudart,amdhip64,fabric,efa,mpi}* under /usr/local/lib returned []",
+            "device_code empty on both python3.14 and the numpy extension \u2014 no fatbin/embedded device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/nomnom@sha256:d4c59faea266fcdf6d6636926d05acae60a4eaddf4d37a02346d4e32b8ce9943",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/nomnom:0.1.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

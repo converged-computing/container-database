@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.13",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no build metadata dir; Makefile-based nccl-tests)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04) + nvcc",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has libcudart.so.13 + libnccl.so.2, no libmpi",
+            "strings: nccl-tests, NCCL_TESTS, GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)",
+            "fatbin sections .nv_fatbin/.nvFatBinSegment present; compute_120 PTX string",
+            "RUNPATH $ORIGIN/verifiable resolves bundled libverifiable.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.13",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (Makefile-based nccl-tests, MPI=1)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04) + nvcc",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED adds libmpi.so.40 vs non-MPI twin",
+            "find: libmpi.so.40.30.8 under /opt/hpcx/ompi/lib; /usr/local/mpi points at HPC-X",
+            "strings: nccl-tests, NCCL_TESTS, GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)",
+            "fatbin sections .nv_fatbin/.nvFatBinSegment present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dynamo-snapshot-agent",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/snapshot-agent",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (statically linked)",
+          "compiler": "go1.26.3",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, empty NEEDED/RPATH -> fully static",
+            "strings: go1.26.3, go1.26., dynamo, snapshot-agent",
+            "no .nv_fatbin / no libcudart linkage -> no device code"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/ai-dynamo/snapshot-agent-nightly@sha256:e09ee5baf9b96ac543105c957144ab249a994669cea27575fd1902199b1f510e",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/ai-dynamo/snapshot-agent-nightly:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

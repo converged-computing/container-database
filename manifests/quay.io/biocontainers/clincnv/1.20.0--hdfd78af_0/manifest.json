@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ClinCNV",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 14.3.0 (conda-forge)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/clincnv-1.20.0-hdfd78af_0.json declares noarch:generic, package_type noarch_generic; file list contains only .R/.py/.class/data files - no compiled ClinCNV objects",
+            "/usr/local/bin/clinCNV.R is a bash wrapper: exec Rscript \"$CONDA_PREFIX/bin/clincnv/clinCNV.R\"",
+            "compiled execution engine is R: /usr/local/bin/Rscript (ELF amd64) -> /usr/local/lib/R/lib/libR.so NEEDED=[libblas.so.3, libgomp.so.1, libpcre2-8, libicuuc.so.78, libreadline, libzstd, liblzma, libbz2, libz, libiconv, libm, librt, libdl, libpthread, libc]",
+            "libblas.so.3 -> /usr/local/lib/libopenblasp-r0.3.33.so (SONAME libopenblas.so.0, pthread 'p' variant, NEEDED libgfortran.so.5) = OpenBLAS CPU BLAS/LAPACK",
+            "OpenMP present via libgomp.so.1 in libR.so and in data.table extension (/usr/local/lib/R/library/data.table/libs/data_table.so NEEDED libgomp.so.1)",
+            "compiler from data_table.so .comment: 'GCC: (conda-forge gcc 14.3.0-5) 14.3.0'",
+            "no GPU runtime in image: find for *cudart* and *amdhip64* under /usr/local returned []; no fatbin/device_code in any inspected ELF",
+            "no MPI: find for *mpi* under /usr/local returned []; no libfabric/libefa -> no off-node interconnect",
+            "R package deps are shared-memory parallel only (r-foreach, r-doparallel over parallel.so fork backend)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/clincnv@sha256:972877c10677ea936ba712a00f8bff708d04c21a7ce1c4a244aea8ca433e53c8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/clincnv:1.20.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "h5max 0.3.4 (h5py/HDF5 serial CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/h5py/defs.cpython-314-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5.so.310",
+          "libhdf5_hl.so.310",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-7)",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local (CONDA_PREFIX=/usr/local in env-activate.sh)",
+            "h5max payload is pure Python: only __init__.py + h5max.py, no ELF; conda pkg h5max-0.3.4-pyhdfd78af_0 is noarch",
+            "inspect_elf(h5py/defs...so) NEEDED = libhdf5.so.310, libhdf5_hl.so.310, libc.so.6; RPATH $ORIGIN/../../.. -> env lib",
+            "inspect_elf(libhdf5.so.310.5.1) NEEDED = libcrypto, libcurl, libpthread, libsz, libz, libdl, libm, libc -- no libmpi",
+            "conda-meta package names h5py-3.15.1-nompi_* and hdf5-1.14.6-nompi_* explicitly mark serial (no-MPI) builds",
+            "find for lib{mpi,cudart,amdhip64,fabric}* under /usr/local returned [] -> no MPI, no CUDA, no ROCm, no libfabric",
+            "device_code empty on all inspected ELFs -> no embedded GPU fatbin",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-7)', -O2, no -march/-mtune -> generic x86-64 baseline"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/h5max@sha256:464999ca5b2771d5aad5bae7b22d993eb3b0a17882a583cfdef9fdd0b67db06c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/h5max:0.3.4--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

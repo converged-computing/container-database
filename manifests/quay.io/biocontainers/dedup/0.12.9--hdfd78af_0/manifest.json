@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "DeDup 0.12.9 (JVM/noarch bioconda package)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dedup",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe), noarch: generic - no compilation of the application itself",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/dedup is a 2655-byte Python wrapper script (not an ELF) that execs $JAVA_HOME/bin/java -jar DeDup-0.12.9.jar",
+            "/usr/local/share/dedup-0.12.9-0/DeDup-0.12.9.jar (9.9 MB fat jar) is the actual payload",
+            "metadata_conda_debug.yaml: build.noarch=generic; source.url=https://github.com/apeltzer/dedup/releases/download/0.12.9/DeDup-0.12.9.jar (prebuilt jar downloaded, md5 5c398758f28e77c3544cdeadade31d6d), requirements.run=[openjdk, python]",
+            "conda_build.sh only copies the jar and the dedup.py wrapper into $PREFIX/share - no compiler invoked",
+            "conda-meta/dedup-0.12.9-hdfd78af_0.json: noarch=python, subdir=noarch, depends=[openjdk, python]",
+            "Runtime ELF entrypoint is the conda OpenJDK launcher /usr/local/lib/jvm/bin/java (amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libjli.so libc.so.6)",
+            "/usr/local/lib/jvm/lib/server/libjvm.so NEEDED: libdl, libpthread, librt, libstdc++.so.6, libm, libc - no device/GPU libs; built with 'GCC: (conda-forge gcc 12.4.0-0)'",
+            "JVM provided by conda package openjdk-22.0.1-h8651b0f_1",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] - no CUDA, no ROCm/HIP, no MPI, no libfabric/EFA anywhere in the image",
+            "No fatbin/device code in java launcher or libjvm.so (device_code empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/dedup@sha256:d3dc07cd0b65d2e6b175cc5d3a86eaca126a38f2217931db48136d1f70b590c4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/dedup:0.12.9--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hifiasm",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hifiasm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-2)",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env layout",
+            "/usr/local/conda-meta/hifiasm-0.25.0-h5ca1c30_0.json lists files: bin/hifiasm",
+            "ELF NEEDED read via inspect_elf: no libcudart/libamdhip64, no libmpi, no libfabric",
+            "device_code empty -> no embedded CUDA/HIP fatbin",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0', -march=nocona -mtune=haswell (conda-forge x86-64 baseline)",
+            "RPATH $ORIGIN/../lib resolves to bundled /usr/local/lib (libstdc++, libz)",
+            "find / for *hifiasm* ELF returned exactly one binary -> single variant"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hifiasm@sha256:5dc4c88cabceb56445f44e785dae252e13fb8131e9bde54028bfb4102a3f424d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hifiasm:0.25.0--h5ca1c30_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

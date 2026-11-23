@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OSU Micro-Benchmarks 7.3 (ROCm-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.7",
+          "libmpi.so.12",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make) inside Dockerfile stage 'build_osu'",
+          "compiler": "GCC: (Ubuntu 12.4.0-2ubuntu1~24.04.1) via MPICH mpicc wrapper",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib64",
+          "/opt/rocm/lib",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "profile_util (PawseySC MPI/GPU test utilities)",
+        "arch": "amd64",
+        "binary": "/opt/profile_util/build/src/tests/test_gpu",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libprofile_util.so",
+          "libmpicxx.so.12",
+          "libmpi.so.12",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake 3.28.3 (Unix Makefiles) inside Dockerfile stage 'other_tests'",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/profile_util/build/src",
+          "/usr/local/lib",
+          "/opt/rocm-7.2.4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/rocm-mpich-base@sha256:bfbca11e95c409490d78fb4de43d851fb044c850c37c9449b4d2c1cacf6f5a05",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/rocm-mpich-base:rocm7.2.4-mpich4.2.2-lustrerelease-ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,247 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TIR-Learner 4.08 (pipeline driver, noarch Python)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/TIR-Learner",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tir-learner-4.08-hdfd78af_0.json",
+            "/usr/local/bin/TIR-Learner is a bash shim: exec python3 /usr/local/lib/tir-learner4/TIR-Learner.py",
+            "interpreter /usr/local/bin/python3.12 (conda, CPython 3.12)",
+            "no libcudart/libamdhip64/libmpi/libfabric found anywhere under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.12.0 CPU/MKL (TIR-Learner CNN inference backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda build string 'cpu_mkl' explicitly marks the CPU-only variant",
+            "libtorch.so NEEDED = libtorch_cpu.so only; no libtorch_cuda.so present in torch/lib",
+            "no libcudart/libcublas/libcudnn/libamdhip64 under /usr/local",
+            "no embedded fatbin/device code sections",
+            "threading via libomp/libgomp + MKL (shared-memory parallel only)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GRF / grfmite-rs (TIR candidate search engine, Rust)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/grf_rs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda dependency 'grfmite-rs >=0.3.0' in tir-learner-4.08-hdfd78af_0.json",
+            "/usr/local/bin/grfmite-rs resolves to the same inode as grf_rs (hardlink/symlink pair)",
+            "statically linked Rust binary: only libc/libgcc/pthread NEEDED, no GPU or MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ blastn (homology module dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjmgr.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libxconnect.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda dependency 'blast' in tir-learner-4.08-hdfd78af_0.json",
+            "RPATH $ORIGIN/../lib/ncbi-blast+ -> conda-relocatable BLAST+ shared-library build",
+            "NEEDED contains only NCBI C++ toolkit libs; no libmpi/libcudart"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TIRvish (tirvish-rs 0.1.0, Rust TIR search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tirvish",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tirvish-rs-0.1.0-hfa8f182_0.json (files: bin/tirvish, bin/tirvish_rs softlink)",
+            "depends: __glibc >=2.17, libgcc >=14",
+            "no GPU/MPI/libfabric linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/tir-learner@sha256:bdca85682b8ec24713bf0b1eab68f083a274a1cd6556eabc6a824f9ef185646c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/tir-learner:4.08--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

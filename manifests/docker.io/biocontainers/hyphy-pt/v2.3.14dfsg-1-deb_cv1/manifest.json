@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HyPhy (hyphymp, pthread/OpenMP build)",
+        "arch": "amd64",
+        "binary": "/usr/bin/hyphymp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcrypto.so.1.1",
+          "libcurl-gnutls.so.4",
+          "libssl.so.1.1",
+          "libsqlite3.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), source package \"hyphy\"",
+          "compiler": "GCC (gcc-8-base present; \"GCC\" string in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/hyphymp NEEDED list read directly (no MPI/GPU/fabric libs)",
+            "/usr/share/doc/hyphy-pt/README.Debian documents hyphymp=pthreads vs hyphympi=MPI; only hyphymp present",
+            "find over / for *hyphy* ELF returned exactly one binary",
+            "/var/lib/dpkg/status: Package hyphy-pt, Source hyphy, Version 2.3.14+dfsg-1, no MPI packages"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/hyphy-pt@sha256:0a334e61d338a9cc94d0039329d6219627670b6639e373b658d3a9ccf7abc095",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/hyphy-pt:v2.3.14dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

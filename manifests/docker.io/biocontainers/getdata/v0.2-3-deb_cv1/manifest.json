@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "getData (Debian Med getdata database-mirroring tool)",
+        "arch": "noarch (Perl script; executed by amd64 /usr/bin/perl 5.28.1)",
+        "binary": "/usr/bin/getData",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "(not an ELF object - no dynamic linkage)",
+          "interpreter /usr/bin/perl -> libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "none - interpreted Perl, no compilation",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/getData -> is_elf: false",
+            "head of file: #!/usr/bin/perl -w (Perl source, GPL, Steffen Moeller / Charles Plessy)",
+            "/var/lib/dpkg/info/getdata.list ships only /usr/bin/getData, /etc/getData.conf*, man page and docs - no libraries or ELF objects",
+            "/var/lib/dpkg/status contains 'Package: getdata' + 'Version: 0.2'",
+            "detect_provenance(/usr/bin) -> build_system unknown, no compiler/flag evidence (distro-packaged, not locally built)",
+            "inspect_elf /usr/bin/perl -> amd64, ET_DYN, interp /lib64/ld-linux-x86-64.so.2, plain glibc deps",
+            "find /usr for libmpi* and libcudart* -> empty: no MPI, no CUDA/ROCm runtime in image",
+            "no /opt content; /usr/local/bin empty - single build present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/getdata@sha256:4b379be69894a113e4d2773bbfd2121ff454e4af36b48975a0ebfde35e059bb7",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/getdata:v0.2-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

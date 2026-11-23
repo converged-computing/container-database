@@ -1,0 +1,141 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vector-retriever \u2014 NumPy/OpenBLAS CPU compute kernel (vector math)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscipy_openblas64_-32a4b2a6.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/manylinux wheel (numpy 2.4.6, meson-python), vendored BLAS in numpy.libs",
+          "compiler": "gcc",
+          "compiler_version": "GNU 14.2.1",
+          "evidence": [
+            "ELF needed includes libscipy_openblas64_-32a4b2a6.so, rpath=$ORIGIN/../../numpy.libs",
+            "strings _multiarray_umath: 'GCC: (GNU) 14.2.1', 'baseline', 'SSE42', 'AVX2', 'AVX512'",
+            "strings libscipy_openblas64_: 'OpenBLAS 0.3.31.188.0', 'Haswell', 'SkylakeX', 'Zen', 'USE_OPENMP', 'MAX_THREADS'",
+            "libscipy_openblas64_ needed: libm, libpthread, libgfortran-040039e1-0352e75f.so.5.0.0, libc (no GPU, no MPI)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../numpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vector-retriever \u2014 pymilvus gRPC transport (native client)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/grpc/_cython/cygrpc.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/manylinux wheel (grpcio 1.84.0), statically bundled gRPC/boringssl",
+          "compiler": "gcc (manylinux toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "ELF needed = librt, libpthread, libstdc++, libm, libc only; no rpath/runpath",
+            "grpcio-1.84.0.dist-info and pymilvus-2.6.17.dist-info present in site-packages",
+            "find for libfabric*/lib*mpi* under /usr returned no results"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vector-retriever (Milvus backend) \u2014 CPython service runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (CPython configure/make), source-built into /usr/local",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19 / 14.2.0",
+          "evidence": [
+            "/usr/local/bin/python3.12 ELF: needed=libpython3.12.so.1.0,libc.so.6 runpath=$ORIGIN/../lib",
+            "strings libpython3.12.so.1.0: 'GCC: (Debian 14.2.0-19) 14.2.0', '3.12.15'",
+            "/app/pyproject.toml name=vector-retriever version=1.0.0, backend-milvus group (langchain-milvus, pymilvus)",
+            "no CUDA/ROCm/oneAPI/MPI/libfabric libraries found under /usr (find for libcudart*, lib*mpi*, libfabric*, *sycl*, *ze_loader*, libmkl* all empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/vector-retriever-milvus@sha256:2fd536e6486967b6807ad0b5a276e517e4d91a92aa50bbbad30d3a516a7f2783",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vector-retriever-milvus:2026.3.0-rc1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

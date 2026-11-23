@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "deepnog",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/deepnog",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libfmt.so.12",
+          "libprotobuf.so.31.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env install (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/deepnog-1.2.4-pyh7e72e81_0.json: noarch python package, depends on pytorch, biopython, numpy, pandas, scikit-learn, tensorboard, tqdm; files list only .py/.pyc + bin/deepnog entry point",
+            "/usr/local/bin/deepnog is a #!/usr/local/bin/python3.13 text shim calling deepnog.client.main (no compiled ELF for the app itself)",
+            "/usr/local/conda-meta/pytorch-2.9.1-cpu_mkl_py313_h5a1586b_101.json -> CPU/MKL pytorch variant, not a cuda_* build",
+            "inspect_elf(libtorch_cpu.so): NEEDED includes libmkl_intel_lp64/gnu_thread/core, libomp.so, libgomp.so.1, libsleef; no libcudart/libamdhip64/libnccl; device_code=[]",
+            "inspect_elf(libtorch.so): NEEDED=[libtorch_cpu.so] only - no libtorch_cuda.so counterpart exists in the image",
+            "inspect_elf(libtorch_python.so): no CUDA/HIP linkage, device_code=[]",
+            "find libtorch* -> no libtorch_cuda.so / libtorch_hip.so present",
+            "find lib{cudart,amdhip64,cuda,nccl,mpi,fabric}* under /usr/local -> [] (no GPU runtime, no MPI, no libfabric/EFA)",
+            "torch/version.py: __version__='2.9.1', cuda=None, hip=None, xpu=None",
+            "scan_strings(libtorch_cpu.so): AVX512 present (x86-64 SIMD kernels); no USE_CUDA/USE_ROCM/CUDA_VERSION/USE_MPI markers",
+            "python3.13 ELF: amd64, interpreter /lib64/ld-linux-x86-64.so.2, rpath $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/.",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/deepnog@sha256:7f6f881d3700b6c38cd489502e56fec2bd8e00702badf2b1771cf530a59a417b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/deepnog:1.2.4--pyh7e72e81_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

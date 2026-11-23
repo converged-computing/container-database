@@ -1,0 +1,90 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (bioconductor-hthgu133a.db annotation package runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6",
+          "libblas.so.3",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "libdeflate.so.0",
+          "libzstd.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.78",
+          "libicui18n.so.78",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "10.4.0 (conda-forge)",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda-built prefix (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/r-base-4.5.2-h1fbe982_4.json: channel=https://conda.anaconda.org/conda-forge/linux-64, subdir=linux-64, build=h1fbe982_4",
+            "/usr/local/conda-meta/bioconductor-hthgu133a.db-3.13.0-r45hdfd78af_6.json: noarch:generic package, depends on r-base >=4.5,<4.6.0a0, bioconductor-annotationdbi, bioconductor-org.hs.eg.db, bioconductor-data-packages",
+            "/usr/local/lib/R/library/hthgu133a.db/DESCRIPTION: 'NeedsCompilation: no', Version 3.13.0, Built: R 4.5.2 -> package itself is pure R + SQLite data, no ELF payload",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libR.so,libc.so.6; RPATH $ORIGIN/../../.. and $ORIGIN/../../lib",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED libblas.so.3, libgomp.so.1, libicuuc.so.78, libpcre2-8.so.0, libreadline.so.8, libz/libzstd/liblzma/libbz2/libdeflate, libiconv.so.2 (core R linkage, listed above)",
+            "libblas.so.3 resolves inside prefix to libopenblasp-r0.3.30.so (pthread/OpenMP OpenBLAS) -> shared-memory threaded BLAS only",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', flags -O2 -march=x86-64 -mtune=generic -> generic x86-64 baseline, no ISA specialization",
+            "inspect_elf /usr/local/lib/R/library/RSQLite/libs/RSQLite.so (compiled engine used by .db packages): NEEDED libR.so, libstdc++.so.6, libm, libgcc_s, libc; device_code []",
+            "find for lib*{cudart,amdhip64,mpi,fabric,efa}* under /usr/local returned [] -> no CUDA/ROCm runtime, no MPI, no libfabric/EFA in image",
+            "find for dir 'R' under /usr shows exactly one R installation (/usr/local/lib/R) -> single build variant, no CPU/GPU dual build"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-hthgu133a.db@sha256:4c829270eb4775585016a76aa9927aa1939523d0d79f057a46dd400ad9615cb9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-hthgu133a.db:3.13.0--r45hdfd78af_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

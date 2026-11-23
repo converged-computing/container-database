@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "seq2squiggle",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/seq2squiggle",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.25.3.0",
+          "libstdc++.so.6",
+          "libgomp.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/seq2squiggle-0.3.4-pyhdfd78af_0.json: noarch_python, bin/seq2squiggle is unix_python_entry_point (pure-Python, no compiled app binary)",
+            "/usr/local/bin/seq2squiggle is a #!/usr/local/bin/python3.12 script calling seq2squiggle.seq2squiggle:main",
+            "pytorch conda record build string 'cpu_mkl_py312hf535c18_100' -> explicit CPU/MKL variant",
+            "torch/version.py: cuda=None, hip=None, debug=False, __version__=2.4.1.post100",
+            "torch/lib contains only libtorch.so, libtorch_cpu.so, libc10.so, libshm.so, libtorch_global_deps.so - no libtorch_cuda.so / libc10_cuda.so / libtorch_hip.so",
+            "inspect_elf libtorch_cpu.so NEEDED: libmkl_intel_lp64/gnu_thread/core.so.2, libomp.so, libgomp.so.1, libsleef.so.3 - no libcudart/libamdhip64; device_code empty (no fatbin)",
+            "find libcudart* under /usr/local -> none; find libamdhip64* -> none",
+            "find libmpi* under /usr/local -> none; find libfabric* -> none (no MPI, no high-speed interconnect)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/seq2squiggle@sha256:cba03442dfcadbde51c5f18f36b47b1482bf26f441fab04e9ce02b62b23c94b6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/seq2squiggle:0.3.4--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

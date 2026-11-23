@@ -1,0 +1,172 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MPICH (MPI runtime, ch4/OFI)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/mpi/pkgs/mpich-5.0.1/lib/libmpi.so.12.6.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0 (external, /usr/bin/gcc)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/mpi/concretize.log concretized spec",
+            "/opt/mpi/spack.lock",
+            "detect_provenance: spack build residue in /opt/mpi/pkgs/mpich-5.0.1",
+            "libmpi.so.12 NEEDED libfabric.so.1 (read via inspect_elf)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib",
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "LLVM/Clang 22.1.8 (Chapel LLVM backend, NVPTX-capable codegen)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/chpl-pkgs/llvm-22.1.8/bin/clang-22",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0 (external)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/chpl-ci/concretize.log llvm spec line (targets include nvptx,amdgpu)",
+            "detect_provenance: spack build residue in /opt/chpl-pkgs/llvm-22.1.8",
+            "scan_strings clang-22 matched amdgcn/cuda target strings",
+            "bin/nvptx-arch, bin/amdgpu-arch, clang-nvlink-wrapper present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/chpl-pkgs/llvm-22.1.8/lib",
+          "/opt/chpl-pkgs/zlib-ng-2.3.3/lib",
+          "/opt/chpl-pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/chpl-pkgs/ncurses-6.6/lib",
+          "/opt/chpl-pkgs/xz-5.8.3/lib",
+          "/opt/chpl-pkgs/libiconv-1.18/lib",
+          "/opt/chpl-pkgs/pcre2-10.47/lib",
+          "/opt/chpl-pkgs/readline-8.3/lib",
+          "/opt/chpl-pkgs/libxml2-2.15.3/lib",
+          "/opt/chpl-pkgs/libpciaccess-0.17/lib",
+          "/opt/chpl-pkgs/zstd-1.5.7/lib",
+          "/opt/chpl-pkgs/lua-5.3.6/lib",
+          "/opt/chpl-pkgs/libffi-3.8.0/lib",
+          "/opt/chpl-pkgs/libedit-3.1-20260512/lib",
+          "/opt/chpl-pkgs/hwloc-2.13.0/lib",
+          "/opt/chpl-pkgs/binutils-2.47/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HDF5 1.14.6 (serial I/O library + tools)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/chpl-pkgs/hdf5-1.14.6/bin/h5dump",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5_tools.so.310",
+          "libhdf5.so.310",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack (cmake, build_type=Release)",
+          "compiler": "gcc@13.3.0 (external)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/chpl-ci/concretize.log: hdf5@1.14.6~cxx+fortran+hl~mpi+shared+tools",
+            "libhdf5.so.310 NEEDED has no libmpi -> serial build (confirmed via inspect_elf)",
+            "no h5pcc/ph5diff in bin/ (parallel tools absent)",
+            "detect_provenance: spack build residue"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/",
+          "/opt/chpl-pkgs/hdf5-1.14.6/lib",
+          "/opt/chpl-pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/chpl-pkgs/zlib-ng-2.3.3/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-chapel-ci-cuda@sha256:4513cdc7433d7757db8954b3ee32cf03e485f8d687136191a64556177ea03c7d",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-chapel-ci-cuda:1793291097",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

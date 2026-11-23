@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sprai (single-pass read accuracy improver)",
+        "arch": "amd64",
+        "binary": "/usr/lib/sprai/myrealigner",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg/debhelper)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/sprai.list lists /usr/lib/sprai/{myrealigner,nss2v_v3,m52bfmt7,bfmt72s} plus perl drivers /usr/bin/ezez4qsub_vx1(.pl), ezez_vx1(.pl), ezez4makefile_v4(.pl)",
+            "/usr/share/doc/sprai/README.Debian (Afif Elghraoui, Debian Med)",
+            "inspect_elf: ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libc.so.6] only, no RPATH/RUNPATH, no fatbin/device code"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (alignment engine invoked by the sprai pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxblast.so",
+          "libblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (ncbi-blast+ distro package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: RUNPATH=/usr/lib/ncbi-blast+ resolving the shared NCBI C++ toolkit libs (libxblast.so, libblast.so, ...)",
+            "NEEDED includes libstdc++.so.6/libgcc_s.so.1 => GCC C++ build",
+            "no libcudart/libamdhip64, no libmpi*, no libfabric/libibverbs; no device code sections",
+            "sibling BLAST+ tools present in /usr/bin: blastp, blastx, tblastn, makeblastdb, blastdbcmd, etc."
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/sprai@sha256:d63df79977c20109dc911a2b1613f97b0444c32fbd6c9fbd0f92367d868c8f51",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/sprai:v0.9.9.23dfsg-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

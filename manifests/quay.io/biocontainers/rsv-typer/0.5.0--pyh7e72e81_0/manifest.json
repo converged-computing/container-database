@@ -1,0 +1,289 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rsv-typer (pipeline driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/rsv-typer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rsv-typer-0.5.0-pyh7e72e81_0.json",
+            "/usr/local/bin/rsv-typer is a #!/usr/local/bin/python3.10 console entry point calling rsv_typer.process_RSV_sample:main",
+            "conda depends: artic 1.2.4, medaka 1.11.3, minimap2>=2.17, muscle 3.8, nextclade 3.7.0, samtools>=1.10, gsl 2.7"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nanopolish (signal-level polishing, OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nanopolish",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "librt.so.1",
+          "libhdf5.so.200",
+          "libhts.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libgomp.so.1 => OpenMP shared-memory parallelism",
+            "libhdf5.so.200 is the SERIAL conda HDF5 (no libmpi in NEEDED => no parallel HDF5)",
+            "libhts.so.3 htslib; conda-relative rpath $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools/bcftools/htslib (alignment & variant utilities)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf samtools: libhts.so.3 + ncurses, pthread; rpath $ORIGIN/../lib",
+            "inspect_elf bcftools: libhts.so.3, libgsl.so.25, no MPI/GPU",
+            "also present: artic-tools (libhts + libboost_filesystem), muscle (libstdc++ only)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "medaka / TensorFlow CPU (consensus & variant calling)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libpthread.so.0",
+          "libflatbuffers.so.2",
+          "libdl.so.2",
+          "libm.so.6",
+          "librt.so.1",
+          "libgrpc.so.25",
+          "libgpr.so.25",
+          "libgrpc++.so.1.47",
+          "libicuuc.so.70",
+          "libpng16.so.16",
+          "libsqlite3.so.0",
+          "libsnappy.so.1",
+          "libcurl.so.4",
+          "libcrypto.so.1.1",
+          "libgif.so.7",
+          "libjpeg.so.9",
+          "libz.so.1",
+          "libprotobuf.so.32",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bazel-built TensorFlow repackaged)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta filenames carry the explicit cpu_ build string: tensorflow-2.10.0-cpu_py310hd1aba9c_0.json",
+            "inspect_elf: NO libcudart/libcudnn/libcublas in NEEDED; device_code empty (no fatbin/PTX)",
+            "find for *cud* under /usr/local/lib returned only libicudata (ICU, false positive)",
+            "scan_strings hits on 'cuda'/'XLA_GPU' are generic TF op-registration strings, not linkage",
+            "bazel _solib_k8 rpath confirms upstream TF build layout"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Clibtensorflow_Uframework_Uimport_Ulib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nextclade (clade assignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nextclade",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta present; rsv-typer depends on nextclade 3.7.0.*",
+            "inspect_elf: no rpath, statically-linked Rust binary with only libc/libpthread/libgcc",
+            "/usr/local/bin/nextclade3 is the same 10119040-byte build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (read alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libz + libpthread only, conda-relative rpath $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rsv-typer@sha256:2138dcaf0f135f9b7155e1b0c8c126f6bfcf0e2aaa4f9ca86a503beef608ac5e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rsv-typer:0.5.0--pyh7e72e81_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

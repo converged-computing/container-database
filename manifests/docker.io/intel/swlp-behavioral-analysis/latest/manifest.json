@@ -1,0 +1,210 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "behavioral-analysis-service (OpenVINO Intel GPU plugin variant)",
+        "arch": "amd64",
+        "binary": "/usr/lib/openvino-2026.1.0/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenCL.so.1",
+          "libopenvino.so.2610",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (Intel OpenVINO 2026.1.0 plugin dir /usr/lib/openvino-2026.1.0)",
+          "compiler": "GCC 13.3.0 (Ubuntu 24.04 toolchain, same as libopenvino)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libOpenCL.so.1 -> Intel GPU offload through OpenCL, not CUDA/HIP",
+            "Intel compute runtime present: /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so and libze_intel_gpu.so.1.14.37020",
+            "Level Zero loader /usr/lib/x86_64-linux-gnu/libze_loader.so.1.27.0 plus NPU driver libze_intel_npu.so.1.32.1 and libopenvino_intel_npu_plugin.so",
+            "dlopen'd by libopenvino.so.2610 when device='GPU'/'AUTO' is requested (settings.gst_inference_device)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "behavioral-analysis-service (OpenVINO inference core, YOLO26n-pose)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python3/dist-packages/openvino/_pyopenvino.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2610",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (Intel OpenVINO 2026.1.0 apt/deb install under /usr/lib)",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 13.3.0-6ubuntu2~24.04",
+          "evidence": [
+            "/usr/lib/libopenvino.so.2026.1.0 soname libopenvino.so.2610, strings contain '2026.1.0' and 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)'",
+            "python entrypoint /app/src/yolo_pose_ov.py calls ov.Core().compile_model(path, device) with device from settings.gst_inference_device (default 'CPU')",
+            "no RPATH/RUNPATH: system-wide /usr/lib install",
+            "threading via libtbb.so.12 pulled in by libopenvino.so.2610"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer sample: draw_face_attributes",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/bin/draw_face_attributes",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdlstreamer_gst_meta.so",
+          "libopencv_imgproc.so.413",
+          "libglib-2.0.so.0",
+          "libgstreamer-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libgstvideo-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libopencv_core.so.413",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake Release build (same DL Streamer 2026.1.0 deb)",
+          "compiler": "GCC 13.3.0 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "ET_DYN PIE executable with interpreter /lib64/ld-linux-x86-64.so.2",
+            "RUNPATH /home/dlstreamer/dlstreamer/build/intel64/Release/lib matches the DL Streamer package build tree",
+            "only C++ sample executable in /opt/intel/dlstreamer/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer 2026.1.0 (gvainference/gvadetect GStreamer plugin stack)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/lib/libgstvideoanalytics.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libgstva-1.0.so.0",
+          "libopenvino.so.2610",
+          "libopencv_imgproc.so.413",
+          "libopencv_core.so.413",
+          "libOpenCL.so.1",
+          "libopenvino_genai.so.2610",
+          "libgstaudio-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libgstallocators-1.0.so.0",
+          "libva.so.2",
+          "libdlstreamer_gst_meta.so",
+          "libgstvideo-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libglib-2.0.so.0",
+          "libopencv_calib3d.so.413",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake Release build, shipped as Debian package",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 13.3.0-6ubuntu2~24.04.1 (13.3.0)",
+          "evidence": [
+            "/debs/intel-dlstreamer_2026.1.0.ubuntu24_amd64.deb present in image",
+            "RUNPATH /home/dlstreamer/dlstreamer/build/intel64/Release/lib and /opt/intel/openvino_genai/runtime/lib/intel64 -> upstream CMake 'Release' build tree, intel64 layout",
+            "scan_strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0', 'Release'",
+            "/opt/intel/dlstreamer/README.md identifies Intel Deep Learning Streamer Pipeline Framework"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib",
+          "/opt/intel/openvino_genai/runtime/lib/intel64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/swlp-behavioral-analysis@sha256:883589ad240f8c95bc4701a9efa6b07383b4802146fa9f608f17661f04a189eb",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/swlp-behavioral-analysis:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

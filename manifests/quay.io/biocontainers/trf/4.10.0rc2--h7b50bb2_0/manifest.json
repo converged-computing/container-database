@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "trf",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/trf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (conda-forge gcc 13.3.0-2)",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env install root",
+            "/usr/local/conda-meta/trf-4.10.0rc2-h7b50bb2_0.json: name=trf, version=4.10.0rc2, build=h7b50bb2_0, files=[bin/trf], channel=conda-bld/linux-64 (bioconda)",
+            "scan_strings .comment: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0'",
+            "inspect_elf: NEEDED = libm.so.6, libc.so.6 only; no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf: device_code = [] (no fatbin/embedded GPU code)",
+            "find / -name *trf* kind=elf returned exactly one ELF -> single build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/trf@sha256:cdc772abecc74098ba875b4af5bf6f23149a1b08655cf168c1e1830525c51ae8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/trf:4.10.0rc2--h7b50bb2_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

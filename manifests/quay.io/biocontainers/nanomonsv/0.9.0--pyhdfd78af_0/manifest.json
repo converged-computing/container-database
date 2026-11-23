@@ -1,0 +1,154 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minimap2 (nanomonsv alignment dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (conda env at /usr/local)",
+            "inspect_elf: NEEDED has no libcudart/libamdhip64/libmpi/libfabric -> CPU-only, pthread-threaded",
+            "rpath $ORIGIN/../lib typical of conda-forge/bioconda relocatable build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nanomonsv",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nanomonsv",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libcurl.so.4",
+          "libcrypto.so.3"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/nanomonsv-0.9.0-pyhdfd78af_0.json: noarch=python, build=pyhdfd78af_0",
+            "/usr/local/bin/nanomonsv is a python entry point with shebang /usr/local/bin/python3.13",
+            "interpreter /usr/local/bin/python3.13 NEEDED=[libpthread,libdl,libutil,libm,libc], rpath $ORIGIN/../lib",
+            "compiled substrate pysam libchtslib.cpython-313 NEEDED=[libz,libdeflate,liblzma,libbz2,libm,libcurl,libcrypto,libc], rpath includes /opt/conda/conda-bld/pysam_1770604516144/_build_env/lib",
+            "parasail/libparasail.so NEEDED=[libm,libz,libc] (SIMD Smith-Waterman, no GPU)",
+            "no libcudart/libamdhip64 anywhere under /usr/local (find libcudart* = empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/usr/local/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "racon (nanomonsv consensus dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/racon",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart linkage, no fatbin/device code -> CPU build of racon, not racon-gpu",
+            "scan_strings found only the bare word 'CUDA' (help text); no cudapoa/cudaaligner/libcudart strings",
+            "GCC: (conda-forge gcc 13.4.0-7) in .comment -> conda-forge toolchain",
+            "rpath $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/nanomonsv@sha256:dacf5b61eceaa9c7f57a5c3cdd2454ef60ee66f4480cdf0f45c0fcd5e6f6a2a1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/nanomonsv:0.9.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

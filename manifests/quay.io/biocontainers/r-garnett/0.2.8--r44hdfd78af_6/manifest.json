@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-garnett",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (mambaforge conda-bld)",
+          "compiler": "gcc",
+          "compiler_version": "libR.so: conda-forge gcc 10.4.0-19; monocle3.so: conda-forge gcc 13.3.0-1",
+          "evidence": [
+            "/usr/local/conda-meta/r-garnett-0.2.8-r44hdfd78af_6.json: noarch_generic, pure-R package, no compiled objects in file list",
+            "garnett package dir contains no .so (find *.so -> [])",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.75, libreadline.so.8 - no CUDA/HIP/MPI",
+            "inspect_elf /usr/local/lib/R/library/monocle3/libs/monocle3.so NEEDED: libR.so, libstdc++.so.6 - no device_code",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', '-march=x86-64', 'x86_64-conda-linux-gnu'",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local -> [] (no GPU/MPI runtime)",
+            "only one R tree in image: /usr/local/lib/R"
+          ],
+          "flags": [
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-garnett@sha256:4ecae1e2708bebf87417b8658cce1b01424434883782d6553fba76edbe18979a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-garnett:0.2.8--r44hdfd78af_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

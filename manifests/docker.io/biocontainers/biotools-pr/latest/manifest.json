@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "biotools-pr (biotools-patch.py metadata/PR bot)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/etc/os-release: Debian 10 buster",
+            "/var/lib/dpkg/info/python3.7.list, python3.7-minimal.list, python3.7-dev.list present -> interpreter from Debian apt packages",
+            "application payload is an interpreted script: /root/biotools-patch.py (7300 B), plus /root/dockerparse_arg_fix.py; no compiled application binary exists in the image",
+            "pure-Python deps pip-installed into /usr/local/lib/python3.7/dist-packages (GitPython 3.1.14, dockerfile_parse 1.1.0, requests 2.25.1, PyYAML 5.4.1)",
+            "interpreter dynamic section read with inspect_elf: no MPI, no libcudart/libamdhip64, no libfabric/libefa/libucp anywhere in image (find returned empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "biotools-pr - PyYAML libyaml native extension (_yaml)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/dist-packages/yaml/_yaml.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip-installed prebuilt manylinux wheel (bdist_wheel / Cython + libyaml, statically bundled)",
+          "compiler": "GCC",
+          "compiler_version": "4.8.2 (Red Hat 4.8.2-15) with 4.1.2 runtime objects - manylinux1 toolchain",
+          "evidence": [
+            "PyYAML-5.4.1.dist-info/WHEEL: Generator bdist_wheel (0.36.2), Tag cp37-cp37m-manylinux1_x86_64, Root-Is-Purelib: false",
+            "PyYAML-5.4.1.dist-info/INSTALLER: pip",
+            "scan_strings of .so: 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)' and 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-55)' -> built on CentOS-based manylinux1 image, not on Debian buster",
+            "inspect_elf: ET_DYN, NEEDED only libpthread/libc; libyaml linked statically into the wheel (no libyaml.so NEEDED); no RPATH/RUNPATH",
+            "device_code: [] - no .nv_fatbin/fatbin or HIP bundle sections"
+          ],
+          "flags": [
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/biotools-pr@sha256:5314d8d2e8994807dd4bbb00c2fa0da4db333cb003ed09edf3c017f1e7e5cb4f",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/biotools-pr:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gnumed-client-de (GNUmed EMR, pure-Python; run via /usr/bin/gnumed wrapper)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (biocontainers deb_cv1 image, gnumed-client 1.7.5dfsg-3)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/gnumed is a bash wrapper (read): sets PYTHONPATH=/usr/share/gnumed/ and execs 'python -m Gnumed.gnumed'",
+            "find kind=elf '*gnumed*' under /usr returned [] - no compiled gnumed binary",
+            "find kind=elf '*.so*' under /usr/share/gnumed returned [] - no native Python extension modules in the app",
+            "application code is /usr/share/gnumed/Gnumed/*.py (interpreted)",
+            "inspect_elf /usr/bin/python -> resolves to /usr/bin/python2.7, ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "detect_provenance on /usr/share/gnumed and /usr/bin yielded no build-system evidence (distro-packaged, not source-built)",
+            "no GPU runtime in image: find '*libcudart*' and '*libamdhip64*' under /usr both returned []",
+            "no MPI/fabric linkage in the app: Open MPI 4.0 (libmpi.so.40) and libfabric.so.1 exist in /usr/lib/x86_64-linux-gnu as unrelated distro dependencies, but are absent from the NEEDED list"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/gnumed-client-de@sha256:1c870d00862e39f7d10962c8ee93ab6587e1a7128c4fb3d2cf777dc83c6c590d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/gnumed-client-de:v1.7.5dfsg-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

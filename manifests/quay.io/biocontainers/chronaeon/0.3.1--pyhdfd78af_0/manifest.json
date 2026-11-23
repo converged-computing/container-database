@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "chronaeon",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/chronaeon",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/chronaeon-0.3.1-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", subdir=noarch -> pure-Python, no compiled app code",
+            "/usr/local/bin/chronaeon is a 224-byte python entry-point script importing chronaeon.cli:main",
+            "executing ELF is /usr/local/bin/python3.13 (amd64, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib)",
+            "native compute stack read from conda-meta: pytorch-2.6.0-cpu_generic_py313_h4767f55_0, libtorch-2.6.0-cpu_generic_haed06de_0 (build string 'cpu_generic')",
+            "libtorch_cpu.so NEEDED: libblas.so.3/libcblas.so.3/liblapack.so.3 (-> libopenblasp-r0.3.34.so, pthreaded OpenBLAS), libgomp.so.1 (OpenMP), libsleef.so.3, libprotobuf 28.3.0",
+            "NO libtorch_cuda.so in torch/lib; find libcudart*/libamdhip64* under /usr/local -> empty => no CUDA/ROCm runtime",
+            "inspect_elf device_code empty for libtorch.so, libtorch_cpu.so, libtorch_python.so, python3.13 => no embedded fatbin/PTX/GCN device code",
+            "find lib*mpi*/libfabric* under /usr/local -> empty => no MPI, no OFI/EFA interconnect",
+            "scan_strings for USE_CUDA/USE_ROCM/CUDA_VERSION in libtorch_cpu.so -> no matches"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/chronaeon@sha256:0792cf2e71aa71657753df89b70808ff48f33f98d70e9c9c1a9ed1a8c727b6d1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/chronaeon:0.3.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

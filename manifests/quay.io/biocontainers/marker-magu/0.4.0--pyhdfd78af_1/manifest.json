@@ -1,0 +1,576 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minimap2 (marker-magu primary aligner)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED has no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2)', '-march=nocona', '-O3'",
+            "scan_strings: sse2/sse4 codepaths present (runtime SIMD)"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "marker-magu (markermagu orchestrator)",
+        "arch": "noarch (python)",
+        "binary": "/usr/local/bin/markermagu",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_python)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/marker-magu-0.4.0-pyhdfd78af_1.json: noarch=python, package_type=noarch_python",
+            "/usr/local/bin/markermagu is a #!/usr/local/bin/python3.10 entry point calling markermagu.markermagu",
+            "declared depends: bwa-mem2>=2.2.1, coverm>=0.7.0, fastani>=1.3, fastp>=0.23.2, minimap2>=2.21, samtools>=1.9, seqkit>=2.4.0, r-base, python-dashing"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (marker-magu BAM filter/sort)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic link to libhts.so.3 (HTSlib); no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI",
+            "rpath $ORIGIN/../lib resolves inside the conda prefix"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "coverm (marker-magu coverage summarizer)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/coverm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda); Rust/cargo upstream",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libstdc++ but libgcc_s + librt/libdl -> Rust static-linked binary",
+            "/usr/local/.crates.toml and .crates2.json present in prefix (cargo install provenance)",
+            "no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fastp (marker-magu read QC/trim)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libisal.so.2",
+          "libdeflate.so.0",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libisal.so.2 (ISA-L, SIMD-accelerated gzip) + libdeflate.so.0",
+            "no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "seqkit (marker-magu read stats)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/seqkit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda); Go toolchain upstream",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC with no interpreter and empty NEEDED -> fully static Go binary",
+            "no GPU/MPI/interconnect libraries possible (no dynamic linkage at all)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fastANI (marker-magu dependency, OpenMP+OpenBLAS)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastANI",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.25",
+          "libopenblas.so.0",
+          "libstdc++.so.6",
+          "libz.so.1",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libgomp.so.1 -> OpenMP (GNU) threaded build",
+            "inspect_elf: libopenblas.so.0 + libgsl.so.25 -> OpenBLAS/GSL numerics",
+            "no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dashing (python-dashing dependency, OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dashing",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libgomp.so.1 -> OpenMP threaded build",
+            "no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (AVX-512BW variant)",
+        "arch": "amd64 (requires AVX512F+AVX512BW)",
+        "binary": "/usr/local/bin/bwa-mem2.avx512bw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda), separate -march SIMD build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "distinct ELF from dispatcher; selected only when CPUID reports AVX512BW",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (runtime SIMD dispatcher)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa-mem2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings on dispatcher matched 'sse41','sse42','avx2','avx512' -> selects sibling binary by CPUID at runtime",
+            "sibling ELFs present: bwa-mem2.sse41/.sse42/.avx/.avx2/.avx512bw",
+            "no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (AVX variant)",
+        "arch": "amd64 (requires AVX)",
+        "binary": "/usr/local/bin/bwa-mem2.avx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda), separate -march SIMD build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "distinct ELF selected by dispatcher when CPUID reports AVX",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (AVX2 variant)",
+        "arch": "amd64 (requires AVX2)",
+        "binary": "/usr/local/bin/bwa-mem2.avx2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda), separate -march SIMD build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "distinct ELF selected by dispatcher when CPUID reports AVX2",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (SSE4.1 variant)",
+        "arch": "amd64 (requires SSE4.1)",
+        "binary": "/usr/local/bin/bwa-mem2.sse41",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda), separate -march SIMD build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "distinct ELF selected by dispatcher when CPUID reports only SSE4.1",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bwa-mem2 (SSE4.2 variant)",
+        "arch": "amd64 (requires SSE4.2)",
+        "binary": "/usr/local/bin/bwa-mem2.sse42",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda), separate -march SIMD build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "distinct ELF selected by dispatcher when CPUID reports SSE4.2 but not AVX",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi*, no libfabric -> CPU-only, non-MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/marker-magu@sha256:640f96d2038c39b485697c506f6fbb0be5be9e5982d336b3d97f8b03873d7fff",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/marker-magu:0.4.0--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

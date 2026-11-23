@@ -1,0 +1,84 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pytorch",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libblas.so.3",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libsleef.so.3",
+          "libomp.so",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libprotobuf.so.35.1.0",
+          "libabsl_log_internal_check_op.so.2605.0.0",
+          "libabsl_synchronization.so.2605.0.0",
+          "libabsl_strings.so.2605.0.0",
+          "libabsl_base.so.2605.0.0",
+          "libutf8_validity.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local (BioContainers mulled-v2 style)",
+            "/usr/local/conda-meta/libtorch-2.14.1-cpu_generic_hbc98363_1.json: build string 'cpu_generic', channel conda-forge/linux-64",
+            "libtorch json constrains: 'pytorch-gpu <0.0a0', 'pytorch-cpu 2.14.1', 'libopenblas * openmp_*' -> explicitly a non-GPU build",
+            "libtorch depends on llvm-openmp, onednn, sleef, libblas/libcblas/liblapack (no cuda/rocm deps)",
+            "inspect_elf on libtorch_cpu.so: no libcudart/libamdhip64/libcuda in NEEDED; device_code empty (no fatbin/CUDA or HIP device sections)",
+            "find for libcudart*, libamdhip64*, libmpi*, libfabric* under /usr/local returned nothing",
+            "/usr/local/lib/python3.14/site-packages/torch/lib/* resolves to /usr/local/lib/* (single build, deduplicated), so only one torch variant exists",
+            "BLAS provider: libopenblas 0.3.34 openmp_h156ec52_2; libopenblasp-r0.3.34.so NEEDED includes libgomp.so.1 (OpenMP-threaded OpenBLAS)",
+            "libtorch_cpu.so strings contain AVX512 (runtime-dispatched CPU kernels, generic baseline build)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-14b45fa6ca66f70ee3b8ca00f8efbb70f1c3721e@sha256:28859d10318db98223b279cb8a6b7ec8116e9a8c7aef0fb2de11186b9ccf3a36",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-14b45fa6ca66f70ee3b8ca00f8efbb70f1c3721e:26715e128adcf4417d4901362dcb7f4224294295-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

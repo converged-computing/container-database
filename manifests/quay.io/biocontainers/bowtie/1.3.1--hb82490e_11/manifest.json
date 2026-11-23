@@ -1,0 +1,173 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bowtie (1.3.1) \u2014 aligner, small/32-bit index",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda build, package bowtie-1.3.1-hb82490e_11)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-19)",
+          "evidence": [
+            "/usr/local/conda-meta/bowtie-1.3.1-hb82490e_11.json (version 1.3.1, build hb82490e_11, depends: libgcc>=14, libstdcxx>=14, libzlib, perl, python, tbb>=2022.3.0, zlib)",
+            "embedded strings in binary: 'gcc version 14.3.0 (conda-forge gcc 14.3.0-19)' and full compile option line",
+            "conda build prefix placeholder /opt/conda/conda-bld/bowtie_1781062657802",
+            "ELF NEEDED read via inspect_elf: no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-DPOPCNT_CAPABILITY",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-ftree-vectorize",
+            "-fPIC",
+            "-fstack-protector-strong",
+            "-fno-plt",
+            "-ffunction-sections"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie (1.3.1) \u2014 aligner, large/64-bit index",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie-align-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda build, package bowtie-1.3.1-hb82490e_11)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-19)",
+          "evidence": [
+            "same conda package json lists bin/bowtie-align-l alongside -s (separate compiled large-index build)",
+            "inspect_elf: identical CPU-only linkage, no GPU/MPI/fabric libraries",
+            "conda-meta channel file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-DPOPCNT_CAPABILITY",
+            "-DBOWTIE_64BIT_INDEX (large-index variant)",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-ftree-vectorize",
+            "-fPIC"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie-build (1.3.1) \u2014 index builder, small + large (bowtie-build-s/-l)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie-build-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda build, package bowtie-1.3.1-hb82490e_11)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-19)",
+          "evidence": [
+            "conda-meta json file list includes bin/bowtie-build-s and bin/bowtie-build-l",
+            "inspect_elf on bowtie-build-s and bowtie-build-l: identical CPU-only NEEDED set, rpath $ORIGIN/../lib, no device code",
+            "companion bowtie-inspect-s/-l also CPU-only (no libm in inspect)"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-DPOPCNT_CAPABILITY",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-ftree-vectorize"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bowtie@sha256:441a74fed189c438318e67df4c97ae30a88fd1b507249c6c5b2322d838b5d171",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bowtie:1.3.1--hb82490e_11",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

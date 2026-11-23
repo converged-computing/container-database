@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PLEK",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/PLEK",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build)",
+          "compiler": "conda-forge gcc 13.3.0 (also embedded GCC 4.8.5 Red Hat note from vendored object)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/plek-1.2-py310h8ea774a_10.json lists bin/PLEK",
+            "strings: 'GCC: (conda-forge gcc 13.3.0-2)', '-O3', '-march=x86-64', '-mtune=generic'",
+            "inspect_elf: NEEDED libm/libc only, RPATH $ORIGIN/../lib, interp /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": [
+            "-O3",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PLEK (libsvm helper: svm-train/svm-predict/svm-scale, PLEK_spsn)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/svm-train",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build)",
+          "compiler": "conda-forge gcc/g++ 13.3.0 toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes bin/svm-train, bin/svm-predict, bin/svm-scale, bin/PLEK_spsn",
+            "inspect_elf svm-train/svm-predict/svm-scale: NEEDED libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6; RPATH $ORIGIN/../lib",
+            "no libcudart/libamdhip64/libmpi/libfabric found under /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/plek@sha256:6d7ccf0392b0d7efa2a2d893d08a88410b4b138a7b1ce21fd487c690c574e45c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/plek:1.2--py310h8ea774a_10",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

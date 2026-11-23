@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Bundled CUDA 13.3 userspace payload (libcudart + CUDA forward-compat driver) shipped alongside gdrcopy",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (NVIDIA CUDA toolkit redistributable)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29: ET_DYN amd64, soname libcudart.so.13, no RPATH/RUNPATH, no fatbin/device code",
+            "inspect_elf /usr/local/cuda-13.3/compat/libcuda.so.610.43.02: soname libcuda.so.1, amd64",
+            "/usr/local/cuda-13.3/compat also carries libnvidia-ptxjitcompiler, libnvidia-nvvm.so.4, libnvidia-gpucomp, libcudadebugger",
+            "/usr/local/cuda and /usr/local/cuda-13 are version symlinks",
+            "no MPI, libfabric, libefa, libibverbs or libamdhip64 anywhere in the image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gdrcopy / gdrdrv (NVIDIA GPUDirect RDMA kernel driver, v2.6) - source-only, built at runtime by OpenShift Driver Toolkit",
+        "arch": "amd64",
+        "binary": "/usr/local/gdrcopy/src/gdrdrv/gdrdrv.c",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "make (kbuild out-of-tree kernel module)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/gdrcopy/.git/config (remote = NVIDIA/gdrcopy.git, fetch refs/tags/v2.6)",
+            "/usr/local/gdrcopy/.git/packed-refs (v2.6 -> 93c606bb)",
+            "/usr/local/gdrcopy/Makefile + /usr/local/gdrcopy/src/gdrdrv/Makefile (obj-m := gdrdrv.o, nv-p2p-dummy.o; KDIR=/lib/modules/$(KVER)/build)",
+            "/usr/local/bin/ocp_dtk_entrypoint: copies /usr/local/gdrcopy into /mnt/shared-nvidia-driver-toolkit, waits for gdrcopy_built, then insmod src/gdrdrv/gdrdrv.ko",
+            "find kind=elf over /usr/local/gdrcopy returned NO ELF objects - no .ko/.o/.so and no test binaries (copybw/sanity/apiperf) are prebuilt",
+            "no toolchain in image: /usr/bin has no gcc/make/nvcc",
+            "image arch x86_64: /usr/local/cuda-13.3/targets/ contains only x86_64-linux; /usr/bin/x86_64"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.8"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/cloud-native/gdrdrv@sha256:a82af76a494a9262246e73fea0c30451e52b4940a21c6278a1c25e0ac4bf8cf0",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/cloud-native/gdrdrv:v2.6-rhcos4.16",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mofaflex",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda prefix)",
+            "/usr/local/conda-meta/mofaflex-0.1.2-pyh106432d_0.json: noarch=python, package_type=noarch_python, depends includes pytorch; no compiled extensions in package file list",
+            "conda build strings 'cpu_mkl' for both pytorch and libtorch",
+            "inspect_elf libtorch_cpu.so NEEDED: libmkl_intel_lp64/libmkl_gnu_thread/libmkl_core, libomp/libgomp, libsleef -- no libcudart, no libamdhip64",
+            "no libtorch_cuda.so present in torch/lib",
+            "find libcudart* under /usr/local -> empty; find libamdhip64* -> empty",
+            "find lib{mpi,fabric,efa,ucp,open-pal}* under /usr/local -> empty (no MPI, no interconnect)",
+            "torch/version.py: cuda=None, hip=None, rocm=None, xpu=None",
+            "device_code/fatbin sections empty on libtorch.so, libtorch_cpu.so, libtorch_python.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mofaflex@sha256:086f1b129df190f1fb37eba8731697135172f69e023cd8ccc96961805bb1c4b9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mofaflex:0.1.2--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

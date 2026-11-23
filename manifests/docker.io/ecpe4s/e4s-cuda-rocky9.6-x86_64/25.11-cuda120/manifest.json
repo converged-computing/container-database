@@ -1,0 +1,445 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NPB3.3-MZ-MPI LU-MZ (NAS Parallel Benchmarks, multi-zone)",
+        "arch": "ppc64le",
+        "binary": "/opt/demo/NPB3.3-MZ-MPI/bin/lu-mz.A.4",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libgfortran.so.4",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "makefile (NPB sys/setparams)",
+          "compiler": "GNU Fortran 7.3.0 (Spack GCC, linux-ubuntu18.04-ppc64le)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf arch=ppc64le, interpreter /lib64/ld64.so.2",
+            "scan_strings: 'GNU Fortran2008 7.3.0 ... -O3 -fopenmp ... powerpc64le-unknown-linux-gnu'",
+            "embedded source path /opt/demo/workshop/IBM_NPB3.3-MZ-MPI/LU-MZ",
+            "stale Spack rpath linux-ubuntu18.04-ppc64le"
+          ],
+          "flags": [
+            "-O3",
+            "-fopenmp",
+            "-ffixed-form",
+            "-g"
+          ]
+        },
+        "rpath": [
+          "/spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-yzxttnm3nf6us2ywcdtga5jwfbiovnm5/lib",
+          "/spack/opt/spack/linux-ubuntu18.04-ppc64le/gcc-7.4.0/gcc-7.3.0-yzxttnm3nf6us2ywcdtga5jwfbiovnm5/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CoMD (molecular dynamics proxy app)",
+        "arch": "amd64",
+        "binary": "/opt/demo/CoMD/bin/CoMD-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "makefile (CoMD src-openmp)",
+          "compiler": "gcc 11.4.0 (Ubuntu 11.4.0-2ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libmpi.so.12",
+            "DT_RUNPATH /usr/local/mpich/install/mpich/lib does not exist in this image (pre-built elsewhere, inherited demo binary)",
+            "scan_strings: 'GCC: (Ubuntu 11.4.0-2ubuntu1~20.04)', '-O3', 'mpich'"
+          ],
+          "flags": [
+            "-O3",
+            "GNU C99 11"
+          ]
+        },
+        "rpath": [
+          "/usr/local/mpich/install/mpich/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Ginkgo minimal-cuda-solver (E4S validation test)",
+        "arch": "amd64",
+        "binary": "/opt/demo/testsuite/validation_tests/ginkgo/minimal-cuda-solver/minimal-cuda-solver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libginkgo.so.1.5.0",
+          "libginkgo_device.so.1.5.0",
+          "libginkgo_omp.so.1.5.0",
+          "libginkgo_dpcpp.so.1.5.0",
+          "libginkgo_cuda.so.1.5.0",
+          "libginkgo_reference.so.1.5.0",
+          "libginkgo_hip.so.1.5.0",
+          "libpthread.so.0",
+          "libcuda.so.1",
+          "libmpi_gtl_cuda.so.0",
+          "libdl.so.2",
+          "libxpmem.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake/make against Ginkgo 1.5.0",
+          "compiler": "gcc 11.2.0 20210728 (Cray Inc.) / SUSE gcc 7.5.0 runtime",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libcuda.so.1 (NVIDIA driver API) and libginkgo_cuda.so.1.5.0",
+            "NEEDED libmpi_gtl_cuda.so.0 and libxpmem.so.0 => Cray Shasta GPU-aware MPI stack",
+            "DT_RPATH /global/cfs/cdirs/m3896/shared/ParaTools/E4S/23.02/PrgEnv-gnu/... + /opt/cray/pe/gcc-libs",
+            "scan_strings: 'GCC: (GNU) 11.2.0 20210728 (Cray Inc.)', 'ginkgo-1.5.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/global/cfs/cdirs/m3896/shared/ParaTools/E4S/23.02/PrgEnv-gnu/spack/opt/spack/linux-sles15-zen3/gcc-11.2.0/ginkgo-1.5.0-3qmwudnkji4pbcmuuail3u53qmqdtdje/lib64",
+          "/opt/cray/pe/gcc-libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mini-nbody (HIP nbody-block)",
+        "arch": "amd64",
+        "binary": "/opt/demo/hip/mini-nbody/hip/nbody-block",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libhc_am.so.3",
+          "libmcwamp.so.3",
+          "libhip_hcc.so",
+          "libhsa-runtime64.so.1",
+          "libCXLActivityLogger.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "makefile + hipcc",
+          "compiler": "HCC clang 10.0.0 (ROCm 3.0.19493) host gcc 7.4.0 (Ubuntu 18.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libhip_hcc.so, libhsa-runtime64.so.1, libhc_am.so.3, libmcwamp.so.3 (ROCm/HIP runtime)",
+            "DT_RUNPATH /opt/rocm/hcc/lib, /opt/rocm/hip/lib (no /opt/rocm in this image)",
+            "scan_strings found embedded AMD GPU device code: 'amdgcn-amd-amdhsa--gfx906', 'amdgcn-amd-amdhsa--gfx906+sram-ecc', kernel _Z9bodyForceP15HIP_vector_typeIfLj4EES1_fi",
+            "scan_strings: 'HCC clang version 10.0.0 ... (based on HCC 3.0.19493)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/hcc/bin/../lib",
+          "/opt/rocm/hip/lib",
+          "/opt/rocm/hcc/lib",
+          "/opt/rocm/profiler/CXLActivityLogger/bin/x86_64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VisIt 3.4.2 compute engine (parallel)",
+        "arch": "amd64",
+        "binary": "/usr/local/visit/3.4.2/linux-x86_64/bin/engine_par",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libengine_par.so",
+          "libconduit_relay_mpi.so",
+          "libconduit_blueprint_mpi.so",
+          "libvtkRenderingRayTracing-9.2.so.1",
+          "libospray.so.3",
+          "libmfem.so.4.6.0",
+          "libhdf5.so.9",
+          "libOSMesa.so.8",
+          "libGL.so.1",
+          "libpython3.9.so.1.0",
+          "libLLVM-6.0.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "VisIt build_visit binary distribution (gcc-13.3 third-party tree)",
+          "compiler": "gcc 13.3",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libmpi.so.12 (MPICH ABI) + libconduit_relay_mpi/libconduit_blueprint_mpi",
+            "DT_RUNPATH /home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-13.3/lib (vendor build host path, stale) and /usr/local/lib",
+            "NEEDED libOSMesa.so.8 + libospray.so.3 => CPU software rendering / CPU ray tracing, no GPU libs",
+            "VTK 9.2.6, Python 3.9.18, MFEM 4.6 from /home/visit/third-party"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-13.3/lib",
+          "/usr/local/lib",
+          "/home/visit/third-party/conduit/v0.9.2/linux-x86_64_gcc-13.3/lib",
+          "/home/visit/third-party/vtk/9.2.6/linux-x86_64_gcc-13.3/lib64",
+          "/home/visit/third-party/ospray/3.0.0/linux-x86_64_gcc-13.3/ospray/lib64",
+          "/home/visit/third-party/mesagl/17.3.9/linux-x86_64_gcc-13.3/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VisIt 3.4.2 compute engine (serial)",
+        "arch": "amd64",
+        "binary": "/usr/local/visit/3.4.2/linux-x86_64/bin/engine_ser",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libengine_ser.so",
+          "libavtpipeline_ser.so",
+          "libvtkRenderingRayTracing-9.2.so.1",
+          "libospray.so.3",
+          "libmfem.so.4.6.0",
+          "libhdf5.so.9",
+          "libOSMesa.so.8",
+          "libGL.so.1",
+          "libpython3.9.so.1.0",
+          "libLLVM-6.0.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "VisIt build_visit binary distribution (gcc-13.3 third-party tree)",
+          "compiler": "gcc 13.3",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf shows NO libmpi.so.* in NEEDED (contrast with engine_par) and links the _ser avt/engine libraries",
+            "DT_RUNPATH has no mpich entry",
+            "NEEDED libOSMesa.so.8 + libospray.so.3 => CPU software rendering"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/home/visit/third-party/conduit/v0.9.2/linux-x86_64_gcc-13.3/lib",
+          "/home/visit/third-party/vtk/9.2.6/linux-x86_64_gcc-13.3/lib64",
+          "/home/visit/third-party/ospray/3.0.0/linux-x86_64_gcc-13.3/ospray/lib64",
+          "/home/visit/third-party/mesagl/17.3.9/linux-x86_64_gcc-13.3/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ParaView 6.0.1 pvserver",
+        "arch": "amd64",
+        "binary": "/usr/local/paraview-6.0.1/bin/pvserver-real",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvtkRemotingApplication-pv6.0.so.1",
+          "libvtkRemotingServerManager-pv6.0.so.1",
+          "libvtkRemotingCore-pv6.0.so.1",
+          "libvtkIOXML-pv6.0.so.1",
+          "libvtkParallelCore-pv6.0.so.1",
+          "libvtkCommonCore-pv6.0.so.1",
+          "libpython3.12.so.1.0",
+          "libtbb.so.12",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Kitware ParaView 6.0.1 binary release (relocatable, $ORIGIN rpath)",
+          "compiler": "gcc (Kitware release toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf DT_RPATH $ORIGIN/../lib => self-contained relocatable install",
+            "NEEDED libtbb.so.12 + libgomp.so.1 => on-node threading (TBB/OpenMP)",
+            "NO libmpi.so.* in NEEDED => non-MPI (serial) pvserver",
+            "NO libcuda/libcudart/libamdhip64 and no fatbin sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Trilinos demo solvers (MatrixFree / METISCoarsening)",
+        "arch": "amd64",
+        "binary": "/opt/demo/trilinos/MatrixFree/MatrixFree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmuelu.so.12",
+          "libifpack2.so.12",
+          "libbelos.so.12",
+          "libtpetra.so.12",
+          "libkokkoscore.so.12",
+          "libteuchoscore.so.12",
+          "libHYPRE-2.13.0.so",
+          "libscalapack.so",
+          "libparmetis.so",
+          "libmetis.so",
+          "libopenblas.so.0",
+          "libhdf5.so.101",
+          "libnetcdf.so.11",
+          "libmpicxx.so.12",
+          "libmpi.so.12",
+          "libgfortran.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "makefile/cmake against Spack-installed Trilinos 12.x",
+          "compiler": "gcc 7.3.0 (Spack, linux-centos7-x86_64)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf DT_RPATH /home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-4.8.5/gcc-7.3.0-.../lib",
+            "absolute NEEDED entries pointing at /home/packages/ecp/spack/.../mumps-5.1.1-.../lib/libdmumps.so (path absent in image)",
+            "needs libgfortran.so.4 (gcc 7) while image provides gcc 13 runtime",
+            "Trilinos .so.12 / Boost 1.66 / HYPRE 2.13 sonames not present in this image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-4.8.5/gcc-7.3.0-xyzezhjmbiebkjfoakso464rhfshlkyq/lib",
+          "/home/packages/ecp/spack/opt/spack/linux-centos7-x86_64/gcc-4.8.5/gcc-7.3.0-xyzezhjmbiebkjfoakso464rhfshlkyq/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rocky",
+      "os_version_id": "9.6"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-cuda-rocky9.6-x86_64@sha256:e18cd89616477921a1e52f51375fbc9c754ca67866a32669097fe480b6994a88",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-cuda-rocky9.6-x86_64:25.11-cuda120",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

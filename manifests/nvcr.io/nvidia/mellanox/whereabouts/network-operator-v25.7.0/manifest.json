@@ -1,0 +1,164 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "whereabouts (CNI IPAM plugin)",
+        "arch": "amd64",
+        "binary": "/whereabouts",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build via hack/build-go.sh (make)",
+          "compiler": "golang 1.24 (go1.24.6)",
+          "compiler_version": "",
+          "evidence": [
+            "/Dockerfile.nvidia",
+            "/hack/build-go.sh",
+            "/Makefile",
+            "strings: go1.24.6",
+            "ET_EXEC, no interpreter, no NEEDED"
+          ],
+          "flags": [
+            "CGO_ENABLED=0",
+            "-ldflags -X .../version.Version"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "UCX ucx_perftest (RDMA benchmark, DOCA base layer)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ucx_perftest",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libucp.so.0",
+          "libuct.so.0",
+          "libucs.so.0",
+          "libgomp.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro/vendor package from DOCA base image (unknown upstream)",
+          "compiler": "gcc (OpenMP: libgomp)",
+          "compiler_version": "",
+          "evidence": [
+            "dynamic ELF with libucp/libuct/libucs",
+            "UCX transport modules present: /usr/lib/ucx/libuct_ib.so, libuct_ib_mlx5.so, libuct_rdmacm.so, libuct_cma.so",
+            "libuct_ib NEEDED libibverbs.so.1",
+            "no libuct_cuda/libuct_rocm module present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "whereabouts ip-control-loop",
+        "arch": "amd64",
+        "binary": "/ip-control-loop",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build via hack/build-go.sh (make)",
+          "compiler": "golang 1.24",
+          "compiler_version": "",
+          "evidence": [
+            "/hack/build-go.sh line: go build -o bin/ip-control-loop ./cmd/controlloop/",
+            "ET_EXEC, no interpreter, no NEEDED"
+          ],
+          "flags": [
+            "CGO_ENABLED=0"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "whereabouts node-slice-controller",
+        "arch": "amd64",
+        "binary": "/node-slice-controller",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build via hack/build-go.sh (make)",
+          "compiler": "golang 1.24",
+          "compiler_version": "",
+          "evidence": [
+            "/hack/build-go.sh line: go build -o bin/node-slice-controller ./cmd/nodeslicecontroller/",
+            "ET_EXEC, no interpreter, no NEEDED"
+          ],
+          "flags": [
+            "CGO_ENABLED=0"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/mellanox/whereabouts@sha256:5635df1f0cd35a1ee026093e763f469f58536aca48289b043c1381c6b9c0ea6b",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/mellanox/whereabouts:network-operator-v25.7.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

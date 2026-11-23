@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gepard",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java (launcher /usr/local/bin/gepard -> /usr/local/share/gepard/dist/Gepard-2.1.jar)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gepard-2.1.0-hdfd78af_1.json: noarch=generic, package_type=noarch_generic, depends=[openjdk]",
+            "/usr/local/share/gepard/metadata_conda_debug.yaml: build.noarch=generic, requirements.run=openjdk, source=github.com/univieCUBE/gepard v2.1.0",
+            "/usr/local/share/gepard/conda_build.sh: copies tree to share/gepard and writes bash wrappers calling java -jar",
+            "/usr/local/bin/gepard: java -jar /usr/local/share/gepard/dist/Gepard-2.1.jar",
+            "/usr/local/bin/gepardcmd: java -cp .../Gepard-2.1.jar org.gepard.client.cmdline.CommandLine",
+            "inspect_elf /usr/local/bin/java: amd64, NEEDED libjli.so libc.so.6, no device code",
+            "inspect_elf /usr/local/lib/server/libjvm.so: NEEDED libdl/libpthread/libstdc++/libm/libc only - no libcudart, no libamdhip64, no MPI, no libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gepard@sha256:7f376b28ef1eacae072d608251203cf9fd8f14d302405921b8164581f1766aa8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gepard:2.1.0--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

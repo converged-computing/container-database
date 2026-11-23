@@ -1,0 +1,192 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Snakemake workflow driver (CADD.sh orchestrator, python 3.12 base env)",
+        "arch": "amd64",
+        "binary": "/opt/conda/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.3.0-2",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/conda-meta",
+            "strings in /opt/conda/bin/python3.12: 'GCC: (conda-forge gcc 12.3.0-2)'",
+            "/opt/conda/bin/snakemake console script",
+            "CADD.sh runs: snakemake <out> --use-conda --conda-prefix $CADD/envs --cores $CORES --snakefile $CADD/Snakefile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "htslib/samtools 1.7 (tabix/bgzip/samtools used by CADD prescore+join)",
+        "arch": "amd64",
+        "binary": "/opt/CADD-scripts-1.6.post1/envs/6b542f87cb89da31fa93d751eab877d6_/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5 (bioconda legacy toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta/samtools-1.7-1.json",
+            "strings: 'GCC: (GNU) 4.8.5', 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-18)', '-O2'",
+            "sibling tabix NEEDED=[libdeflate.so, liblzma.so.5, libbz2.so.1.0, libz.so.1, libm, libdl, libpthread, libc]"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CADD (model scoring: python2.7 + scikit-learn 0.20.4 / OpenBLAS)",
+        "arch": "amd64",
+        "binary": "/opt/CADD-scripts-1.6.post1/envs/6b542f87cb89da31fa93d751eab877d6_/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/CADD-scripts-1.6.post1/envs/6b542f87cb89da31fa93d751eab877d6_/conda-meta",
+            "envs/environment_minimal.yml pins python=2.7.13, scikit-learn=0.20.4, pysam, pyvcf, pandas",
+            "sklearn/ensemble/_gradient_boosting.so NEEDED=[libpython2.7.so.1.0, libpthread.so.0, libc.so.6] rpath=$ORIGIN/../../../..",
+            "lib/libopenblasp-r0.3.6.so SONAME=libopenblas.so.0 NEEDED=[libm, libpthread, libgfortran.so.4] (pthreaded OpenBLAS, no MKL)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Ensembl VEP 95.1 (CADD annotation step, perl 5.26.2)",
+        "arch": "amd64",
+        "binary": "/opt/CADD-scripts-1.6.post1/envs/6b542f87cb89da31fa93d751eab877d6_/bin/perl5.26.2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libcrypt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta/ensembl-vep-95.1-pl526ha4d7672_0.json",
+            "bin/vep, bin/vep_install, bin/vep_convert_cache present",
+            "Snakefile 'annotation' rule invokes: vep --quiet --cache --offline --dir $CADD/<VEPpath>"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "biocontainers/cadd-scripts-with-envs@sha256:3f64731d282084bf017f275b1dc42905cf9a8b71f93d4b823c999a2ddb99c7a4",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/cadd-scripts-with-envs:1.6.post1_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,131 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MIPS GPU watermark renderer (libwatermarkgpu / gpurenderer SYCL offload component)",
+        "arch": "amd64",
+        "binary": "/opt/intel/mips-binary/lib/libgpurenderer.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopencv_gapi.so.406",
+          "libopencv_highgui.so.406",
+          "libopencv_ml.so.406",
+          "libopencv_objdetect.so.406",
+          "libopencv_photo.so.406",
+          "libopencv_stitching.so.406",
+          "libopencv_video.so.406",
+          "libopencv_videoio.so.406",
+          "libze_loader.so.1",
+          "libopencv_imgcodecs.so.406",
+          "libopencv_dnn.so.406",
+          "libopencv_calib3d.so.406",
+          "libopencv_features2d.so.406",
+          "libopencv_flann.so.406",
+          "libopencv_imgproc.so.406",
+          "libopencv_core.so.406",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.5",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pre-built/vendored binary dropped into the mips install tree (not produced by the retained /root/applications.media.gui.mips CMake cache; stale RUNPATH /home/ct/opencv/build/install/lib from a foreign build host)",
+          "compiler": "Intel(R) oneAPI DPC++ Compiler 2021.2.0 (2021.2.0.20210317), host objects also show GCC: (Ubuntu 11.2.0-19ubuntu1) 11.2.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libsycl.so.5 + libze_loader.so.1 + Intel runtime libs libimf/libsvml/libirng/libintlc",
+            "scan_strings: 'Intel(R) oneAPI DPC++ Compiler 2021.2.0', '__CLANG_OFFLOAD_BUNDLE', 'spir64', 'dpcpp'",
+            "RUNPATH /home/ct/opencv/build/install/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/ct/opencv/build/install/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIPS (Media Inference Pipeline Service / intel VAPS pipeline management)",
+        "arch": "amd64",
+        "binary": "/opt/intel/mips-binary/bin/mips_ut",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmfil.so",
+          "libavcodec.so.59",
+          "libmfdl.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libutils.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake 3.22.1 (Unix Makefiles), CMAKE_BUILD_TYPE=Release",
+          "compiler": "/usr/bin/c++ (GNU g++ 11, gcc-ar-11); binary note: GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/root/applications.media.gui.mips/build/CMakeCache.txt",
+            "/root/applications.media.gui.mips/build/Makefile",
+            "inspect_elf on /opt/intel/mips-binary/bin/mips_ut and lib/libmfdl.so",
+            "scan_strings GCC comment: Ubuntu 11.4.0-1ubuntu1~22.04"
+          ],
+          "flags": [
+            "-O3",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/vaps_pipeline_management_service@sha256:226ff3641ad556ac7895904e113a48d9025cdfacf66b51a069dda1a8b02bd390",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vaps_pipeline_management_service:1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

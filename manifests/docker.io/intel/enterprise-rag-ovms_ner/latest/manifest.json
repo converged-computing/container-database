@@ -1,0 +1,133 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (CPU-only runtime for NER model export/quantization)",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream pypi wheel (uv-managed venv)",
+          "compiler": "unknown (prebuilt wheel)",
+          "compiler_version": "",
+          "evidence": [
+            "/home/user/pyproject.toml pins torch==2.10.0 with [tool.uv.sources] torch from index 'pytorch-cpu' (https://download.pytorch.org/whl/cpu)",
+            "torch/lib contains no libtorch_cuda.so / libc10_cuda.so",
+            "no libcudart found anywhere in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenVINO Model Server (OVMS) \u2014 Enterprise RAG NER",
+        "arch": "amd64",
+        "binary": "/ovms/bin/ovms",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino_genai.so.2600",
+          "libpython3.12.so.1.0",
+          "libgit2.so",
+          "libcurl.so.4",
+          "libazurestorage.so.7",
+          "libcpprest.so.2.10",
+          "libssl.so.3",
+          "libopencv_calib3d.so.412",
+          "libopencv_core.so.412",
+          "libopencv_features2d.so.412",
+          "libopencv_highgui.so.412",
+          "libopencv_imgcodecs.so.412",
+          "libopencv_imgproc.so.412",
+          "libopencv_optflow.so.412",
+          "libopencv_video.so.412",
+          "libopencv_videoio.so.412",
+          "libopenvino.so.2600",
+          "libxml2.so.2",
+          "libuuid.so.1",
+          "libcrypto.so.3",
+          "libOpenCL.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "/ovms/metadata.json BAZEL_BUILD_FLAGS and PROJECT_VERSION",
+            "GCC comment string in /ovms/bin/ovms",
+            "self-contained runpath $ORIGIN/../lib with bundled OpenVINO 2026.0.0 plugins"
+          ],
+          "flags": [
+            "--strip=always",
+            "--config=mp_on_py_on",
+            "--//:distro=ubuntu",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib/"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-ovms_ner@sha256:ae4928f7e14ca7683f43538d9bcaddacd8c60841cb592a5220a67f0624994bdf",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-ovms_ner:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

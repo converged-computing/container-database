@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gbrowse (GBrowse 2.56 genome browser, Debian/BioContainers)",
+        "arch": "amd64",
+        "binary": "/usr/bin/perl (interpreter for /usr/lib/cgi-bin/gbrowse/gbrowse, /usr/bin/gbrowse_slave)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), gbrowse v2.56dfsg-4",
+          "compiler": "gcc (Debian toolchain, strings in /usr/bin/perl)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/gbrowse/{README.Debian,changelog.Debian.gz,copyright} -> Debian-packaged GBrowse",
+            "/usr/share/lintian/overrides/gbrowse -> built via Debian packaging pipeline",
+            "Application is pure Perl: /usr/bin/gbrowse_slave and /usr/lib/cgi-bin/gbrowse/* are #!/usr/bin/perl scripts (no compiled app binary)",
+            "Execution engine /usr/bin/perl 5.28.1 (ET_DYN, interp /lib64/ld-linux-x86-64.so.2), no MPI/GPU in NEEDED",
+            "Compiled XS helper /usr/lib/x86_64-linux-gnu/perl5/5.28/auto/GD/GD.so NEEDED=[libgd.so.3, libc.so.6] (rendering); DBD/mysql, DBD/Pg, DBD/SQLite XS modules for datastores",
+            "detect_provenance on /usr/share/gbrowse and /usr/lib/cgi-bin/gbrowse found no build system (no CMake/Make/Spack artifacts) - consistent with interpreted app",
+            "No libcudart/libamdhip64 and no .nv_fatbin/device code anywhere in the gbrowse stack",
+            "OpenMPI 4.0 libs exist in /usr/lib/x86_64-linux-gnu/openmpi (pulled in by unrelated BioContainers deps); verified no gbrowse component links libmpi (e.g. /usr/bin/hmmsim NEEDED=[libdivsufsort.so.3, libm, libpthread, libc] - serial/pthreads only)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/gbrowse@sha256:5c38071a012aec36df975d657c04875478ca3a49ad34bc5620edc0b97642cacf",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/gbrowse:v2.56dfsg-4-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

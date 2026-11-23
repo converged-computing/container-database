@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "proalign",
+        "arch": "noarch-jvm-bytecode (runtime: amd64 java-11-openjdk)",
+        "binary": "/usr/share/proalign/proalign.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libjvm.so",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) repackaged by BioContainers",
+          "compiler": "javac (bytecode); JVM native parts from Debian GCC-built openjdk-11",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/proalign.list lists only /usr/bin/proalign (sh wrapper), /usr/share/proalign/proalign.jar, man page and docs - no compiled ELF shipped",
+            "/usr/bin/proalign is a POSIX shell script: exec $java -jar /usr/share/proalign/proalign.jar",
+            "dpkg/status contains proalign 0.603 and openjdk dependency",
+            "no ELF objects under /opt, /usr/local, or in the package file list",
+            "jar strings show ProAlign class/manifest content, no JNI native library payload beyond the literal 'jni' token"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/proalign@sha256:38653567c7381131b86b6ae80603e5ddb3bd6bd55322d5527c45c328c6b84b42",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/proalign:v0.603-4-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

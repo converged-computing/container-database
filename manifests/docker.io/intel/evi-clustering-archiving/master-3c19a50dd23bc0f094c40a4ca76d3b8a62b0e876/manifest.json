@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "EVI Clustering/Archiving \u2014 cpp_birch (runClustering, BIRCH+DBSCAN feature clustering)",
+        "arch": "amd64",
+        "binary": "/opt/cpp_birch/bin/runClustering",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmkl_intel_lp64.so.2",
+          "libmkl_sequential.so.2",
+          "libmkl_core.so.2",
+          "libballTree.so",
+          "libompDbscan.so",
+          "libparallelbirch.so",
+          "libfeature_storage.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libiomp5.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/spack metadata; hand-built shared libs in /opt/cpp_birch/bin)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler",
+          "compiler_version": "2024.2.0 (2024.2.0.20240602)",
+          "evidence": [
+            "inspect_elf /opt/cpp_birch/bin/runClustering -> NEEDED list, no rpath/runpath",
+            "scan_strings libparallelbirch.so -> 'Intel(R) oneAPI DPC++/C++ Compiler 2024.2.0 (2024.2.0.20240602)' and 'GCC: (Debian 12.2.0-14) 12.2.0'",
+            "find / libcudart* -> [] ; find / libsycl* -> only /opt/intel/oneapi runtime copies",
+            "read_text /opt/cpp_birch/scripts/do_cluster.sh -> LD_LIBRARY_PATH=$ROOT/bin, 14 positional args, N_JOBS=32",
+            "read_text /opt/spark/RELEASE -> Spark 3.4.3 built for Hadoop 3.3.4"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/evi-clustering-archiving@sha256:f3d17b6926d631c8cd2d124a624b864bc3e7e0f95d0a2ecd5bffc09e5aadb65d",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/evi-clustering-archiving:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

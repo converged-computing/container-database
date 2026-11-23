@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "molnetpack 1.4.0 (MolNet / PyTorch inference engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge BioContainer)",
+          "compiler": "conda x86_64-conda-linux-gnu GCC toolchain (libstdc++/libgcc_s, /usr/local/x86_64-conda-linux-gnu present)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/molnetpack-1.4.0-pyhdfd78af_0.json: noarch='python', package_type='noarch_python' -> molnetpack itself is pure Python, no compiled code",
+            "molnetpack depends: pytorch, numpy, pandas, rdkit, scikit-learn, matplotlib-base, pyteomics, molmass",
+            "/usr/local/conda-meta/pytorch-2.13.0-cpu_mkl_py314_hf0508d8_102.json -> conda build string 'cpu_mkl_py314' = explicit CPU-only, MKL-backed PyTorch 2.13.0 for CPython 3.14",
+            "inspect_elf libtorch_cpu.so NEEDED has libmkl_intel_lp64/libmkl_gnu_thread/libmkl_core (Intel MKL BLAS) and libomp.so + libgomp.so.1 (OpenMP threading)",
+            "libtorch_cpu.so, libtorch.so, libtorch_python.so, libc10.so, torch/_C.cpython-314 all report device_code=[] (no embedded CUDA/HIP fatbin)",
+            "torch/lib contains no libtorch_cuda.so / libtorch_hip.so - only CPU libs",
+            "find libcudart* under /usr/local -> [] ; find libamdhip64* -> [] (no GPU runtime in image)",
+            "find lib{mpi,fabric,efa}* under /usr/local -> [] (no MPI, no libfabric/EFA interconnect)",
+            "molnetpack has no console-script entry point in /usr/local/bin; invoked as a Python library/module via /usr/local/bin/python3.14 (ELF amd64, interp /lib64/ld-linux-x86-64.so.2)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/molnetpack@sha256:ab946687c2ed32b3d413c1ba5024a75fd0604b253025caaf64c2cdf2fd149537",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/molnetpack:1.4.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

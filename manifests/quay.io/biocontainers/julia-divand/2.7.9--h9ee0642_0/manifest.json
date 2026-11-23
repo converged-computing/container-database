@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "julia-divand (DIVAnd.jl 2.7.9 on Julia 1.8.5)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/julia",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libjulia.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 11.3.0 (conda-forge)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda build system",
+            "/usr/local/conda-meta/julia-divand-2.7.9-h9ee0642_0.json: name=julia-divand, version=2.7.9, build=h9ee0642_0, depends=[julia >=1.8], channel=file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64",
+            "julia-divand package only ships bin/.julia-divand-post-link.sh which runs: julia -e 'using Pkg; Pkg.add(name=\"DIVAnd\", version=$PKG_VERSION)'",
+            "DIVAnd installed as pure-Julia depot package: /usr/local/share/julia/packages/DIVAnd + precompile cache /usr/local/share/julia/compiled/v1.8/DIVAnd/AaVxY_5aBbw.ji (no native .so)",
+            "strings libjulia.so.1: 'GCC: (conda-forge gcc 11.3.0-19)', '-march=x86-64' (generic x86-64 baseline, no AVX512 tuning)",
+            "runtime stack read from ELF: /usr/local/lib/libjulia.so.1.8 (soname libjulia.so.1), /usr/local/lib/julia/libjulia-internal.so.1.8, sys.so sysimage, libblastrampoline/libopenblas64_, libgomp, libgfortran, SuiteSparse, libLLVM-13jl",
+            "DIVAnd native deps are Julia JLL artifacts under /usr/local/share/julia/artifacts: libnetcdf.so.19, libhdf5.so.200, libopenspecfun, libxml2, libcrypto/libssl, libiconv -- all serial/CPU",
+            "no GPU runtime anywhere: find libcud* across / returned [] ; no libcudart/libamdhip64/libcublas; device_code empty for julia, libjulia-internal, sys.so",
+            "no MPI: find '*mpi*' ELF under /usr/local returns only mbedtls demo binaries; no libmpi/libopenmpi/libmpich",
+            "no high-speed interconnect libs: no libfabric/libefa/libibverbs/libucp"
+          ],
+          "flags": [
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/julia"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/julia-divand@sha256:c84319ee092fe784baf42b20e604e5392fb55f8a4c2fed8afad8b0d324a92bfa",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/julia-divand:2.7.9--h9ee0642_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

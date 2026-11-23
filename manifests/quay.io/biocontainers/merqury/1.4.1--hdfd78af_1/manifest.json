@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "merqury (meryl k-mer engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/meryl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcurl.so.4",
+          "liblzma.so.5",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-19)",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env at /usr/local",
+            "/usr/local/conda-meta/merqury-1.4.1-hdfd78af_1.json: \"noarch\": \"generic\", package_type noarch_generic, file list is only .sh/.R/.jar",
+            "/usr/local/conda-meta/meryl-1.4.2-hd19868c_0.json -> provider of compiled meryl binaries",
+            "merqury.sh is a bash driver dispatching to $MERQURY/eval/*.sh, which call meryl",
+            "inspect_elf(meryl): NEEDED libgomp.so.1, no libmpi/libcudart/libamdhip64; RPATH $ORIGIN/../lib",
+            "scan_strings(meryl): 'GCC: (conda-forge gcc 14.3.0-19)', '-march=nocona', '-mtune=haswell', '-O2', 'fopenmp'",
+            "identical linkage on meryl-lookup, meryl-import, meryl-analyze -> single build variant"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/merqury@sha256:9be67fe75aca872430717524c9470ce0eb9c2b4ce299e0ddee6cadc28dc2e6a6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/merqury:1.4.1--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

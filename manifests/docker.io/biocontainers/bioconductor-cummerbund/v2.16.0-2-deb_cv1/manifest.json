@@ -1,0 +1,134 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cummeRbund (littler 'r' command-line front-end)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/site-library/littler/bin/r",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpcre.so.3",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libicuuc.so.57",
+          "libicui18n.so.57",
+          "libblas.so.3",
+          "liblapack.so.3",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg build under fakeroot (r-cran-littler), autotools/configure",
+          "compiler": "gcc",
+          "compiler_version": "Debian stretch toolchain (gcc 6.x)",
+          "evidence": [
+            "Distinct ELF type ET_EXEC (the R front-end is ET_DYN) => separately linked binary, not the same build product",
+            "RPATH leaks libfakeroot paths (/usr/lib/x86_64-linux-gnu/libfakeroot) => linked inside a dpkg-buildpackage fakeroot environment",
+            "Links libblas.so.3 and liblapack.so.3 directly, unlike /usr/lib/R/bin/exec/R which pulls them transitively via libR.so",
+            "RPATH /usr/lib/R/lib pins the Debian R 3.3 libR.so"
+          ],
+          "flags": [
+            "-O2",
+            "-fopenmp",
+            "-Wl,-z,relro"
+          ]
+        },
+        "rpath": [
+          "/usr/lib/R/lib",
+          "/usr/lib/x86_64-linux-gnu",
+          "/usr/lib/jvm/default-java/jre/lib/amd64/server",
+          "/usr/lib/x86_64-linux-gnu/libfakeroot",
+          "/usr/lib64/libfakeroot",
+          "/usr/lib32/libfakeroot"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "cummeRbund (R 3.3.3 interpreter runtime)",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg (debhelper) - r-base 3.3.3 + r-bioc-cummerbund 2.16.0-2",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran",
+          "compiler_version": "Debian stretch toolchain (gcc 6.x)",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf records configure call with CFLAGS containing -fdebug-prefix-map=/build/r-base-3.3.3= (Debian buildd path)",
+            "/usr/lib/R/site-library/cummeRbund/DESCRIPTION: NeedsCompilation: no; Built: R 3.3.2; Packaged 2016-10-17 by biocbuild",
+            "/usr/share/doc/r-bioc-cummerbund/{changelog.Debian.gz,copyright} present => Debian package",
+            "libR.so NEEDED libblas.so.3 (reference BLAS via Debian alternatives), libgfortran.so.3, libgomp.so.1",
+            "no -march/-mtune => generic x86-64 baseline"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-Wformat",
+            "-Werror=format-security",
+            "-fdebug-prefix-map=/build/r-base-3.3.3=.",
+            "-Wl,-z,relro",
+            "-fopenmp",
+            "--enable-R-shlib",
+            "--with-blas",
+            "--with-lapack"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bioconductor-cummerbund@sha256:0d5ba6e5a09237dee73a9674593f1dc93f393027b5c342dd8045a3c1178626b9",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bioconductor-cummerbund:v2.16.0-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ctxcore",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/ctxcore-0.2.0-pyh7e72e81_1.json: noarch=python, package_type=noarch_python, build=pyh7e72e81_1 -> pure Python, no compiled ctxcore objects",
+            "ctxcore file list is only .py/.pyc + data (feather/gmt); no .so extension modules",
+            "no console_scripts/entry points in /usr/local/bin for ctxcore -> imported as a library via python",
+            "inspect_elf /usr/local/bin/python3.13: NEEDED only libpthread/libdl/libutil/libm/libc; RPATH $ORIGIN/../lib; device_code empty",
+            "find libcudart* under /usr/local -> no matches (no CUDA runtime)",
+            "find *mpi* under /usr/local -> no matches (no MPI)",
+            "find *fabric* under /usr/local -> no matches (no libfabric/EFA interconnect)",
+            "no libarrow_cuda present among libarrow* -> Arrow built without CUDA",
+            "libllvmlite.so NEEDED: libz/libzstd/libstdc++/libgcc_s/libc only, device_code empty -> numba is CPU JIT only",
+            "libarrow.so.2200.0.0 NEEDED: cloud/compression/protobuf stack only, no GPU libs",
+            "scan_strings python3.13: -march=nocona -mtune=haswell, x86_64-conda -> generic x86-64 baseline conda build"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ctxcore@sha256:33920ba099b8d03e5dcc404b074f9ef47b6b56110ba65ddf77974adc9d9ddb96",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ctxcore:0.2.0--pyh7e72e81_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

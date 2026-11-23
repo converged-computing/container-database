@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GATK Queue 3.4 (Scala pipeline driver)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/gatk/target/Queue.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Apache Maven (same source tree, module gatk-queue / gatk-queue-package-distribution)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "find: /home/biodocker/bin/gatk/target/Queue.jar (44 MB) and target/executable/Queue.jar",
+            "find: .../gatk-queue-package-distribution/target/classes/com/sun/jna/linux-amd64/libjnidispatch.so",
+            "inspect_elf java: amd64, no GPU/MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "/usr/local/jre/lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "/usr/local/lib/amd64",
+          "$ORIGIN/../jre/lib/amd64",
+          "/usr/local/jre/lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GATK (GenomeAnalysisTK) 3.4",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/gatk/target/GenomeAnalysisTK.jar (launcher /home/biodocker/bin/GenomeAnalysisTK; native JNI /home/biodocker/bin/gatk/public/gatk-utils/target/classes/org/broadinstitute/gatk/utils/pairhmm/libVectorLoglessPairHMM.so)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Apache Maven (source tree with pom.xml + .git, local ~/.m2 repository populated)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /home/biodocker/bin/GenomeAnalysisTK = 'java -jar /home/biodocker/bin/gatk/target/GenomeAnalysisTK.jar $@'",
+            "inspect_elf libVectorLoglessPairHMM.so: NEEDED librt/libstdc++/libm/libgcc_s/libc, no rpath, device_code empty",
+            "scan_strings pom.xml -> <version>3.4</version>, maven-compiler",
+            "find: no libcudart/libamdhip64/libmpi/libfabric present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.19",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "8"
+    },
+    "reproduce": {
+      "digest": "biocontainers/gatk@sha256:1f9b594d87c202889e73098d6ca78e7bf30d068217417e42f70e058c86a48f24",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/gatk:v3.4_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

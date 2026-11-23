@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R 4.5.2 interpreter hosting Bioconductor PathNetData 1.46.0 (data-only R package)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, mambaforge conda-bld)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 10.4.0-19",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda-built image",
+            "/usr/local/conda-meta/bioconductor-pathnetdata-1.46.0-r45hdfd78af_0.json: noarch_generic, channel file:///opt/mambaforge/envs/bioconda/conda-bld/noarch, depends r-base >=4.5,<4.6.0a0",
+            "/usr/local/lib/R/library/PathNetData/DESCRIPTION: 'NeedsCompilation: no', Built R 4.5.2, Bioconductor 3.22 -> payload is pure R data, no compiled extension (.so) in package libs/",
+            "strings(libR.so): GCC: (conda-forge gcc 10.4.0-19), -O2 -march=x86-64 -mtune=generic, x86_64-conda-linux-gnu toolchain",
+            "inspect_elf(/usr/local/lib/R/lib/libR.so) NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.75, libpcre2-8, libreadline, libz/libzstd/liblzma/libbz2/libdeflate -> CPU-only math stack with OpenMP",
+            "/usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread variant) -> BLAS/LAPACK = OpenBLAS, threaded",
+            "no libcudart/libamdhip64/libfabric/libefa/libmpi* anywhere under /usr/local (find returned empty) -> no GPU, no MPI, no high-speed interconnect linkage",
+            "inspect_elf device_code empty on exec/R and libR.so -> no embedded CUDA fatbin / HIP device code",
+            "install path /usr/local with post-link installBiocDataPackage.sh -> biocontainers data-package pattern"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-pathnetdata@sha256:eac5011c3e83f87000a047f4ff28cdb3c8819a93712376deae0a76af22bbf0b5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-pathnetdata:1.46.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

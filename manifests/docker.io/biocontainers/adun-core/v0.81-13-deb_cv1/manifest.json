@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Adun (AdunServer data/metadata server)",
+        "arch": "amd64",
+        "binary": "/usr/bin/AdunServer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libULFramework.so.0",
+          "libAdunKernel.so.0",
+          "libgnustep-base.so.1.26",
+          "libobjc.so.4",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg / Debian packaging (dpkg-buildpackage, GNUstep make)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: adun-core, Version: 0.81-13, Source: adun.app, Architecture: amd64",
+            "inspect_elf /usr/bin/AdunServer: NEEDED libULFramework.so.0 + libAdunKernel.so.0, RUNPATH=/usr/lib/adun.app",
+            "libULFramework.so.0 resolves at /usr/lib/adun.app/libULFramework.so.0 (and GNUstep framework dir) - dependency satisfied in image",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED; no fatbin device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/adun.app"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Adun (AdunCore simulation engine)",
+        "arch": "amd64",
+        "binary": "/usr/bin/AdunCore",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libAdunKernel.so.0",
+          "libgnustep-base.so.1.26",
+          "libobjc.so.4",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "dpkg / Debian packaging (dpkg-buildpackage, GNUstep make)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: adun-core, Version: 0.81-13, Source: adun.app, Architecture: amd64",
+            "/usr/share/doc/adun-core/copyright: Upstream-Name: Adun, debian/* maintainer copyrights, note on dynamic GSL linkage",
+            "inspect_elf /usr/bin/AdunCore: RUNPATH=/usr/lib/adun.app, no libcudart/libamdhip64/libmpi/libfabric in NEEDED",
+            "no device_code (fatbin) sections present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/adun.app"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/adun-core@sha256:8b1fc9b09749f5f24d027090d157d7e8af22cd5a624e9cd82abe3cef9d65e86c",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/adun-core:v0.81-13-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

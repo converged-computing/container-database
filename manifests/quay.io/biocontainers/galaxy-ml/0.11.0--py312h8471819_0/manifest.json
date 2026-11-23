@@ -1,0 +1,170 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "galaxy-ml",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/galaxy_ml/externals/selene_sdk/sequences/_sequence.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/galaxy-ml-0.11.0-py312h8471819_0.json",
+            "requested_spec: galaxy-ml==0.11.0=py312h8471819_0",
+            "channel: file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64",
+            "/usr/local/conda-meta present (biocontainer conda env at /usr/local)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "galaxy-ml (TensorFlow/Keras backend, CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libtensorflow_cc.so.2",
+          "lib_pywrap_tensorflow_common.so",
+          "libstdc++.so.6",
+          "libprotobuf.so.33.5.0",
+          "libgrpc.so.52",
+          "libgrpc++.so.1.78",
+          "libgpr.so.52",
+          "libsqlite3.so.0",
+          "libpng16.so.16",
+          "libjpeg.so.8",
+          "libgif.so.7",
+          "libflatbuffers.so.25.9.23",
+          "libicui18n.so.78",
+          "libicuuc.so.78",
+          "libicudata.so.78",
+          "libsnappy.so.1",
+          "libcurl.so.4",
+          "libz.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libabsl_base.so.2601.0.0",
+          "libabsl_synchronization.so.2601.0.0",
+          "libabsl_strings.so.2601.0.0",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (upstream Bazel build repackaged by conda-forge)",
+          "compiler": "conda-forge gcc 15.2.0 + clang 22.1.8 (conda-forge clangdev)",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta build strings contain cpu_* variant tag (CPU-only feedstock variant)",
+            "inspect_elf NEEDED has no libcudart/libcublas/libcudnn and no libamdhip64",
+            "find /usr/local -name '*cud*' returns only libicudata; '*hip*' returns nothing",
+            "device_code (fatbin) empty on _pywrap_tensorflow_internal.so and libtensorflow_cc.so.2.21.0",
+            "Bazel _solib_k8 RPATH tokens confirm upstream Bazel build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_Ctensorflow_Uframework_Uimport___Utensorflow_Spython",
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_Ctensorflow_Ucc_Uimport___Utensorflow_Spython",
+          "$ORIGIN/../",
+          "$ORIGIN/",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "galaxy-ml (XGBoost backend, CPU/OpenMP build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libxgboost.so.3.4.2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 15.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libgomp.so.1, no libcudart/libnccl",
+            "scan_strings finds USE_CUDA/USE_NCCL only as build-config name strings; no CUDA libs linked",
+            "device_code (fatbin) empty",
+            "galaxy-ml conda-meta depends: 'xgboost >=3.4,<4'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/galaxy-ml@sha256:530879ba0778d1ba63e970938cf546528a9ccb835fc232342bcc201642ae252a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/galaxy-ml:0.11.0--py312h8471819_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

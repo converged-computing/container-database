@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "page-dewarp (JAX optimisation backend, CPU-only)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/jaxlib/_jax.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjax_common.so",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (jaxlib built with Bazel upstream)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/jaxlib-0.9.2-cpu_py314h3a2952f_0.json: build string prefix 'cpu_' marks the CPU-only variant",
+            "inspect_elf _jax.so: NEEDED has no libcudart/libamdhip64, device_code empty",
+            "jaxlib ships only jaxlib/cpu/{_lapack,_sparse}.so - no jaxlib/cuda plugin directory",
+            "find libcudart* under /usr/local returned no results",
+            "scan_strings libjax_common.so: no libcudart/libcublas/libamdhip/sm_NN matches (only generic 'rocm' platform-name string)",
+            "page_dewarp/device.py get_device('gpu') raises ValueError when 'cuda' not in jax backends",
+            "METADATA: GPU needs extras jax-cuda12/jax-cuda13, which are NOT installed"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_k8/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/lib_jax_1_shared_object.so.runfiles/__main__/_solib_k8/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "page-dewarp (OpenCV imaging backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/cv2/python-3.14/cv2.cpython-314-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopencv_core.so.413",
+          "libopencv_imgproc.so.413",
+          "libopencv_calib3d.so.413",
+          "libopencv_imgcodecs.so.413",
+          "libopencv_highgui.so.413",
+          "libopencv_dnn.so.413",
+          "libopencv_features2d.so.413",
+          "libopencv_flann.so.413",
+          "libopencv_video.so.413",
+          "libopencv_videoio.so.413",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda prefix)",
+            "/usr/local/conda-meta/page-dewarp-0.3.4-pyhd8ed1ab_0.json: noarch pure-Python, depends on opencv/numpy/scipy/jax",
+            "inspect_elf cv2 .so: no libcudart/libamdhip64, device_code empty",
+            "libopencv_core.so.413 NEEDED: liblapack.so.3, libcblas.so.3, libgomp.so.1 (OpenMP CPU threading)",
+            "find libopencv_cuda* under /usr/local returned no results"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/page-dewarp@sha256:7e258d8b1cd4779ab59c263a8b4a4225da88756b9a6d442fec47f028646d9963",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/page-dewarp:0.3.4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

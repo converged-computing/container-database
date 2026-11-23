@@ -1,0 +1,215 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ROCm/LLVM OpenMP target-offload runtime (amdgpu plugin) - SOLLVE OpenMP V&V toolchain",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.3.0/lib/llvm/lib/libomptarget.rtl.amdgpu.so.18git",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libm.so.6",
+          "libz.so.1",
+          "libzstd.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor package (AMD ROCm distribution, dpkg-installed under /opt/rocm-6.3.0)",
+          "compiler": "ROCm clang (amdclang) 18.x",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.3.0/.info/version = 6.3.0-39; /opt/rocm symlink -> /opt/rocm-6.3.0",
+            "/opt/rocm-6.3.0/.info/version-openmp-sdk present (openmp-extras package)",
+            "libomptarget.so.18git / libomptarget.rtl.{amdgpu,cuda,x86_64}.so.18git = ROCm LLVM 18 OpenMP runtime",
+            "amdclang/amdclang++/amdflang -> /opt/rocm-6.3.0/lib/llvm/bin/amdllvm (clang 18, ET_EXEC, RUNPATH $ORIGIN/../lib)",
+            "device bitcode at /opt/rocm-6.3.0/lib/llvm/lib/clang/18/lib/amdgcn/bitcode",
+            "no spack/CMakeCache residue in /opt/rocm-6.3.0 (detect_provenance: unknown build system)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MPICH (MPI runtime + Hydra launcher, ch4:ofi)",
+        "arch": "amd64",
+        "binary": "/usr/local/mpich/install/mpich/lib/libmpi.so.12.4.3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libyaksa.so.0",
+          "libfabric.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/usr/local/mpich/spack.yaml + spack.lock (e4s-24.11 env, eugeneswalker/spack @ba953352)",
+            "/usr/local/mpich/install/.spack-db and per-package .spack dirs (spack build residue)",
+            "spack spec requires '%gcc@11.4.0 target=x86_64'; mpich required ~wrapperrpath ~hwloc; mpi provider require: mpich",
+            "strings in mpichversion/libmpi: '--with-device=ch4:ofi', 'ch4:ofi', gcc 11.4.0",
+            "libfabric variants fabrics=sockets,tcp,udp,rxm (libfabric.so.1.25.0 NEEDED only libc -> no verbs/EFA providers)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpich/install/mpich/lib",
+          "/usr/local/mpich/install/gcc-runtime/lib",
+          "/usr/local/mpich/install/libfabric/lib",
+          "/usr/local/mpich/install/libpciaccess/lib",
+          "/usr/local/mpich/install/libiconv/lib",
+          "/usr/local/mpich/install/xz/lib",
+          "/usr/local/mpich/install/zlib-ng/lib",
+          "/usr/local/mpich/install/libxml2/lib",
+          "/usr/local/mpich/install/yaksa/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIOpenDriver (ROCm MIOpen HIP benchmark/driver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.3.0/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package (AMD ROCm 6.3.0 distribution)",
+          "compiler": "hipcc / ROCm clang 18",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.3.0/.info/version = 6.3.0-39",
+            "ET_EXEC with RUNPATH $ORIGIN/../lib, NEEDED libamdhip64.so.6 -> HIP GPU application",
+            "its backing library /opt/rocm-6.3.0/lib/libMIOpen.so.1.0.60300 carries AMD device code sections .hip_fatbin + .hipFatBinSegment",
+            "gfx targets found in libMIOpen strings: gfx906, gfx908, gfx90a, gfx942, gfx1030, gfx1100",
+            "libamdhip64.so.6.3.60300 NEEDED libhsa-runtime64.so.1, libamd_comgr.so.2, librocprofiler-register.so.0, libnuma.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocminfo (ROCm HSA agent enumerator)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.3.0/bin/rocminfo",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package (AMD ROCm 6.3.0 distribution)",
+          "compiler": "ROCm clang / gcc (vendor build)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.3.0/.info/version = 6.3.0-39",
+            "PIE (ET_DYN) with RUNPATH $ORIGIN/../lib, NEEDED libhsa-runtime64.so.1 (ROCr runtime)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/sollve-rocm6.3.0@sha256:3ff7dd50d2499f4e05005f6c6670309ce164586f72688fad6a3677aeca78f178",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/sollve-rocm6.3.0:2024.12.08",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

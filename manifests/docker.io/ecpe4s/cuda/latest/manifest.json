@@ -1,0 +1,130 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MPICH (mpiexec/hydra launcher + MPI runtime)",
+        "arch": "amd64",
+        "binary": "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/mpich-3.4.2-sgjwuaz4rhzx2vutjfamyxqcolfrb7rt/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libhwloc.so.15",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.2.0",
+          "evidence": [
+            "/spack.yaml env: specs: mpich@3.4.2 ~wrapperrpath, install_tree /bootstrap/mpi/install, mirror https://cache.e4s.io/uo-containers",
+            "spack spec.json: mpich 3.4.2 device=ch4 netmod=ofi hydra=True pmi=pmi romio=True verbs=False slurm=False",
+            "detect_provenance: spack build residue in prefix",
+            "sibling binary mpichversion NEEDED libmpi.so.12 + libfabric.so.1 (OFI netmod confirmed by linkage)",
+            "libfabric 1.13.1 spec fabrics=[sockets,tcp,udp] (no verbs/EFA/CXI provider)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/bootstrap/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/gcc-11.2.0-djtra4fidsblbsrvkigipwscxjuzbpsx/lib",
+          "/bootstrap/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/gcc-11.2.0-djtra4fidsblbsrvkigipwscxjuzbpsx/lib64",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/mpich-3.4.2-sgjwuaz4rhzx2vutjfamyxqcolfrb7rt/lib",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/mpich-3.4.2-sgjwuaz4rhzx2vutjfamyxqcolfrb7rt/lib64",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/libfabric-1.13.1-vtrzu5ynx22i2yq4c6usc4mtz6o56wdu/lib",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/hwloc-2.5.0-6gld2764ejqru657ur3i3i32e6eutxay/lib",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/ncurses-6.2-3ymrib4udt3yzchfodizfh3yq2642m42/lib",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/libxml2-2.9.12-qm6jwqs5r4xj2okibn7ogbv7knq6koiv/lib",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/zlib-1.2.11-db22tb65zi5qldv3q6lmidmt2pd3xnca/lib",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/xz-5.2.5-bua6nx3ytvmi643l5ompr5mnznskwrcx/lib",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/libiconv-1.16-kyrr4rehpctxux4ajxud2nthzjhg5cda/lib",
+          "/bootstrap/mpi/install/linux-ubuntu20.04-x86_64/gcc-11.2.0/libpciaccess-0.16-jriwjnj7523riyybrypi4qo6kiuwznep/lib",
+          "/bootstrap/install/linux-ubuntu20.04-x86_64/gcc-9.3.0/gcc-11.2.0-djtra4fidsblbsrvkigipwscxjuzbpsx/lib/gcc/x86_64-pc-linux-gnu/11.2.0"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT trtexec (NVIDIA TensorRT 8.2.0.6 inference benchmark/runner)",
+        "arch": "amd64",
+        "binary": "/usr/local/TensorRT-8.2.0.6/targets/x86_64-linux-gnu/bin/trtexec",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcublaslt.so.11",
+            "libcudart.so.11.0",
+            "libcudnn.so.8"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer.so.8",
+          "libcudart.so.11.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libnvparsers.so.8",
+          "libnvonnxparser.so.8",
+          "libnvinfer_plugin.so.8",
+          "libcublas.so.11",
+          "libcublasLt.so.11",
+          "libcudnn.so.8",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary (NVIDIA TensorRT tarball, not spack)",
+          "compiler": "gcc (Red Hat) 8.3.1 / 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance /usr/local/TensorRT-8.2.0.6 -> build_system unknown, no spack/cmake residue",
+            "strings: 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-44)' and 'GCC: (GNU) 8.3.1 20190311 (Red Hat 8.3.1-3)' => RedHat-built NVIDIA release, not the image's gcc@11.2.0",
+            "layout /usr/local/TensorRT-8.2.0.6/{bin,lib,include,samples,python} typical of TensorRT tarball install",
+            "CUDA toolkit 11.4 present at /usr/local/cuda-11.4 matching libcudart.so.11.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/cuda@sha256:eedc67ea99fb30137570bf537491e885e446073960f01afeab92e88e594ca6e4",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/cuda:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TiRank",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libfmt.so.12",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.31.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda prefix)",
+            "/usr/local/conda-meta/tirank-1.0.2-pyhdfd78af_1.json: noarch:python, package_type=noarch_python, depends pytorch>=2.0, torchvision>=0.15, snakemake 7.32.4",
+            "/usr/local/conda-meta/libtorch-2.9.1-cpu_mkl_hfee2a32_103.json and pytorch-2.9.1-cpu_mkl_py311_h30d5c41_103.json: cpu_mkl build strings",
+            "inspect_elf libtorch_cpu.so NEEDED: libmkl_intel_lp64/libmkl_gnu_thread/libmkl_core, libomp.so, libgomp.so.1, libsleef.so.3; no libcudart/libamdhip64",
+            "inspect_elf libtorch_cpu.so device_code: [] (no fatbin/embedded device code)",
+            "inspect_elf libtorch.so NEEDED: only libtorch_cpu.so (no libtorch_cuda)",
+            "torch/version.py: cuda=None, hip=None, xpu=None, __version__=2.9.1",
+            "find under /usr/local for libcudart*/libamdhip64*/libtorch_cuda*/libmpi*/libfabric*: all empty",
+            "scan_strings libtorch_cpu.so: avx512, AVX2, mkl present (runtime CPU dispatch)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/tirank@sha256:8ef77c2fcecd3210b68b3e72c0afc804e1f01530472a6056d4944a1944f5294e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/tirank:1.0.2--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

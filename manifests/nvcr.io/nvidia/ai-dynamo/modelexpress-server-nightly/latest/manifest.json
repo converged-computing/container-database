@@ -1,0 +1,170 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ModelExpress CLI (ai-dynamo modelexpress)",
+        "arch": "amd64",
+        "binary": "/app/modelexpress-cli",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust)",
+          "compiler": "rustc (same toolchain as server), GCC 14.2.0 for C deps",
+          "compiler_version": "",
+          "evidence": [
+            "rustc/58cf8f9c35b355199727627d07ae34a4e2846d67 source paths",
+            "GCC: (Debian 14.2.0-19) 14.2.0",
+            "crate names modelexpress_cli, modelexpress_client, modelexpress_common",
+            "clap_builder-4.5.47 (CLI arg parsing)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ModelExpress Server (ai-dynamo modelexpress)",
+        "arch": "amd64",
+        "binary": "/app/modelexpress-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust)",
+          "compiler": "rustc (Debian/Ubuntu toolchain), GCC 14.2.0 for C deps",
+          "compiler_version": "",
+          "evidence": [
+            "strings contain cargo/registry/src/index.crates.io-1949cf8c6b5b557f/* crate paths",
+            "rustc/58cf8f9c35b355199727627d07ae34a4e2846d67 source paths",
+            "GCC: (Debian 14.2.0-19) 14.2.0 comment from C/ring/sys deps",
+            "crate names modelexpress_server, modelexpress_common"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ModelExpress fallback_test (test harness)",
+        "arch": "amd64",
+        "binary": "/app/fallback_test",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust)",
+          "compiler": "rustc / GCC 14.2.0 (same workspace build as server+cli)",
+          "compiler_version": "",
+          "evidence": [
+            "identical NEEDED set and ET_DYN PIE layout as modelexpress-server/cli",
+            "co-located in /app from the same image layer"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ModelExpress test_client (test harness)",
+        "arch": "amd64",
+        "binary": "/app/test_client",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust)",
+          "compiler": "rustc / GCC 14.2.0 (same workspace build as server+cli)",
+          "compiler_version": "",
+          "evidence": [
+            "identical NEEDED set and ET_DYN PIE layout as modelexpress-server/cli",
+            "co-located in /app from the same image layer"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/ai-dynamo/modelexpress-server-nightly@sha256:7eae654c401419be43f3da5afdf941c239a87fc49cdcf6cdb3c0ba985e1e89e9",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/ai-dynamo/modelexpress-server-nightly:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

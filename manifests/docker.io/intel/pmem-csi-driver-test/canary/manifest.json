@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pmem-csi-driver",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pmem-csi-driver",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libndctl.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "go toolchain (cgo enabled)",
+          "compiler": "go1.19.4",
+          "compiler_version": "",
+          "evidence": "strings: go1.19.4, GOARCH, GOAMD64, CGO_ENABLED, -ldflags, intel/pmem-csi, buildinfo; dynamic ET_EXEC linking libndctl.so.6 via cgo",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pmem-csi-operator",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pmem-csi-operator",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libndctl.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "go toolchain (cgo enabled)",
+          "compiler": "go1.19.4",
+          "compiler_version": "",
+          "evidence": "strings: go1.19.4, GOAMD64, CGO_ENABLED; dynamic ET_EXEC linking libndctl.so.6",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pmem-dax-check",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pmem-dax-check",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "C/gcc, statically linked",
+          "compiler": "gcc",
+          "compiler_version": "",
+          "evidence": "inspect_elf: ET_EXEC with no interpreter and empty NEEDED (fully static); strings: gcc, static, -O1",
+          "flags": [
+            "-O1"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ipmctl",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ipmctl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libipmctl.so.4",
+          "libpthread.so.0",
+          "libndctl.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "C (CMake-style ipmctl upstream), distro/source install",
+          "compiler": "gcc",
+          "compiler_version": "",
+          "evidence": "inspect_elf: ET_DYN PIE linking libipmctl.so.4 (/usr/local/lib/libipmctl.so.4.0.0) and libndctl.so.6; companion shared lib shipped in /usr/local/lib and /usr/lib",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "intel/pmem-csi-driver-test@sha256:a65927a368ed4b0a954c249c6384410ce07409be624b2cbedee0d5b3c635328a",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/pmem-csi-driver-test:canary",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

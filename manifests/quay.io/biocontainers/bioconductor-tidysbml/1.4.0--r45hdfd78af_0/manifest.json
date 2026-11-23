@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-xml2 (compiled R extension; the only native code tidysbml actually calls)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/xml2/libs/xml2.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxml2.so.16",
+          "libR.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "14.3.0",
+          "evidence": [
+            "tidysbml DESCRIPTION Imports: xml2, methods; conda json depends r-xml2 -> xml2 supplies the native parsing code",
+            "inspect_elf: NEEDED libxml2.so.16, libR.so, libstdc++.so.6, libgcc_s.so.1, libc.so.6",
+            "strings xml2.so: 'GCC: (conda-forge gcc 14.3.0-16) 14.3.0' -> newer toolchain than libR.so (10.4.0), hence a separate build",
+            "No CUDA/HIP/MPI/libfabric entries in NEEDED",
+            "device_code: empty (no fatbin section)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bioconductor-tidysbml 1.4.0 (R 4.5.2 interpreter / r-base runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, mambaforge conda-bld)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "10.4.0",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix at /usr/local",
+            "/usr/local/conda-meta/r-base-4.5.2-h835929b_3.json",
+            "/usr/local/conda-meta/bioconductor-tidysbml-1.4.0-r45hdfd78af_0.json: noarch_generic, depends r-base >=4.5,<4.6.0a0 + r-xml2",
+            "tidysbml DESCRIPTION: 'NeedsCompilation: no', Built: R 4.5.2 -> package is pure R, compiled runtime is the interpreter",
+            "strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0', 'conda-linux-gnu', '-march=x86-64', '-mtune=generic' (generic x86-64 baseline, portable)",
+            "inspect_elf libR.so NEEDED: libblas.so.3, libgomp.so.1, libreadline, libpcre2-8, libicuuc/libicui18n.75, libzstd/liblzma/libbz2/libz/libdeflate, libiconv, libm, librt, libdl, libpthread, libc",
+            "/usr/local/lib/libblas.so.3 -> libopenblasp-r0.3.30.so (SONAME libopenblas.so.0), pthread-threaded OpenBLAS, NEEDED libgfortran.so.5",
+            "No libcudart/libcuda/libamdhip64/librocm in NEEDED of exec/R or libR.so -> no GPU",
+            "No libmpi/libmpich/libopen-pal/libfabric/libefa anywhere under /usr/local -> no MPI, no high-speed interconnect",
+            "device_code: empty (no .nv_fatbin / embedded HIP fatbin)"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-tidysbml@sha256:7e0b493b3f95e5b1e118633686316f88967e5f445402d48da542f2b7345081c7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-tidysbml:1.4.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

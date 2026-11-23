@@ -1,0 +1,176 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "metaxaqr (VSEARCH 2.30.1 clustering/search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0 (GCC note string in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/vsearch-2.30.1-hd6d6fdc_0.json",
+            "inspect_elf: NEEDED has no libmpi/libcudart",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-5) 13.4.0', 'sse', 'avx2'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metaxaqr (HMMER 3.4 search engine, MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.3.0 (GCC note string in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json depends: [gsl >=2.7, libgcc >=13, openmpi >=4.1.6,<5.0a0]",
+            "inspect_elf hmmsearch NEEDED libmpi.so.40",
+            "strings: '--mpi' option present, 'GCC: (conda-forge gcc 13.3.0-2)'",
+            "sibling nhmmer also NEEDED libmpi.so.40, libgsl.so.25, libopenblas.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metaxaqr (MAFFT 7.526 alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/mafft/disttbfast",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mafft-7.526-h4bc722e_0.json",
+            "inspect_elf disttbfast + mafft-profile: only libm/libpthread/libc, rpath $ORIGIN/../../lib",
+            "/usr/local/bin/mafft is a shell driver dispatching to /usr/local/libexec/mafft/*"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metaxaqr (MetaxaQR 3.0rc2 pipeline driver, interpreted)",
+        "arch": "noarch (Perl/Python scripts) on amd64 interpreters",
+        "binary": "/usr/local/bin/metaxaQR",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metaxaqr-3.0rc2-py314pl5321hdfd78af_0.json depends: [hmmer >=3.3, mafft, perl >=5.32.1 *_perl5, python >=3.14,<3.15.0a0, vsearch >=2.7.0]",
+            "metaxaQR / metaxaQR_x are '#!/usr/bin/env perl' scripts that shell out to hmmsearch and vsearch (--cpu option)",
+            "interpreters present: perl 5.32.1, python 3.14.0 (/usr/local/bin/python3.14, ELF amd64)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/metaxaqr@sha256:b85a9c48b2140f67ceb08d8dc8167a482d6f202520ff1b63121aa80b6f412cd6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/metaxaqr:3.0rc2--py314pl5321hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

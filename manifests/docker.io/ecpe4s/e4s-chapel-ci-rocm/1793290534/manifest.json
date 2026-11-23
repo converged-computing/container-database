@@ -1,0 +1,178 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "LLVM/Clang 21.1.8 (Chapel GPU-offload backend toolchain)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/chpl-pkgs/llvm-21.1.8/bin/clang-21",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "/opt/chpl-pkgs/llvm-21.1.8/.spack/spec.json: llvm@21.1.8 targets=[aarch64,amdgpu,nvptx,x86], +offload +libomptarget, cuda=false, build_type=Release, target=x86_64_v3, os=ubuntu24.04, built with external gcc@13.3.0",
+            "detect_provenance: spack build residue",
+            "strings in clang-21: amdgcn, nvptx (AMDGPU+NVPTX code generators present)",
+            "bin/ includes amdgpu-arch, offload-arch, clang-offload-bundler, clang-linker-wrapper",
+            "/opt/chpl-ci/spack.yaml target spec: chapel@2.10.0 +rocm amdgpu_target=gfx942 (only deps installed by build-and-install-chapel-deps.sh)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/chpl-pkgs/llvm-21.1.8/lib",
+          "/opt/chpl-pkgs/zlib-ng-2.3.3/lib",
+          "/opt/chpl-pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/chpl-pkgs/ncurses-6.6/lib",
+          "/opt/chpl-pkgs/xz-5.8.3/lib",
+          "/opt/chpl-pkgs/libiconv-1.18/lib",
+          "/opt/chpl-pkgs/pcre2-10.47/lib",
+          "/opt/chpl-pkgs/readline-8.3/lib",
+          "/opt/chpl-pkgs/libxml2-2.15.3/lib",
+          "/opt/chpl-pkgs/libpciaccess-0.17/lib",
+          "/opt/chpl-pkgs/zstd-1.5.7/lib",
+          "/opt/chpl-pkgs/lua-5.3.6/lib",
+          "/opt/chpl-pkgs/libffi-3.8.0/lib",
+          "/opt/chpl-pkgs/libedit-3.1-20260512/lib",
+          "/opt/chpl-pkgs/hwloc-2.13.0/lib",
+          "/opt/chpl-pkgs/binutils-2.47/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MPICH (MPI runtime + hydra launcher)",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/mpi/pkgs/mpich-5.0.1/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.16",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "/opt/mpi/pkgs/mpich-5.0.1 spack build residue (detect_provenance)",
+            "/opt/mpi/spack.yaml spec: mpich@5.0.1~hwloc~wrapperrpath, all require target=x86_64_v3",
+            "libmpi.so.12.6.1 NEEDED libfabric.so.1; embedded configure string --with-device=ch4:ofi --with-libfabric",
+            "chpl-ci spack.yaml external spec: mpich@5.0.1~cuda~rocm+fortran device=ch4 netmod=ofi pmi=default",
+            "libfabric 2.5.1 built with fabrics=sockets,tcp,udp,rxm (no verbs/EFA provider libs)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-5.0.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+          "/opt/mpi/pkgs/xz-5.8.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.5.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ROCm 7.2.4 HIP runtime stack (MIOpenDriver / rocBLAS GPU workloads)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-7.2.4/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.3",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package (AMD ROCm distribution, not spack)",
+          "compiler": "AMD LLVM (amdclang)",
+          "compiler_version": "ROCm 7.2.4",
+          "evidence": [
+            "detect_provenance /opt/rocm-7.2.4: build_system unknown, no spack/cmake residue -> prebuilt vendor install; /opt/rocm symlink alongside",
+            "MIOpenDriver NEEDED libamdhip64.so.7, librocblas.so.5, librocrand.so.1, libMIOpen.so.1 -> dynamic HIP runtime linkage",
+            "/opt/rocm-7.2.4/lib/librocblas.so.5.2.70204 device_code sections: .hip_fatbin, .hipFatBinSegment -> embedded AMD GPU device code",
+            "rocminfo NEEDED libhsa-runtime64.so.1 (ROCr) ",
+            "/opt/chpl-ci/spack.yaml registers all ROCm components as externals @7.2.4 with prefix /opt/rocm-7.2.4; chapel spec amdgpu_target=gfx942"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-chapel-ci-rocm@sha256:0f71818548f0f0b039171d42f42aa048c374c031b2c457f4bc342aba66498c59",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-chapel-ci-rocm:1793290534",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

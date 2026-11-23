@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (r-base 4.1.3 + argparse/ggplot2/data.table analysis stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "11.3.0 (conda-forge gcc 11.3.0-19)",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/history: conda install -c conda-forge -c bioconda r-base=4.1.3 r-argparse=2.1.3 r-ggplot2=3.3.5 r-data.table=1.14.2 --strict-channel-priority -p /usr/local --copy",
+            "strings libR.so: 'GCC: (conda-forge gcc 11.3.0-19) 11.3.0', '-march=x86-64', '-mtune=generic', '-O2'",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libgomp.so.1, libpcre2-8, libicuuc.so.70, liblzma, libbz2, libz, libreadline",
+            "inspect_elf /usr/local/lib/R/modules/lapack.so NEEDED: liblapack.so.3",
+            "libblas.so.3 -> libopenblasp-r0.3.21.so (SONAME libopenblas.so.0), pthreads variant",
+            "inspect_elf /usr/local/lib/R/library/data.table/libs/datatable.so NEEDED: libgomp.so.1 (OpenMP multithreading)"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CPython (runtime dependency of r-argparse via findpython)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/python-3.11.0-ha86cf86_0_cpython.json",
+            "/usr/local/conda-meta/history lists conda-forge/linux-64::python-3.11.0-ha86cf86_0_cpython as a pulled-in dependency (not an explicit update spec)",
+            "inspect_elf: statically-embedded libpython (32MB binary), only libc/libm/libpthread NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-f88336fef2846bd2cff4af653cbfe2a6ac03bf56@sha256:1d3ae68500682a5b1cda02511c6f1540c9e743f00453006892c111fffeed82ca",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-f88336fef2846bd2cff4af653cbfe2a6ac03bf56:9d44d42ef74e385eeb3959134b836ca9933fd1e8-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

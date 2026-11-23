@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "orsum",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0 (python interpreter); legacy GCC 4.8.5 objects present",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> detect_provenance build_system=conda",
+            "/usr/local/conda-meta/orsum-1.8.0-hdfd78af_0.json: noarch:python, package_type=noarch_python, files=[bin/orsum.py, bin/plotFunctions.py, bin/termCombinationLib.py] -> no compiled orsum binary",
+            "orsum depends: matplotlib-base, numpy, pandas, scipy, seaborn, python>=3.7",
+            "numpy _multiarray_umath NEEDED libcblas.so.3 -> /usr/local/lib/libopenblasp-r0.3.29.so (SONAME libopenblas.so.0), OpenBLAS 0.3.29 pthread+DYNAMIC_ARCH (Prescott/Haswell/SkylakeX/Zen kernels)",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] -> no GPU, no MPI, no fabric",
+            "no device_code/fatbin in any inspected ELF"
+          ],
+          "flags": [
+            "-O3",
+            "-march=x86-64",
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/orsum@sha256:628b3cc7f60e41001852874f89b42ae6b1e3d81dd1efc6618944d69b95d0ec27",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/orsum:1.8.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,187 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "numpy/scipy (OpenBLAS linear-algebra stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14t/site-packages/numpy/_core/_multiarray_umath.cpython-314t-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf numpy _multiarray_umath -> libcblas.so.3",
+            "inspect_elf scipy/linalg/cython_lapack -> liblapack.so.3 + libcblas.so.3",
+            "inspect_elf /usr/local/lib/libopenblasp-r0.3.33.so -> soname libopenblas.so.0",
+            "/usr/local/conda-meta/history"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pybaselines",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14t",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history (# cmd: conda create -c conda-forge -c bioconda --strict-channel-priority pandas=3.0.3 pyarrow=24.0.0 pybaselines=1.2.1 -p /usr/local --copy)",
+            "/usr/local/conda-meta/pybaselines-1.2.1-pyhd8ed1ab_0.json",
+            "/usr/local/conda-meta/python-3.14.6-hf9ea5aa_0_cp314t.json",
+            "find /usr/local/lib/python3.14t/site-packages/pybaselines *.so -> []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pandas",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14t/site-packages/pandas/_libs/algos.cpython-314t-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pandas-3.0.3-py314hd70f1f7_0.json",
+            "/usr/local/conda-meta/history (requested spec pandas=3.0.3)",
+            "inspect_elf pandas/_libs/algos -> libm, libc only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pyarrow",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14t/site-packages/pyarrow/libarrow_python.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libarrow_compute.so.2400",
+          "libarrow.so.2400",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pyarrow-core-24.0.0-py314h9de4539_0_cpu.json",
+            "/usr/local/conda-meta/libarrow-24.0.0-h3e48024_9_cpu.json",
+            "inspect_elf libarrow_python.so -> libarrow.so.2400, libarrow_compute.so.2400",
+            "inspect_elf libarrow.so.2400.0.0 -> azure/gcs/aws-sdk, protobuf, opentelemetry, brotli/bz2/lz4/snappy/zstd; no CUDA",
+            "find / 'lib{cudart,amdhip64,mpi,fabric,efa,nccl,cublas}*' -> []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN",
+          "/usr/local/lib/python3.14/site-packages/pyarrow"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-0da25dcff3fec89afaaee36331a168e29bcc89bc@sha256:aea986f8963619d844adce6c9e2b4a1bb2b1eb8bc4320258adc9f6b9e51a9c13",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-0da25dcff3fec89afaaee36331a168e29bcc89bc:d5a002cb554006457487ead34d29d7791cfff6c3-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

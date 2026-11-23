@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-intelligent-traffic-management-analytics (ITM 2.0, Python/OpenCV analytics service)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/cv2/cv2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libavcodec-65fa80df.so.58.134.100",
+          "libavformat-8ef5c7db.so.58.76.100",
+          "libavutil-9c768859.so.56.70.100",
+          "libswscale-e6451464.so.5.9.100",
+          "libQt5Widgets-e69d94fb.so.5.15.0",
+          "libQt5Gui-ba0a2070.so.5.15.0",
+          "libQt5Test-c38a5234.so.5.15.0",
+          "libQt5Core-39545cc7.so.5.15.0",
+          "libz.so.1",
+          "libopenblas-r0-f650aae0.3.3.so",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (scikit-build / CMake), manylinux2014_x86_64",
+          "compiler": "GCC 10.2.1 (Red Hat devtoolset, manylinux2014 builder)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/dist-packages/opencv_python-4.5.5.64.dist-info/WHEEL: Generator: skbuild 0.13.1, Tag: cp36-abi3-manylinux_2_17_x86_64 / manylinux2014_x86_64",
+            "scan_strings cv2.abi3.so: 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)', 'OpenCV 4.5.5'",
+            "/app/requirements.txt pins opencv-python==4.5.5.64, numpy==1.22.2, Flask==1.1.2, influxdb, psycopg2-binary, paho-mqtt",
+            "/app/start.sh -> python3 main.py ; /app/main.py imports cv2, numpy, flask, influxdb, psycopg2, paho mqtt via common.util",
+            "detect_provenance on /app and dist-packages: no CMakeCache/spack metadata (pure pip + app sources)",
+            "no WITH_CUDA / CUDA_ARCH build-info strings in cv2.abi3.so; 'CUDA'/'OpenCL'/'OpenVINO' appear only as OpenCV backend enum names, not as linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../opencv_python.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intelligent_traffic_management_analytics@sha256:4020cc26ddfa46af93ac6c0547ba8cd95ccaf3fa67aaa472c2df335a37721726",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intelligent_traffic_management_analytics:2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

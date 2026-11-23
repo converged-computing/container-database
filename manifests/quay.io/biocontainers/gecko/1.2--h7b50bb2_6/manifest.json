@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GECKO 1.2 (gapped sequence comparison suite: words, w2hd, hits, sortWords, sortHits, FragHits, combineFrags, filterFrags, ... driven by workflow.sh)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hits",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, conda-build) wrapping GECKO's plain GNU Make/gcc build",
+          "compiler": "GCC (GCC string in .comment of binaries; conda-forge gcc toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gecko-1.2-h7b50bb2_6.json lists all 25 bin/ entries incl. the ELF executables",
+            "/usr/local/conda-meta/history shows conda create line and only _libgcc_mutex/_openmp_mutex/libgcc/libgomp/gecko installed",
+            "inspect_elf: PIE ET_DYN, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib (conda relocation)",
+            "scan_strings on sortWords matched 'GCC'",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED of any binary; device_code empty",
+            "find for *gecko* outside /usr/local returned only the conda-meta json -> single build in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gecko@sha256:d7e14cf03f4ae2d7f6393900e73039294f5fc1f2dbfba89d6b1c925e894d70e5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gecko:1.2--h7b50bb2_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

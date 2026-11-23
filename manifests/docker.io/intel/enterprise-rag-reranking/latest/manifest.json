@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "numpy 2.4.6 native compute backend (bundled OpenBLAS 0.3.31, DYNAMIC_ARCH)",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/numpy/_core/_multiarray_umath.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscipy_openblas64_-32a4b2a6.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/uv-installed manylinux wheel (Generator: meson)",
+          "compiler": "GCC 10.2.1 (Red Hat 10.2.1-11) + clang 21.1.6 for OpenBLAS kernels",
+          "compiler_version": "",
+          "evidence": [
+            "/home/user/.venv/.../numpy-2.4.6.dist-info/WHEEL: Generator: meson, Tag cp311-cp311-manylinux_2_28_x86_64",
+            "inspect_elf _multiarray_umath: NEEDED includes libscipy_openblas64_-32a4b2a6.so, RPATH=$ORIGIN/../../numpy.libs, device_code=[]",
+            "inspect_elf libscipy_openblas64_: NEEDED=[libm, libpthread, libgfortran-...so.5, libc, ld-linux], RPATH=$ORIGIN",
+            "strings libscipy_openblas64_: 'OpenBLAS 0.3.31.188.0', 'DYNAMIC_ARCH', 'Haswell', 'SkylakeX', 'Zen', 'GCC: (GNU) 10.2.1', 'clang version 21.1.6'",
+            "/compliance/components-list.csv: numpy,pypi,mit"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../numpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "intel-enterprise-rag-reranking-microservice (CPython 3.11 service host)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "source-built CPython in python:3.11-slim-trixie base image + uv-managed venv of PyPI wheels",
+          "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+          "compiler_version": "",
+          "evidence": [
+            "/home/user/pyproject.toml name=Intel-Enterprise-RAG-Reranks_Microservice version=3.0.0",
+            "/compliance/components-list.csv lists base component python:3.11-slim-trixie and astral-sh/uv; all deps origin=pypi",
+            "inspect_elf: NEEDED=[libpython3.11.so.1.0, libc.so.6], RUNPATH=$ORIGIN/../lib, no device code",
+            "strings libpython3.11.so.1.0: 'GCC: (Debian 14.2.0-19) 14.2.0', '3.11.16'",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,ucp,sycl,ze_loader}* over / returned []",
+            "find for lib{gomp,iomp5,torch*,onednn,dnnl,omp}* over / returned []",
+            "/home/user/comps/reranks/impl/microservice/.env: RERANKING_SERVICE_ENDPOINT=http://127.0.0.1:8109, RERANKING_MODEL_SERVER=vllm -> inference is remote, not in-container"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-reranking@sha256:5b1ba8c27134eca6e4107103c86e8b8c7479c8955d4ae4d4e0746fb9267ec6ca",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-reranking:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

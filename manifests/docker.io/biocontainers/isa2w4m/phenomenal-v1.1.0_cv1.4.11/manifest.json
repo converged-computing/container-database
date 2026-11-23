@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "isa2w4m (ISA-Tab to Workflow4Metabolomics converter, PhenoMeNal v1.1.0)",
+        "arch": "amd64",
+        "binary": "/files/isa2w4m/isa2w4m.py (executed via /usr/bin/python3.5)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "make + python setup.py/pip (Debian python3.5, dist-packages)",
+          "compiler": "GCC (bundled wheel libs built with GCC 4.8.2; app itself not compiled)",
+          "compiler_version": "",
+          "evidence": [
+            "/files/isa2w4m/Makefile (planemo lint/test targets only; 'all:' is empty -> no compilation)",
+            "/files/isa2w4m/isa2w4m.py -> imports isatools.convert.isatab2w4m",
+            "/files/isa-api checked out as source with setup.py + requirements.txt (numpy, pandas==0.20.*, lxml, biopython, mzml2isa)",
+            "/usr/local/bin/{mzml2isa,jsonschema,chardetect,f2py} pip console scripts",
+            "inspect_elf /usr/bin/python3.5: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, no MPI/GPU libs",
+            "native deps are prebuilt manylinux wheels: numpy multiarray NEEDED=libopenblasp-r0-39a31c03.2.18.so with RPATH $ORIGIN/../.libs; bundled OpenBLAS 0.2.18 (pthread build, NEHALEM/Haswell kernels) NEEDED libgfortran-ed201abd.so.3.0.0",
+            "OpenBLAS build strings: GCC (GNU) 4.8.2 / 4.1.2 (Red Hat)",
+            "find for lib{mpi,cudart,amdhip64,fabric}* over / returned NOTHING -> no MPI, no CUDA/HIP, no libfabric/EFA"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/isa2w4m@sha256:3398c4400d8d26f35bd32b2c3769265e819d0972a1e61895987a58e780344827",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/isa2w4m:phenomenal-v1.1.0_cv1.4.11",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

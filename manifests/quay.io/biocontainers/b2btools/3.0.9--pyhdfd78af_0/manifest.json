@@ -1,0 +1,262 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "b2btools (PyTorch CPU inference runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta",
+            "/usr/local/conda-meta/b2btools-3.0.9-pyhdfd78af_0.json declares depends: pytorch-cpu >=1.13",
+            "no libtorch_cuda.so present under torch/lib",
+            "no libcudart* found anywhere under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "b2btools - DisoMine/PSIPRED vendored helper (x86_64)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/b2bTools/singleSeq/DisoMine/vector_builder/psipred/bin/linux/psipred",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binary vendored inside noarch conda package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "listed in b2btools conda-meta files under vector_builder/psipred/bin/linux/",
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2",
+            "companion chkparse/psipass2/seq2mtx in same dir"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "b2btools - Agmata vendored helper (x86_64)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/b2bTools/singleSeq/Agmata/bin/agmata_c_final_linux",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binary vendored inside noarch conda package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "listed in b2btools-3.0.9-pyhdfd78af_0.json files as site-packages/.../Agmata/bin/agmata_c_final_linux",
+            "package subdir=noarch, so this ELF was shipped in the upstream wheel, not compiled by conda-build",
+            "sibling mac/mac_arm64/aarch64 copies present in same bin/ dir"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "b2btools - vendored helpers (aarch64 cross-arch copies, NOT runnable on this amd64 image)",
+        "arch": "arm64",
+        "binary": "/usr/local/lib/python3.14/site-packages/b2bTools/singleSeq/Agmata/bin/agmata_c_final_linux_aarch64",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binary vendored inside noarch conda package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: arch arm64, interpreter /lib/ld-linux-aarch64.so.1",
+            "same for .../psipred/bin/linux_aarch64/{psipred,chkparse,psipass2,seq2mtx}",
+            "rest of image (python, libtorch, hmmer) is amd64 only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (hmmsearch, MPI-enabled) - b2btools external tool dependency",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "b2btools conda-meta declares depends: hmmer >=3.4",
+            "NEEDED contains libmpi.so.40 -> /usr/local/lib/libmpi.so.40.30.6",
+            "libmpi SONAME 40 + libopen-rte/libopen-pal + strings 'ompi_mpi' => Open MPI 4.1.x",
+            "/usr/local/bin/.openmpi-post-link.sh and ompi_info/mpirun present",
+            "no libfabric* and no libefa under /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "T-Coffee (MSA engine) - b2btools external tool dependency",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/t_coffee",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "b2btools conda-meta declares depends: t-coffee",
+            "ET_EXEC, no libmpi/libcudart/libamdhip64 in NEEDED",
+            "rpath $ORIGIN/../lib (conda prefix relocation)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/b2btools@sha256:dec2e37b128358a6fdeb294f12f6079aa3b4ffc65cb5eeb4c28109eb610ef6ea",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/b2btools:3.0.9--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

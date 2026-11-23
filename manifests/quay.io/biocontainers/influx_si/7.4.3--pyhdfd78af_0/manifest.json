@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "influx_si",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/influx_s (entry point; executes via /usr/local/bin/python3.14)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/influx_si-7.4.3-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/influx_s is a #!/usr/local/bin/python3.14 console-script wrapper calling influx_si.influx_s:main",
+            "all influx_si payload files are .py/.R text, no compiled extension in site-packages/influx_si",
+            "conda-bld prefix placeholder /opt/conda/conda-bld/influx_si_1770650282968/_h_env_placehold..."
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "influx_si (R numeric engine: rmumps sparse solver used by influx_s/influx_i)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/rmumps/libs/rmumps.so (driven by /usr/local/lib/R/bin/exec/R, /usr/local/bin/Rscript)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libgfortran.so.5",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge r-rmumps, r-base)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf rmumps.so: NEEDED liblapack.so.3, libblas.so.3, libgfortran.so.5, libR.so",
+            "inspect_elf /usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.30.so (SONAME libopenblas.so.0) => OpenBLAS pthread build",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED libgomp.so.1 => OpenMP-capable R build",
+            "influx_si generates R code executed by Rscript; R deps rmumps/multbxxc/RcppArmadillo supply the MUMPS/BLAS kernels",
+            "multbxxc.so NEEDED libblas.so.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/influx_si@sha256:bef38896f8afa4f85cae980336d64a0153f49239b16c18fcfded727733a21037",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/influx_si:7.4.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

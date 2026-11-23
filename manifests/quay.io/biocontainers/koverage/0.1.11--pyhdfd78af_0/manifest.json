@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "koverage",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.3.0 (CPython interpreter)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/koverage-0.1.11-pyhdfd78af_0.json declares noarch:python, package_type noarch_python, build pyhdfd78af_0",
+            "/usr/local/bin/koverage is a 254-byte /bin/sh+python console shim importing koverage.__main__",
+            "all koverage payload files are .py/.pyc/.smk/.yaml - no compiled objects",
+            "inspect_elf on /usr/local/bin/python3.11: no libcudart/libamdhip64/libmpi/libfabric in NEEDED; device_code empty",
+            "scan_strings python3.11: 'GCC: (conda-forge gcc 12.3.0-3) 12.3.0', -march=nocona -mtune=haswell",
+            "numpy _multiarray_umath links libcblas.so.3 -> libopenblasp-r0.3.26.so (pthreaded OpenBLAS, CPU only)",
+            "zstandard backend_c links libzstd.so.1 only",
+            "UCX present (/usr/local/lib/libucp.so.0, bin/ucx_info, ibv_*) only as transitive dep of libarrow_flight_transport_ucx.so.1500 from pyarrow; not referenced by koverage or python",
+            "/usr/local/lib/ucx/libuct_cuda.so needs libcudart.so.11.0+libcuda.so.1 but is an optional dlopened UCX transport plugin, and no CUDA runtime ships in the image",
+            "no libfabric/libefa anywhere under /usr/local",
+            "orchestration via Snakemake 7.x; per-rule conda envs (minimap, coverm, jellyfish, zstd) are resolved at runtime, not baked in"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/koverage@sha256:7b9f84a49c90a1462cfbf5fbe183cc0a866d33d4d543d6fcdfbde7a450d96b80",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/koverage:0.1.11--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

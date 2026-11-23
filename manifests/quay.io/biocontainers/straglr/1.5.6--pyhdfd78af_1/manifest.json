@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "straglr",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/straglr.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libz.so.1",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libopenblas.so.0",
+          "libgfortran.so.5"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0 (for native dependencies)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/straglr-1.5.6-pyhdfd78af_1.json",
+            "/usr/local/conda-meta (conda env, no /opt payload)",
+            "inspect_elf /usr/local/bin/python3.12",
+            "inspect_elf pysam libcalignedsegment (rpath leaks /opt/conda/conda-bld/pysam_1770604516144/_build_env/lib)",
+            "find *cud* under /usr -> only libicudata (ICU)",
+            "find libmpi*/*fabric* -> empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/usr/local/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "trf (Tandem Repeat Finder - straglr compiled repeat-detection engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/trf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/trf-4.10.0rc2-h7b50bb2_0.json",
+            "inspect_elf /usr/local/bin/trf",
+            "/usr/local/bin/straglr.py invokes trf via trf_args"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/straglr@sha256:6a58ed9e643251a2f9313396b26f1b92d9e018d7d0213c114e954e29951802a0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/straglr:1.5.6--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

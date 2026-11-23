@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MSAmanda",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/MSAmanda_Standalone_LinuxMac_1.0.0.5243/MSAmanda.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt .NET/CIL release drop, no build logs in image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /home/biodocker/bin/MSAmanda: '#!/bin/bash\\nmono .../MSAmanda.exe $@'",
+            "inspect_elf MSAmanda.exe -> is_elf=false (managed CIL PE)",
+            "inspect_elf /usr/bin/mono -> resolved path /usr/bin/mono-sgen, amd64, needed=[libm,librt,libdl,libpthread,libc,ld-linux], rpath/runpath empty, device_code empty",
+            "scan_strings MSAmanda.exe -> 'v4.0.30319', 'mscorlib', 'Framework'",
+            "scan_strings mono-sgen -> '4.2.1.102', 'Debian', 'mono-project', '-O2', 'configure'",
+            "detect_provenance on install dir and /usr/bin -> build_system unknown, no evidence (no CMakeCache/spack/build logs)",
+            "find / for *Amanda* -> single install tree under /home/biodocker/bin; no second (e.g. CUDA) build present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/msamanda@sha256:5f601055fd8e689735a3c5a3e35a9fc62039d137b51ae33ccbdaaf13062be027",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/msamanda:v1.0.0.5242_cv4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

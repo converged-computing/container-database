@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "i2nca",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/i2nca_agnostic_qc (CPython launcher /usr/local/bin/python3.10)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 74.1.1), pure-python wheel",
+          "compiler": "gcc (Debian 10.2.1-6) for the CPython interpreter",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/site-packages/i2nca-0.3.12.dist-info/WHEEL: Root-Is-Purelib: true, Tag: py3-none-any",
+            "INSTALLER: pip",
+            "entry point scripts /usr/local/bin/i2nca_* use #!/usr/local/bin/python",
+            "libpython3.10.so.1.0 strings: GCC: (Debian 10.2.1-6) -> official python:3.10 Debian bullseye base"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "i2nca (pyM2aia native backend, m2aia 0.5.10 / libM2aiaCore)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/m2aia/bin/libM2aiaCore.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMitkElastix.so",
+          "libMitkDocker.so",
+          "libPocoFoundation.so.92",
+          "libMitkMultilabel.so",
+          "libpthread.so.0",
+          "libMitkCore.so",
+          "libCppMicroServices.so.2.99.0",
+          "libmbilog.so",
+          "libvtkCommonCore-9.1.so.1",
+          "libITKIOImageBase-5.2.so.1",
+          "libITKCommon-5.2.so.1",
+          "libitksys-5.2.so.1",
+          "libitkvnl_algo-5.2.so.1",
+          "libitkvnl-5.2.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake-built MITK/ITK/VTK C++ stack shipped prebuilt inside the m2aia pip wheel",
+          "compiler": "GCC 9.4.0",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.2",
+          "evidence": [
+            "scan_strings libM2aiaCore.so: 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2)'",
+            "no RPATH/RUNPATH; m2aia/Library.py loads deps by hand via ctypes using $M2AIA_PATH",
+            "bundled deps in m2aia/bin: ITK 5.2, VTK 9.1, MITK (libMitkCore.so), CppMicroServices 2.99, Poco, DCMTK/GDCM, HDF5 1.10"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "biocontainers/i2nca@sha256:e8a6b3ca6ba92c5d44b6bb2ab5133b457730b38ea915d9277e0bd38e9ec8ad4d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/i2nca:0.3.12_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

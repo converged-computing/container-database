@@ -1,0 +1,197 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "enteromark amr_module - AMRFinderPlus 4.2.7 (vendored binaries)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/enteromark/modules/amr_module/bin/amrfinder",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary vendored into the noarch wheel (not conda-compiled)",
+          "compiler": "GCC (GNU) 8.5.0 20210514 (Red Hat 8.5.0-28)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED only libstdc++/libm/libgcc_s/libpthread/libc - no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "scan_strings: 'GCC: (GNU) 8.5.0 20210514 (Red Hat 8.5.0-28)' - Red Hat toolchain, not conda's x86_64-conda-linux-gnu gcc 13",
+            "detect_provenance on bin/: no build system markers (opaque prebuilt drop-in)",
+            "device_code: [] (no fatbin/CUDA/HIP sections)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "enteromark amr_module - StxTyper 1.0.45 (vendored binary)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/enteromark/modules/amr_module/bin/stxtyper",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary vendored into the noarch wheel (not conda-compiled)",
+          "compiler": "GCC (GNU) 8.5.0 20210514 (Red Hat 8.5.0-26)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED only libstdc++/libm/libgcc_s/libpthread/libc - no GPU, MPI or fabric libraries",
+            "scan_strings: 'GCC: (GNU) 8.5.0 20210514 (Red Hat 8.5.0-26)' - distinct build id from AMRFinder's 8.5.0-28, so a separate upstream build",
+            "device_code: [] (no embedded device code)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BLAST+ 2.17.0 (search engine driven by enteromark abricate/mlst/amr modules)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0-4 (plus Red Hat GCC 4.8.5 objects from NCBI third-party blobs)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-h66d330f_0.json present",
+            "inspect_elf: NCBI C++ toolkit shared libs resolved via $ORIGIN-relative RPATH; no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-4)'",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local returned []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "enteromark (CLI entry point, noarch Python)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/enteromark",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/enteromark-1.0.0-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/enteromark is a /bin/sh+python shim calling enteromark.enteromark:main",
+            "interpreter: /usr/local/bin/python (CPython 3.14.4, conda python-3.14.4-habeac84_100_cp314)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/enteromark@sha256:f894cc28abc65062055c5231d9d4f69a32829a2cfa87ec39942ae94695295f06",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/enteromark:1.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "snapgene-reader",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/snapgene-reader-0.1.23-pyhdfd78af_0.json shows \"noarch\": \"python\" and \"package_type\": \"noarch_python\"",
+            "package file list contains only .py/.pyc + dist-info metadata -> no compiled code in the application itself",
+            "/usr/local/conda-meta present; detect_provenance -> build_system=conda",
+            "/usr/local/env-activate.sh sets CONDA_PREFIX=/usr/local (single-env biocontainer layout)",
+            "no snapgene console script in /usr/local/bin; entry point is the CPython interpreter importing snapgene_reader",
+            "inspect_elf on /usr/local/bin/python3.13: NEEDED limited to libc/libm/libpthread/libdl/libutil, rpath $ORIGIN/../lib, device_code empty",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned no matches -> no GPU, no MPI, no interconnect libraries",
+            "dependency native extensions (e.g. Bio/cpairwise2.cpython-313-x86_64-linux-gnu.so) are amd64, NEEDED=[libc.so.6] only, device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/snapgene-reader@sha256:d57f5441880d415a2dce7c4c7d2f03d9b1fff0141f303ac2f073d51a20f44734",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/snapgene-reader:0.1.23--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

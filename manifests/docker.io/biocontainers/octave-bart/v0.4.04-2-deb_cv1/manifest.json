@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "BART (Berkeley Advanced Reconstruction Toolbox) v0.4.04",
+        "arch": "amd64",
+        "binary": "/usr/bin/bart",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfftw3f.so.3",
+          "libfftw3f_threads.so.3",
+          "liblapacke.so.3",
+          "libblas.so.3",
+          "libpng16.so.16",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg/debhelper), BioContainers repackaging",
+          "compiler": "GCC (gcc version string present in binary; gcc-8-base installed, Debian buster)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/bart is the only bart ELF in the image (find kind=elf over / for *bart*)",
+            "ELF dynamic linkage read via inspect_elf: interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "Shared-library deps resolved from system Debian packages: libfftw3-single3, liblapacke, libblas3/libopenblas-base, libpng16-16, libgomp1",
+            "No libcudart/libcublas/libcufft or libamdhip64 in NEEDED; no fatbin/device code sections reported",
+            "Strings contain 'CUDA' plus 'compiled without' -> BART's runtime message for a non-CUDA build, i.e. GPU support disabled at compile time",
+            "No libmpi/libmpich/libopen-pal and no libfabric/libefa/libibverbs in NEEDED -> serial, non-MPI build",
+            "/usr/share/doc/bart/README.Debian documents the Debian build linked against FFTW (GPL relicensing note)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/octave-bart@sha256:59e4377280eceee96568d72f2667926a2ce5a5378b1d5ae36f908a224604bd96",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/octave-bart:v0.4.04-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

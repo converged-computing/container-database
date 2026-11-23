@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "turbo-picard",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/turbo-picard",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/turbo-picard-0.1.15-hf5b135f_0.json lists files: bin/turbo-picard",
+            "strings: 'rustc version 1.97.1 (8bab26f4f 2026-07-14)', 'GCC: (conda-forge gcc 14.4.0-7) 14.4.0'",
+            "conda depends: __glibc>=2.17, bzip2, curl, libgcc>=14, liblzma, libzlib, openssl>=3.5.8",
+            "detect_provenance on /usr/local -> conda (/usr/local/conda-meta)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "turbo-picard (picard CLI shim)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/picard",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/turbo-picard-picard-shim-0.1.15-hf5b135f_0.json lists files: bin/picard",
+            "separate build artifact: size 6719224 vs 6718032, sha256 differs from bin/turbo-picard",
+            "strings contain 'picard-shim' and 'rustc version'",
+            "conda depends include 'turbo-picard 0.1.15'; constrains 'picard 0' (replaces Broad picard)",
+            "this is the image's requested_spec (top-level package)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/turbo-picard-picard-shim@sha256:618e6b7a2be3b015711cb0523e7667aeab716a29a334f8db55b2cdece132df1d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/turbo-picard-picard-shim:0.1.15--hf5b135f_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

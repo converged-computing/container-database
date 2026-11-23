@@ -1,0 +1,122 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "clair3",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/libclair3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libpthread.so.0",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libdeflate.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/clair3-2.0.3-py311hbc58adc_0.json lists name=clair3 version=2.0.3 build=py311hbc58adc_0 and files bin/libclair3.so, bin/libclair3.cpython-311-x86_64-linux-gnu.so",
+            "strings in libclair3.so: 'GCC: (conda-forge gcc 14.4.0-4) 14.4.0', '-O3', 'cffi'",
+            "conda deps include pytorch-cpu (CPU-only torch), python 3.11, samtools, longphase, whatshap, parallel, pigz",
+            "no libcudart/libamdhip64 anywhere under /usr/local (find returned empty); torch/lib has only libtorch_cpu.so, no libtorch_cuda.so",
+            "libtorch_cpu.so NEEDED shows MKL + libomp/libgomp (CPU math), no CUDA libs",
+            "entrypoint /usr/local/bin/run_clair3.sh execs python3 run_clair3.py; CPython extension libclair3.cpython-311-x86_64-linux-gnu.so is byte-identical twin of libclair3.so (same build)"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "longphase (bundled phasing tool used by clair3)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/longphase",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe, longphase >=2.0.2 dependency of clair3)",
+          "compiler": "conda-forge gcc 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "clair3 conda-meta depends list contains 'longphase >=2.0.2,<3.0a0'",
+            "strings in /usr/local/bin/longphase: 'GCC: (conda-forge gcc 14.3.0-18) 14.3.0', '-fopenmp'",
+            "inspect_elf NEEDED includes libgomp.so.1 => OpenMP threaded, shared-memory parallel only",
+            "no CUDA/HIP runtime linked and no embedded fatbin device code"
+          ],
+          "flags": [
+            "-fopenmp",
+            "-O2/-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/clair3@sha256:60fef37a5798efacd68118545becd6085694f9b12c022aa15b0ba96dd952a31b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/clair3:2.0.3--py311hbc58adc_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

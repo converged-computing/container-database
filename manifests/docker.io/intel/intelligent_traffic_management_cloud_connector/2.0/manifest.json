@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Intelligent Traffic Management - Cloud Connector (pure-Python; interpreter CPython 3.10)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (distro-packaged CPython; no build metadata in image)",
+          "compiler": "GCC (string present in interpreter binary)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt is empty; no compiled application tree under /opt or /usr/local",
+            "find kind=elf under /app -> [] (application is pure Python: main.py, uploader.py, common/util)",
+            "find kind=elf under /usr/local -> [] (dist-packages are pure-Python: boto3, botocore, requests, elasticsearch, paho-mqtt, urllib3)",
+            "only relevant ELF is the interpreter /usr/bin/python3.10 (ET_DYN, interp /lib64/ld-linux-x86-64.so.2)",
+            "inspect_elf NEEDED = libm, libexpat, libz, libc; no RPATH/RUNPATH; device_code = []",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* over / -> [] : no GPU runtime, no MPI, no libfabric/EFA",
+            "detect_provenance on /app and /usr/bin found no build system, compiler flags or cache files",
+            "/app/requirements.txt pins only pure-Python deps (AWS S3 upload + MQTT subscribe)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intelligent_traffic_management_cloud_connector@sha256:ae7801379d7dfc638e11f81bb32052ee110d3de06759f87b451b2838f5f14a31",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intelligent_traffic_management_cloud_connector:2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-firebrowser (FirebrowseR 1.1.35 on R 4.4.2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, BioContainers image)",
+          "compiler": "gcc",
+          "compiler_version": "10.4.0 (conda-forge gcc 10.4.0-19)",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda-built environment at /usr/local",
+            "/usr/local/conda-meta/r-firebrowser-1.1.35-r44hdfd78af_6.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\", depends only on r-base >=4.4,<4.5.0a0; file list is only DESCRIPTION/NAMESPACE/*.rdb/*.rdx/help/html - zero .so files",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: NEEDED libR.so, libc.so.6; no CUDA/HIP/MPI; device_code empty",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED libblas.so.3, libicuuc.so.75, libgomp.so.1, libpcre2-8, liblzma, libbz2, libz, libreadline.so.8 - no GPU/MPI/fabric libs; device_code empty",
+            "inspect_elf /usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.28.so (soname libopenblas.so.0)",
+            "find lib*cudart* under /usr/local -> [] ; find lib*mpi* -> [] ; find libfabric* -> []",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0', -O2, -march=x86-64, -mtune=generic"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-firebrowser@sha256:1aacca30f64d1ab95eef98d3ca42e693bc12db79ff5591e0f6f1fc6f23f445ca",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-firebrowser:1.1.35--r44hdfd78af_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

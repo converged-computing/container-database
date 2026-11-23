@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pastml",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12 (entry point /usr/local/bin/pastml, noarch Python console script)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0 (interpreter/extensions)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pastml-1.9.51-pyhdfd78af_0.json declares noarch:python, package_type noarch_python, and no compiled files (only .py/.pyc + 4 unix_python_entry_point scripts)",
+            "/usr/local/bin/pastml is a 221-byte #!/usr/local/bin/python3.12 script calling pastml.acr:main",
+            "detect_provenance /usr/local -> build_system=conda, evidence /usr/local/conda-meta",
+            "inspect_elf python3.12: NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "find for libcudart*, libmpi*, lib{fabric,efa,amdhip64,hip*,nccl*,cuda*}* under /usr/local returned empty",
+            "device_code empty on python3.12, numpy _multiarray_umath, scipy _flapack and libopenblas"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pastml@sha256:83ebc156e8ebc78a19e8c5e6d905caa57bae2c3156319626c6b47132ae63d638",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pastml:1.9.51--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

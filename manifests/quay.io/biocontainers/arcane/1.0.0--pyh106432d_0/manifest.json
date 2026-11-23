@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "arcane",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/arcane",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge toolchain (x86_64-conda-linux-gnu); app itself is pure Python, JIT-compiled at runtime by LLVM via numba/llvmlite",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env, detect_provenance)",
+            "/usr/local/conda-meta/arcane-1.0.0-pyh106432d_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", bin/arcane is a unix_python_entry_point",
+            "/usr/local/bin/arcane is a 236-byte python shebang script -> from arcane.arcane.arcane_main import main",
+            "executing ELF is /usr/local/bin/python3.14 (amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib)",
+            "native acceleration is numba/llvmlite JIT: /usr/local/lib/python3.14/site-packages/llvmlite/binding/libllvmlite.so (amd64, NEEDED libz, libzstd, libstdc++, libgcc_s)",
+            "threading layers numba omppool.so -> libgomp.so.1 and tbbpool.so -> libtbb.so.12",
+            "no libcudart/libamdhip64 anywhere under /usr/local (find libcudart* -> empty); numba/cuda/cudadrv/_extras.so has no NEEDED and no fatbin/device code",
+            "no libmpi* under /usr/local/lib; no libfabric/libefa linkage",
+            "helper tool /usr/local/bin/tabix (amd64, htslib: libdeflate/liblzma/libbz2/libz)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/arcane@sha256:a6f20123c00564bffa995a1bc627b4f22172a020f915ffc8943796cf2d645609",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/arcane:1.0.0--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

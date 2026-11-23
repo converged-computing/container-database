@@ -1,0 +1,104 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FFmpeg (media segmenter/remux engine invoked by vss-recall-bridge)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ffmpeg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libavdevice.so.61",
+          "libavfilter.so.10",
+          "libavformat.so.61",
+          "libavcodec.so.61",
+          "libpostproc.so.58",
+          "libswresample.so.5",
+          "libswscale.so.8",
+          "libavutil.so.59",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian distribution package (apt), FFmpeg 7.x soname set (libavcodec.so.61.19.101)",
+          "compiler": "Debian GCC toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "configure line in binary: --enable-gpl --enable-gnutls --enable-opencl --enable-opengl --enable-libvpl --enable-libx265 --enable-libvpx ... ('Debian' string present)",
+            "/usr/lib/x86_64-linux-gnu/libavcodec.so.61.19.101 NEEDED includes libva.so.2 and libvpl.so.2",
+            "no libcuda/libcudart/libnvidia-encode in NEEDED chain"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vss-recall-bridge (Intel SWLP VSS Recall Bridge FastAPI service)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "source-built CPython 3.11 (configure/make) in /usr/local, app shipped as pure Python at /app/app",
+          "compiler": "GCC (Debian 14.2.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/python3.11 RUNPATH=$ORIGIN/../lib with /usr/local/lib/libpython3.11.so.1.0",
+            "strings in libpython3.11.so.1.0: 'GCC: (Debian 14.2.0-19)'",
+            "/app/requirements.txt: fastapi, uvicorn[standard], httpx, pydantic, pyyaml, tenacity",
+            "site-packages native wheels only: pydantic_core, uvloop, httptools, watchfiles, websockets, _yaml - all link libc/libgcc only",
+            "/etc/os-release Debian 13 trixie"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/swlp-vss-recall-bridge@sha256:1593f584f30704675b9c2bf265dd89b56049f709b5a979cf19ace31541e900d6",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/swlp-vss-recall-bridge:2026.2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

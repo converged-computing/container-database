@@ -1,0 +1,142 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vsearch (itsxpress compute dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0-18",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/vsearch-2.31.0-hd2be7a0_0.json: url https://conda.anaconda.org/bioconda/linux-64/vsearch-2.31.0-hd2be7a0_0.conda, depends __glibc>=2.17, libstdcxx>=14, libzlib, bzip2",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi, no libgomp -> CPU-only, pthread threading",
+            "scan_strings: GCC: (conda-forge gcc 14.3.0-18) 14.3.0; sse4/avx2 runtime-dispatch strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER hmmsearch (itsxpress compute dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/hmmsearch: NEEDED libmpi.so.40",
+            "/usr/local/conda-meta/hmmer-3.4-h7d74f8d_5.json depends: gsl >=2.7, libblas >=3.11.0, libgcc >=14, openmpi >=4.1.6,<5.0a0",
+            "inspect_elf /usr/local/lib/libmpi.so.40 (40.30.6) and libopen-pal.so.40 (40.30.3)",
+            "find for lib{fabric,efa,ucp,ucs,psm2,ibverbs,open-pal}*.so* in /usr/local/lib returned []",
+            "scan_strings: GCC: (conda-forge gcc 14.3.0-19)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "itsxpress",
+        "arch": "noarch (python entrypoint; CPython 3.14 amd64)",
+        "binary": "/usr/local/bin/itsxpress",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "python3.14 (ELF amd64: libpthread.so.0, libdl.so.2, libutil.so.1, libm.so.6, libc.so.6)"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "none (pure Python)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/itsxpress-2.2.0-pyhdfd78af_0.json: noarch, url file:///opt/mambaforge/envs/bioconda/conda-bld/noarch/itsxpress-2.2.0-pyhdfd78af_0.conda",
+            "depends: biopython >=1.79, hmmer >=3.1b2, python >=3.8, pyzstd, vsearch >=2.21.1",
+            "/usr/local/bin/itsxpress is a #!/usr/local/bin/python3.14 script calling itsxpress.main:main",
+            "site-packages/itsxpress (pure Python, SeqSample.py shells out to vsearch and hmmsearch)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib (python3.14)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/itsxpress@sha256:ff3e62b0fffb78b35aad78d0a8dead7c1a5ae040974b9d48b468ced9dcaf11a4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/itsxpress:2.2.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

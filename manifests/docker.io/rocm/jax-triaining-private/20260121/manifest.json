@@ -1,0 +1,173 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "JAX ROCm PJRT plugin (jax-rocm7-pjrt / XLA GPU backend)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/jax_plugins/xla_rocm7/xla_rocm_plugin.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1",
+            "librocm-core.so.1",
+            "librocm_smi64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocprofiler-sdk-attach.so.1",
+          "librocprofiler-sdk-rocattach.so.1",
+          "librocprofiler-sdk-rocpd.so.1",
+          "librocprofiler-sdk-roctx.so.1",
+          "librocprofiler-sdk.so.1",
+          "librccl.so.1",
+          "librocm-core.so.1",
+          "libamdhip64.so.7",
+          "libhiprtc-builtins.so.7",
+          "libhiprtc.so.7",
+          "libroctracer64.so.4",
+          "libroctx64.so.4",
+          "libhsa-runtime64.so.1",
+          "librocm_smi64.so.1",
+          "librocprofiler-register.so.0",
+          "libnuma.so.1",
+          "libhipsolver.so.1",
+          "librocsparse.so.1",
+          "libamd_comgr.so.3",
+          "librocsolver.so.0",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (rocm-jax repo /opt/rocm-jax/jax_rocm_plugin)",
+          "compiler": "clang 18.1.8 (/usr/lib/llvm-18/bin/clang-18) + ROCm hipcc/comgr",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-jax/jax_rocm_plugin/.jax_configure.bazelrc (TF_ROCM_AMDGPU_TARGETS=gfx942,gfx950; ROCM_PATH=/opt/rocm-7.1.1)",
+            "dist-info METADATA: 'JAX XLA PJRT Plugin for AMD GPUs (ROCm:7.1.1)'",
+            "inspect_elf NEEDED libamdhip64.so.7 + librccl.so.1",
+            "device_code sections .hip_fatbin/.hipFatBinSegment",
+            "gfx strings found in binary (gfx93x/gfx9xx)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../rocm/lib",
+          "$ORIGIN/../../rocm/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "jaxlib (JAX CPU backend / XLA PJRT CPU)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/jaxlib/_jax.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjax_common.so",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel 7.4.1 (self-built from source tree /opt/jax)",
+          "compiler": "clang 18.1.8 (/usr/lib/llvm-18/bin/clang-18)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/jax/.jax_configure.bazelrc",
+            "/opt/jax/bazel-7.4.1-linux-x86_64",
+            "dist-info: jaxlib-0.8.2.dev0+selfbuilt",
+            "scan_strings _jax.so -> 'clang version 18.1.8'",
+            "bazel $ORIGIN/_solib_local runpath in ELF"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_local/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/lib_jax_1_shared_object.so.runfiles/__main__/_solib_local/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "libtpu (XLA TPU PJRT plugin, vendor prebuilt)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/libtpu/libtpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binary wheel (not built in this image)",
+          "compiler": "unknown (no compiler strings / no source tree present)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: libtpu-0.0.30",
+            "inspect_elf: only libc/libm/libdl/librt NEEDED, no rpath, no device_code",
+            "pulled in transitively by maxtext 0.1.1 dependency set"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/jax-triaining-private@sha256:8126830088e9aa530fca93d5bb54688f5229d407fdafd801ad24067085a4ff5c",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/jax-triaining-private:20260121",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

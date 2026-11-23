@@ -1,0 +1,57 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "istioctl",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/istioctl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (static, no detectable HPC build system)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.21.5",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, NEEDED=[], RPATH/RUNPATH=[] -> fully static binary",
+            "detect_provenance /usr/local/bin: build_system=unknown, no compiler/flags evidence",
+            "scan_strings: go1.21.5, istio.io/istio, vcs.revision, GOARCH/GOAMD64, buildmode -> Go-built Istio CLI, version string 1.19.5",
+            "find /usr -name lib*{cudart,amdhip64,mpi,fabric,efa,nccl,rccl}* -> no matches: no GPU, MPI or fabric libraries present in image",
+            "scan_strings for libcudart.so/libamdhip64/libmpi.so/libfabric.so -> no matches (bare 'cuda'/'mpi' substrings only, no library linkage)",
+            "/opt and /usr/local/lib are empty; /usr/local/bin/istioctl is the only non-distro application binary"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/istioctl@sha256:1d93b3421159e000d1f97583d4325dc6e3b70a4d32f01b32bbbebbb8c1c525ad",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/istioctl:1.19.5-intel.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

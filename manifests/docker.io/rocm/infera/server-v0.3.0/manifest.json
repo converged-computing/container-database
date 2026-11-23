@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AMD Infera (infera server / router control plane), image tag server-v0.3.0",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools (pure-Python wheel) on a source-built CPython",
+          "compiler": "gcc (Debian 14.2.0-19) for the CPython interpreter; application itself is not compiled",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/site-packages/amd_infera-0.0.0.dist-info/WHEEL: 'Root-Is-Purelib: true', 'Tag: py3-none-any', 'Generator: setuptools (84.0.0)'",
+            "direct_url.json: {\"url\": \"file:///app\"} -> pip install from in-image source tree /app",
+            "/app/pyproject.toml: name=amd-infera, setuptools_scm fallback_version=0.0.0; comments state 'framework comes from the vendor base image, not pip' and 'torch and the serving engine (vllm) come from the engine base image, not pip'",
+            "entry_points.txt: inferasim, infera-preflight, infera-projection, infera-kvd-probe, infera-kvd-l3-bench (all pure-Python console scripts)",
+            "find for *.so under site-packages/infera: none -> no compiled extension in the application package",
+            "libpython3.10.so.1.0 strings: 'GCC: (Debian 14.2.0-19)'; interpreter RUNPATH $ORIGIN/../lib (CPython 3.10 built into /usr/local)",
+            "GPU/interconnect search across whole filesystem returned nothing: libamdhip64*, libcudart*, *hsa*, *rccl*, *torch*, libmpi*, libfabric*, libibverbs* all absent",
+            "infera/engine/{dsv4_gfx942.py, rocm_dsa_env.py, rocm_rdma_env.py} reference ROCm/gfx942 only as env/config emitted for *remote* engine workers",
+            "infera/server/launch_rust.py expects an optional 'infera-router' Rust binary; no such ELF exists in this image (find returned none)",
+            "/app/README.md lists sibling images rocm/infera:{sglang,vllm,atom,kvd,server} -> this image is only the 'server' control-plane variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "rocm/infera@sha256:6e961b26518538d3e662548a0b43ea0873bd25bc2cb13c975cab75a0c65e3574",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/infera:server-v0.3.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

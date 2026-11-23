@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gaudi-metric-exporter (rhlml HLML helper)",
+        "arch": "amd64",
+        "binary": "/usr/bin/rhlml",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhlml.so",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust)",
+          "compiler": "rustc",
+          "compiler_version": "",
+          "evidence": [
+            "Makefile 'update' target: cd rhlml && cargo update; cd rhlml/hlml-sys && cargo update; cd rhlml/hlml && cargo update",
+            "source dir /usr/local/go/src/metric-exporter/rhlml",
+            "strings: rustc, cargo, hlml",
+            "ELF ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2, NEEDED libhlml.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gaudi-metric-exporter (metric-exporter)",
+        "arch": "amd64",
+        "binary": "/usr/bin/metric-exporter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "make + go build",
+          "compiler": "go",
+          "compiler_version": "go1.26.7",
+          "evidence": [
+            "/usr/local/go/src/metric-exporter/Makefile target build/bin: CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -mod=readonly -gcflags='all=-spectre=all -N -l' -ldflags='all=-s -w' -a -o bin/metric-exporter",
+            "strings: go1.26.7, GOARCH, GOAMD64, CGO_ENABLED, prometheus",
+            "ET_EXEC with no interpreter and no NEEDED -> fully static pure-Go binary",
+            "source tree /usr/local/go/src/metric-exporter (exporter.go, device.go 'habanalabs_device_config' / 'Gaudi device configuration', main.go port 41611)"
+          ],
+          "flags": [
+            "CGO_ENABLED=0",
+            "-trimpath",
+            "-mod=readonly",
+            "-gcflags=all=-spectre=all -N -l",
+            "-ldflags=all=-s -w",
+            "-a"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/gaudi-metric-exporter@sha256:4e36c317ec4896db03299b45b5a2277e9865c69af7b161be91298e9f41b9d5a5",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/gaudi-metric-exporter:1.24.2-481",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

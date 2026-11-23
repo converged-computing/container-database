@@ -1,0 +1,98 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pegasusio (pegasusio CLI, Pegasus I/O backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/pegasusio/cylib/io.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "gcc (conda-forge gcc 13.3.0-2) 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pegasusio-0.10.0-py310h1fe012e_0.json present",
+            "scan_strings on io .so -> 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0', 'cython'",
+            "distinct build from pegasuspy: different GCC toolchain (13.3.0 vs 14.3.0) and separate conda package/build string",
+            "entrypoint /usr/local/bin/pegasusio",
+            "inspect_elf NEEDED = [libc.so.6] only; no GPU/MPI/fabric libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pegasuspy (pegasus CLI)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/pegasus/cylib/fast_utils.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "gcc (conda-forge gcc 14.3.0-18) 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pegasuspy-1.10.2-py310h7c10099_1.json lists bin/pegasus and the three cylib .so files",
+            "scan_strings on fast_utils .so -> 'GCC: (conda-forge gcc 14.3.0-18) 14.3.0', 'cython', 'conda'",
+            "entrypoint /usr/local/bin/pegasus is a python shim calling pegasus.__main__:main",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED of any cylib extension",
+            "no CUDA packages in /usr/local/conda-meta; no libcudart found anywhere under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pegasuspy@sha256:75a0d79db51ad516b538a7d8b9debbffc0235a7d70ea38482a1ce2255ba92d2d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pegasuspy:1.10.2--py310h7c10099_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

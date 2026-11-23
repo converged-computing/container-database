@@ -1,0 +1,192 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "netCDF-C tools (ncdump, esme_netcdf-c_psmpi_4_3_2 4.9.3)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ncdump",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnetcdf.so.22",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.4.0 (conda-forge)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history",
+            "inspect_elf /usr/local/lib/libnetcdf.so.22.1.0 NEEDED includes libmpi.so.0",
+            "scan_strings libnetcdf: GCC: (conda-forge gcc 13.4.0-19)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PnetCDF tools (ncmpidump, esme_pnetcdf_psmpi_4_3_2 1.14.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ncmpidump",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.0"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpnetcdf.so.7",
+          "libpthread.so.0",
+          "libmpi.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.4.0 (conda-forge) via mpicc",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history",
+            "inspect_elf shows direct libmpi.so.0 dependency",
+            "find / for libmpi* => empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Parallel HDF5 tools (ph5diff, esme_hdf5_psmpi_4_3_2 2.0.0)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ph5diff",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.0"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5_tools.so.320",
+          "libhdf5.so.320",
+          "libmpi.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.4.0 (conda-forge) via mpicc",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history",
+            "inspect_elf /usr/local/bin/ph5diff",
+            "inspect_elf /usr/local/lib/libhdf5.so.320.0.0 NEEDED libmpi.so.0 + libsz.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "netcdf-fortran (esme_netcdf-fortran_psmpi_4_3_2 4.6.2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libnetcdff.so.7.2.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnetcdf.so.22",
+          "libgfortran.so.5",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc/gfortran 13.4.0 (conda-forge gcc 13.4.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history (conda create ... esme_netcdf-fortran_psmpi_4_3_2=4.6.2=hc720fc4_1)",
+            "/usr/local/lib/libnetcdff.settings",
+            "/usr/local/bin/nf-config",
+            "scan_strings: GCC: (conda-forge gcc 13.4.0-19)",
+            "no libmpi*.so anywhere in image (find / returned none)"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O2",
+            "-ftree-vectorize",
+            "-fPIC",
+            "-fstack-protector-strong",
+            "-fallow-argument-mismatch",
+            "-Wl,--disable-new-dtags"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/esme_netcdf-fortran_psmpi_4_3_2@sha256:574baf07efd92ec9c7c51b96bac590dcc67aed1cbdc72307abd9af65577653b7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/esme_netcdf-fortran_psmpi_4_3_2:4.6.2--hc720fc4_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

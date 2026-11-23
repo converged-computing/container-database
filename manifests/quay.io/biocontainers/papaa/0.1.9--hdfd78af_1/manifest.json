@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "papaa (PanCancer Aberrant Pathway Activity Analysis) \u2014 Python pipeline runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/papaa-0.1.9-hdfd78af_1.json: \"noarch\": \"generic\", subdir=noarch, no compiled files listed",
+            "papaa ships only bin/*.py and bin/*.R scripts (9 Python CLI entrypoints) - no ELF of its own",
+            "scripts are #!/usr/bin/env python3 -> executed by /usr/local/bin/python3.9",
+            "conda toolchain present: x86_64-conda-linux-gnu-gcc, /usr/local/x86_64-conda-linux-gnu",
+            "numpy/core/_multiarray_umath.cpython-39-x86_64-linux-gnu.so NEEDED libcblas.so.3 -> libopenblasp-r0.3.12.so (SONAME libopenblas.so.0, pthreaded OpenBLAS 0.3.12)",
+            "scipy/sklearn stack: scikit-learn, pandas, statsmodels, seaborn, plotnine per conda depends"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "papaa (PanCancer Aberrant Pathway Activity Analysis) \u2014 R analysis/plotting runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/papaa-0.1.9-hdfd78af_1.json lists bin/papaa_compare_within_models.R, bin/papaa_targene_pharmacology.R, bin/papaa_targene_summary_figures.R",
+            "Rscript ELF rpath $ORIGIN/../lib/R/lib resolves to /usr/local/lib/R/lib/libR.so",
+            "libR.so NEEDED: libblas.so.3, libgomp.so.1, libreadline.so.8, libpcre2-8.so.0, liblzma.so.5, libbz2.so.1.0, libz.so.1, libiconv.so.2, libicuuc.so.68, libicui18n.so.68",
+            "libblas.so.3 -> /usr/local/lib/libopenblasp-r0.3.12.so (SONAME libopenblas.so.0)",
+            "libgomp.so.1 => OpenMP threading available in R numeric kernels"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/papaa@sha256:fe74b765a92283b7c1cd7664dfeafed96b8b86e2b48b9ebc2324726d57b00a5a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/papaa:0.1.9--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

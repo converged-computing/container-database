@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ampliclip",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ampliclip",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda gcc toolchain (x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda env at /usr/local",
+            "/usr/local/conda-meta/ampliclip-1.2-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, depends=[biopython>=1.80, pysam>=0.20, python>=3.7]",
+            "/usr/local/bin/ampliclip is a 204-byte sh/python wrapper: exec /usr/local/bin/python, imports ampliclip.ampliclip:main",
+            "pure-Python payload at /usr/local/lib/python3.13/site-packages/ampliclip/ (ampliclip.py 15KB)",
+            "executing ELF /usr/local/bin/python3.13: amd64, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib, NEEDED libpthread/libdl/libutil/libm/libc only",
+            "native dep /usr/local/lib/python3.13/site-packages/pysam/libchtslib.cpython-313-x86_64-linux-gnu.so: NEEDED libz, libdeflate, liblzma, libbz2, libm, libcurl, libcrypto; RPATH includes /opt/conda/conda-bld/pysam_1777326078141/_build_env/lib",
+            "no libcudart/libamdhip64 anywhere under /usr/local (find returned empty)",
+            "no libmpi* under /usr/local and no libfabric* under /usr",
+            "strings in python3.13 show GCC + conda build toolchain, -O3/-O2, no -march= specialization of the app"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ampliclip@sha256:3d64cb425e356007171e304a7059cef00655452cfda80995824e976827e234d1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ampliclip:1.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

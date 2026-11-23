@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "slurm",
+        "arch": "amd64",
+        "binary": "/usr/sbin/slurmd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libslurmfull.so",
+          "libm.so.6",
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "evidence": [
+            "/opt/docker-recipes/buildslurm.dockerfile (git clone -b slurm-25-11-6-1 SchedMD/slurm, configure line)",
+            "/opt/slurm-build-info/config.log + make.log (autotools build logs)",
+            "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) string in /usr/sbin/slurmd",
+            "inspect_elf linkage of slurmd/slurmctld/slurmstepd/slurmdbd/slurmrestd/srun: only libslurmfull.so + glibc, RUNPATH /usr/lib64/slurm",
+            "no libcudart/libnvidia-ml/libamdhip64/libfabric/libmpi anywhere under /usr (find returned empty)",
+            "plugin dir /usr/lib64/slurm: mpi_pmi2.so, mpi_cray_shasta.so (no mpi_pmix), gpu_nvidia.so/gpu_generic.so/gpu_nrt.so link only libc (NVML/ROCm resolved at runtime via dlopen)",
+            "auth_munge.so -> libmunge.so.2 (Ubuntu munge 0.5.15-4ubuntu0.1, CVE-2026-25506 patched per /opt/docker-recipes/munge-version-info.txt)",
+            "image base ubuntu 24.04, glibc interpreter /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib64/slurm"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/slurm@sha256:4fad3fa68c10afb9078f711c34f1cdf6bcd70613d6644f37efbd085b3063e21e",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/slurm:25.11.6_ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Hi-Corrector 1.2 (serial/shared-memory tools: ic, ic_mes, split_data, export_norm_data)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ic",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda package hi-corrector-1.2-h719ac0c_5)",
+          "compiler": "conda-forge gcc 13.4.0-4",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hi-corrector-1.2-h719ac0c_5.json lists bin/ic, bin/ic_mes, bin/split_data, bin/export_norm_data",
+            "detect_provenance: build_system=conda via /usr/local/conda-meta",
+            "scan_strings .comment: 'GCC: (conda-forge gcc 13.4.0-4)'",
+            "package depends: libgcc >=13, libstdcxx >=13, _openmp_mutex, libgomp, openmpi >=4.1.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Hi-Corrector 1.2 (MPI-parallel tools: ic_mep, split_data_parallel)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ic_mep",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda package hi-corrector-1.2-h719ac0c_5)",
+          "compiler": "conda-forge gcc 13.4.0-4",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/ic_mep NEEDED includes libmpi.so.40",
+            "/usr/local/bin/split_data_parallel has identical linkage (libm, libmpi.so.40, libpthread, libc)",
+            "conda-meta/openmpi-4.1.6-hc5af2df_101.json present; mpirun/ompi_info in /usr/local/bin",
+            "scan_strings .comment: 'GCC: (conda-forge gcc 13.4.0-4)'",
+            "no libfabric/libefa/UCX present; BTLs found: tcp, vader, sm, self, openib, smcuda"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hi-corrector@sha256:b28ab0cf62cf0e8cbfd1eafa14429e43c257851b26111321c4725398bbf190eb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hi-corrector:1.2--h719ac0c_5",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

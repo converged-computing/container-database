@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mrbayes (mrbayes_volpiano) 3.2.7a \u2014 serial/CPU",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhmsbeagle.so.1",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.4.0-5 (13.4.0)",
+          "evidence": [
+            "/usr/local/conda-meta/mrbayes_volpiano-3.2.7a-hd0d793b_0.json lists bin/mb and bin/mb-mpi",
+            "inspect_elf: no libmpi in NEEDED -> serial build",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-5) 13.4.0'; no MPI string match",
+            "BEAGLE plugins present are CPU/SSE only (libhmsbeagle-cpu, libhmsbeagle-cpu-sse); no -cuda/-opencl plugin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mrbayes (mrbayes_volpiano) 3.2.7a \u2014 MPI",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mb-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhmsbeagle.so.1",
+          "libm.so.6",
+          "libmpi.so.40",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.4.0-5 (13.4.0)",
+          "evidence": [
+            "/usr/local/conda-meta/mrbayes_volpiano-3.2.7a-hd0d793b_0.json",
+            "inspect_elf: NEEDED includes libmpi.so.40 -> Open MPI 4.x ABI",
+            "scan_strings on mb-mpi matched 'MPI' and 'BEAGLE'",
+            "conda openmpi stack present: mpirun/mpiexec/ompi_info, .openmpi-post-link.sh",
+            "no libcudart/libamdhip64 and no fatbin device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mrbayes_volpiano@sha256:421efe16da5455d43341cb2127ec22a67a8c6c2bfcdc21e5c5cac193a8b42bae",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mrbayes_volpiano:3.2.7a--hd0d793b_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

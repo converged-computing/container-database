@@ -1,0 +1,132 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "RFdiffusion (AMD DGL graph backend, used by SE3Transformer)",
+        "arch": "amd64",
+        "binary": "/src/dgl/build/libdgl.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhipsparse.so.4",
+          "libhipblas.so.3",
+          "libgomp.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake + ninja (source build from /src/dgl, editable install amd_dgl-2.4.0+amd0.torch2.7.1.rocm7.0.0.git698b58a9.ubuntu22.4)",
+          "compiler": "/usr/bin/c++ (GCC 11) with HIP device compilation",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance /src/dgl/build (cmake, build.ninja, CMakeCache.txt)",
+            "inspect_elf libdgl.so NEEDED/RUNPATH/.hip_fatbin",
+            "inspect_elf libdgl_sparse_pytorch_2.7.1.so",
+            "/opt/docker-recipes/Dockerfile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/lib/gcc/x86_64-linux-gnu/11",
+          "/opt/rocm-7.0.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RFdiffusion (PyTorch ROCm compute backend)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.10/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "libaotriton_v2.so.0.9.2",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libpthread.so.0",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (AMD ROCm PyTorch build) in venv /opt/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/device_code of libtorch_hip.so",
+            "/opt/venv/lib/python3.10/site-packages/torch/version.py",
+            "dist-info torch-2.7.1+rocm7.0.0.lw.git698b58a9",
+            "find for libmpi*/libfabric* returned []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/rfdiffusion@sha256:152ad34f2e654dec20e25fff1152cfe4ce4f46ba17a6b369d264096e0b1bc879",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/rfdiffusion:v1.1.0-rocm7.0.0_dgl2.4.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

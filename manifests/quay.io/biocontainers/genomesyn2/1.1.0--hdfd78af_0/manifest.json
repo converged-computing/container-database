@@ -1,0 +1,302 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MMseqs2 (GenomeSyn2 backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mmseqs2-18.8cc5c-hd6d6fdc_0.json (url https://conda.anaconda.org/bioconda/linux-64/)",
+            "inspect_elf: .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present, NO libcudart in NEEDED -> CUDA runtime statically linked",
+            "scan_strings: sm_90, 'cuda', 'CUDA'",
+            "no libcudart* found anywhere under /usr/local",
+            "binary size 206 MB (embedded device code)",
+            "libgomp.so.1 -> OpenMP threaded CPU path"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GenomeSyn2 (driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/GenomeSyn2.pl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "perl >=5.32 (/usr/local/bin/perl5.32.1)",
+          "perl-bioperl-core",
+          "perl-svg",
+          "python >=3.8",
+          "cairosvg"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/genomesyn2-1.1.0-hdfd78af_0.json: \"noarch\": \"python\", subdir noarch",
+            "files list = bin/GenomeSyn2, *.pl, run_*.sh (interpreted scripts only, no ELF)",
+            "GenomeSyn2.pl dispatches run_mummer.sh/run_minimap2.sh/run_blastp.sh/run_mmseqs.sh/run_diamond.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DIAMOND (GenomeSyn2 backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0 / 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/diamond-2.1.22-h13889ed_0.json",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-17)', 'GCC: (conda-forge gcc 14.3.0-7)', 'AVX2'",
+            "inspect_elf: no libcudart/libamdhip64, no fatbin sections"
+          ],
+          "flags": [
+            "AVX2 runtime-dispatch kernels"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MUMmer4 / nucmer (GenomeSyn2 backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/nucmer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libumdmummer.so.0",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mummer4-4.0.1-pl5321h9948957_0.json",
+            "inspect_elf nucmer: links private libumdmummer.so.0 via $ORIGIN/../lib",
+            "inspect_elf /usr/local/lib/libumdmummer.so.0.0.0: only libstdc++/libm/libc/libgcc_s, no GPU or MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (GenomeSyn2 backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.30-h577a1d6_0.json",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2) 13.3.0', '-march=nocona', 'sse4'",
+            "inspect_elf: no CUDA/HIP libs, no device_code sections"
+          ],
+          "flags": [
+            "-march=nocona (conda x86-64 baseline)",
+            "SSE4 kernels"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ blastp (GenomeSyn2 backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta present for blast dependency chain; genomesyn2 depends on 'blast'",
+            "inspect_elf blastp: NCBI C++ toolkit shared libs resolved through $ORIGIN/../lib/ncbi-blast+",
+            "no libcudart/libamdhip64 in NEEDED, no fatbin sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/genomesyn2@sha256:fbc575403a7c188c7496fcc0a0ac8ee38e0d0f31c2920fc03f77988448e39ef4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/genomesyn2:1.1.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

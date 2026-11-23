@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "agsyn (pipeline driver / scripts)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/abysw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/agsyn-0.6.1-hdfd78af_0.json: \"noarch\":\"generic\", \"subdir\":\"noarch\"",
+            "abysw is a Perl script (kind=file, 70116 bytes), not ELF",
+            "payload = share/agsyn/{perl,R,shell} scripts + Gallus_gallus reference data"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "agsyn - bundled platanus_b assembler (OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/platanus_b",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream binary vendored into conda noarch package",
+          "compiler": "GCC",
+          "compiler_version": "11.4.1 20230605 (Red Hat 11.4.1-2)",
+          "evidence": [
+            "listed in agsyn-0.6.1-hdfd78af_0.json files as bin/platanus_b",
+            "scan_strings: 'GCC: (GNU) 11.4.1 20230605 (Red Hat 11.4.1-2)' - Red Hat toolchain, NOT the x86_64-conda-linux-gnu compiler present in image",
+            "ET_EXEC (statically positioned exe), interpreter /lib64/ld-linux-x86-64.so.2",
+            "NEEDED libgomp.so.1 => OpenMP shared-memory threading",
+            "no libcudart/libamdhip64/libmpi in NEEDED; device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "agsyn - bundled NCBI ORFfinder",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ORFfinder",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1",
+          "libuv.so.1",
+          "libnghttp2.so.14",
+          "libresolv.so.2",
+          "libdl.so.2",
+          "libdw.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt NCBI C++ Toolkit binary vendored into conda noarch package",
+          "compiler": "GCC",
+          "compiler_version": "4.8.5 20150623 (Red Hat 4.8.5-44)",
+          "evidence": [
+            "listed in agsyn-0.6.1-hdfd78af_0.json files as bin/ORFfinder (24708648 bytes)",
+            "scan_strings: 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-44)' - very old Red Hat toolchain, mostly static NCBI toolkit",
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2",
+            "NEEDED has no libgomp/libpthread-based MPI, no libcudart/libamdhip64; device_code empty",
+            "libuv/libnghttp2/libresolv => NCBI network-aware toolkit, not interconnect"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/agsyn@sha256:354de98d3a3b120011178f3f3789953b779c84fc1e772fa50a657a79aed06a0c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/agsyn:0.6.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nutsqlite (NUT nutrition software, /usr/bin/nut Tcl script run via tclsh8.6)",
+        "arch": "amd64",
+        "binary": "/usr/bin/tclsh8.6",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtcl8.6.so",
+          "libdl.so.2",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian/dpkg prebuilt distro packages (biocontainers deb_cv1 image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/nutsqlite.list shows package ships only /usr/bin/nut, /usr/bin/update-nut (Tcl scripts), docs and icons - no compiled binary",
+            "/usr/bin/nut is not an ELF: '#!/bin/sh ... exec tclsh \"$0\" \"$@\"' Tcl/Tk program (NUT, Jim Jozwiak)",
+            "/usr/share/doc/nutsqlite/copyright: Debian packaging by Iain R. Learmonth, upstream NUTsqlite from nut.sourceforge.net",
+            "inspect_elf /usr/bin/tclsh8.6: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libtcl8.6.so, no RPATH/RUNPATH, no device code",
+            "Script requires 'package require sqlite3' -> /usr/lib/tcltk/sqlite3/libtclsqlite3.so (NEEDED libsqlite3.so.0, libc.so.6; no GPU/MPI)",
+            "No libcudart/libamdhip64/libmpi/libfabric anywhere in linkage; no fatbin sections"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/nutsqlite@sha256:ec032ac421a3c1efc8d2c5019ffa27374f8cf296122f4b7215063bcb4750a500",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/nutsqlite:v2.0.6-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

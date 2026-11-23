@@ -1,0 +1,122 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OpenMM 8.1.1 (CUDA platform plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/openmm/lib/plugins/libOpenMMCUDA.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenMM.so.8.1",
+          "libcuda.so.1",
+          "libcufft.so.11",
+          "libnvrtc.so.12",
+          "libatomic.so.1",
+          "libnvhpcatm.so",
+          "libstdc++.so.6",
+          "libnvomp.so",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgcc_s.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (inferred; no CMakeCache.txt retained in image)",
+          "compiler": "nvc++ (NVIDIA HPC SDK 23.1) with gcc 11.3.0 host toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /opt/nvidia/hpc_sdk/Linux_x86_64/23.1/compilers/lib",
+            "NEEDED libnvc.so/libnvomp.so/libnvhpcatm.so/libnvcpumath-avx2.so = NVIDIA HPC SDK runtime",
+            "strings: 'nvc++', '23.1', 'cuda/12', 'GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0'",
+            "CUDA 12.0 toolkit at /usr/local/cuda-12.0; libcufft.so.11 / libnvrtc.so.12"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/23.1/compilers/lib",
+          "/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMM 8.1.1 (CPU/Reference platform)",
+        "arch": "amd64",
+        "binary": "/usr/local/openmm/lib/plugins/libOpenMMCPU.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenMM.so.8.1",
+          "libatomic.so.1",
+          "libnvhpcatm.so",
+          "libstdc++.so.6",
+          "libnvomp.so",
+          "libnvcpumath-avx2.so",
+          "libnvc.so",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (inferred; no CMakeCache.txt retained in image)",
+          "compiler": "nvc++ (NVIDIA HPC SDK 23.1) with gcc 11.3.0 host toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "No CUDA/HIP libraries in NEEDED of libOpenMM.so.8.1, libOpenMMCPU.so, libOpenMMPME.so or bin/TestReferenceHarmonicBondForce",
+            "libnvomp.so => OpenMP threading for CPU platform",
+            "libnvcpumath-avx2.so => AVX2 CPU math path",
+            "companion plugins: libOpenMMAmoebaReference.so, libOpenMMDrudeReference.so, libOpenMMRPMDReference.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/hpc_sdk/Linux_x86_64/23.1/compilers/lib",
+          "/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/openmm@sha256:22dd2b1650a35f280cbcc8c4e261a90ce832c38c171839ef4d756bfbcc0e2fbc",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/openmm:8.1.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

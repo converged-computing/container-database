@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "IGoR (Inference and Generation of Repertoires)",
+        "arch": "amd64",
+        "binary": "/usr/bin/igor",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.23",
+          "libcblas.so.3",
+          "libjemalloc.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package build (dpkg/debhelper; upstream IGoR uses autotools)",
+          "compiler": "GCC (g++) - 'GCC'/'gcc' strings present in binary, libstdc++/libgcc_s/libgomp linkage",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/igor is the only igor ELF in the image (find / -kind elf)",
+            "/usr/share/doc/igor/copyright: Upstream-Name: IGoR, Source: https://github.com/qmarcou/IGoR, debian/* Copyright 2018 Steffen Moeller (Debian Med)",
+            "/usr/share/doc/igor/changelog.Debian.gz + changelog.gz present => installed from .deb, not built in-container",
+            "Files-excluded: libs (Debian repack, matches 'dfsg' in image tag)",
+            "inspect_elf: ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH (system library paths only)",
+            "scan_strings version hits: 1.3.0 (matches image tag v1.3.0)",
+            "detect_provenance found no build system / CMakeCache / spack metadata in /usr/bin or /usr/share/doc/igor => no in-image compilation"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/igor@sha256:69d231d227c2614693567f5eff9b353bed8b0a442f426361d0c7eed69187819b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/igor:v1.3.0dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

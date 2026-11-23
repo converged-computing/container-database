@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FIS GT.M (MUMPS database / language runtime) V6.3-000A",
+        "arch": "amd64",
+        "binary": "/usr/lib/x86_64-linux-gnu/fis-gtm/V6.3-000A_x86_64/mumps",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libelf.so.1",
+          "libncurses.so.5",
+          "libtinfo.so.5",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "libpthread.so.0",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - fis-gtm-6.3-000a:amd64, biocontainers deb_cv1 image",
+          "compiler": "unknown (binaries stripped, no .comment/GCC version strings found)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/fis-gtm-6.3-000a:amd64.list and .md5sums present -> installed via dpkg, not source build",
+            "/usr/share/doc/fis-gtm-6.3-000a/{changelog.Debian.gz,copyright} -> Debian-packaged upstream release",
+            "/usr/share/lintian/overrides/fis-gtm-6.3-000a declares 'package-contains-hardlink usr/lib/*/fis-gtm/*/gtmsecshr -> usr/lib/*/fis-gtm/*/utf8/gtmsecshr' -> utf8 tree reuses the SAME executables",
+            "inspect_elf on utf8/mumps and utf8/libgtmshr.so resolved to the non-utf8 paths with identical NEEDED -> single native build, hardlinked",
+            "detect_provenance on install dir: build_system unknown, no CMake/Spack/autotools residue",
+            "scan_strings on libgtmshr.so matched only 'V6.3-000A' and 'x86_64'; no libcudart/libmpi/libfabric strings",
+            "plugin/gtmcrypt contains only .c/.h sources, zero compiled ELF -> encryption plugin not built"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/fis-gtm-6.3-000a@sha256:7cee02e83c99c9da6f666e66df8b6b25a4aade3a210ed7f7ba8416b2970654ff",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/fis-gtm-6.3-000a:v6.3-000A-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

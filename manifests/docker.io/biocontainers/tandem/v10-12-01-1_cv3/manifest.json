@@ -1,0 +1,138 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "X!Tandem helper utility fasta_pro.exe (FASTA preprocessor)",
+        "arch": "386",
+        "binary": "/home/biodocker/bin/tandem-linux-10-12-01-1/bin/fasta_pro.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.5",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no source or Makefile rule for it in src/); binary shipped prebuilt in tarball",
+          "compiler": "GCC 3.2.2 20030222 (Red Hat Linux 3.2.2-5) per .comment section",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf arch=386, interpreter=/lib/ld-linux.so.2, NEEDED libstdc++.so.5",
+            "scan_strings GCC 3.2.2 Red Hat",
+            "find libstdc++.so.5* -> empty"
+          ],
+          "flags": "not recorded in binary"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem Parallel (p3.exe / X_P3 cluster build)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/tandem-linux-10-12-01-1/bin/p3.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libexpat.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "same GNU Makefile with EXECUTABLE=../bin/p3.exe and CXXFLAGS -DX_P3 variant (commented alternative lines in src/Makefile)",
+          "compiler": "g++ (GCC: (Ubuntu 4.4.3-4ubuntu5)) per .comment section",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED list identical to tandem.exe, no MPI libs",
+            "src/p3.cpp, p3mprocess.cpp, p3msequenceserver.cpp present",
+            "scan_strings 'GCC: (Ubuntu 4.4.3-4ubuntu5)'"
+          ],
+          "flags": "-O2 -DGCC4_3 -DPLUGGABLE_SCORING -DX_P3; LDFLAGS -lpthread -lm -lexpat"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem (tandem.exe)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/tandem-linux-10-12-01-1/bin/tandem.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libexpat.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hand-written GNU Makefile (src/Makefile, Makefile_ubuntu) shipped in vendor tarball tandem-linux-10-12-01-1",
+          "compiler": "g++ (GCC: (Ubuntu 4.4.3-4ubuntu5)) per .comment section",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED list",
+            "scan_strings 'GCC: (Ubuntu 4.4.3-4ubuntu5)'",
+            "read_text src/Makefile",
+            "/etc/os-release = Ubuntu 16.04.4"
+          ],
+          "flags": "-O2 -DGCC4_3 [-DPLUGGABLE_SCORING]; LDFLAGS -lpthread -lm -lexpat"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/tandem@sha256:ccb7ba3acb8be802029789305c98e5467937e9de92a059cacbdf8d44fc37735f",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/tandem:v10-12-01-1_cv3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

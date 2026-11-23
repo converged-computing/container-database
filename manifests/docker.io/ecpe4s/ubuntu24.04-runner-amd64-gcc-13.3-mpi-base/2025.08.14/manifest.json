@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/usr/local/mpich/pkgs/mpich/lib/libmpi.so.12.5.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libyaksa.so.0",
+          "libfabric.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04, external /usr)",
+          "evidence": [
+            "/usr/local/mpich/spack.yaml + spack.lock + concretize.log (Spack env, install_tree /usr/local/mpich/pkgs, projection {name})",
+            "/usr/local/mpich/pkgs/mpich/.spack build residue",
+            "spack.yaml: specs=[mpich]; mpi require mpich; mpich require ~wrapperrpath ~hwloc target=x86_64_v3; all require target=x86_64_v3",
+            "spack.yaml: libfabric variants fabrics=sockets,tcp,udp,rxm",
+            "binary strings: MPICH 4.3.1, device ch4:ofi, 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)'",
+            "binary cache mirror https://cache.e4s.io/ubuntu24.04-mpi"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpich/pkgs/mpich/lib",
+          "/usr/local/mpich/pkgs/gcc-runtime/lib",
+          "/usr/local/mpich/pkgs/zlib-ng/lib",
+          "/usr/local/mpich/pkgs/xz/lib",
+          "/usr/local/mpich/pkgs/libiconv/lib",
+          "/usr/local/mpich/pkgs/yaksa/lib",
+          "/usr/local/mpich/pkgs/libxml2/lib",
+          "/usr/local/mpich/pkgs/libpciaccess/lib",
+          "/usr/local/mpich/pkgs/libfabric/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu24.04-runner-amd64-gcc-13.3-mpi-base@sha256:08b3d436ff871b8b73a8302c01e5d010e479d044ff3c7b91a7e2c158d167a84e",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu24.04-runner-amd64-gcc-13.3-mpi-base:2025.08.14",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

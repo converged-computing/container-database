@@ -1,0 +1,82 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "unimeth",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/unimeth",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libprotobuf.so.31.1.0"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance -> conda)",
+            "/usr/local/conda-meta/unimeth-0.3.4-pyhdfd78af_0.json: noarch:python, pure-Python entry points bin/unimeth, bin/unimeth-infer, bin/unimeth-train",
+            "/usr/local/bin/unimeth is a /bin/sh+python shim calling unimeth.cli:start (not an ELF)",
+            "compute payload is PyTorch: /usr/local/conda-meta/pytorch-2.8.0-cpu_mkl_py313_h19d87ba_102.json (build string 'cpu_mkl')",
+            "torch/version.py: __version__=2.8.0, cuda=None, hip=None, xpu=None",
+            "torch/lib contains only libtorch_cpu.so; no libtorch_cuda.so / libtorch_hip.so",
+            "inspect_elf libtorch_cpu.so NEEDED shows Intel MKL + libomp/libgomp + sleef, no libcudart/libamdhip64",
+            "find libcudart*/libmpi*/libfabric*/libefa*/libamdhip64*/libnccl*/libcudnn* under /usr/local returned empty",
+            "device_code empty on libtorch.so and libtorch_cpu.so (no fatbin)",
+            "interpreter /lib64/ld-linux-x86-64.so.2 (glibc, dynamic)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/unimeth@sha256:8f153f577efc5fe095991d5d45e8ca177c7302143dd3c900a8272dbca045a8c9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/unimeth:0.3.4--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

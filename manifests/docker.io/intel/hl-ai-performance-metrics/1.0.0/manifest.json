@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel PCM (Performance Counter Monitor)",
+        "arch": "amd64",
+        "binary": "/opt/intel/pcm-bin/bin/pcm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (upstream intel/pcm), prebuilt into /opt/intel/pcm-bin",
+          "compiler": "gcc/g++",
+          "compiler_version": "Ubuntu 14.2.0-19ubuntu2",
+          "evidence": [
+            "GCC: (Ubuntu 14.2.0-19ubuntu2) in .comment of /opt/intel/pcm-bin/bin/pcm",
+            "embedded source paths /opt/intel/pcm/src/pmt.cpp => built from source tree at /opt/intel/pcm",
+            "install layout /opt/intel/pcm-bin/{bin,lib} with libpcm.so + libgtest/libgmock static libs (CMake build of intel/pcm)",
+            "bin/DOCKER_README.md, PCM-SENSOR-SERVER-README.md, license.txt from intel/pcm repo",
+            "~20 sibling tools (pcm-memory, pcm-power, pcm-raw, pcm-sensor-server...) all ET_DYN PIE, identical libstdc++/libm/libgcc_s/libc linkage => one build variant",
+            "invoked by /scripts/collect_platform.sh: /opt/intel/pcm-bin/bin/pcm, pcm-memory, pcm-power"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "qmassa (DRM/GPU usage monitor) 1.0.1",
+        "arch": "amd64",
+        "binary": "/root/.cargo/bin/qmassa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libudev.so.1",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo install (crates.io), release profile",
+          "compiler": "rustc",
+          "compiler_version": "1.84.1 (e71f9a9a9 2025-01-27), LLVM 19.1.7, Ubuntu rustc-1.84-1.84.1+dfsg0ubuntu1",
+          "evidence": [
+            "/root/.cargo/.crates.toml: qmassa 1.0.1 (registry+https://github.com/rust-lang/crates.io-index) = [qmassa]",
+            "/root/.cargo/.crates2.json: profile=release, target=x86_64-unknown-linux-gnu, rustc 1.84.1",
+            "embedded crate paths .cargo/registry/src/index.crates.io-*/qmassa-1.0.1/src/{main.rs,drm_devices.rs,drm_drivers/{i915,xe,amdgpu}.rs,perf_event.rs}",
+            "deps vendored statically: ratatui-0.29.0, crossterm-0.28.1, clap_builder-4.5.40, plotters-0.3.7",
+            "launched by /scripts/collect_gpu.sh via $HOME/.cargo/bin/qmassa -d <pci> -g -x -t <json>"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "plucky",
+      "os_id": "ubuntu",
+      "os_version_id": "25.04"
+    },
+    "reproduce": {
+      "digest": "intel/hl-ai-performance-metrics@sha256:8e851dcfb33743d26bfb8bfa70dd7733c94cae2b221f89a653b3a2b370fb19cd",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hl-ai-performance-metrics:1.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

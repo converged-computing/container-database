@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "purge-dups-runner (noarch Python job-submission library; executed by conda CPython 3.11)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, mamba install into /usr/local --copy)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/purge-dups-runner-2019.12.20-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", files = lib/python3.11/site-packages/runner/{__init__.py,hpc.py,manager.py,sys.config} only",
+            "/usr/local/conda-meta/history: mamba install -c conda-forge -c bioconda purge-dups-runner=2019.12.20=pyhdfd78af_0 -p /usr/local --copy --yes",
+            "detect_provenance(/usr/local) -> build_system=conda (evidence /usr/local/conda-meta)",
+            "find(elf) under /usr/local/lib/python3.11/site-packages -> [] (no compiled extension modules)",
+            "find(elf, *dup*) and find(*cstat*) over / -> [] (no purge_dups C binaries: pbcstat/calcuts/split_fa/get_seqs absent)",
+            "inspect_elf(/usr/local/bin/python3.11): NEEDED = libpthread/libdl/libutil/librt/libm/libc only; no libcudart/libamdhip64, no libmpi, no libfabric; device_code = []",
+            "find(lib{cudart,amdhip64,mpi,fabric}*) under /usr/local/lib -> []",
+            "/usr/local/lib/python3.11/site-packages/runner/hpc.py: wraps bsub (LSF) / sbatch (SLURM) / bash submission; sys.config defines LSF+SLURM queues"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/purge-dups-runner@sha256:06555a03ab0f06f3173dd3a40f71c3db88a38f6e918d43bb0f838886852eb347",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/purge-dups-runner:2019.12.20--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

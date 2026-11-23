@@ -1,0 +1,179 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "blast (NCBI BLAST+ VDB/SRA-enabled variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn_vdb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libncbi_xloader_wgs.so",
+          "libncbi_xloader_csra.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libncbi_xloader_genbank.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libgeneral.so",
+          "libxser.so",
+          "libxncbi.so",
+          "libncbi-vdb.so",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-4",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED includes libncbi-vdb.so (SRA/VDB reader) and libgomp.so.1 (OpenMP) -- distinct linkage from plain blastn",
+            "scan_strings: GOMP/omp_ symbols present",
+            "depends ncbi-vdb >=3.2.1,<4.0a0 in blast conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blast (NCBI BLAST+, compute engine for daisyblast)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-4",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-h66d330f_0.json",
+            "scan_strings blastn -> 'GCC: (conda-forge gcc 13.4.0-4)'",
+            "prefix_placeholder /opt/conda/conda-bld/blast_1754905306566",
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "entrez-direct (xtract/rchive/transmute, Go static helper tools)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/xtract.Linux",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (prebuilt binary shipped via conda entrez-direct)",
+          "compiler": "go1.24",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'go1.24', 'GOARCH', 'golang'",
+            "inspect_elf could not parse dynamic sections (statically linked Go binary, no PT_INTERP/NEEDED)",
+            "blast conda-meta depends: entrez-direct >=24.0,<25.0a0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/daisyblast@sha256:17e0cb6e9c2c5293eb2e74a14604082df007abef065a2482e51e4524fff803bf",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/daisyblast:0.2.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

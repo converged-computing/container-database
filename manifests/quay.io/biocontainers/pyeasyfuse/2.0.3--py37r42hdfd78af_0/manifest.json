@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pyeasyfuse",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/Rscript: thin launcher, NEEDED libc only, RPATH $ORIGIN/../lib/R/lib",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: libopenblas.so.0 + libgomp.so.1 (OpenMP-threaded CPU BLAS), no libcudart/libamdhip64/libmpi/libfabric",
+            "conda-meta depends lists r-base, r-randomForest, r-dplyr, r-optparse, r-readr, r-stringr, r-tidyr, r-XML",
+            "find libcudart*/libmpi*/libfabric* under /usr/local: no results"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pyeasyfuse",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (conda-forge toolchain, x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pyeasyfuse-2.0.3-py37r42hdfd78af_0.json declares noarch:generic, subdir noarch, no compiled files",
+            "inspect_elf /usr/local/bin/python3.7: no libcudart/libamdhip64/libmpi/libfabric in NEEDED",
+            "pysam libchtslib.so NEEDED: libz/libdeflate/liblzma/libbz2 only; build-env RPATH /opt/conda/conda-bld/pysam_1591564711628/_build_env/lib",
+            "numpy _multiarray_umath.so NEEDED libcblas.so.3 (no GPU BLAS)",
+            "scan_strings python3.7: -march=nocona -mtune=haswell generic baseline"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O2",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pyeasyfuse@sha256:324fdb7cd2d9ddbe9a13f08fd2c7f51955e208aaac98b8b26bd1f28265729d8b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pyeasyfuse:2.0.3--py37r42hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

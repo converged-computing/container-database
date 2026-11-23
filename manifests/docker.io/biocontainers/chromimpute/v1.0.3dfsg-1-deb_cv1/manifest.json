@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ChromImpute",
+        "arch": "noarch (Java bytecode; Debian \"Architecture: all\"); executed by amd64 OpenJDK 11 JVM",
+        "binary": "/usr/share/java/chromimpute.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libjvm.so",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - biocontainers image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/chromimpute.list lists /usr/share/java/chromimpute.jar, /usr/bin/ChromImpute, /usr/share/man/man1/ChromImpute.1.gz",
+            "/var/lib/dpkg/status contains 'Package: chromimpute' and depends on default-jre/openjdk, 'Architecture: all'",
+            "/usr/share/doc/chromimpute/copyright: Upstream-Name: ChromImpute, Jason Ernst / Manolis Kellis, GPL-2, Files-Excluded: ChromImpute.jar (jar rebuilt from source by Debian)",
+            "jar contents are pure Java .class files under ernst/ChromImpute/ (ChromImpute.class, RegressionTree.class, Util.class) - no JNI/native libs",
+            "/usr/bin/ChromImpute is the jar itself, launched via /usr/bin/jarwrapper (binfmt) -> exec java -jar",
+            "README.test documents invocation: java -mx4000M -jar /usr/share/java/chromimpute.jar Apply ...",
+            "JVM: /usr/bin/java -> /usr/lib/jvm/java-11-openjdk-amd64/bin/java (amd64, interp /lib64/ld-linux-x86-64.so.2); libjvm.so NEEDED has no CUDA/HIP/MPI/libfabric",
+            "/usr/lib/jni contains no JNI native libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/chromimpute@sha256:a0e6752f9054c037d3c5b4bd56ec152312b587acbb0da2dea98842a169817f77",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/chromimpute:v1.0.3dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

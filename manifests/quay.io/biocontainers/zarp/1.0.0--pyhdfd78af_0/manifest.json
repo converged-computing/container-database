@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "zarp",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/zarp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/zarp-1.0.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python",
+            "/usr/local/bin/zarp is a 219-byte python entry-point script (shebang /usr/local/bin/python3.10) importing zarp.cli:main",
+            "package file list contains only .py/.pyc under lib/python3.10/site-packages/zarp -> zero compiled objects",
+            "inspect_elf on /usr/local/bin/python3.10: NEEDED has only libc/libm/libpthread/libdl/librt/libutil - no libcudart, no libamdhip64, no MPI, no libfabric",
+            "find for libcudart*/lib*mpi* under /usr/local returned empty",
+            "find for libamdhip64/libfabric/libefa/libcuda/libnccl/libopenblas/libgomp under /usr/local/lib returned empty",
+            "no fatbin/device code sections in any inspected ELF"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/zarp@sha256:9b5e39b1187ec701caaad58366cb881bb0f002ec8a68b3ed9ce20c4461b86d8f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/zarp:1.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

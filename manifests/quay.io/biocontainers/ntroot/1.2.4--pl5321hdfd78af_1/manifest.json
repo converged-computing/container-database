@@ -1,0 +1,181 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ntEdit (ntRoot SNV-calling engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ntedit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libboost_iostreams.so.1.85.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.3.0 (GCC: (conda-forge gcc 14.3.0-18) 14.3.0; also 13.3.0 objects from deps)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED list",
+            "/usr/local/conda-meta/ntedit-2.1.1-pl5321hf426362_1.json",
+            "scan_strings GCC version banners",
+            "RPATH $ORIGIN/../lib -> conda env /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ntRoot (driver / Snakemake pipeline)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/ntroot",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ntroot-1.2.4-pl5321hdfd78af_1.json",
+            "/usr/local/bin/ntroot is a python3 script (NTROOT_VERSION v1.2.4) invoking snakemake -s ntroot_run_pipeline.smk",
+            "depends: bedtools, ntedit >=2.0.2, pandas, perl, plotly, python <3.13, samtools, snakemake"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ntCard (k-mer coverage estimator used by ntRoot pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ntcard",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED list",
+            "/usr/local/conda-meta/ntcard-1.2.2-pl5321hf426362_8.json",
+            "required dependency of ntedit 2.1.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ntEdit make_genome_bf (Bloom filter builder)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ntedit_make_genome_bf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED list",
+            "/usr/local/conda-meta/ntedit-2.1.1-pl5321hf426362_1.json lists bin/ntedit_make_genome_bf"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ntroot@sha256:42b0fe4e33e3153d1bb22cb61a6e37c8e87ed374a060ca99fd2d8121267e3e1e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ntroot:1.2.4--pl5321hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

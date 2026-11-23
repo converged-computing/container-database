@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "slurm 24.11.6 (workload manager: slurmctld/slurmd/slurmstepd/slurmdbd/slurmrestd/sackd + client tools)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/slurmd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libslurmfull.so",
+          "libm.so.6",
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure --enable-debug --prefix=/usr --sysconfdir=/etc/slurm --libdir=/usr/lib64)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 13.3.0-6ubuntu2~24.04 (GCC: string in libslurmfull.so)",
+          "evidence": [
+            "/opt/docker-recipes/buildslurm.dockerfile",
+            "/opt/slurm-build-info/config.log",
+            "/opt/slurm-build-info/make.log",
+            "strings libslurmfull.so -> 24.11.6, GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)"
+          ],
+          "flags": [
+            "-O2",
+            "--enable-debug"
+          ]
+        },
+        "rpath": [
+          "/usr/lib64/slurm"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/slurm-base@sha256:395d6e0de9cbcf96f2c2f27fe610843a70610e7ac0c0aebf22b4296c58436afc",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/slurm-base:24.11.6_ubuntu24.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

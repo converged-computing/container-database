@@ -1,0 +1,189 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1 / IMB-NBC / IMB-RMA / IMB-P2P)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.10.0/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI HPC toolkit component, APT/installer payload)",
+          "compiler": "Intel icx (oneAPI DPC++/C++ Compiler)",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED libmpi.so.12 => Intel MPI (MPICH ABI), from /opt/intel/oneapi/mpi/2021.10.0",
+            "scan_strings found 'icx' and 'Intel(R) MPI' in binary",
+            "no RPATH/RUNPATH: requires setvars.sh / LD_LIBRARY_PATH for libmpi.so.12",
+            "libfabric 1.x bundled at mpi/2021.10.0/libfabric with providers: efa, mlx, psm3, psmx2, verbs, rxm, shm, tcp"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks - multithreaded (IMB-MT)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.10.0/bin/IMB-MT",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI toolkit component)",
+          "compiler": "Intel icx (oneAPI DPC++/C++ Compiler)",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED libmpi.so.12 => Intel MPI",
+            "ELF NEEDED libgomp.so.1 + libpthread.so.0 => OpenMP (GNU runtime) hybrid MPI+threads build; distinct linkage from the other IMB executables",
+            "no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks - GPU variant (IMB-MPI1-GPU)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.10.0/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libze_loader.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI toolkit component)",
+          "compiler": "Intel icx (oneAPI DPC++/C++ Compiler)",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED libze_loader.so.1 => oneAPI Level Zero runtime: GPU-aware build targeting Intel GPUs (NOT CUDA/HIP)",
+            "ELF NEEDED libmpi.so.12 => Intel MPI, GPU-aware (device buffer) benchmarking",
+            "scan_strings found 'level_zero' and 'ze_' symbols/strings plus 'Intel(R) MPI'",
+            "no embedded fatbin/device code: host code uses Level Zero API via USM/device pointers, kernels not required",
+            "libze_loader.so.1 is NOT present in the image; must be injected from host (Intel compute-runtime + /dev/dri)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VTune DPC++ matrix-multiply self-check sample (matrix.dpcpp)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/vtune/2023.2.0/bin64/self_check_apps/matrix.dpcpp/matrix.dpcpp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libsycl.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (shipped inside VTune 2023.2.0 as self_check_apps)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler (icpx)",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED libsycl.so.6 => SYCL/DPC++ runtime linkage (no libcudart, no libamdhip64)",
+            "scan_strings found 'Intel(R) oneAPI DPC++', 'SYCL' and 'spir64' => SPIR-V device image embedded (JIT-compiled to the selected SYCL device at runtime)",
+            "scan_strings found -O3 optimization flag",
+            "no MPI linkage: single-node/serial SYCL application",
+            "no RPATH/RUNPATH: needs oneAPI setvars.sh for libsycl.so.6"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/oneapi-iotkit@sha256:fe7b8fdb0d6b3f359ac3fbe263652a37f7703a794a64b25dbb9dbde5542657db",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/oneapi-iotkit:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

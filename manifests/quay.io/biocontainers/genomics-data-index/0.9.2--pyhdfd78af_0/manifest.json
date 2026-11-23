@@ -1,0 +1,341 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "genomics-data-index (gdi CLI, noarch Python)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gdi -> /usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/genomics-data-index-0.9.2-pyhdfd78af_0.json: noarch=python, package_type=noarch_python",
+            "/usr/local/bin/gdi is a /bin/sh+python shim exec'ing /usr/local/bin/python (3.9.15 h47a2c10_0_cpython)",
+            "depends list: bcftools>=1.13, bedtools, htslib>=1.13, iqtree, minimap2, samtools>=1.13, fasttree, sourmash, snpeff, snakemake, pyqt, ete3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "IQ-TREE (phylogenetics engine used by gdi TreeService)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/iqtree2 (identical hardlink: /usr/local/bin/iqtree)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 10.4.0-16 (string: 'GCC: (conda-forge gcc 10.4.0-16)')",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/iqtree-2.2.0.3-hb97b32f_1.json files: bin/iqtree, bin/iqtree2 with identical sha256 154c7048... (one build, two names)",
+            "inspect_elf: NEEDED libgomp.so.1 => OpenMP (multicore) build; no libmpi => non-MPI variant",
+            "scan_strings: SSE/AVX/FMA ISA dispatch strings present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree (serial CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTree (also /usr/local/bin/fasttree)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fasttree-2.1.11-hec16e2b_1.json",
+            "inspect_elf FastTree: NEEDED = libm, libc only -> no libgomp, single-threaded build",
+            "/usr/local/bin/fasttree has identical linkage (lowercase alias)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree (OpenMP multithreaded build, FastTreeMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTreeMP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "same package fasttree-2.1.11-hec16e2b_1 ships a second, distinct binary",
+            "inspect_elf FastTreeMP: NEEDED libgomp.so.1 (absent from FastTree) => -fopenmp build",
+            "scan_strings FastTreeMP: 'OpenMP' present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (alignment/variant IO for gdi pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.16.1-h6899075_1.json",
+            "inspect_elf: dynamic libhts.so.3 from env lib via RPATH $ORIGIN/../lib; pthread-only threading, no MPI/GPU"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bcftools (variant calling/consensus for gdi pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libm.so.6",
+          "libdl.so.2",
+          "libgsl.so.25",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bcftools-1.16-hfe4b78e_1.json",
+            "inspect_elf: libhts.so.3 + libgsl.so.25 (GSL-enabled polysomy/plugins); no MPI, no CUDA/HIP"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (read/assembly alignment for gdi pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.24-h7132678_1.json",
+            "inspect_elf: pthread-based threading (-t), SSE/AVX intrinsics compiled in; no MPI/GPU libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (genomic interval/mask operations for gdi)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bedtools-2.30.0-h468198e_3.json",
+            "inspect_elf: C++ (libstdc++) CPU build, compression libs only; no libgomp/libmpi/libcudart"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/genomics-data-index@sha256:ca4f20e31807c9321384e179c6c6932eaef2cf4a21d9e484bbf1792d20f21905",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/genomics-data-index:0.9.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

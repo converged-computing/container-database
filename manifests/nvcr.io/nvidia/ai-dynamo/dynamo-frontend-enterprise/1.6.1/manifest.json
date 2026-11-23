@@ -1,0 +1,343 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NIXL LIBFABRIC backend plugin (cu13)",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/nixl_cu13.libs/nixl/libplugin_LIBFABRIC.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_common.so",
+          "libserdes.so",
+          "libfabric.so.1",
+          "libdl.so.2",
+          "libcuda.so.1",
+          "libcudart.so.13",
+          "libhwloc.so.15",
+          "libnuma-3387f5e3.so.1.0.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson (bundled in nixl_cu13 1.5.0 wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "NEEDED includes libfabric.so.1 + libcudart.so.13 + libcuda.so.1 + libhwloc.so.15; SONAME libplugin_LIBFABRIC.so",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NIXL 1.5.0 (cu13) core + Python bindings",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/nixl_cu13/_bindings.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl.so",
+          "libserdes.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson / meson-python wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "nixl_cu13-1.5.0.dist-info/WHEEL: Generator: meson, Tag: cp312-cp312-manylinux_2_28_x86_64; /opt/dynamo/nixl-versions.txt lists nixl 1.5.0 and nixl-cu13 1.5.0",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.nixl_cu13.mesonpy.libs",
+          "$ORIGIN/../nixl_cu13.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NIXL UCX backend plugin (cu13)",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/nixl_cu13.libs/nixl/libplugin_UCX.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_common.so",
+          "libnixl_build.so",
+          "libserdes.so",
+          "libdl.so.2",
+          "libucp-b39b3ed9.so.0.0.0",
+          "libucs-98a42727.so.0.0.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson (bundled in nixl_cu13 1.5.0 wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "RUNPATH $ORIGIN/.. resolves to nixl_cu13.libs which ships libucp/libucs/libuct/libucm plus libibverbs/libmlx5; SONAME libplugin_UCX.so",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/..",
+          "$ORIGIN",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Dynamo frontend runtime (ai-dynamo-runtime 1.6.1)",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/dynamo/_core.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "maturin 1.15.0 (Rust/cargo, PyO3 abi3)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "ai_dynamo_runtime-1.6.1.dist-info/WHEEL: Generator: maturin (1.15.0), Tag: cp310-abi3-manylinux_2_28_x86_64; strings show rustc-/cargo/release; METADATA Name: ai-dynamo-runtime 1.6.1",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NIXL-EP expert-parallel CUDA extension (cu13, torch 2.14 ABI)",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/nixl_ep_cu13/nixl_ep_cpp_torch214.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl.so",
+          "libcuda.so.1",
+          "libucp-b39b3ed9.so.0.0.0",
+          "libuct-1141f529.so.0.0.0",
+          "libucs-98a42727.so.0.0.0",
+          "libucm-f6ca5dec.so.0.0.0",
+          "libtorch.so",
+          "libtorch_python.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson / nvcc (bundled CUDA device code)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "NEEDED libcudart.so.13 + libcuda.so.1 + libtorch_cuda.so + UCX (ucp/uct/ucs/ucm); embedded fatbin sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin; RPATH into nixl_cu13.libs",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.nixl_cu13.mesonpy.libs",
+          "$ORIGIN/../nixl_cu13.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.14.1 CUDA 13 runtime library",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libnvrtc.so.13",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyTorch manylinux wheel (torch 2.14.1, CUDA 13)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "torch-2.14.1.dist-info present; SONAME libtorch_cuda.so; RPATH $ORIGIN/../../nvidia/{cudnn,nvshmem,nccl,cusparselt,cu13}/lib; dist-infos for nvidia_cublas 13.1.1.3, nvidia_cuda_runtime 13.0.96, nvidia_cudnn_cu13 9.24, nvidia_nccl_cu13 2.30.7, nvidia_nvshmem_cu13 3.4.5",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cu13/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NIXL GDS (GPUDirect Storage) backend plugin (cu13)",
+        "arch": "amd64",
+        "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/nixl_cu13.libs/nixl/libplugin_GDS.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_common.so",
+          "libfile_utils.so",
+          "libcudart.so.13",
+          "libcufile.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson (bundled in nixl_cu13 1.5.0 wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "NEEDED libcudart.so.13 + libcufile.so.0; sibling plugins GDS_MT and GPUNETIO (DOCA) also present",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/ai-dynamo/dynamo-frontend-enterprise@sha256:7b86a3dc0dd8a5d352896174e1621c3f87abfd669372e02bc3b140a62ce25bc3",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/ai-dynamo/dynamo-frontend-enterprise:1.6.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

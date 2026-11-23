@@ -1,0 +1,181 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PACU (pacu_snp) workflow driver",
+        "arch": "noarch (python3.10 entry point)",
+        "binary": "/usr/local/bin/PACU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pacu_snp-1.1.0-pyhdfd78af_1.json: \"noarch\": \"python\", package_type noarch_python",
+            "/usr/local/bin/PACU is a #!/usr/local/bin/python3.10 entry point calling pacu.run_pacu:main",
+            "snakemake-minimal >=7.32.4,<8 dependency -> single-node snakemake orchestration"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML-NG (serial/pthreads build, used via Gubbins)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/raxml-ng",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has libpthread.so.0 and no libmpi.so.40",
+            "/usr/local/conda-meta/raxml-ng-2.0.3-h870a6a7_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "IQ-TREE 2 (PACU phylogeny engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/iqtree2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libgomp.so.1, no libmpi.so.40",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0', 'OpenMP', 'AVX'",
+            "/usr/local/conda-meta/iqtree-2.4.0-h503566f_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RAxML-NG (MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/raxml-ng-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf raxml-ng-mpi NEEDED libmpi.so.40, rpath $ORIGIN/../lib",
+            "/usr/local/lib/libmpi.so.40.30.6 SONAME libmpi.so.40 -> Open MPI ABI 4.x",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json",
+            "mca components: mca_btl_tcp/vader/sm/self/openib/smcuda; find libfabric* under /usr/local/lib returned []",
+            "scan_strings: 'GCC: (conda-forge gcc 14.4.0-4) 14.4.0', 'MPI', 'RAxML-NG v. '"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pacu_snp@sha256:309d51559759db1e7002f847ec47108844f9a01fb38e773c7dce43682fbd1fc6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pacu_snp:1.1.0--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

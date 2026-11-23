@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "strelka",
+        "arch": "amd64",
+        "binary": "/usr/local/share/strelka-2.9.10-0/libexec/strelka2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda strelka-2.9.10-0, upstream prebuilt release tarball)",
+          "compiler": "gcc",
+          "compiler_version": "6.3.1 20170216 (Red Hat 6.3.1-3); objects also from GCC 4.4.7",
+          "evidence": [
+            "/usr/local/conda-meta/strelka-2.9.10-0.json",
+            "GCC: (GNU) 6.3.1 20170216 (Red Hat 6.3.1-3) in .comment of strelka2",
+            "-O2 / -march=x86 strings",
+            "statically linked libstdc++ and boost (no libstdc++.so.6 in NEEDED, 'boost' strings present)",
+            "CPU-only: no libcudart/libamdhip64, no MPI, no libfabric in NEEDED"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda samtools-1.9-h10a08f8_12, htslib-1.9-h4da6232_3)",
+          "compiler": "gcc (conda crosstool-NG toolchain)",
+          "compiler_version": "crosstool-NG 1.23.0.449-a04d0",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.9-h10a08f8_12.json",
+            "GCC: (crosstool-NG 1.23.0.449-a04d0) in .comment",
+            "dynamically links conda libhts.so.2 via $ORIGIN/../lib",
+            "CPU-only: no GPU, MPI or libfabric libraries in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (vendored inside strelka)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/strelka-2.9.10-0/libexec/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bundled within bioconda strelka-2.9.10-0 upstream release)",
+          "compiler": "gcc",
+          "compiler_version": "6.3.1 era Red Hat toolchain (same tree as strelka2)",
+          "evidence": [
+            "distinct build from /usr/local/bin/samtools: statically links htslib (no libhts.so.2 in NEEDED) and no ncurses",
+            "ET_EXEC non-PIE vs conda samtools ET_DYN",
+            "ships under strelka package prefix /usr/local/share/strelka-2.9.10-0/libexec",
+            "CPU-only: no GPU/MPI/libfabric linkage"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-227a1cb61b41a4b207e98ffab745211e900486fc@sha256:84bd2e3cce18f5536f1f89f8987e316caacc61576b2838238d4d59933bfff4c7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-227a1cb61b41a4b207e98ffab745211e900486fc:0d43472fc20149be3538449002b5af50bc71883b-2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

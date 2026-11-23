@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "EBSeq (R/Bioconductor 1.14.0) on R 3.3.2 runtime",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt and /usr/local/bin empty - no from-source or conda install; everything under distro paths /usr/lib/R",
+            "/usr/lib/R/site-library/EBSeq/DESCRIPTION: Version 1.14.0, 'NeedsCompilation: no', 'Built: R 3.3.2; ; Fri, 28 Oct 2016' -> EBSeq is pure R, no compiled extension",
+            "/usr/share/doc/r-base-core/changelog.Debian.gz + copyright present -> Debian-packaged r-base-core provides the compiled runtime",
+            "inspect_elf /usr/lib/R/lib/libR.so NEEDED: libblas.so.3, libgfortran.so.3, libquadmath.so.0, libgomp.so.1, libreadline.so.7, libicuuc.so.57 -> Debian netlib reference BLAS + gfortran + OpenMP",
+            "inspect_elf /usr/lib/R/modules/lapack.so NEEDED: liblapack.so.3, libblas.so.3",
+            "Only BLAS present is /usr/lib/libblas/libblas.so.3.7.0 (reference netlib); no OpenBLAS/MKL/ATLAS",
+            "No libcudart/libamdhip64/libmpi/libfabric anywhere in linkage; device_code empty for libR.so, exec/R and all package .so files",
+            "Dynamically linked ELF, interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH (relies on system ld.so paths)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bioconductor-ebseq@sha256:46710922ed43027067a5638299a5c7f68d868ac951c94938a4d07d1edd072fe8",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bioconductor-ebseq:v1.14.0-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

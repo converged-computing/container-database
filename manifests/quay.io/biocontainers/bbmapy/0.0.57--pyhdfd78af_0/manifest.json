@@ -1,0 +1,97 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bbmapy (BBTools Python wrapper) \u2014 CPython host interpreter",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta",
+            "/usr/local/conda-meta/bbmapy-0.0.57-pyhdfd78af_0.json: noarch_python package, build pyhdfd78af_0, channel bioconda conda-bld/noarch",
+            "entry points /usr/local/bin/bbmapy-test, bbmapy-ensure-java, generate-bbmapy-commands have shebang #!/usr/local/bin/python3.14",
+            "package depends: install-jdk, python >=3.9, rich (no MPI/CUDA/HIP deps)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BBTools / BBMap (vendored bbtools.jar, JVM bytecode payload)",
+        "arch": "noarch (JVM bytecode)",
+        "binary": "/usr/local/lib/python3.14/site-packages/bbmapy/vendor/bbmap/bbtools.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "ant (build.xml) prebuilt jar, shipped inside conda noarch package bbmapy-0.0.57-pyhdfd78af_0",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "bbtools.jar 15.6 MB listed in /usr/local/conda-meta/bbmapy-0.0.57-pyhdfd78af_0.json file list",
+            "vendor/bbmap/build.xml + ~300 BBTools launcher .sh scripts (bbmap.sh, bbduk.sh, bbmerge.sh, ...)",
+            "vendor/bbmap/javasetup.sh + calcmem.sh/memdetect.sh: JVM heap autodetection launchers",
+            "jni/ contains only x86_64 ET_REL object files (BandedAlignerJNI.o, MultiStateAligner11tsJNI.o, BBMergeOverlapper.o, IceCreamAlignerJNI.o) plus macOS libbbtoolsjni.dylib; no Linux libbbtoolsjni.so was built",
+            "no java/JRE ELF anywhere in image (find / -name java -> none); conda dep install-jdk + /usr/local/bin/bbmapy-ensure-java fetch a JDK at runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bbmapy@sha256:b01f379172f40d2aa9548966cff47f3a2f623babcd49bb64949ec464dd10ac25",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bbmapy:0.0.57--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

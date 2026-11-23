@@ -1,0 +1,164 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (CUDA 12.1 wheel) 2.3.0+cu121",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.10/lib/python3.10/site-packages/torch-2.3.0-py3.10-linux-x86_64.egg/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-f80c68d1.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.8",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream PyPI/download.pytorch.org wheel, installed as setuptools egg",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__=2.3.0+cu121, cuda=12.1, hip=None",
+            "inspect_elf NEEDED: libcudart.so.12, libcublas.so.12, libcudnn.so.8, libnccl.so.2",
+            "device_code sections .nv_fatbin/.nvFatBinSegment",
+            "scan_strings sm_50..sm_90",
+            "RPATH points at nvidia/* pip wheel layout, hallmark of upstream wheel"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (ROCm/HIP build) 2.3.0a0+git96dd291",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/py_3.10/lib/python3.10/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librccl.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libamdhip64.so.6",
+          "libMIOpen.so.1",
+          "libhiprtc.so.6",
+          "libroctx64.so.4",
+          "libhipblaslt.so.0",
+          "libhipblas.so.2",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.1",
+          "libhipsolver.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librccl.so.1",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "source build (setup.py/CMake) installed into conda env py_3.10",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__=2.3.0a0+git96dd291, hip=6.2.41133-dd7f95766, cuda=None",
+            "inspect_elf NEEDED: libamdhip64.so.6, libMIOpen.so.1, librccl.so.1",
+            "device_code sections .hip_fatbin/.hipFatBinSegment",
+            "scan_strings gfx targets",
+            "/opt/mpi_install/ompi/build/config.log configure line"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/opt/rocm/lib",
+          "/opt/rocm-6.2.0/lib",
+          "/opt/conda/envs/py_3.10/lib",
+          "/opt/rocm/magma/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/migraphx-torchbench-base@sha256:ad97a0a0009e31238ac0324a874cf1b7ce3315d3379e8822e3ceef36f156bac5",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/migraphx-torchbench-base:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

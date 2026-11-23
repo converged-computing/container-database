@@ -1,0 +1,137 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gwtc_analysis",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gwtc_analysis",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "pure Python (no compiled objects in package)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gwtc_analysis-0.9.0-py313h78bf25f_0.json lists only .py/.pyc files + bin/gwtc_analysis",
+            "bin/gwtc_analysis is a #!/usr/local/bin/python entry point calling gwtc_analysis.cli:main",
+            "conda build prefix placeholder /home/conda/feedstock_root/build_artifacts/gwtc_analysis_1792588339741",
+            "/usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gwtc_analysis (PyCBC CPU kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pycbc/filter/matchedfilter_cpu.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda-forge toolchain, x86_64-conda-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "find *.so under site-packages/pycbc -> no *_cuda/*_opencl modules, only _cpu/_cython",
+            "inspect_elf matchedfilter_cpu...so -> NEEDED libgomp.so.1, libc.so.6; device_code empty",
+            "/usr/local/bin/x86_64-conda-linux-gnu-ld and /usr/local/x86_64-conda-linux-gnu indicate conda-forge cross toolchain"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gwtc_analysis (LALSuite native engine: lalinference_nest)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/lalinference_nest",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblalinference.so.23",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "14.4.0 (conda-forge gcc 14.4.0-1)",
+          "evidence": [
+            "inspect_elf /usr/local/bin/lalinference_nest",
+            "inspect_elf /usr/local/lib/liblalinference.so.23.1.7 -> libgomp.so.1, libgsl.so.25, no libmpi",
+            "inspect_elf /usr/local/lib/liblal.so.20.5.0 -> libfftw3/libfftw3f/libgsl",
+            "scan_strings liblalinference: 'GCC: (conda-forge gcc 14.4.0-1)', -O2, -march=nocona, -mtune=haswell",
+            "find libmpi* under /usr/local/lib -> empty",
+            "find lib*fabric* under /usr/local -> empty",
+            "lalinference_mpi_wrapper is a bash script that shells out to an external mpirun; no MPI library is bundled"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gwtc_analysis@sha256:ffd8789bd77d510ee28fec49c5e62cb655da67b93685ac9248698e85d0ea940d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gwtc_analysis:0.9.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

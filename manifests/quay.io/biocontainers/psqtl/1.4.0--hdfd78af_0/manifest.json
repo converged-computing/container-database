@@ -1,0 +1,192 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "psQTL (driver, noarch Python)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/psQTL_prep.py (runtime: /usr/local/bin/python3.12)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_generic package psqtl-1.4.0-hdfd78af_0)",
+          "compiler": "n/a - pure Python scripts; CPython 3.12 interpreter built by conda-forge gcc",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/psqtl-1.4.0-hdfd78af_0.json: \"noarch\": \"generic\", package_type noarch_generic, version 1.4.0, build hdfd78af_0",
+            "files list contains only bin/psQTL_{prep,proc,post,view}.py + modules/*.py + utilities/*.R - no compiled objects",
+            "depends: bcftools, samtools, vt, python >=3.11,<=3.13, numpy, pandas, matplotlib-base, ncls, r-base >=4.3.0, bioconductor-mixomics, qt6-wayland",
+            "inspect_elf /usr/local/bin/python3.12: no libcudart/libamdhip64/libmpi/libfabric in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (psQTL depth/faidx engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.3.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.24-h9dcdb79_1.json",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-19)', '-O2'",
+            "inspect_elf: NEEDED has libhts/libz/libpthread only - no GPU, MPI or libfabric",
+            "RPATH $ORIGIN/../lib - relocatable conda prefix"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vt (psQTL VCF normalisation engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vt",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC (statically bundled htslib; legacy GCC 4.x objects present)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, C++ (libstdc++) binary, no libhts dependency => htslib linked statically",
+            "scan_strings: GCC 4.1.2/4.8.2 Red Hat strings from vendored objects",
+            "psQTL modules/bcftools_handling.py validate_vt_exists / run_normalisation"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bcftools (psQTL variant-calling engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libm.so.6",
+          "libdl.so.2",
+          "libgsl.so.25",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.3.0-19",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/bin/bcftools: 'GCC: (conda-forge gcc 14.3.0-19)'",
+            "inspect_elf: libhts.so.3 + libgsl.so.25, no libcudart/libmpi/libfabric",
+            "psQTL modules/bcftools_handling.py shells out to bcftools (validate_bcftools_exists)"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/psqtl@sha256:8d1544be41ce071e5feae302114b343eeb77865217604335db7cde3fc920d4a6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/psqtl:1.4.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

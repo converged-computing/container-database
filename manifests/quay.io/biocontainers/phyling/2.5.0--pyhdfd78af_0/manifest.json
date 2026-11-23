@@ -1,0 +1,263 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FastTreeMP (OpenMP CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTreeMP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fasttree-2.2.0-h7b50bb2_1.json: depends _openmp_mutex >=4.5, libgomp, libgcc >=13",
+            "inspect_elf: NEEDED includes libgomp.so.1 + libpthread -> GNU OpenMP shared-memory threading",
+            "libgomp provided by conda-meta/libgomp-16.2.0-he0feb66_7.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyHMMER (HMM search engine used by 'phyling align')",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/pyhmmer/plan7.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblibhmmer.so",
+          "liblibeasel.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pyhmmer-0.12.3-py313hd978853_0.json",
+            "Cython abi3 extensions: plan7/easel/errors/daemon/platform.linux",
+            "vendored HMMER/Easel in /usr/local/lib/python3.13/site-packages/pyhmmer.libs/{liblibhmmer.so,liblibeasel.so}",
+            "scan_strings on liblibhmmer.so matched 'sse' only (no AVX/AVX512) -> SSE2 x86-64 baseline SIMD"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../pyhmmer.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree (serial CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fasttree-2.2.0-h7b50bb2_1.json lists bin/FastTree, bin/FastTreeMP, bin/fasttree",
+            "inspect_elf: NEEDED = libm, libc only -> no libgomp, single-threaded variant",
+            "/usr/local/bin/fasttree is the same hardlink (identical sha256 in package metadata)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "IQ-TREE 3 (maximum-likelihood tree engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/iqtree3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/iqtree-3.1.4-h8471819_0.json: depends __glibc >=2.17, _openmp_mutex >=4.5, libgcc >=14, libgomp, libstdcxx >=14",
+            "/usr/local/bin/iqtree is a softlink to bin/iqtree3 (same sha256 in package paths_data)",
+            "inspect_elf NEEDED has libstdc++/libpthread but NOT libgomp -> OpenMP runtime statically linked into the binary (conda dep declared, no dynamic entry)",
+            "scan_strings matched 'OpenMP' and 'omp_get' inside the binary, confirming embedded OpenMP; 'MPI' strings present but no libmpi NEEDED and no iqtree-mpi binary -> non-MPI build",
+            "scan_strings also matched AVX/FMA (runtime CPU dispatch kernels)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ASTER / ASTRAL suite (astral, astral-pro3, wastral, caster-*, waster, dstar-*)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/astral",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/aster-1.25-hc52dbad_1.json: depends __glibc >=2.17, libgcc >=14, libstdcxx >=14 (no libgomp)",
+            "package ships 14 binaries: astral, astral-hybrid, astral-pro, astral-pro3, astral4, caster-pair, caster-site, caster-site_branchlength, dstar, dstar-branch, dstar-branch-merge-diag, waster, waster_branchlength, wastral",
+            "inspect_elf /usr/local/bin/astral and /usr/local/bin/waster: identical NEEDED set, libpthread present, no libgomp/libmpi/libcudart",
+            "astral4 and wastral are hardlink duplicates (same sha256 as astral / astral-hybrid)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "phyling (CLI driver, pure-Python on CPython 3.13)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/phyling",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/phyling-2.5.0-pyhdfd78af_0.json",
+            "/usr/local/bin/phyling is a /bin/sh+python shim exec'ing /usr/local/bin/python -> phyling.main:run_cli",
+            "noarch 'pyhdfd78af' build string = pure Python, no compiled code",
+            "interpreter linkage read from /usr/local/bin/python3.13 (conda python-3.13.16-hf47f18c_102_cp313)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/phyling@sha256:3fcdd0c926fc2cdfdc65e866d46312bc6ea6b24a4e8be2591eb402c7c2497673",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/phyling:2.5.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

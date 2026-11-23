@@ -1,0 +1,208 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hls-si-endoscopy (polyp detection, OpenVINO NPU path)",
+        "arch": "amd64",
+        "binary": "/usr/lib/openvino-2026.2.0/libopenvino_intel_npu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2620",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (Ubuntu 24.04 apt/deb)",
+          "compiler": "GCC 13.3.0 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/openvino-2026.2.0/libopenvino_intel_npu_plugin.so + libopenvino_intel_npu_compiler.so",
+            "NPU Level Zero driver present: /usr/lib/x86_64-linux-gnu/libze_intel_npu.so.1.33.0 (dlopened via libze_loader.so.1)",
+            "/app/config.py: --device choices include NPU"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hls-si-endoscopy (polyp detection, OpenVINO CPU path)",
+        "arch": "amd64",
+        "binary": "/usr/lib/openvino-2026.2.0/libopenvino_intel_cpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2620",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (Ubuntu 24.04 apt/deb)",
+          "compiler": "GCC 13.3.0 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "no libOpenCL/libze in NEEDED -> pure CPU plugin",
+            "threading via oneTBB (libtbb.so.12)",
+            "/app/config.py allows --device CPU",
+            "python binding /usr/lib/python3/dist-packages/openvino/_pyopenvino.cpython-312-x86_64-linux-gnu.so links only libopenvino.so.2620"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hls-si-endoscopy (polyp detection, OpenVINO GPU path)",
+        "arch": "amd64",
+        "binary": "/usr/lib/openvino-2026.2.0/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenCL.so.1",
+          "libopenvino.so.2620",
+          "libtbb.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (Ubuntu 24.04 apt/deb)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/openvino-2026.2.0/ versioned plugin dir",
+            "libopenvino.so.2026.2.0 -> soname libopenvino.so.2620",
+            "/app/config.py: --device choices CPU|GPU|NPU, default DEVICE=GPU",
+            "/app/detector.py uses ov.Core().compile_model(..., 'GPU', GPU_DISABLE_WINOGRAD_CONVOLUTION)",
+            "Intel GPU userspace present: /usr/lib/x86_64-linux-gnu/libze_intel_gpu.so.1.15.38308, libOpenCL.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer 2026.2.0 (GStreamer video-analytics pipeline)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/lib/libgstvideoanalytics.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libgstva-1.0.so.0",
+          "libopenvino.so.2620",
+          "libopencv_imgproc.so.413",
+          "libopencv_core.so.413",
+          "libOpenCL.so.1",
+          "libopenvino_genai.so.2620",
+          "libgstaudio-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libgstallocators-1.0.so.0",
+          "libva.so.2",
+          "libopencv_imgcodecs.so.413",
+          "libdlstreamer_gst_meta.so",
+          "libgstvideo-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libglib-2.0.so.0",
+          "libopencv_calib3d.so.413",
+          "libcurl.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (intel64/Release) packaged as .deb",
+          "compiler": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/debs/intel-dlstreamer_2026.2.0.ubuntu24_amd64.deb",
+            "RUNPATH leaks builder path /home/dlstreamer/dlstreamer/build/intel64/Release/lib (upstream CI Release build)",
+            "scan_strings found 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0'",
+            "sibling backends: libdlstreamer_opencl.so (libOpenCL.so.1), libdlstreamer_vaapi.so, libdlstreamer_openvino.so (libopenvino.so.2620), libdlstreamer_cpu.so",
+            "/opt/opencv OpenCV 4.13.0 built -O3 with AVX2/AVX512 dispatch, GCC 13.3.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib",
+          "/opt/intel/openvino_genai/runtime/lib/intel64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/hls-si-endoscopy@sha256:11bc707667c6a8f04ffc15c4c46cc229b20d326223eb51e409bb77466e6ea088",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hls-si-endoscopy:2026.2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

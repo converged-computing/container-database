@@ -1,0 +1,250 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "DPDK gpudev test (GPU-aware DPDK dataplane)",
+        "arch": "amd64",
+        "binary": "/opt/mellanox/dpdk/bin/dpdk-test-gpudev",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librte_gpudev.so.23",
+          "librte_eal.so.23",
+          "librte_ethdev.so.23",
+          "librte_mbuf.so.23",
+          "librte_mempool.so.23",
+          "librte_ring.so.23",
+          "librte_hash.so.23",
+          "librte_ip_frag.so.23",
+          "librte_net.so.23",
+          "libnuma.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson/ninja (same DPDK 23.11 build tree as dpdk-test)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 13.3.0-6ubuntu2~24.04.1",
+          "evidence": [
+            "inspect_elf: NEEDED librte_gpudev.so.23",
+            "GPU backend is a dlopened plugin: /opt/mellanox/dpdk/lib/.../pmds-23.0/librte_gpu_cuda.so.23 present in RUNPATH dir",
+            "no fatbin/device_code in the executable"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mellanox/dpdk/lib/x86_64-linux-gnu/dpdk/pmds-23.0"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DPDK (NVIDIA DOCA/Mellanox DPDK 23.11 test suite)",
+        "arch": "amd64",
+        "binary": "/opt/mellanox/dpdk/bin/dpdk-test",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librte_eal.so.23",
+          "librte_ethdev.so.23",
+          "librte_mbuf.so.23",
+          "librte_mempool.so.23",
+          "librte_bbdev.so.23",
+          "librte_gpudev.so.23",
+          "librte_bus_pci.so.23",
+          "librte_vhost.so.23",
+          "librte_ipsec.so.23",
+          "libnuma.so.1",
+          "libelf.so.1",
+          "libpcap.so.0.8",
+          "libjansson.so.4",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson/ninja (DPDK upstream layout, pmds-23.0 plugin dir)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 13.3.0-6ubuntu2~24.04.1",
+          "evidence": [
+            "scan_strings dpdk-test: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1)'",
+            "RUNPATH /opt/mellanox/dpdk/lib/x86_64-linux-gnu/dpdk/pmds-23.0 (meson-installed DPDK driver dir)",
+            "ABI soname series librte_*.so.23 => DPDK 23.11",
+            "DOCA 3.3.0109 co-installed at /opt/mellanox/doca"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mellanox/dpdk/lib/x86_64-linux-gnu/dpdk/pmds-23.0"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT trtexec (10.14.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/trtexec",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvonnxparser.so.10",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA TensorRT prebuilt binary distribution",
+          "compiler": "gcc/g++ (NVIDIA TensorRT release build)",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC, no RPATH/RUNPATH -> resolves via default loader paths/LD_LIBRARY_PATH",
+            "NEEDED libnvonnxparser.so.10 -> /usr/local/lib/libnvonnxparser.so.10.14.1 -> libnvinfer.so.10.14.1",
+            "TensorRT builder resource libs for sm75/sm80/sm86/sm89/sm90/sm100/sm120 + ptx present in /usr/local/lib",
+            "CUDA 13.3 toolkit at /usr/local/cuda-13.3"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT inference player (tensorrt_player)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tensorrt_player",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer.so.10",
+          "libcuda.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA prebuilt (shipped in image, no build tree present)",
+          "compiler": "gcc",
+          "compiler_version": "GNU 11.2.1 20220127 (Red Hat 11.2.1-9) with objects from GNU 8.5.0 (Red Hat 8.5.0-26)",
+          "evidence": [
+            "scan_strings: 'GCC: (GNU) 8.5.0 20210514 (Red Hat 8.5.0-26)' and 'GCC: (GNU) 11.2.1 20220127 (Red Hat 11.2.1-9)' -> built on RHEL/UBI toolchain, not the Ubuntu 24.04 base",
+            "inspect_elf NEEDED: libnvinfer.so.10 and libcuda.so.1 (direct CUDA driver API linkage)",
+            "no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DOCA GPUNetIO 3.3.0109 (GPU-direct RDMA/Ethernet dataplane library used by Aerial cuBB)",
+        "arch": "amd64",
+        "binary": "/opt/mellanox/doca/lib/x86_64-linux-gnu/libdoca_gpunetio.so.3.3.0109",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdoca_verbs.so.2",
+          "libdoca_common.so.2",
+          "libcuda.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA DOCA SDK prebuilt (meson sources shipped under /opt/mellanox/doca/applications)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/mellanox/doca/VERSION = 3.3.0109",
+            "inspect_elf: NEEDED libcuda.so.1 (CUDA driver API) and libdoca_verbs.so.2 (RDMA verbs)",
+            "SONAME libdoca_gpunetio.so.2, no RPATH/RUNPATH",
+            "DOCA app sources (gpu_packet_processing, dpu_gpu_remote_offload) are source-only, not compiled in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/aerial/aerial-cuda-accelerated-ran@sha256:42d644994928d7af6b74427bd70864bfe04a8aa6552f2f6ccbbed6b8e5496394",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/aerial/aerial-cuda-accelerated-ran:26-2-cubb",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

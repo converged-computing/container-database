@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ViroConstrictor",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ViroConstrictor",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build, noarch python package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/viroconstrictor-1.6.6-pyhdfd78af_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\" - no compiled code in the package itself",
+            "/usr/local/bin/ViroConstrictor is a '#!/usr/local/bin/python3.12' console-script entry point calling ViroConstrictor.__main__:main",
+            "detect_provenance(/usr/local) -> build_system=conda (evidence /usr/local/conda-meta)",
+            "executing ELF is /usr/local/bin/python3.12: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib",
+            "no libcudart / libamdhip64 / libmpi / libfabric anywhere under /usr/local/lib (find returned empty) -> CPU-only, serial/single-node",
+            "compiled dependency stack: numpy 2.4.2 _multiarray_umath.so NEEDED libcblas.so.3 (OpenBLAS CBLAS), libstdc++, RPATH $ORIGIN/../../../..; pandas 2.3.3 Cython extensions present",
+            "compiler of the native dependency stack: 'GCC: (conda-forge gcc 14.3.0-16)' in numpy _multiarray_umath.so; avx512 kernels present (runtime-dispatched)",
+            "workflow is a Snakemake 9.5.1 pipeline; external bioinformatics tools (Alignment/Clean/Consensus/ORF_analysis envs) are resolved at runtime via conda/mamba, not baked into the image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/viroconstrictor@sha256:0a35c2d6b8905629f85c83ccb8abc881ac6b7bf96b702da8cdf612e8fc56b598",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/viroconstrictor:1.6.6--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pangbank-api",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pangbank_db",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env at /usr/local",
+            "/usr/local/conda-meta/pangbank-api-0.7.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python, all files .py/.pyc",
+            "/usr/local/bin/pangbank_db is a #!/usr/local/bin/python3.13 script importing pangbank_api.manage_db.pangbank_db:cli",
+            "inspect_elf(/usr/local/bin/python3.13): NEEDED = libpthread/libdl/libutil/libm/libc only; no libcudart, no libamdhip64, no libmpi, no libfabric; device_code = []",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] -> no GPU, MPI or fabric stack in image",
+            "only compiled dependency ext is pydantic_core .so (amd64, NEEDED libgcc_s/librt/libpthread/libdl/libc, device_code = [])",
+            "scan_strings(python3.13): 'GCC: (conda-forge gcc 15.3.0-4) 15.3.0', 'conda-linux-gnu'; no CUDA/ROCm toolkit strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pangbank-api@sha256:aeb57688edff35fe8acf61c31aa42ec697a75109a555c5af061c3c6287e46b9b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pangbank-api:0.7.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

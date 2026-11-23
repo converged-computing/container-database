@@ -1,0 +1,160 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "LEA (Landscape and Ecological Association studies; snmf/lfmm2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/LEA/libs/LEA.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libm.so.6",
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda channel) / R CMD INSTALL of Bioconductor package",
+          "compiler": "GCC: (conda-forge gcc 14.3.0-17) 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/R/library/LEA/DESCRIPTION (version, NeedsCompilation: yes, Built line)",
+            "scan_strings LEA.so -> 'GCC: (conda-forge gcc 14.3.0-17) 14.3.0', matches for 'conda' and 'lapack'",
+            "inspect_elf LEA.so NEEDED = liblapack.so.3, libm, libR.so, libc; device_code = []",
+            "/usr/local/conda-meta/history: +bioconda/linux-64::bioconductor-lea-3.22.0-r45h01b2380_0 (explicit spec bioconductor-lea=3.22.0)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "R (r-base interpreter/engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/lib/libR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblas.so.3",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "libdeflate.so.0",
+          "libzstd.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.78",
+          "libicui18n.so.78",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge channel, bioconda mulled-v2 multi-package image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history install command and package list",
+            "inspect_elf libR.so NEEDED includes libblas.so.3 + libgomp.so.1, no GPU/MPI",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib returned []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vcfR (VCF variant data manipulation)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/vcfR/libs/vcfR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge channel) / R CMD INSTALL of CRAN package, Rcpp-based",
+          "compiler": "GCC: (conda-forge gcc 14.3.0-18) 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/R/library/vcfR/DESCRIPTION (version 1.16.0, LinkingTo: Rcpp, Built line)",
+            "scan_strings vcfR.so -> 'GCC: (conda-forge gcc 14.3.0-18) 14.3.0', no _OPENMP match",
+            "inspect_elf vcfR.so NEEDED = libz, libR.so, libstdc++, libm, libgcc_s, libc",
+            "/usr/local/conda-meta/history explicit spec r-vcfr=1.16.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-91923d75f9a355adda5a674e195f165a4a313e6a@sha256:6b627542070120dcfbf3e3796cfde42f6d967f98ebb48f5bbd43b054e38f775d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-91923d75f9a355adda5a674e195f165a4a313e6a:7899d8ade2a80db088359013d10b299ff46267f1-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "phamb",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/run_RF.py (interpreted by ELF /usr/local/bin/python3.10)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 10.4.0 (native deps: numpy/scipy/sklearn ext modules)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/phamb-1.0.1-pyhdfd78af_0.json: \"noarch\":\"python\", package_type noarch_python",
+            "detect_provenance /usr/local -> conda, evidence /usr/local/conda-meta",
+            "inspect_elf python3.10: only libc/libm/libpthread/libdl/librt/libutil, rpath $ORIGIN/../lib",
+            "inspect_elf numpy _multiarray_umath.so -> NEEDED libcblas.so.3; strings: GCC (conda-forge gcc 10.4.0-16), -march=x86-64, -mtune=generic, -O2, AVX2/AVX512 dispatch",
+            "inspect_elf libopenblasp-r0.3.21.so -> soname libopenblas.so.0, NEEDED libgfortran.so.5; DYNAMIC_ARCH + Haswell/SkylakeX/Zen kernels",
+            "inspect_elf sklearn tree/_tree.so -> NEEDED libc.so.6 only (no libgomp, no GPU)",
+            "find lib*cudart*/lib*mpi*/lib*fabric* under /usr/local -> empty"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/phamb@sha256:87cbb56f376a336e4c2bf2131bb86c85b9334e8e0c468187097af0493ad2756f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/phamb:1.0.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

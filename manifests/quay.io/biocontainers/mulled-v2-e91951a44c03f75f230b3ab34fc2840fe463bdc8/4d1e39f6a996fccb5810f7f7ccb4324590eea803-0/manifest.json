@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MALDIquant 1.22 (native R extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/MALDIquant/libs/MALDIquant.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge R package recipe, mulled-v2 biocontainer)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "10.4.0; .note GCC: (conda-forge gcc 10.4.0-19)",
+          "evidence": [
+            "conda-meta package: r-maldiquant-1.22-r42h06615bd_0 (conda-forge/linux-64)",
+            "scan_strings MALDIquant.so: 'GCC: (conda-forge gcc 10.4.0-19) 10.4.0' -- distinct toolchain from libR.so (gcc 11.3.0)",
+            "inspect_elf: NEEDED libR.so, libc.so.6 only; rpath $ORIGIN-relative into the conda prefix",
+            "device_code: [] -- no CUDA/HIP fatbin section",
+            "companion MALDIquantForeign 0.13 is noarch R code; its I/O relies on XML.so (NEEDED libxml2.so.2, libR.so)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "R (r-base 4.2.2) \u2014 MALDIquant/MALDIquantForeign analysis stack",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge/bioconda mulled-v2 biocontainer)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "11.3.0 (libR.so); .note GCC: (conda-forge gcc 11.3.0-19)",
+          "evidence": [
+            "/usr/local/conda-meta/history: conda install -c conda-forge -c bioconda r-gridextra=2.3 r-ggplot2=3.4.1 r-maldiquant=1.22 r-maldiquantforeign=0.13 r-base=4.2.2 --strict-channel-priority -p /usr/local --copy --yes --quiet (conda 22.11.1, 2023-03-05)",
+            "conda-meta package: r-base-4.2.2-ha7d60f8_3 (conda-forge/linux-64)",
+            "scan_strings libR.so: 'GCC: (conda-forge gcc 11.3.0-19) 11.3.0', -O2, -march=x86-64, -mtune=generic",
+            "inspect_elf libR.so NEEDED: libblas.so.3, liblapack.so.3 (via modules/lapack.so), libgomp.so.1, libicuuc.so.70, libpcre2-8.so.0 -- BLAS/LAPACK provided by libopenblas-0.3.21-pthreads_h78a6416_3",
+            "find lib*mpi* under /usr/local -> [] (no MPI)",
+            "find lib{cudart,amdhip64,fabric}* under /usr/local -> [] (no CUDA/ROCm/libfabric)",
+            "device_code empty on exec/R, libR.so, MALDIquant.so (no embedded fatbin)"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-e91951a44c03f75f230b3ab34fc2840fe463bdc8@sha256:8fe6886f55b9b848a4eb8156388af0151f7e2266dde485158c811ccb059765a5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-e91951a44c03f75f230b3ab34fc2840fe463bdc8:4d1e39f6a996fccb5810f7f7ccb4324590eea803-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

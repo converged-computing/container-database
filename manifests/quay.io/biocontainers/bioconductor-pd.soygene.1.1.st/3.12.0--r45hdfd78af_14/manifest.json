@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R / Bioconductor (bioconductor-pd.soygene.1.1.st 3.12.0 annotation payload)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 10.4.0-19",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix install (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/bioconductor-pd.soygene.1.1.st-3.12.0-r45hdfd78af_14.json: noarch_generic, subdir=noarch, files=only post-link/pre-unlink shell scripts -> payload package contains NO compiled code",
+            "payload depends on r-base >=4.5,<4.6.0a0, bioconductor-oligo, bioconductor-biostrings, r-rsqlite",
+            "/usr/local/lib/R/library/pd.soygene.1.1.st has no libs/ dir -> pure R/data package",
+            "scan_strings on libR.so: 'GCC: (conda-forge gcc 10.4.0-19)', -O2 -march=x86-64 -mtune=generic -> generic x86-64 baseline, portable",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libblas.so.3, libgomp.so.1, libicuuc.so.78, libreadline.so.8, libpcre2-8, libzstd, liblzma, libbz2, libz -> OpenMP-capable, shared BLAS",
+            "/usr/local/lib/libblas.so.3 resolves to libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread variant) -> threaded OpenBLAS",
+            "inspect_elf preprocessCore.so NEEDED: libpthread, liblapack.so.3, libR.so; oligo.so NEEDED: libz, libR.so -> CPU-only compute extensions",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned [] -> no GPU runtime, no MPI, no high-speed-fabric libraries in image",
+            "device_code empty on all inspected ELFs -> no embedded CUDA/HIP fatbin"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-pd.soygene.1.1.st@sha256:678c36d6ffeadf5212d191af710e8edf0bf5c7a2233db8395e12035da54be11d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-pd.soygene.1.1.st:3.12.0--r45hdfd78af_14",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

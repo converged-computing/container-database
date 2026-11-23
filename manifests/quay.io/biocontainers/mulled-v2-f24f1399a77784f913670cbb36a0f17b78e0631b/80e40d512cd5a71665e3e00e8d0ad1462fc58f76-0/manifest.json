@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ont-fast5-api",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 10.3.0 (conda x86_64-conda-linux-gnu toolchain present)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/ont-fast5-api-0.4.1-py_1.json: noarch=python, files are .py/.pyc only",
+            "inspect_elf /usr/local/bin/python3.10: NEEDED=[libpthread, libdl, libutil, librt, libm, libc]",
+            "inspect_elf h5py/defs.cpython-310-x86_64-linux-gnu.so: NEEDED=[libhdf5.so.200, libhdf5_hl.so.200, libc.so.6] -> no libmpi",
+            "conda-meta h5py build string 'nompi_py310h06dffec_100'",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local -> []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tailfindr",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 10.3.0 (conda x86_64-conda-linux-gnu toolchain present)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/r-tailfindr-1.3-r41h9f5acd7_1.json: file list has no libs/*.so -> pure R code (R/tailfindr.rdb)",
+            "inspect_elf /usr/local/bin/Rscript: NEEDED=[libc.so.6]",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED includes libblas.so.3, libgomp.so.1, no libmpi/libcudart",
+            "inspect_elf hdf5r.so: NEEDED=[libhdf5_hl.so.200, libhdf5.so.200, libR.so, libc.so.6]",
+            "inspect_elf libhdf5.so.200.1.0: no libmpi -> serial HDF5",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local -> []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-f24f1399a77784f913670cbb36a0f17b78e0631b@sha256:b7f9a0f0c8fd95c8e48440c7cc7d126d630a873b776f141cce40bdf6850c1a4d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-f24f1399a77784f913670cbb36a0f17b78e0631b:80e40d512cd5a71665e3e00e8d0ad1462fc58f76-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

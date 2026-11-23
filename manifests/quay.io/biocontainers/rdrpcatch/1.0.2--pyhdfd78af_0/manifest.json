@@ -1,0 +1,189 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rdrpcatch (mmseqs2 search/taxonomy engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mmseqs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libatomic.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mmseqs2-17.b804f-hd6d6fdc_1.json",
+            "url=https://conda.anaconda.org/bioconda/linux-64/mmseqs2-17.b804f-hd6d6fdc_1.tar.bz2",
+            "embedded .nv_fatbin with sm_90 device code",
+            "no libcudart NEEDED -> statically linked CUDA runtime",
+            "libgomp.so.1 -> OpenMP threaded",
+            "depends: libgcc >=13, libstdcxx >=13"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rdrpcatch (seqkit FASTA/FASTQ toolkit)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/seqkit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Go 1.24.5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/seqkit-2.10.0-he881be0_1.json",
+            "go1.24.5 + GOARCH/amd64 in strings",
+            "static Go binary: non-standard ELF section layout, no dynamic NEEDED entries"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rdrpcatch (pyhmmer HMM search extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/pyhmmer/plan7.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.3.0 (conda-forge)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pyhmmer-0.11.0-py312h0fa9677_1.json",
+            "GCC: (conda-forge gcc 13.3.0-2) 13.3.0 in .comment",
+            "-O2 in strings",
+            "CPython 3.12 ABI tag cpython-312-x86_64-linux-gnu"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rdrpcatch (Python driver / CLI)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/rdrpcatch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rdrpcatch-1.0.2-pyhdfd78af_0.json",
+            "noarch: python / package_type noarch_python",
+            "bin/rdrpcatch is a unix_python_entry_point shebang script to /usr/local/bin/python3.12",
+            "interpreter /usr/local/bin/python3.12 is amd64 ELF",
+            "depends: mmseqs2 17.b804f, pyhmmer 0.11.0, seqkit 2.10.0, numpy 2.2.4, polars 1.26.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rdrpcatch@sha256:cbc5dcfe3f0aeae382f33f290ee5cf3482882b90ee6e6c95c646f89f33ca62b2",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rdrpcatch:1.0.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

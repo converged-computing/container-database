@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vector-retriever-vdms (CPython service runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (CPython configure/make, python:3.12 Debian base image)",
+          "compiler": "gcc",
+          "compiler_version": "14.2.0 (Debian 14.2.0-19)",
+          "evidence": [
+            "inspect_elf /usr/local/bin/python3.12: interpreter /lib64/ld-linux-x86-64.so.2, NEEDED libpython3.12.so.1.0 + libc.so.6 only, RUNPATH $ORIGIN/../lib => source-built shared CPython under /usr/local",
+            "scan_strings /usr/local/lib/libpython3.12.so.1.0: 'GCC: (Debian 14.2.0-19) 14.2.0', '-O2', 'configure'",
+            "/usr/local/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py present (source build)",
+            "Application is pure Python: /app/src/main.py + /app/pyproject.toml (poetry, name=vector-retriever v1.0.0), entrypoint /app/scripts/entrypoint.sh exec \"$@\" (gunicorn/uvicorn)",
+            "No GPU/MPI/fabric libraries anywhere in image: find lib*cud*, lib*mpi*, lib{fabric,efa,ibverbs,ucp,amdhip64}* all returned []"
+          ],
+          "flags": [
+            "-O2",
+            "--enable-shared"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vector-retriever-vdms (NumPy/OpenBLAS CPU compute stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libscipy_openblas64_-32a4b2a6.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson (manylinux PyPI wheel, installed by Poetry 2.3.3 / pip)",
+          "compiler": "gcc",
+          "compiler_version": "14.2.1 (numpy ext); 10.2.1 (bundled OpenBLAS)",
+          "evidence": [
+            "numpy-2.4.6.dist-info/WHEEL: Generator: meson, Root-Is-Purelib: false, Tag cp312-cp312-manylinux_2_27/2_28_x86_64",
+            "numpy-2.4.6.dist-info/INSTALLER: 'Poetry 2.3.3'",
+            "inspect_elf _multiarray_umath...so: NEEDED libscipy_openblas64_-32a4b2a6.so, RPATH $ORIGIN/../../numpy.libs (vendored BLAS, no system BLAS dependency)",
+            "inspect_elf numpy/linalg/_umath_linalg...so: same vendored libscipy_openblas64_ + RPATH $ORIGIN/../../numpy.libs",
+            "scan_strings _multiarray_umath: 'GCC: (GNU) 14.2.1', 'AVX2', 'AVX512'",
+            "scan_strings libscipy_openblas64_-32a4b2a6.so: 'OpenBLAS 0.3.31.188.0', 'GCC: (GNU) 10.2.1', kernels Haswell/SkylakeX/Zen, 'MAX_THREADS'",
+            "inspect_elf libscipy_openblas64_: NEEDED libm/libpthread/libgfortran(vendored)/libc, RPATH $ORIGIN => pthread-threaded, no libgomp, no GPU offload",
+            "device_code empty on every ELF inspected (no fatbin/.hip_fatbin sections)"
+          ],
+          "flags": [
+            "AVX2",
+            "AVX512 (runtime CPU dispatch)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../numpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/vector-retriever-vdms@sha256:425492a251e476ffea99f97a20f0b57e47a46ab6cca9931403439fb6264d9d68",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vector-retriever-vdms:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

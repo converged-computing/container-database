@@ -1,0 +1,237 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CIRI3 (ciri3 3.0.1, Java/JVM entrypoint)",
+        "arch": "amd64 (JVM bytecode, noarch package; launcher is x86-64)",
+        "binary": "/usr/local/share/ciri3-3.0.1-0/CIRI3.jar (launched via /usr/local/bin/ciri3 -> /usr/local/lib/jvm/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build, noarch_generic)",
+          "compiler": "n/a (Java bytecode); JVM built by conda-forge toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ciri3-3.0.1-hdfd78af_0.json: subdir=noarch, package_type=noarch_generic, license GPL-2.0-only",
+            "/usr/local/bin/ciri3 is a bash wrapper: exec java -jar /usr/local/share/ciri3-3.0.1-0/CIRI3.jar",
+            "depends: openjdk >=8, r-base, r-statmod, bioconductor-edger, rmats >=4.1,<5",
+            "JVM: openjdk-25.0.2-h1602c4f_26; libjvm.so links only libstdc++/libc/libpthread/librt - no GPU, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STAR 2.7.11b (aligner used by CIRI3/rMATS pipeline) - baseline 'plain' variant",
+        "arch": "amd64 (generic x86-64, no SIMD dispatch requirement)",
+        "binary": "/usr/local/bin/STAR-plain",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build)",
+          "compiler": "conda-forge gcc 13.4.0-7",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/bin/STAR-avx2: 'GCC: (conda-forge gcc 13.4.0-7)'",
+            "/usr/local/conda-meta/star-2.7.11b-h5ca1c30_8.json channel bioconda/linux-64",
+            "/usr/local/bin/STAR is a bash dispatcher that greps /proc/cpuinfo for avx2|avx|sse4.1|ssse3|sse3|sse2|sse and falls back to STAR-plain",
+            "linkage shows libgomp.so.1 (OpenMP shared-memory threading); no libmpi/libcudart/libamdhip64/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STAR 2.7.11b (aligner used by CIRI3/rMATS pipeline) - AVX2 variant",
+        "arch": "amd64 requiring AVX2 (x86-64-v3 class CPU)",
+        "binary": "/usr/local/bin/STAR-avx2 (siblings: STAR-avx, STAR-sse4.1, STAR-ssse3, STAR-sse3 and matching STARlong-* set)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build), multi-SIMD fat-package build",
+          "compiler": "conda-forge gcc 13.4.0-7",
+          "compiler_version": "",
+          "evidence": [
+            "separate per-SIMD executables STAR-{plain,sse3,ssse3,sse4.1,avx,avx2} + STARlong-* all 2.04 MB and identically linked",
+            "/usr/local/bin/STAR wrapper selects the highest SIMD level present in /proc/cpuinfo",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-7)'",
+            "no GPU or MPI libraries in NEEDED; OpenMP via libgomp"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rMATS 4.4.0 - rMATSexe (C statistical model engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/rMATS/rMATS_C/rMATSexe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.25",
+          "libcblas.so.3",
+          "libm.so.6",
+          "libgfortran.so.5",
+          "libgomp.so.1",
+          "libblas.so.3",
+          "liblapack.so.3",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build)",
+          "compiler": "conda-forge gcc 14.4.0-1",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (conda-forge gcc 14.4.0-1)'",
+            "links GSL 25 + generic libblas/liblapack/libcblas (conda BLAS shim), libgfortran5, libgomp (OpenMP)",
+            "no MPI, no CUDA/HIP runtime, no libfabric in NEEDED",
+            "exposed to CIRI3 as /usr/local/share/ciri3-3.0.1-0/scripts/rMATSexe"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rMATS 4.4.0 - rmatspipeline (Cython/C++ Python extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/rMATS/rmatspipeline.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libz.so.1",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build, Python/Cython extension for CPython 3.13)",
+          "compiler": "conda-forge gcc 14.4.0-1",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'GCC: (conda-forge gcc 14.4.0-1) 14.4.0' and 'Cython'",
+            "/usr/local/conda-meta/rmats-4.4.0-py313h4ce566e_0.json",
+            "driven by /usr/local/bin/rmats.py; invoked by CIRI3 via share/ciri3-3.0.1-0/scripts/rMATSexe",
+            "NEEDED has libgomp.so.1 (OpenMP) only - no libmpi, no libcudart/libamdhip64, no libfabric/libefa"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ciri3@sha256:428868f056472eae1f6e9ba305ff47497f4a8556a98cf6a1e5400fa782569aec",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ciri3:3.0.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

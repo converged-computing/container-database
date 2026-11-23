@@ -1,0 +1,259 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ia-time-series-analytics-microservice (oneDAL/sklearnex CPU backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/onedal/_onedal_py_host.cpython-314-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libonedal.so.4",
+          "libonedal_core.so.4",
+          "libonedal_thread.so.4",
+          "libonedal_parameters.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.37.1) from Intel oneDAL CI; upstream built with Intel icx",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/requirements.txt pins scikit-learn-intelex==2026.1.0",
+            "rpath leaks oneDAL CI build dir build/onedal_linux_icx/__release_lnx/daal/latest/lib/intel64",
+            "strings: 'icx', ELF note 'GCC: (GNU) 7.5.0' for glue layer",
+            "no libsycl/libmpi in NEEDED -> pure host/CPU variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/localdisk2/mkl/mkltest/ec/oneDAL-CI-main-796523-20260601015227/build/onedal_linux_icx/__release_lnx/daal/latest/lib/intel64",
+          "$ORIGIN/../../../"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ia-time-series-analytics-microservice (oneDAL/sklearnex SYCL GPU backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/onedal/_onedal_py_dpc.cpython-314-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libonedal_dpc.so.4",
+          "libonedal_core.so.4",
+          "libonedal_thread.so.4",
+          "libonedal_parameters_dpc.so.4",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libdl.so.2",
+          "libsycl.so.9",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel scikit-learn-intelex-gpu==2026.1.0 (bdist_wheel 0.37.1), Intel oneAPI DPC++/icpx (onedal_linux_icx CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RECORD of scikit_learn_intelex_gpu-2026.1.0.dist-info lists _onedal_py_dpc.so and _onedal_py_spmd_dpc.so",
+            "NEEDED libsycl.so.9 + libonedal_dpc.so.4 -> SYCL device offload build",
+            "libonedal_dpc.so.4 NEEDED libmkl_sycl_{blas,lapack,sparse,rng}.so.6",
+            "strings in .so: 'spir64', 'sycl', 'icx' -> SPIR-V device target (Intel GPU), not CUDA/HIP",
+            "runtime stack present in image: /usr/local/lib/libur_adapter_level_zero.so.0, libOpenCL.so.1, libigc.so.2, /usr/lib/x86_64-linux-gnu/libze_intel_gpu.so.1, /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so",
+            "no libcudart / libamdhip64 anywhere -> no NVIDIA/AMD path",
+            "dpctl 0.22.1 + libDPCTLSyclInterface.so for device selection"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/localdisk2/mkl/mkltest/cache/mkl-fpk/mkl/2026.0.0/20260401_cev_rls/lnx/package/lib",
+          "/localdisk2/mkl/mkltest/ec/oneDAL-CI-main-796523-20260601015227/build/onedal_linux_icx/__release_lnx/daal/latest/lib/intel64",
+          "$ORIGIN/../../../"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ia-time-series-analytics-microservice (daal4py MPI transceiver, distributed CPU)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/daal4py/mpi_transceiver.cpython-314-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libonedal_core.so.4",
+          "libonedal_thread.so.4",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel daal==2026.1.0 / scikit-learn-intelex==2026.1.0 (oneDAL CI, icx)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libmpi.so.12 (Intel MPI) with libonedal_core.so.4 and no libsycl -> CPU-only distributed build",
+            "rpath /localdisk2/mkl/mkltest/ec/oneDAL-CI-main-796523-.../env/lib and .../onedal_linux_icx/__release_lnx/daal/latest/lib/intel64",
+            "libmpi.so.12 absent from the image filesystem"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/localdisk2/mkl/mkltest/ec/oneDAL-CI-main-796523-20260601015227/997859/env/lib",
+          "/localdisk2/mkl/mkltest/ec/oneDAL-CI-main-796523-20260601015227/build/onedal_linux_icx/__release_lnx/daal/latest/lib/intel64",
+          "$ORIGIN/../../../"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ia-time-series-analytics-microservice (oneDAL SPMD distributed GPU backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/onedal/_onedal_py_spmd_dpc.cpython-314-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libonedal_dpc.so.4",
+          "libonedal_core.so.4",
+          "libonedal_thread.so.4",
+          "libonedal_parameters_dpc.so.4",
+          "libmpi.so.12",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libdl.so.2",
+          "libsycl.so.9",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel scikit-learn-intelex-gpu==2026.1.0, Intel oneAPI DPC++ (onedal_linux_icx CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libmpi.so.12 -> Intel MPI ABI (MPICH-derived soname 12), not Open MPI (libmpi.so.40)",
+            "NEEDED libsycl.so.9 -> SYCL device offload in the same module",
+            "libmkl_blacs_intelmpi_{lp64,ilp64}.so.2 present in /usr/local/lib corroborates Intel MPI flavor",
+            "find for libmpi.so* across / returned NO results -> Intel MPI runtime is NOT installed in the image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/localdisk2/mkl/mkltest/cache/mkl-fpk/mkl/2026.0.0/20260401_cev_rls/lnx/package/lib",
+          "/localdisk2/mkl/mkltest/ec/oneDAL-CI-main-796523-20260601015227/build/onedal_linux_icx/__release_lnx/daal/latest/lib/intel64",
+          "$ORIGIN/../../../"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Kapacitor stream engine (kapacitord, hosts the Python UDF)",
+        "arch": "amd64",
+        "binary": "/usr/bin/kapacitord",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (statically linked, ET_EXEC, no interpreter, empty NEEDED)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interpreter empty, NEEDED [] -> fully static, no dynamic GPU/MPI linkage",
+            "/app/config/kapacitor.conf + /app/kapacitor_python UDF agent wire the Python analytics into Kapacitor",
+            "/app/classifier_startup.py launches kapacitord"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/ia-time-series-analytics-microservice@sha256:d74893a547be6f7e503c4453344d9ae246f750864723b6e326cc1ab74d05d847",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/ia-time-series-analytics-microservice:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

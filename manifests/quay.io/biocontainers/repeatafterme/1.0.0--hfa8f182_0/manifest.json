@@ -1,0 +1,99 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "twoBitToFa (UCSC helper bundled with RepeatAfterMe)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/twoBitToFa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda build, same repeatafterme package)",
+          "compiler": "conda-forge gcc 14.4.0-7",
+          "compiler_version": "",
+          "evidence": [
+            "listed as bin/twoBitToFa in /usr/local/conda-meta/repeatafterme-1.0.0-hfa8f182_0.json files/paths_data",
+            "inspect_elf NEEDED = libm, libc only - no GPU, MPI or fabric libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RepeatAfterMe (ram-extend / RAMExtend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ram-extend",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda build, installed via conda create into /usr/local)",
+          "compiler": "conda-forge gcc 14.4.0-7 (GCC note also shows RHEL 4.8.5 from vendored/prebuilt object)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/repeatafterme-1.0.0-hfa8f182_0.json lists bin/RAMExtend, bin/ram-extend, bin/ram/extend-stk.pl, bin/twoBitToFa",
+            "/usr/local/conda-meta/history shows conda create -c conda-forge -c bioconda repeatafterme=1.0.0=hfa8f182_0 -p /usr/local",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings found no GOMP/omp_ symbols despite libgomp dependency"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/repeatafterme@sha256:fc5c530475cdf6cac492db6a262f61d1f2e925bfe1f2d745ffd25175a1edae82",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/repeatafterme:1.0.0--hfa8f182_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

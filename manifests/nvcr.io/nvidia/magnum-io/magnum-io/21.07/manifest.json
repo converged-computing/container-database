@@ -1,0 +1,154 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "UCX io_demo (OpenUCX 1.10.1 I/O demo benchmark)",
+        "arch": "amd64",
+        "binary": "/usr/local/ucx/bin/io_demo",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libucs.so.0",
+          "libucp.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make) from source tarball - same UCX 1.10.1 build stage",
+          "compiler": "GCC (Ubuntu 9.3.0-17ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/magnum-io.Dockerfile UCX 1.10.1 stage",
+            "scan_strings io_demo: GCC (Ubuntu 9.3.0-17ubuntu1~20.04), -O3, 1.10.1"
+          ],
+          "flags": [
+            "-O3",
+            "--enable-mt",
+            "--enable-optimizations",
+            "--with-cuda=/usr/local/cuda",
+            "--with-gdrcopy=/usr/local/gdrcopy"
+          ]
+        },
+        "rpath": [
+          "/usr/local/ucx/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "UCX ucx_perftest (OpenUCX 1.10.1 communication benchmark)",
+        "arch": "amd64",
+        "binary": "/usr/local/ucx/bin/ucx_perftest",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libucp.so.0",
+          "libuct.so.0",
+          "libucs.so.0",
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make) from source tarball",
+          "compiler": "GCC (Ubuntu 9.3.0-17ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/magnum-io.Dockerfile UCX 1.10.1 build stage",
+            "scan_strings ucx_perftest: GCC (Ubuntu 9.3.0-17ubuntu1~20.04), -O3, ucx-1.10.1",
+            "base image nvcr.io/nvidia/cuda:11.4.0-devel-ubuntu20.04, MAGNUM_IO_VERSION=21.07"
+          ],
+          "flags": [
+            "-O3",
+            "--disable-assertions",
+            "--disable-debug",
+            "--disable-logging",
+            "--disable-params-check",
+            "--disable-static",
+            "--enable-mt",
+            "--enable-optimizations",
+            "--with-cuda=/usr/local/cuda",
+            "--with-gdrcopy=/usr/local/gdrcopy"
+          ]
+        },
+        "rpath": [
+          "/usr/local/ucx/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ibverbs-utils ibv_rc_pingpong (RDMA verbs micro-benchmark, MLNX_OFED 5.3-1.0.0.1 package)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ibv_rc_pingpong",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libibverbs.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro/vendor package (apt install ibverbs-utils from linux.mellanox.com MLNX_OFED 5.3-1.0.0.1 repo)",
+          "compiler": "not embedded (prebuilt .deb)",
+          "compiler_version": "",
+          "evidence": [
+            "/magnum-io.Dockerfile: Mellanox OFED version 5.3-1.0.0.1 apt stage installing ibverbs-utils, libibverbs1, librdmacm1, ibverbs-providers",
+            "inspect_elf: NEEDED libibverbs.so.1 only, no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/magnum-io/magnum-io@sha256:79c68e1d8f63adaaafb5bf3162c31e45cf1387551d280aace080ecbc80e7d47c",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/magnum-io/magnum-io:21.07",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

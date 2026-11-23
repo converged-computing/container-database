@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "live555 streaming media toolkit (openRTSP + servers/test tools)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/openRTSP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (live555 genMakefiles/configure)",
+          "compiler": "gcc/g++",
+          "compiler_version": "Debian 12.2.0-14 (GCC 12.2.0)",
+          "evidence": [
+            "detect_provenance on /opt/live/liblivemedia -> autotools, evidence /opt/live/liblivemedia/configure (source tree kept in image)",
+            ".comment of /usr/local/bin/openRTSP: 'GCC: (Debian 12.2.0-14) 12.2.0'",
+            "string 'LIVE555' embedded in binary",
+            "installed to /usr/local/bin with empty RPATH/RUNPATH, TLS via system OpenSSL 3 (libssl.so.3/libcrypto.so.3)",
+            "sibling tools from same build: live555MediaServer, live555ProxyServer, live555HLSProxy, testRTSPClient, testH264VideoStreamer, MPEG2TransportStreamIndexer, etc."
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "evi-rtsp-client (Intel EVI RTSP client)",
+        "arch": "amd64",
+        "binary": "/opt/rtsp_client/bin/client",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhva.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/configure retained in install tree)",
+          "compiler": "gcc/g++",
+          "compiler_version": "Debian 12.2.0-14 (GCC 12.2.0)",
+          "evidence": [
+            ".comment section of /opt/rtsp_client/bin/client: 'GCC: (Debian 12.2.0-14) 12.2.0'",
+            "DT_RUNPATH /opt/rtsp_client/libs:/usr/local/lib:/opt/rtsp_client/3rdParty/hva/lib -> private pipeline plugin layout",
+            "PIE executable (ET_DYN) with interpreter /lib64/ld-linux-x86-64.so.2",
+            "plugin nodes dlopened from /opt/rtsp_client/libs: libRtspClientNode.so (libssl.so.3/libcrypto.so.3), libWrapperNode.so (libavcodec.so.59/libavformat.so.59 = FFmpeg 5.1 from /opt/FFmpeg-n5.1.4), libMediaStorageNode.so (libaws-cpp-sdk-s3/core)",
+            "3rdParty/hva/lib ships libhva.so plus libhva.so_centos and libhva.so_ubuntu prebuilt alternates; active libhva.so needs libboost_filesystem.so.1.81.0 (Debian 12)",
+            "Intel Confidential (C) 2024 header in /opt/rtsp_client/server/entrypoint.sh; launched via uwsgi Flask REST API"
+          ],
+          "flags": [
+            "-march=x86 (generic x86 target string embedded)"
+          ]
+        },
+        "rpath": [
+          "/opt/rtsp_client/libs",
+          "/usr/local/lib",
+          "/opt/rtsp_client/3rdParty/hva/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/evi-rtsp-client@sha256:cb66d05eb60066dc41d0e4c44f1a06ab9234522c9ee92753757f189705ba417c",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/evi-rtsp-client:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

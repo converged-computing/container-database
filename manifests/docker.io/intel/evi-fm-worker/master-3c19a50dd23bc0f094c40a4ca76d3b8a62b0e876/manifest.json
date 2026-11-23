@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Feature Matching Service worker (fmsWorker)",
+        "arch": "amd64",
+        "binary": "/opt/featurematchingservice/worker/bin/fmsWorker",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_program_options.so.1.81.0",
+          "libboost_system.so.1.81.0",
+          "libboost_filesystem.so.1.81.0",
+          "libredis++.so.1",
+          "libhiredis.so.1.1.0",
+          "libbdfm.so",
+          "libstdc++.so.6",
+          "libthrift.so.0.20.0",
+          "libirc.so",
+          "libimf.so",
+          "libsvml.so",
+          "libm.so.6",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_sequential.so.2",
+          "libmkl_core.so.2",
+          "libippi.so.10",
+          "libipps.so.10",
+          "libippcore.so.10",
+          "libfeature_storage.so",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/spack metadata retained in image)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler (icpx)",
+          "compiler_version": "2024.2.0 (2024.2.0.20240602)",
+          "evidence": [
+            "comment strings in fmsWorker: 'GCC: (Debian 12.2.0-14) 12.2.0' + 'Intel(R) oneAPI DPC++/C++ Compiler 2024.2.0 (2024.2.0.20240602)'",
+            "NEEDED libirc.so/libimf.so/libsvml.so = Intel compiler runtime",
+            "NEEDED libmkl_intel_lp64/libmkl_sequential/libmkl_core = oneMKL (sequential, non-threaded)",
+            "NEEDED libippi/libipps/libippcore = Intel IPP 10",
+            "no libcudart/libamdhip64/libsycl/libze = CPU-only",
+            "no libmpi/libfabric in NEEDED = serial/single-node (Intel MPI + libfabric exist only in /opt/intel/oneapi/redist, unlinked)",
+            "dependency /usr/lib/libbdfm.so built separately with Intel oneAPI DPC++/C++ 2023.0.0 on GCC 9.4.0 (Ubuntu 20.04), contains avx512 strings"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/evi-fm-worker@sha256:606a95db30c317c3d0ef54be3faf2f16f0e8cf5eead9fa4152adca76b65c4061",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/evi-fm-worker:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

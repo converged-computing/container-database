@@ -1,0 +1,99 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "python-sqlsoup (CPython 2.7.13 interpreter \u2014 pure-Python sqlsoup 0.9.1)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg packaging (biocontainers deb_cv1 image)",
+          "compiler": "GCC",
+          "compiler_version": "6.3.0 (Debian stretch)",
+          "evidence": [
+            "/var/lib/dpkg/info/python-sqlsoup.list shows only sqlsoup.py + egg-info (no compiled extension, pure Python)",
+            "scan_strings /usr/bin/python2.7 -> 'GCC 6.3.0', '-O3', '2.7.13'",
+            "/opt empty, /usr/local/bin empty -> no custom source build",
+            "no libcudart/libamdhip64 and no MPI libraries found anywhere under /usr"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SQLAlchemy C accelerator extensions (dependency of sqlsoup)",
+        "arch": "amd64",
+        "binary": "/usr/lib/python2.7/dist-packages/sqlalchemy/cresultproxy.x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian dpkg packaging (python-sqlalchemy-ext)",
+          "compiler": "GCC (Debian stretch toolchain, inferred)",
+          "compiler_version": "6.3.0 (inferred from image base)",
+          "evidence": [
+            "inspect_elf: ET_DYN CPython extension, only libpthread/libc NEEDED, no RPATH/RUNPATH",
+            "sibling extensions cprocessors/cutils built identically",
+            "no .comment strings recoverable from the stripped module"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/python-sqlsoup@sha256:e3d91714bcf1809ec6155643991d66091fdb506c87c23543dfc3fd0393997f09",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/python-sqlsoup:v0.9.1-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

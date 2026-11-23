@@ -1,0 +1,196 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PhysicsNeMo 2.2.0 (PyTorch CUDA backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libcurand.so.10",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libnvrtc.so.13",
+          "libdl.so.2",
+          "librt.so.1",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "make/cmake PyTorch source tree at /opt/pytorch/pytorch (Makefile evidence)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH of libtorch_cuda.so and libtorch_cpu.so",
+            "/usr/local/lib/python3.12/dist-packages/torch/version.py",
+            "/opt/hpcx/VERSION (HPC-X v2.50, gcc 13.3.0, Ubuntu 24.04)",
+            "/opt/amazon/efa_installed_packages",
+            "nvidia_physicsnemo-2.2.0.dist-info/METADATA"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64",
+          "/opt/python/v/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA Warp 1.16.0 (PhysicsNeMo kernel/geometry backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/warp/bin/warp.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "warp-lang wheel (warp_lang-1.16.0.dist-info), nvcc-compiled device code + embedded clang JIT (warp-clang.so)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf of warp.so: NEEDED has no CUDA libs, device_code=[.nvFatBinSegment, .nv_fatbin]",
+            "scan_strings warp.so matched 'nvcc'",
+            "inspect_elf of warp-clang.so: no device_code (host-side JIT only)",
+            "nvidia_physicsnemo METADATA Requires-Dist: warp-lang>=1.14.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Transformer Engine 2.17.0 (PhysicsNeMo transformer/FP8 backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/transformer_engine/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.13",
+          "libcudart.so.13",
+          "libnccl.so.2",
+          "libcuda.so.1",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel transformer_engine-2.17.0+2e559f06 (cmake/nvcc), built against CUDA 13",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf of libtransformer_engine.so (NEEDED CUDA/NCCL/driver, device_code incl. __nv_relfatbin)",
+            "inspect_elf of transformer_engine_torch.cpython-312-x86_64-linux-gnu.so (links libtorch_cpu/libtorch_python, no device code)",
+            "transformer_engine-2.17.0+2e559f06.dist-info"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/physicsnemo/physicsnemo@sha256:8d6a219fe4d5cfd9ba8bd1ca943531e8395a9769b5d86fdeffc5842054b75ff4",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/physicsnemo/physicsnemo:26.08",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

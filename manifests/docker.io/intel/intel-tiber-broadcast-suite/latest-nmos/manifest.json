@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Tiber Broadcast Suite \u2014 NMOS Node (bcs-nmos-node, nmos-cpp based)",
+        "arch": "amd64",
+        "binary": "/home/bcs-nmos-node",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdns_sd.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libcpprest.so.2.10",
+          "libboost_thread.so.1.83.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake source build inside container (Dockerfile), sources staged under /tmp",
+          "compiler": "GCC",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "ELF DT_RUNPATH = /tmp/nmos/nmos-node/../../gRPC/build -> built in-container from /tmp/nmos with gRPC built from source at /tmp/gRPC/build",
+            "debug/source path strings: /tmp/nmos/nmos-node/main.cpp, /tmp/nmos/nmos-node/node_implementation.cpp, /tmp/nmos-cpp/Development/nmos/*.cpp -> Sony nmos-cpp checked out at /tmp/nmos-cpp",
+            "strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)'",
+            "optimization strings -O3/-O1 present; no -march/-mtune or CPU-dispatch flags found -> generic x86-64 baseline",
+            "154 MB ET_DYN (PIE) binary: gRPC/protobuf/abseil (abseil lts_2023_08_02 symbols) and nmos-cpp statically linked; only cpprest/boost_thread/openssl/libdns_sd resolved dynamically",
+            "no libcudart / libamdhip64 / libze_loader / libOpenCL anywhere in image (find returned none) and no fatbin/device code sections -> CPU-only",
+            "no libmpi / libfabric / libefa present -> no MPI, no HPC interconnect; scale-out is via TCP/HTTP/WebSocket + gRPC",
+            "libdns_sd.so.1 + /usr/sbin/mdnsd + /usr/bin/dns-sd (Apple mDNSResponder) and entrypoint.sh starting /etc/init.d/mdns -> needs host multicast DNS (UDP 5353) for NMOS IS-04 discovery",
+            "config strings ffmpeg_grpc_server_address/localhost + ffmpeg_grpc_server_port/50051 -> this image is the NMOS control sidecar; the media pipeline (ffmpeg) lives in a separate container/image",
+            "entrypoint: /home/entrypoint.sh <config.json> -> ./bcs-nmos-node <config.json>",
+            "no ffmpeg binary anywhere in image (find '/ffmpeg*' empty); /usr/local/{bin,lib} empty -> only one application build present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/tmp/nmos/nmos-node/../../gRPC/build (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-tiber-broadcast-suite@sha256:80ba1f6e0486ea44bb9145f4a196ac70e379ede92abba944a44c528b8368d5b1",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-tiber-broadcast-suite:latest-nmos",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

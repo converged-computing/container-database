@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ci-proxy (BioContainers CI webhook proxy \u2014 pure-Python Flask/gunicorn service, no compiled HPC binary)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.5",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (distro dpkg python3.5 + pip dist-packages)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "payload is a single interpreted script /opt/biocontainers/ci-proxy.py (9498 B) importing flask/requests/arrow",
+            "/usr/local/bin contains only python console-script shims: flask, gunicorn, chardetect (gunicorn shebang #!/usr/bin/python3)",
+            "detect_provenance on /opt/biocontainers and /usr/local/lib/python3.5/dist-packages returned build_system=unknown, no compiler/flags evidence",
+            "only compiled object in the app payload is /usr/local/lib/python3.5/dist-packages/markupsafe/_speedups.cpython-35m-x86_64-linux-gnu.so (NEEDED: libpthread, libc only)",
+            "/usr/bin ELFs are coreutils/util-linux/dpkg/perl/gcc-6 toolchain only - no simulation or analysis binary"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ci-proxy@sha256:f75dd5a9fdfe6d3d048215283ea1b802320773ceddfdf64ebdfcf9420472eaa0",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ci-proxy:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

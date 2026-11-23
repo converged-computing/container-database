@@ -1,0 +1,207 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "lastz (aligner used by 3d-dna merge/supp stages)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/lastz",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.4.0 (conda toolchain; CentOS6 sysroot crt from gcc 4.4.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/lastz-1.04.15-h779adbc_0.json: channel bioconda/linux-64, depends libgcc-ng >=9.4.0, sha256 a26a88...",
+            "strings: 'GCC: (GNU) 9.4.0', '-O3'",
+            "ELF NEEDED only libm/libc -> serial CPU build, no MPI/GPU/interconnect libs"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "3d-dna (run-asm-pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/3d-dna",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/3d-dna-201008-hdfd78af_0.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\"",
+            "/usr/local/bin/3d-dna is a bash wrapper: exec of ../share/3d-dna/run-asm-pipeline.sh",
+            "/usr/local/share/3d-dna/conda_build.sh just copies tree + writes wrapper (no compilation)",
+            "metadata_conda_debug.yaml: source https://github.com/aidenlab/3d-dna/archive/refs/tags/201008.tar.gz; run deps bash/coreutils/gawk/lastz/openjdk/parallel"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "lastz_D (double-precision scoring build of lastz)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/lastz_D",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.4.0 (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta lastz json: bin/lastz_D sha256 ee202f..., size 564376 (differs from lastz/lastz_32) -> distinct build",
+            "strings: 'GCC: (GNU) 9.4.0', 'scoreType', 'double' -> scoreType=double variant",
+            "ELF NEEDED only libm/libc -> serial CPU build, no GPU/MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "lastz_32 (large-sequence build of lastz)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/lastz_32",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.4.0 (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/lastz-1.04.15-h779adbc_0.json lists bin/lastz, bin/lastz_32, bin/lastz_D with three DISTINCT sha256 values (e4e218... for lastz_32) -> separate compile-time variants",
+            "strings: 'GCC: (GNU) 9.4.0'",
+            "ELF NEEDED only libm/libc -> serial CPU build, no GPU/MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "juicebox_tools (3d-dna visualize stage, JVM-hosted)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (openjdk package); payload is a prebuilt Java archive",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/share/3d-dna/visualize/juicebox_tools.jar (38.8 MB) shipped inside the noarch 3d-dna package; juicebox_tools.sh invokes java -jar",
+            "/usr/local/bin/java: ELF amd64, NEEDED libjli.so, libc.so.6, RPATH $ORIGIN/../lib",
+            "/usr/local/lib/server/libjvm.so: NEEDED libdl/libpthread/libstdc++/libm/libc only - no CUDA/HIP/MPI",
+            "3d-dna run dep: openjdk >=8.0.152"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/jli"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/3d-dna@sha256:74e593f6d5c825511c83f081d73389dc1bd58ed43ddd023e5f506eed1ad3cab7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/3d-dna:201008--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

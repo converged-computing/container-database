@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich",
+        "arch": "amd64",
+        "binary": "/opt/mpi/pkgs/mpich-4.3.2/bin/mpiexec",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/mpi/spack.yaml spec mpich@4.3.2~hwloc~wrapperrpath",
+            "/opt/mpi/concretize.log full concretized spec",
+            "/opt/mpi/spack.lock",
+            "spack build residue in /opt/mpi/pkgs/mpich-4.3.2",
+            "libmpi.so.12.5.2 strings: --with-device=ch4:ofi",
+            "libmpi NEEDED libfabric.so.1, libyaksa.so.0 (no libcudart)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-4.3.2/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.2.4/lib",
+          "/opt/mpi/pkgs/xz-5.6.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/yaksa-0.4/lib",
+          "/opt/mpi/pkgs/libxml2-2.13.5/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.3.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gdrcopy-tests (pplat, CUDA device code)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gdrcopy_pplat",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgdrapi.so.2",
+          "libcuda.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "makefile/nvcc install into /usr/local (no spack or dpkg residue)",
+          "compiler": "gcc 13.3.0 (host) + nvcc from CUDA 12.9 (device code built with GCC 8.5.0-era nvcc toolchain strings)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libcuda.so.1 + libgdrapi.so.2",
+            "device_code sections .nv_fatbin/.nvFatBinSegment",
+            "strings: 'release 12.9', sm_* list, 'gdrcopy'",
+            "/usr/local/lib/libgdrapi.so.2.5"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gdrcopy-tests (copybw/copylat/apiperf/sanity, driver-API only)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gdrcopy_copybw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libgdrapi.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "makefile install into /usr/local (no spack/dpkg residue; detect_provenance found none)",
+          "compiler": "gcc 13.3.0 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf of /usr/local/bin/gdrcopy_copybw, gdrcopy_copylat, gdrcopy_apiperf, gdrcopy_sanity: NEEDED libcuda.so.1 + libgdrapi.so.2, no .nv_fatbin",
+            "duplicate names apiperf/copybw/copylat/sanity are the same gdrcopy test suite"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/nvshmem-ci-x86_64@sha256:5ac6951bdafad900f3df423557bfd2127638e66262a07e04ebf32ad1b56e68ea",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/nvshmem-ci-x86_64:1782838415",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

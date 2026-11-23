@@ -1,0 +1,157 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hmmer (ANARCI/BioPhi alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmscan",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json",
+            "inspect_elf /usr/local/bin/hmmscan NEEDED libmpi.so.40",
+            "inspect_elf /usr/local/lib/libmpi.so.40 -> libopen-rte/libopen-pal",
+            "no libcudart/libamdhip64 found under /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch (BioPhi/Sapiens inference backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libblas.so.3",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libsleef.so.3",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libprotobuf.so.28.3.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta names contain 'cpu_generic'",
+            "find libtorch*.so -> only libtorch_cpu.so / libtorch.so / libtorch_python.so; NO libtorch_cuda.so",
+            "inspect_elf libtorch_cpu.so has no libcudart/libamdhip64 and no fatbin device code",
+            "find lib{cudart,amdhip64,fabric,efa}*.so* under /usr/local returned empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "biophi",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/biophi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (biocontainers pyhdfd78af noarch python recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /usr/local/bin/biophi -> pure-Python console script, not an ELF",
+            "site-packages/biophi-1.0.9.dist-info present",
+            "inspect_elf /usr/local/bin/python3.12 -> no MPI, no CUDA/HIP linkage",
+            "/usr/local/conda-meta (conda env rooted at /usr/local)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/biophi@sha256:296ffcc2975117172f3aa302d3ed8775c091026d533bd26c3e6e28c9034553ca",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/biophi:1.0.10--pyhdfd78af_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

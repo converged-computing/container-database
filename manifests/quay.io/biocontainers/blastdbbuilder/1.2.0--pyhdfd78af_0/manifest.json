@@ -1,0 +1,175 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "seqkit 2.13.0 (FASTA/Q toolkit used by blastdbbuilder)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/seqkit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Go (go1.26) - statically linked, no ELF interpreter/NEEDED",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/seqkit-2.13.0-he881be0_0.json: subdir linux-64, channel bioconda/linux-64",
+            "scan_strings found 'go1.26', 'GOARCH', 'golang'",
+            "inspect_elf could not parse a dynamic section (typical Go static binary); 21.6 MB self-contained executable"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ncbi-datasets-cli 18.37.0 (datasets/dataformat downloaders)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/datasets",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "Go - statically linked",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ncbi-datasets-cli-18.37.0-ha770c72_0.json",
+            "inspect_elf: type ET_EXEC, interpreter empty, NEEDED [] -> fully static",
+            "companion binary /usr/local/bin/dataformat (20 MB) from same package"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blastdbbuilder (orchestrator CLI)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/blastdbbuilder",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blastdbbuilder-1.2.0-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/blastdbbuilder is a #!/usr/local/bin/python3.14 entry-point importing blastdbbuilder.cli",
+            "depends: blast, ncbi-datasets-cli, python >=3.9, seqkit"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.17.0 (compute engine: makeblastdb/blastn/blastp/...)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/makeblastdb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libwritedb.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libblastdb.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseqset.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libxcompress.so",
+          "libpthread.so.0",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.4.0-3 (plus GCC 4.8.5 objects from vendored/prebuilt parts)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-hb02a186_1.json: subdir linux-64, build hb02a186_1, channel https://conda.anaconda.org/bioconda/linux-64",
+            "blastn .comment: 'GCC: (conda-forge gcc 14.4.0-3)'",
+            "depends include _openmp_mutex >=4.5, libgomp, libgcc >=14, libstdcxx >=14, ncbi-vdb, libsqlite, curl",
+            "/usr/local/lib/ncbi-blast+/libxblast.so NEEDED includes libgomp.so.1 and libpthread.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/blastdbbuilder@sha256:4096b09820f00b0fb17548f9c29d273b196ddcac45ec91be080d33a27e12f0e2",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/blastdbbuilder:1.2.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

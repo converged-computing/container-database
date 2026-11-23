@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "beast",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/beast (shell wrapper -> java -cp /usr/local/lib/beast.jar dr.app.beast.BeastMain; JVM launcher /usr/local/lib/jvm/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/beast-10.5.0-hdfd78af_0.json",
+            "/usr/local/lib/beast.jar",
+            "/usr/local/bin/beast wrapper sets -Djava.library.path=$BEAST/lib:/usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "beast (BEAGLE native likelihood backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libhmsbeagle-jni.so -> libhmsbeagle.so.1 + plugins libhmsbeagle-cpu.so.40.0.0, libhmsbeagle-cpu-sse.so.40.0.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhmsbeagle.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (conda-forge gcc 13.3.0-2) 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/beagle-lib-4.0.1-h9948957_3.json file list contains only cpu and cpu-sse plugins",
+            "inspect_elf: no libcudart/libOpenCL/libamdhip64 in NEEDED of any libhmsbeagle*",
+            "no fatbin/device code sections (device_code empty)",
+            "strings 'cuda' present only as dlopen plugin-name lookup; no libhmsbeagle-cuda*.so exists in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/beast@sha256:630551474238e8781c27cc7ac025ff05a694512bb3465c62563baca89658f25c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/beast:10.5.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

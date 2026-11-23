@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "leafcutter",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/leafcutter-ds",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/leafcutter-2.0.3-pyhd8ed1ab_0.json: noarch=python, package_type=noarch_python, requested_spec=leafcutter==2.0.3=pyhd8ed1ab_0",
+            "entry points bin/leafcutter-{ds,bayes,cluster,prepare-phenotype,gtf-to-exons} are unix_python_entry_point scripts with shebang /usr/local/bin/python3.13",
+            "depends: pandas, pyro-ppl, python>=3.8,<3.14, pytorch, scikit-learn, scipy>=1.11",
+            "native compute stack = /usr/local/conda-meta/pytorch-2.11.0-cpu_mkl_py313_h5a856d5_101.json (cpu_mkl build string)",
+            "inspect_elf libtorch_cpu.so NEEDED shows MKL + libomp/libgomp, no libcudart/libamdhip64",
+            "inspect_elf libtorch_cpu.so device_code=[] (no embedded fatbin)",
+            "find for lib{cudart,amdhip64,cublas,mpi,fabric}* under /usr/local returned []",
+            "no libtorch_cuda.so in torch/lib",
+            "scan_strings libtorch_cpu.so: AVX512 kernels present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/.",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/leafcutter@sha256:6b3e199a42e995b19846e484841e457a2cde10729a8e97b7989ba970a87d708c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/leafcutter:2.0.3--pyhd8ed1ab_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

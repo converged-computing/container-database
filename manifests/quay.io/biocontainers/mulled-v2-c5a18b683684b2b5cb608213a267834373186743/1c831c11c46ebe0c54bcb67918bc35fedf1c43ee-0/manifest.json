@@ -1,0 +1,179 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rMATS-turbo (rMATSexe statistical engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/rMATS/rMATS_C/rMATSexe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.25",
+          "libcblas.so.3",
+          "libm.so.6",
+          "libgfortran.so.5",
+          "libgomp.so.1",
+          "libblas.so.3",
+          "liblapack.so.3",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rmats-4.1.2-py310h75648e9_4.json lists rMATS/rMATS_C/rMATSexe",
+            "inspect_elf: PIE ET_DYN, interpreter /lib64/ld-linux-x86-64.so.2",
+            "NEEDED libgsl/libblas/liblapack/libcblas/libgfortran -> GSL + reference BLAS/LAPACK math stack, not MKL/OpenBLAS-threaded",
+            "NEEDED libgomp.so.1 -> OpenMP threading",
+            "no libcudart/libamdhip64, no libmpi, no libfabric -> CPU-only, single-node",
+            "device_code empty: no embedded GPU fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STARlong",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/STARlong",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/star-2.7.10a-h9ee0642_0.json lists bin/STARlong as a second distinct binary (sha256 differs from bin/STAR)",
+            "inspect_elf: ET_EXEC with NO interpreter and EMPTY NEEDED -> statically linked",
+            "separate build of the same source with long-read (LONG_READS) compile-time flags, hence recorded as a distinct variant",
+            "no libcudart/libamdhip64 and device_code empty -> no GPU capability"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STAR",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/STAR",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/star-2.7.10a-h9ee0642_0.json files: bin/STAR, bin/STARlong; depends: [] (fully static)",
+            "inspect_elf: ET_EXEC with NO interpreter and EMPTY NEEDED -> statically linked, no runtime deps",
+            "scan_strings version markers: 2.7.10a (also 2.7.9a, 2.7.4a genome-version compat strings)",
+            "scan_strings 'GCC: (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0' plus static libstdcxx/libpthread stapsdt probes -> statically linked GCC 9.3 toolchain",
+            "no libcudart/libamdhip64 in NEEDED and device_code empty -> no GPU capability; 'cuda'/'mpi' string hits are substring noise, no MPI_Init symbol found"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rMATS-turbo (rmatspipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/rMATS/rmatspipeline.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libz.so.1",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rmats-4.1.2-py310h75648e9_4.json lists rMATS/rmatspipeline.cpython-310-x86_64-linux-gnu.so",
+            "inspect_elf NEEDED has no libcudart/libamdhip64 and no libmpi -> CPU-only, single-node",
+            "NEEDED libgomp.so.1 -> OpenMP shared-memory threading (rmats.py --nthread)",
+            "device_code empty: no .nv_fatbin / fatbin section",
+            "depends: libgcc-ng >=12, libstdcxx-ng >=12, python 3.10, numpy, _openmp_mutex"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-c5a18b683684b2b5cb608213a267834373186743@sha256:96a153b5562bd8bcef830c706dd53e70dbcf69ffa86e3c8deca1ebb3b0de9d4c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-c5a18b683684b2b5cb608213a267834373186743:1c831c11c46ebe0c54bcb67918bc35fedf1c43ee-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

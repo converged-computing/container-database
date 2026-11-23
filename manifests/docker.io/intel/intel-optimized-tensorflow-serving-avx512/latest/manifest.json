@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorFlow Serving (Intel-optimized, AVX-512)",
+        "arch": "amd64",
+        "binary": "/usr/bin/tensorflow_model_server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel (TensorFlow Serving monolithic static link)",
+          "compiler": "GCC (GCC strings present; no explicit version record)",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH '$ORIGIN/../../_solib_k8/_U@org_Utensorflow_S_Sthird_Uparty_Smkl_Cmkl_Ulibs_Ulinux___Uexternal_Sllvm_Uopenmp' = Bazel _solib_k8 layout, third_party/mkl + external/llvm_openmp",
+            "DT_NEEDED libiomp5.so (Intel/LLVM OpenMP runtime) shipped at /usr/local/lib/libiomp5.so",
+            "strings: 'mkl', 'dnnl', 'avx512' and oneDNN AVX-512 JIT kernel symbols (avx512_common_lrn_kernel_fwd_t, avx512_core_gemm_smalln_tn_f, avx512_core_x) => --config=mkl build with oneDNN/MKL-DNN",
+            "strings: TF version candidates 2.3.4 / 2.3.3 / 2.3.2 / 2.2.5",
+            "base image Ubuntu 18.04.6 LTS (bionic); ELF interpreter /lib64/ld-linux-x86-64.so.2, PIE (ET_DYN)",
+            "entrypoint /usr/bin/tf_serving_entrypoint.sh serves gRPC 8500 / REST 8501 with TENSORFLOW_INTRA/INTER_OP_PARALLELISM tuning",
+            "no libcudart/libamdhip64/libfabric/libmpi anywhere in image; no fatbin/device code sections"
+          ],
+          "flags": [
+            "oneDNN/MKL enabled",
+            "AVX-512 targeted (image tag avx512; oneDNN avx512 JIT kernels)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U@org_Utensorflow_S_Sthird_Uparty_Smkl_Cmkl_Ulibs_Ulinux___Uexternal_Sllvm_Uopenmp"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-optimized-tensorflow-serving-avx512@sha256:3a233d520c319655cb31c3e37c4f3e755590c779dfddb9f60c97096dd58c6494",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-optimized-tensorflow-serving-avx512:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

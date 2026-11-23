@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ia-insights-workbench (Intel Insights Workbench Flask/Gunicorn web service)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.13.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/configure (CPython official python:3.13-slim base) + pip wheels",
+          "compiler": "gcc",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: FROM python:3.13-slim; pip install -r requirements.txt; CMD gunicorn ... app:app",
+            "/app/requirements.txt: Flask==3.1.3, influxdb==5.3.2, gunicorn==23.0.0, openai==2.44.0, pillow==12.3.0",
+            "/usr/local/lib/python3.13/_sysconfigdata__linux_x86_64-linux-gnu.py: CC=gcc, CFLAGS='-fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall', CONFIG_ARGS with --enable-optimizations --with-lto",
+            "inspect_elf /usr/local/bin/python3.13: interp /lib64/ld-linux-x86-64.so.2, NEEDED libpython3.13.so.1.0 libc.so.6, RUNPATH $ORIGIN/../lib, no device_code",
+            "find for lib*cud*/libfabric/libamdhip64/libmkl/libsycl/ze_ across / returned no matches",
+            "find for *mpi* ELFs under /usr returned no matches",
+            "native wheels (pydantic_core, jiter, PIL _imaging, msgpack, markupsafe, charset_normalizer) all amd64, no GPU/MPI NEEDED, no fatbin"
+          ],
+          "flags": [
+            "-fno-strict-overflow",
+            "-Wsign-compare",
+            "-DNDEBUG",
+            "-g",
+            "-O3",
+            "-Wall"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/ia-insights-workbench@sha256:f3b7cc24ca859b9175ba5d381b7ea80ae7e696573274cb60824286f442c0b7a5",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/ia-insights-workbench:2026.2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "video-search (Intel Video Search Microservice)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Docker + Poetry 2.4.1 (prebuilt PyPI wheels, no in-image compilation)",
+          "compiler": "GCC (Debian 14.2.0-19) for CPython interpreter; GCC 14.2.1/8.5.0 (Red Hat) for bundled numpy OpenBLAS manylinux wheel",
+          "compiler_version": "",
+          "evidence": [
+            "/app/docker/Dockerfile: FROM python:3.12-slim, pip install poetry==2.4.1, poetry install --no-root, CMD uvicorn",
+            "/app/pyproject.toml: name=video-search v0.1.0, deps fastapi/uvicorn/gunicorn/numpy/aiohttp only",
+            "inspect_elf /usr/local/bin/python3.12 -> NEEDED libpython3.12.so.1.0, libc.so.6 only",
+            "find libcudart* under /usr -> none; libmpi* -> none; libfabric* -> none; ze_loader -> none",
+            "numpy _multiarray_umath -> libscipy_openblas64_ (bundled wheel BLAS, RPATH $ORIGIN/../../numpy.libs)",
+            "OpenBLAS 0.3.34 strings show DYNAMIC_ARCH with Haswell/SkylakeX/Zen kernels (runtime CPU dispatch, no fixed -march)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/video-search@sha256:772b7c08121beadd4dbd6386d4d074f47c9cff1daaa814754c86408a0bd3d1b1",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/video-search:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

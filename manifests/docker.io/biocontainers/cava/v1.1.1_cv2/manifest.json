@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cava",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/dist-packages/pysam/libchtslib.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "python setuptools / Cython (pysam 0.8.3 egg-info in /usr/local/lib/python2.7/dist-packages)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 5.4.0-6ubuntu1~16.04.9 (5.4.0 20160609)",
+          "evidence": [
+            "/home/biodocker/bin/cava-v1.1.1/cava.py is the CAVA v1.1.1 entrypoint (pure Python, shebang /usr/bin/python, 'import pysam')",
+            "pysam-0.8.3.egg-info present -> pip/setuptools install into dist-packages, not conda (no pysam under /opt/conda/lib/python2.7/site-packages)",
+            "scan_strings on libchtslib.so: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.9)', '-O2', 'htslib', 'Cython'; no -march=native (generic x86-64)",
+            "inspect_elf on libchtslib.so / ctabix.so / calignmentfile.so: NEEDED = libz, libpthread, libc only; no RPATH/RUNPATH; no fatbin/device code",
+            "interpreter /usr/bin/python2.7: NEEDED libpthread, libc, libdl, libutil, libz, libm - no MPI, no CUDA/HIP",
+            "biocontainers BioDocker layout: app in /home/biodocker/bin, bundled dbSNP138.gz + exome_65_GRCh37.gz reference data"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/cava@sha256:b9820a99547bd0bb9aa7897e1dc4ebc519b50c66cbef0ed066c8b570b92c4714",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/cava:v1.1.1_cv2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

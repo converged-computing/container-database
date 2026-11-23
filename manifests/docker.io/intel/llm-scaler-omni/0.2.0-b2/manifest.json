@@ -1,0 +1,362 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (XPU build) \u2014 runtime under ComfyUI",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_xpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_xpu.so",
+          "libsycl.so.9",
+          "libtorch_cpu.so",
+          "libccl.so.2",
+          "libtorch-xpu-ops-sycltla.so",
+          "libmkl_sycl_blas.so.6",
+          "libmkl_sycl_dft.so.6",
+          "libmkl_sycl_lapack.so.6",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_core.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyTorch XPU wheel from download.pytorch.org/whl/xpu",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ComfyUI (llm-scaler-omni) \u2014 omni_xpu_kernel Intel XPU kernels",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/omni_xpu_kernel/_C.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_python.so",
+          "libtorch_cpu.so",
+          "libtorch_xpu.so",
+          "libc10.so",
+          "libc10_xpu.so",
+          "libdnnl.so.3",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.9",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/pip wheel (--no-build-isolation), pinned in llm-scaler Omni Docker build (XPU_TARGET=bmg bash build.sh)",
+          "compiler": "Intel oneAPI DPC++/C++ (icpx)",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../torch/lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "comfy-kitchen kernel library (HIP/ROCm backend)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/comfy_kitchen/backends/hip/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake >= 3.26 + Ninja, ROCm clang HIP language, nanobind abi3 \u2014 upstream comfy-kitchen PyPI wheel",
+          "compiler": "ROCm clang version 22.0.0 (strings), amdgcn target",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "comfy-kitchen kernel library (CUDA backend)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/comfy_kitchen/backends/cuda/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake >= 3.26 + nanobind, Python limited API (abi3) \u2014 upstream comfy-kitchen PyPI wheel",
+          "compiler": "nvcc + GCC (strings: 'GCC: (GNU) 14.2.1 20250110 (Red Hat)', 'GCC: (GNU) 8.5.0 (Red Hat)' = manylinux/devtoolset)",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-13.0/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binaries shipped in the Intel MPI pip layout under /opt/venv (impi_info, mpiexec.hydra, hydra_pmi_proxy present)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ONNX Runtime (CUDA execution provider)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublasLt.so.13",
+          "libcublas.so.13",
+          "libcurand.so.10",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream onnxruntime-gpu PyPI wheel (CMake)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, GPU-aware)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt Intel MPI Benchmarks binary from the Intel MPI pip layout",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "comfy-aimdo XPU allocator hook (DynamicVRAM, LD_PRELOAD)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/comfy_aimdo_xpu_runtime/_vendor/comfy_aimdo/aimdo_xpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libze_loader.so.1",
+          "libsvml.so",
+          "libirng.so",
+          "libstdc++.so.6",
+          "libimf.so",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libintlc.so.5",
+          "libsycl.so.9",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cp39-abi3 wheel built in the llm-scaler Omni image",
+          "compiler": "Intel oneAPI DPC++ (libsvml/libimf/libintlc/libsycl Intel runtime deps)",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/llm-scaler-omni@sha256:cca1a2550f3f0bc9e15e6e746b62e94c149ac52c6fb3e4f720693be2266e3cc9",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/llm-scaler-omni:0.2.0-b2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

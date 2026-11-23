@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "lambda-align2 (lambda2)",
+        "arch": "amd64 (+SSE4.1/SSE4.2/POPCNT)",
+        "binary": "/usr/libexec/lambda2-sse4",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg/debhelper), upstream CMake/SeqAn",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/lambda2 wrapper sets BIN=/usr/libexec/lambda2-sse4 only when /proc/cpuinfo reports popcnt AND sse4_1 AND sse4_2 (equivalents checked on FreeBSD/Darwin)",
+            "inspect_elf: ET_DYN (PIE) amd64, interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH; NEEDED identical to baseline variant",
+            "strings: 'sse4' token present in this binary only -> distinct SSE4 code path/build",
+            "strings: same source tree 'lambda-align2-WLSr3A/lambda-align2-2.0.0', 'SeqAn', 'GLIBCXX'",
+            "/usr/share/doc/lambda-align2/copyright + changelog.Debian.gz"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "lambda-align2 (lambda2)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/lambda2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian packaging (dpkg/debhelper), upstream CMake/SeqAn",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/lambda2 is a /bin/sh CPU-dispatch wrapper: BIN_FAILSAFE=/usr/libexec/lambda2 is the default, overridden only if /proc/cpuinfo flags include popcnt, sse4_1 and sse4_2",
+            "inspect_elf: ET_DYN (PIE) amd64, interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "strings: build dir 'lambda-align2-WLSr3A/lambda-align2-2.0.0', 'SeqAn', 'GLIBCXX'",
+            "strings: NO 'sse4' token present (unlike the sibling binary) -> baseline ISA build",
+            "/usr/share/doc/lambda-align2/copyright (Debian copyright-format 1.0) + changelog.Debian.gz"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/lambda-align2@sha256:e570377285bfc91e5f7ce2c7b80605c0caefa3ccfc4e1a3337a93788eacd60f0",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/lambda-align2:v2.0.0-6-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

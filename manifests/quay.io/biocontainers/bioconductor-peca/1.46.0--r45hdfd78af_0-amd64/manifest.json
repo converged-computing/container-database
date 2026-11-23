@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-peca (R 4.5.3 / Bioconductor 3.22)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda/bioconda (conda-build, noarch generic package)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 14.4.0-7",
+          "evidence": [
+            "/usr/local/lib/R/library/PECA/DESCRIPTION: 'NeedsCompilation: no', Built: R 4.5.3, Bioconductor 3.22, git_branch RELEASE_3_22",
+            "conda-meta JSON: subdir=noarch, package_type=noarch_generic -> PECA ships only .R/.rdb/.rdx, no libs/*.so",
+            "inspect_elf /usr/local/lib/R/bin/exec/R -> NEEDED libR.so, libc.so.6; no device_code",
+            "inspect_elf /usr/local/lib/R/lib/libR.so -> libblas.so.3, libgomp.so.1, libicuuc.so.78, libpcre2-8, libzstd, liblzma, libbz2, libz, libreadline; no libcudart/libamdhip64/libmpi/libfabric",
+            "/usr/local/lib/libblas.so.3 -> libopenblasp-r0.3.34.so (SONAME libopenblas.so.0), pthread-threaded OpenBLAS, needs libgfortran.so.5",
+            "find for lib{cudart,amdhip64,fabric,mpi,efa}* under /usr/local/lib -> no matches",
+            "scan_strings libR.so -> 'GCC: (conda-forge gcc 14.4.0-7)', '-mtune=generic', '-O2'",
+            "dependency preprocessCore.so -> liblapack.so.3, libR.so; no GPU/MPI linkage"
+          ],
+          "flags": [
+            "-O2",
+            "-mtune=generic",
+            "-march=x86-64 (generic baseline)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-peca@sha256:62542d278f581f5af1f4f0cdcf5c4204f2d3962ec4ac36185209baf53787d9a4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-peca:1.46.0--r45hdfd78af_0-amd64",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

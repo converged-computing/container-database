@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cmappy (cmapPy 4.0.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9 (entry points: /usr/local/bin/gct2gctx, gctx2gct, concat, subset)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libhdf5.so.310 (via h5py extension modules)",
+          "libhdf5_hl.so.310 (via h5py)",
+          "libcblas.so.3 -> libopenblas (via numpy _multiarray_umath)",
+          "libstdc++.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge, conda-bld)",
+          "compiler": "conda-forge gcc",
+          "compiler_version": "13.3.0",
+          "evidence": [
+            "/usr/local/conda-meta/cmappy-4.0.1-py39h2de1943_8.json",
+            "detect_provenance: conda via /usr/local/conda-meta",
+            "scan_strings h5py/defs.so: 'GCC: (conda-forge gcc 13.3.0-1)'",
+            "scan_strings numpy/_core/_multiarray_umath.so: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0', AVX512 kernels present (runtime dispatch)",
+            "cmapPy package file list contains only .py/.pyc - no compiled extension (pure Python)",
+            "inspect_elf libhdf5.so.310: NEEDED has no libmpi -> serial HDF5",
+            "find libmpi*/libcudart* under /usr/local -> empty"
+          ],
+          "flags": "-O3 -march=nocona -mtune=haswell (conda-forge default baseline); python also shows -march=x86-64 -mtune=generic"
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../.. (h5py)",
+          "$ORIGIN/../../../.. (numpy)",
+          "$ORIGIN/. (libhdf5)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cmappy@sha256:e9ffc99020eba842f82fda946e4b9e6ede9f4bb0997b2596e8b0db2c753aefa8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cmappy:4.0.1--py39h2de1943_8",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

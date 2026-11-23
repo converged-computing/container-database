@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Tiber Broadcast Suite \u2014 NMOS Node (bcs-nmos-node, nmos-cpp)",
+        "arch": "amd64",
+        "binary": "/home/bcs-nmos-node",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdns_sd.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libcpprest.so.2.10",
+          "libboost_thread.so.1.83.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (source tree /tmp/nmos-cpp, app /tmp/nmos/nmos-node) \u2014 no CMakeCache.txt retained in image",
+          "compiler": "GCC",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "inspect_elf NEEDED list contains no libcudart/libamdhip64/libze_loader, no libmpi*/libfabric/libefa",
+            "scan_strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)', '-O3'",
+            "scan_strings source paths: /tmp/nmos/nmos-node/main.cpp, /tmp/nmos-cpp/Development/nmos/*.cpp, /tmp/nmos-cpp/Development/third_party/nlohmann/json.hpp",
+            "gRPC/absl symbols (grpc_core::ExecCtx, absl lts_20230802) present in the binary => static gRPC link",
+            "entrypoint /home/entrypoint.sh starts mDNSResponder (/etc/init.d/mdns) then './bcs-nmos-node <config.json>'",
+            "mDNS/DNS-SD via dynamic libdns_sd.so.1 (/usr/lib/libdns_sd.so.1) and /usr/sbin/mdnsd present"
+          ],
+          "flags": [
+            "-O3",
+            "-O1"
+          ]
+        },
+        "rpath": [
+          "/tmp/nmos/nmos-node/../../gRPC/build"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-tiber-broadcast-suite-nmos-node@sha256:80ba1f6e0486ea44bb9145f4a196ac70e379ede92abba944a44c528b8368d5b1",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-tiber-broadcast-suite-nmos-node:25.04-nmos",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rocHPL",
+        "arch": "amd64",
+        "binary": "/opt/rochpl/bin/rochpl-6.0.0",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librocblas.so.0"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocblas.so.0",
+          "libroctx64.so.4",
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libblis.so.3",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rochpl/build/CMakeCache.txt",
+            "/opt/rochpl/build/Makefile",
+            "inspect_elf /opt/rochpl/bin/rochpl-6.0.0",
+            "scan_strings gfx900/gfx906/gfx908/gfx90a",
+            "inspect_elf /opt/rochpl/tpl/openmpi/lib/openmpi/mca_pml_ucx.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rochpl/tpl/openmpi/build/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/rochpl@sha256:9f3c365a2f2e935a01e8c8efd4521c409fe4f81d0f36f89ce866a360326cab8d",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/rochpl:6.0.amd0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

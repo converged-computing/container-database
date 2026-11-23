@@ -1,0 +1,119 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bart",
+        "arch": "amd64",
+        "binary": "/usr/bin/bart",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfftw3f.so.3",
+          "libfftw3f_threads.so.3",
+          "liblapacke.so.3",
+          "libblas.so.3",
+          "libpng16.so.16",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "gcc (Debian 8.2.0 strings found in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/bart.list lists /usr/bin/bart",
+            "/usr/share/doc/bart/README.Debian documents Debian FFTW/GPL linkage policy",
+            "scan_strings: version 'v0.4.04', GCC 8.2.0",
+            "inspect_elf NEEDED: libfftw3f(+_threads), liblapacke.so.3, libblas.so.3, libgomp.so.1",
+            "no libcudart/libcublas/libamdhip64 in NEEDED; no fatbin sections => CUDA support NOT compiled in despite leftover 'CUDA'/'use gpu' help strings",
+            "no libmpi*/libfabric/libefa => single-node only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bart-view",
+        "arch": "amd64",
+        "binary": "/usr/lib/bart/commands/view",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgtk-3.so.0",
+          "libgdk-3.so.0",
+          "libpangocairo-1.0.so.0",
+          "libpango-1.0.so.0",
+          "libatk-1.0.so.0",
+          "libcairo-gobject.so.2",
+          "libcairo.so.2",
+          "libgdk_pixbuf-2.0.so.0",
+          "libgio-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libglib-2.0.so.0",
+          "libm.so.6",
+          "libpng16.so.16",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "gcc (Debian 8.x, buster-era toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/bart-view.list lists /usr/lib/bart/commands/view",
+            "/usr/share/doc/bart-view/copyright: Upstream-Name: view, Source: github.com/mrirecon/view",
+            "inspect_elf: dynamic exe, interpreter /lib64/ld-linux-x86-64.so.2, no rpath/runpath",
+            "GLIBC_2.27 version refs => Debian buster glibc",
+            "no libcudart/libamdhip64, no libmpi*, no libfabric in NEEDED",
+            "no fatbin/device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/bart-view@sha256:e884349814acd30d8a17a57229d1c65683b48601210138b98ef25a6e08a7d021",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/bart-view:v0.1.00-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

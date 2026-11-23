@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "superlu-dist",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/superlu-dist-develop/lib/EXAMPLE/pddrive",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsuperlu_dist.so.9",
+          "libmpi.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance: spack build residue in /usr/local/ci/pkgs/superlu-dist-develop",
+            "/usr/local/ci/spack.yaml: mpi require mpich, external mpich@4.2.3 device=ch4 netmod=ofi at /usr/local/mpich/install/mpich; blas require openblas; %gcc target=x86_64_v3",
+            "inspect_elf libsuperlu_dist.so.9.0.0 NEEDED: libopenblas.so.0, libparmetis.so, libmetis.so, libmpi.so.12 (no ROCm/HIP libs, no device code)",
+            "inspect_elf libmpi.so.12 NEEDED: libfabric.so.1 (OFI interconnect path)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/superlu-dist-develop/lib",
+          "/usr/local/ci/pkgs/gcc-runtime-11.4.0/lib",
+          "/usr/local/ci/pkgs/metis-5.1.0/lib",
+          "/usr/local/ci/pkgs/openblas-0.3.28/lib",
+          "/usr/local/ci/pkgs/parmetis-4.0.3/lib",
+          "/usr/local/mpich/install/mpich/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kokkos",
+        "arch": "amd64",
+        "binary": "/usr/local/ci/pkgs/kokkos-4.4.01/lib/libkokkoscore.so.4.4.1",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc@11.4.0 (host) + ROCm 6.2.1 hipcc/clang 18 (device)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/ci/spack.yaml: spec trilinos@develop +test +rocm amdgpu_target=gfx942 ... (Trilinos CI dependency environment, install_tree /usr/local/ci/pkgs)",
+            "/usr/local/ci/pkgs/kokkos-4.4.01/.spack/spec.json: kokkos@4.4.01 %gcc@11.4.0 rocm=true amdgpu_target=[gfx942] serial=true openmp=false cuda=false target=x86_64_v3",
+            "detect_provenance: spack build residue in /usr/local/ci/pkgs/kokkos-4.4.01",
+            "strings: amdgcn-amd-amdhsa--gfx942, clang version 18.0.0 (ROCm 6.2.1 llvm)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/ci/pkgs/kokkos-4.4.01/lib",
+          "/opt/rocm-6.2.1/lib/llvm/bin/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/trilinos-ci-rocm6.2.1@sha256:ecb2695056786972593157ed84ba0177b93e21e9ad98964787e5e3a115723354",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/trilinos-ci-rocm6.2.1:2024.11.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

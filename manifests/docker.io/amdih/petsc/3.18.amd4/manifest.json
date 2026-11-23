@@ -1,0 +1,151 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hypre",
+        "arch": "amd64",
+        "binary": "/opt/petsc/lib/libHYPRE-2.26.0.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.80"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocsparse.so.0",
+          "librocrand.so.1",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libmpi.so.80",
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "petsc configure --download-hypre (hypre 2.26.0 autotools)",
+          "compiler": "gcc 9.4.0 / hipcc (ROCm 5.3.3)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/petsc/lib/petsc/conf/reconfigure-arch-linux-c-opt.py (--download-hypre --download-hypre-configure-arguments=--enable-unified-memory)",
+            "/opt/petsc/lib/petsc/conf/pkg.conf.hypre",
+            "inspect_elf libHYPRE-2.26.0.so: NEEDED librocsparse/librocrand/libamdhip64 + .hip_fatbin"
+          ],
+          "flags": [
+            "--enable-unified-memory",
+            "HIP backend"
+          ]
+        },
+        "rpath": [
+          "/opt/petsc/lib",
+          "/opt/rocm/lib",
+          "/opt/ompi/lib",
+          "/opt/ucx/lib",
+          "/usr/lib/gcc/x86_64-linux-gnu/9"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "petsc",
+        "arch": "amd64",
+        "binary": "/opt/petsc/lib/libpetsc.so.3.018.2",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.80"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libHYPRE-2.26.0.so",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libX11.so.6",
+          "libhipsparse.so.0",
+          "libhipblas.so.0",
+          "libhipsolver.so.0",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libdl.so.2",
+          "libmpi_mpifh.so.80",
+          "libmpi.so.80",
+          "libgfortran.so.5",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "petsc configure (PETSC_ARCH=arch-linux-c-opt)",
+          "compiler": "gcc/g++/gfortran 9.4.0 (Ubuntu 20.04) via mpicc/mpicxx/mpif90; hipcc (HIP 5.3.22062-659cc197) for device code",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/petsc/lib/petsc/conf/reconfigure-arch-linux-c-opt.py",
+            "/opt/petsc/lib/petsc/conf/petscvariables (CONFIGURE_OPTIONS, HIPC_FLAGS --amdgpu-target=gfx900,gfx906,gfx908,gfx90a, HIP_VERSION)",
+            "inspect_elf libpetsc.so.3.018.2: NEEDED libamdhip64/libhipsparse/libhipblas/libhipsolver + .hip_fatbin",
+            "inspect_elf /opt/ompi/lib/libmpi.so.80: NEEDED libucp.so.0/libucs.so.0",
+            "strings libpetsc: gfx900/gfx906/gfx908/gfx90a, rocm-5.3.3, hipcc"
+          ],
+          "flags": [
+            "COPTFLAGS=-g -O3",
+            "CXXOPTFLAGS=-g -O3",
+            "FOPTFLAGS=-g -O3",
+            "HIPOPTFLAGS=-g -ggdb -O3 -munsafe-fp-atomics -fPIC -w",
+            "--with-debugging=no",
+            "--with-hip=1 --with-hipc=hipcc --with-hip-dir=/opt/rocm",
+            "--with-cuda=0",
+            "--with-hip-arch=gfx900,gfx906,gfx908,gfx90a",
+            "--with-precision=double --with-clanguage=c",
+            "--download-fblaslapack --download-hypre --download-hypre-configure-arguments=--enable-unified-memory",
+            "--prefix=/opt/petsc"
+          ]
+        },
+        "rpath": [
+          "/opt/petsc/lib",
+          "/opt/rocm/lib",
+          "/opt/ompi/lib",
+          "/opt/ucx/lib",
+          "/usr/lib/gcc/x86_64-linux-gnu/9"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/petsc@sha256:014c178a9d82ea45fe0dfd733ba097316f1512347ef595548f14479344405054",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/petsc:3.18.amd4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,284 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Primus-Turbo (fused HIP kernel library)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/libprimus_turbo_kernels.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhipblaslt.so.1",
+          "libhipblas.so.3",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "ROCm/HIP clang (amdgcn-amd-amdhsa device code; 'clang version' strings)",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/.manifest/env.txt TURBO_REPO/TURBO_COMMIT",
+            "scan_strings gfx942, gfx950, amdgcn-amd-amdhsa",
+            "inspect_elf NEEDED libamdhip64/libhipblaslt"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/venv/lib/python3.12/site-packages/_rocm_sdk_devel/hip/lib",
+          "/opt/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Primus-LM (PyTorch ROCm core runtime)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libtorch_rocshmem.so",
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.14.50",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/.manifest/env.txt",
+            "/workspace/.manifest/training_docker_version=6025d2033abe4288c190d2db916bfeb2c9585d06",
+            "inspect_elf NEEDED/RUNPATH",
+            "/workspace/Primus/pyproject.toml"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/_internal/cpython-3.12.10/lib/python3.12/site-packages/_rocm_sdk_devel/lib",
+          "/opt/python/cp312-cp312/lib/python3.12/site-packages/_rocm_sdk_devel/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TransformerEngine (ROCm build, Primus Megatron backend)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/transformer_engine/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libroctx64.so.4",
+          "libhiprtc.so.7",
+          "libhipblaslt.so.1",
+          "libck_fused_attn.so",
+          "libkittens_gemm.so",
+          "libamdhip64.so.7",
+          "te_libmha_fwd.so",
+          "te_libmha_bwd.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "ROCm clang version 24.0.0 (amdgcn-amd-amdhsa)",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/.manifest/env.txt TE_REPO/TE_VERSION + NVTE_* flags",
+            "scan_strings gfx942/gfx950/gfx90a/gfx908/gfx906/gfx900, clang version 24.0.0",
+            "inspect_elf NEEDED libamdhip64.so.7, libck_fused_attn.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/lib",
+          "$ORIGIN/transformer_engine/lib",
+          "/opt/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "flash-attention (ROCm fork, flash_attn 2.8.4)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libamdhip64.so.7",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/.manifest/env.txt FA_REPO=https://github.com/ROCm/flash-attention.git FA_REF=5301a359f59ef8fa10f211618d9f7a69716a8898",
+            "inspect_elf NEEDED libamdhip64.so.7 + .hip_fatbin (no libcudart despite _cuda file name)",
+            "HCC_AMDGPU_TARGET=gfx942,gfx950"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FBGEMM_GPU (ROCm, DLRM benchmark path)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/fbgemm_gpu/fbgemm_gpu_py.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "fbgemm.so",
+          "libtbb.so.12",
+          "libamd_smi.so.27",
+          "libtorch.so",
+          "fbgemm_gpu_config.so",
+          "fbgemm_gpu_sparse_async_cumsum.so",
+          "fbgemm_gpu_tbe_utils.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblas.so.3",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake + scikit-build (ninja)",
+          "compiler": "/usr/bin/c++ host, HIP device compile; flags -DTORCH_USE_HIP_DSA -Wno-unused-value",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance /workspace/FBGEMM/fbgemm_gpu/_skbuild/linux-x86_64-3.12/cmake-build (CMakeCache.txt, build.ninja)",
+            "/workspace/.manifest/env.txt FBGEMM_REPO/FBGEMM_COMMIT=80bd3c077dc41b55cd16ed4dcad15cf7c1c1d76a",
+            "inspect_elf NEEDED libamdhip64.so.7, libtorch_hip.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/primus@sha256:79629b5e5ba4fcfef1d49cfd9dc5247681243437e7fd1db815279870f41c1b3c",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/primus:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

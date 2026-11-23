@@ -1,0 +1,171 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mash (mob_suite clustering/distance engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mash",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.25",
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.3.0 (gsl deps built with gcc 10.4.0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mash-2.3-hc74b729_7.json",
+            "scan_strings(/usr/local/bin/mash): 'GCC: (conda-forge gcc 12.3.0-7) 12.3.0' and 'GCC: (conda-forge gcc 10.4.0-19)'",
+            "inspect_elf: links libgsl/libcblas (CPU BLAS via conda); no libcudart, no libamdhip64, no libmpi, no libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blast (NCBI BLAST+, mob_suite alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 10.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.15.0-pl5321h6f7f691_1.json",
+            "scan_strings(/usr/local/bin/blastn): 'GCC: (conda-forge gcc 10.4.0-19)'",
+            "inspect_elf: only NCBI C++ toolkit shared libs + libc/libgcc_s; no libcudart, no libmpi, no libfabric",
+            "same linkage pattern for /usr/local/bin/makeblastdb"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mob_suite",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mob_recon",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mob_suite-3.1.9-pyhdfd78af_1.json: package_type=noarch_python, subdir=noarch",
+            "/usr/local/bin/mob_recon is a python entry-point script with shebang /usr/local/bin/python3.11",
+            "inspect_elf(/usr/local/bin/python3.11): no libcudart/libamdhip64/libmpi/libfabric",
+            "depends: blast >=2.9.0,<2.16.0, mash >=2.0, numpy, scipy, pandas, biopython, ete3, pycurl, pytables"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mob_suite@sha256:0ae9dc0ee64c21e00e184e4bc02e20bc785a69382fed44ab69eb6c37aff5a69b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mob_suite:3.1.9--pyhdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

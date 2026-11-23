@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nginx",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpcre.so.3",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nginx auto/configure via Debian/Ubuntu packaging (nginx-core)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/sbin/nginx: ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2, NEEDED libssl.so.3/libcrypto.so.3/libpcre.so.3/libz.so.1/libcrypt.so.1/libc.so.6, no RPATH/RUNPATH",
+            "scan_strings: 'nginx/1.18.0', 'configure arguments', '--prefix=/usr/share/nginx', '-O2', 'ssl_engine'/'QAT' (OpenSSL engine config keywords only, no QAT engine .so present)",
+            "find / for nginx ELFs returned exactly one binary: /usr/sbin/nginx",
+            "/usr/lib/x86_64-linux-gnu/engines-3 contains only stock OpenSSL engines (padlock, afalg, pkcs11, loader_attic) - no qatengine",
+            "distro packaging docs present: /usr/share/doc/nginx-core/changelog.Debian.gz, nginx-common lintian overrides",
+            "/opt is empty - no vendor/Intel-optimized secondary install tree"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/nginx@sha256:5675b12b95600299ede0f1265545edf80b696c3a1eca9c8b2c30fb1c6af371d8",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/nginx:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

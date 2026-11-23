@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AMPlify 2.0.1 (TensorFlow 1.10.0 / Keras 2.2.4 CPU backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/AMPlify",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libcblas.so.3 (numpy -> libopenblas.so.0)"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "x86_64-conda-linux-gnu-gcc (conda-forge toolchain); TF wheel built with Bazel (runpath _solib_k8 Bazel layout)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/amplify-2.0.1-py36hdfd78af_2.json: noarch_python package, depends keras 2.2.4.*, tensorflow >=1.10,<1.13, h5py <3, numpy <1.17, python >=3.6,<3.7",
+            "/usr/local/bin/AMPlify is a bash wrapper calling /usr/local/share/amplify/src/AMPlify.py (pure-Python, no compiled AMPlify code)",
+            "/usr/local/conda-meta/tensorflow-1.10.0-py36_0.json: channel conda-forge/linux-64, depends list has NO cudatoolkit/cudnn -> CPU-only TF build",
+            "inspect_elf /usr/local/lib/python3.6/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so: NEEDED = libtensorflow_framework.so, libdl, libpthread, libm, librt, libstdc++, libgcc_s, libc; no libcudart/libcublas/libcudnn/libamdhip64",
+            "inspect_elf libtensorflow_framework.so: same CPU-only linkage, device_code = [] (no .nv_fatbin/hip fatbin section)",
+            "find libcudart* under /usr/local -> none; find lib*mpi* under /usr/local -> none; no libfabric/libefa",
+            "numpy _multiarray_umath links libcblas.so.3 -> /usr/local/lib/libopenblas.so.0 (OpenBLAS 0.3.25, threaded 'p' variant)",
+            "x86_64-conda-linux-gnu GCC toolchain present in /usr/local/bin (conda compilers)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../lib (python interpreter)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/amplify@sha256:982440d4625d9711ec9d0aedfc5ca28e91bb441c0186e0ccb5bf36d497c7ee34",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/amplify:2.0.1--py36hdfd78af_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

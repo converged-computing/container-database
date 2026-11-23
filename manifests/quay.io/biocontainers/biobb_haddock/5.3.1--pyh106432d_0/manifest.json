@@ -1,0 +1,119 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "anarcii (PyTorch CPU inference backend used by biobb_haddock utils)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.35.1.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge pytorch package)",
+          "compiler": "gcc/libstdc++ (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/anarcii shim -> anarcii.cli:main on /usr/local/bin/python3.12",
+            "torch/lib contains only libtorch.so, libtorch_cpu.so, libtorch_python.so, libtorch_global_deps.so - no libtorch_cuda.so",
+            "find libcudart* under /usr/local -> none; find lib*hip* -> none",
+            "libtorch_cpu.so NEEDED shows MKL (libmkl_intel_lp64/gnu_thread/core) + libomp/libgomp threading, no GPU runtime",
+            "no fatbin/device code sections reported by inspect_elf (device_code empty)",
+            "/usr/local/bin/torch_shm_manager -> libshm.so, libc10.so only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "biobb_haddock 5.3.1 (HADDOCK3 BioBB wrappers, CPython entrypoints)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/BioContainers)",
+          "compiler": "gcc (x86_64-conda-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/biobb_haddock-5.3.1-pyh106432d_0.json: noarch_python, channel bioconda, depends anarcii>=2.0.0, biobb_common 5.3.1, haddock_biobb 2025.11",
+            "entrypoints are /bin/sh+python shim scripts: /usr/local/bin/haddock3_run -> biobb_haddock.haddock.haddock3_run:main",
+            "python3.12 ELF strings contain x86_64-conda-linux-gnu / GCC -> conda gcc toolchain",
+            "native extensions: numpy _multiarray_umath -> libcblas.so.3 (conda BLAS), freesasa -> libc only, gemmi -> libgemmi_cpp.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/biobb_haddock@sha256:2fc3e567af2e018b939c87def776c89646857e2f17a475a39b8a9935a1df5ca6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/biobb_haddock:5.3.1--pyh106432d_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cloudspades (bundled bwa aligner helper)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda package cloudspades-3.16.0-haf24da9_3)",
+          "compiler": "gcc (conda-forge 13.3.0 toolchain, same package build)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf on spades-bwa: NEEDED = libm, librt, libpthread, libc only; RPATH=$ORIGIN/../lib",
+            "listed in /usr/local/conda-meta/cloudspades-3.16.0-haf24da9_3.json files as bin/spades-bwa"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "cloudspades",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda package cloudspades-3.16.0-haf24da9_3)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.3.0",
+          "evidence": [
+            "/usr/local/conda-meta/cloudspades-3.16.0-haf24da9_3.json: name=cloudspades, version=3.16.0, build=haf24da9_3, channel=bioconda conda-bld linux-64, depends=[_openmp_mutex, libgomp, libgcc>=13, libstdcxx>=13, libzlib, bzip2, python>=3.8]",
+            "inspect_elf on spades-core: NEEDED includes libgomp.so.1, no MPI/CUDA/HIP/fabric libs; RPATH=$ORIGIN/../lib",
+            ".comment string: 'GCC: (conda-forge gcc 13.3.0-1)'",
+            "strings: -march=nocona, -msse4.2, GOMP_/openmp symbols",
+            "/usr/local/share/spades/VERSION = 3.16.0-dev"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-msse4.2",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/cloudspades@sha256:0e502ad0330b185886a3a6f25d6f5843b5fe3b357a1df170a8b59fad1bc7f1a7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/cloudspades:3.16.0--haf24da9_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

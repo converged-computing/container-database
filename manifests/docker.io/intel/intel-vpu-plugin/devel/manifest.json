@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "intel-device-plugins-for-kubernetes (intel_vpu_device_plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/intel_vpu_device_plugin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libusb-1.0.so.0",
+          "libpthread.so.0",
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "go build (gc toolchain, cgo enabled)",
+          "compiler": "go gc + gcc (cgo)",
+          "compiler_version": "go1.20.7; GCC (Debian 10.2.1-6) 10.2.1 20210110",
+          "evidence": [
+            "ELF ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2",
+            "Go buildinfo strings: go1.20.7, build -buildmode / -compiler / -ldflags, CGO_ENABLED, CGO_CFLAGS, GOAMD64",
+            "module path string github.com/intel/intel-device-plugins-for-kubernetes",
+            ".comment: GCC: (Debian 10.2.1-6) 10.2.1 20210110 (cgo C objects)",
+            "NEEDED libusb-1.0.so.0 resolved by /usr/lib/x86_64-linux-gnu/libusb-1.0.so.0.3.0",
+            "/etc/os-release: Debian trixie/sid",
+            "no MPI, no libcudart/libamdhip64, no libfabric/libefa in NEEDED; no fatbin/device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.37",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": ""
+    },
+    "reproduce": {
+      "digest": "intel/intel-vpu-plugin@sha256:dc5b1bbf205d8cc044e2cc85b6fcbcffcc8fc0b0543e44e85cae90cbed65fbe6",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-vpu-plugin:devel",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

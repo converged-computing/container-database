@@ -1,0 +1,123 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER (hmmsearch 3.4, bundled SemiBin marker-gene stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/hmmsearch: NEEDED libmpi.so.40 => MPI-enabled build; device_code = []",
+            "/usr/local/conda-meta/hmmer-3.4-h7d74f8d_5.json: build h7d74f8d_5, channel conda-forge/bioconda linux-64, depends 'openmpi >=4.1.6,<5.0a0' and 'mpi >=4.1.6,<5.0a0'",
+            "MPI flavor = Open MPI: /usr/local/lib/libmpi.so.40.30.6 soname libmpi.so.40, NEEDED libopen-rte.so.40 + libopen-pal.so.40",
+            "find libfabric* under /usr/local => [] ; libopen-pal has no libfabric/libefa/libibverbs NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SemiBin (SemiBin2 2.6.0)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/SemiBin2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_python.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/semibin-2.6.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python, channel file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "/usr/local/bin/SemiBin2 is a #!/usr/local/bin/python3.14 entry point calling SemiBin.main:main2",
+            "compute core = pytorch-2.14.1-cpu_mkl_py314_h0071e89_100 from conda-forge/linux-64 (build string 'cpu_mkl' => CPU-only MKL variant)",
+            "inspect_elf libtorch_cpu.so: NEEDED libmkl_intel_lp64/gnu_thread/core, libomp.so, libgomp.so.1, libsleef; device_code = [] (no fatbin)",
+            "find libtorch_cuda* => [] ; find libcudart* => [] ; no libnccl; torch/lib contains only c10/torch/torch_cpu/torch_python/shm",
+            "no libfabric / libefa anywhere under /usr/local",
+            "python3.14 interpreter, rpath $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN",
+          "$ORIGIN/../../..",
+          "$ORIGIN/lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/semibin@sha256:a4473de0a6fdbde3a44f4d4893a5f2c63fbf1501907b4de4411bad72cedeeabd",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/semibin:2.6.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libncurses.so.5",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (detect_provenance found no build metadata) - vendored pre-built upstream binary tarball 'samtools-0.1.7_x86_64-linux' unpacked at /root and copied to /usr/local/bin",
+          "compiler": "GCC (GNU) 4.1.2 20061115 (prerelease) (Debian 4.1.1-21) - from .comment section, far older than the image's Debian/Ubuntu toolchain, confirming a prebuilt external binary",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED [libm.so.6, libncurses.so.5, libz.so.1, libc.so.6], no RPATH/RUNPATH, device_code []",
+            "scan_strings: GCC 4.1.2 comment strings, version strings 0.1.7"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "danpos",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/danpos.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "none (interpreted Python 2 script, installed by copy into /usr/local/bin)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings danpos.py: '#!/usr/bin/env python', 'version 2.2.2', 'import rpy2'",
+            "inspect_elf _rinterface.so: NEEDED [libR.so, libpthread.so.0, libc.so.6], RPATH [/usr/lib/R/lib]",
+            "inspect_elf numpy multiarray: NEEDED [libblas.so.3, libm, libpthread, libc]",
+            "detect_provenance /usr/local/bin: build_system unknown (no build metadata; biocontainers copy-install)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/danpos@sha256:47d7af6cc2e1c873e36852c19c4ecacb8a622d45c318146f78ef34664ed5a474",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/danpos:v2.2.2_cv3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

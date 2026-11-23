@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GMAP/GSNAP aligner suite (bundled in gmapR)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/gmapR/usr/bin/gsnap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe) wrapping GMAP/GSNAP autotools configure",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: PIE executable with interpreter /lib64/ld-linux-x86-64.so.2, NEEDED libz/libbz2/libm/libpthread/libc only",
+            "scan_strings on gsnap: 'GCC: (conda-forge gcc 13.3.0-1)' and 'GSNAP version'",
+            "sibling binaries gmap, gmapl, gsnapl, uniqscan, gmapindex, iit_store etc. all shipped by the same conda package file list",
+            "bundled static lib lib/R/library/gmapR/usr/lib/libgstruct-1.0.a and autotools config.h under usr/include/gstruct",
+            "no libcudart/libamdhip64 and no MPI library in NEEDED; threading via libpthread (HAVE_PTHREAD in gstruct/config.h)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../..",
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gmapR (Bioconductor R/C extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/gmapR/libs/gmapR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-gmapr-1.48.0-r44h15a9599_0.json lists lib/R/library/gmapR/libs/gmapR.so with conda prefix_placeholder /opt/conda/conda-bld/bioconductor-gmapr_1735651472564/_h_env_placehold...",
+            "scan_strings on gmapR.so: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0'",
+            "inspect_elf NEEDED contains libR.so -> R package shared object, loaded by R not executed standalone",
+            "depends include r-base >=4.4,<4.5.0a0, libblas/liblapack, libzlib; no cuda/hip/mpi deps"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-gmapr@sha256:caa0870019d8ae1d6c5dba766fa7914e1d9fa76f67693544d0da8f44d5894fcb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-gmapr:1.48.0--r44h15a9599_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

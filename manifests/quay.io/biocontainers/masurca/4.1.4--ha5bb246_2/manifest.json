@@ -1,0 +1,231 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MaSuRCA QuORUM error corrector (jellyfish-linked)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/quorum_error_correct_reads",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjellyfish-2.0.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 12.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta json lists bin/quorum_error_correct_reads and lib/libjellyfish-2.0.so.2.0.0",
+            "linkage read from ELF: libjellyfish-2.0.so.2 resolved via RPATH $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MaSuRCA (super-reads / mega-reads core)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/create_mega_reads",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 12.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/masurca-4.1.4-ha5bb246_2.json lists bin/create_mega_reads",
+            "strings: 'GCC: (conda-forge gcc 12.4.0-2)'",
+            "prefix placeholder /opt/conda/conda-bld/masurca_1792073664981",
+            "driver /usr/local/bin/masurca is Perl, version string 'version 4.1.4'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MaSuRCA bundled SOAPdenovo assembler (SOAP_ASSEMBLY path)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/SOAPdenovo-63mer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libbam.so.0",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda), built inside the masurca recipe",
+          "compiler": "conda-forge gcc 12.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta masurca json lists bin/SOAPdenovo-63mer, bin/SOAPdenovo-127mer and lib/libbam.so.0.0.0",
+            "ELF NEEDED libbam.so.0 (bundled samtools lib) resolved via RPATH $ORIGIN/../lib",
+            "masurca perl driver checks SOAPdenovo-63mer when SOAP_ASSEMBLY=1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MaSuRCA bundled CABOG / Celera Assembler 8 (CA8, OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/CA8/Linux-amd64/bin/cgw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda), built inside the masurca recipe",
+          "compiler": "conda-forge gcc 12.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta masurca json lists CA8/Linux-amd64/bin/* (cgw, bogart, overlapInCore, runCA, terminator)",
+            "ELF NEEDED includes libgomp.so.1 and strings contain GOMP_/omp_get_ -> OpenMP threaded",
+            "RPATH $ORIGIN/../../../lib points back into /usr/local/lib",
+            "invoked by masurca via PATH .../CA8/Linux-amd64/bin and runCA"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Flye 2.9.6 (alternative long-read contigger used by MaSuRCA FLYE_ASSEMBLY=1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/flye-modules",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 14.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/flye-2.9.6-py313h7fbb527_1.json (separate package from masurca)",
+            "strings: 'GCC: (conda-forge gcc 14.3.0-18)', version string 2.9.6",
+            "masurca json only ships the Flye/bin/flye wrapper (233 bytes) pointing at this binary",
+            "mega_reads_assemble_cluster2.sh -a .../Flye/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/masurca@sha256:34fa551c3474dd22074e23f733236294ea32870550c7932cdb6e5f756713cdf6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/masurca:4.1.4--ha5bb246_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

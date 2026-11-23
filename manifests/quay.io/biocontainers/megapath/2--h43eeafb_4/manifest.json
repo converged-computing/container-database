@@ -1,0 +1,206 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MegaPath (soap4 / SOAP3-dp aligner)",
+        "arch": "amd64",
+        "binary": "/usr/local/MegaPath/soap4/soap4",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe megapath-2-h43eeafb_4), upstream GNU Make",
+          "compiler": "gcc/g++",
+          "compiler_version": "conda-forge gcc 12.3.0 (some vendored objects from GCC 4.4.7)",
+          "evidence": [
+            "/usr/local/conda-meta/megapath-2-h43eeafb_4.json",
+            "/usr/local/MegaPath/soap4/Makefile (CXXFLAGS, no nvcc rule - CPU-only SOAP4 target)",
+            "ELF NEEDED has libgomp.so.1 and no libcudart",
+            "strings: 'GCC: (conda-forge gcc 12.3.0-7)'"
+          ],
+          "flags": [
+            "-O3",
+            "-funroll-loops",
+            "-march=native",
+            "-mavx",
+            "-fopenmp",
+            "-std=c++0x",
+            "-static-libgcc",
+            "-fomit-frame-pointer"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MegaPath (cc helper toolset, e.g. createDB/reassign/genKrakenReport)",
+        "arch": "amd64",
+        "binary": "/usr/local/MegaPath/cc/createDB",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda megapath-2-h43eeafb_4) invoking cc/Makefile",
+          "compiler": "g++",
+          "compiler_version": "conda-forge gcc 12.3.0",
+          "evidence": [
+            "/usr/local/MegaPath/cc/Makefile",
+            "strings: 'GCC: (conda-forge gcc 12.3.0-7) 12.3.0', '-O2'",
+            "ELF NEEDED libgomp.so.1, no GPU runtime"
+          ],
+          "flags": [
+            "-std=c++11",
+            "-std=c++0x",
+            "-g",
+            "-O2",
+            "-Wall",
+            "-fopenmp",
+            "-lz"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MegaPath (sortedBam2Snapshot, vendored prebuilt)",
+        "arch": "amd64",
+        "binary": "/usr/local/MegaPath/sortedBam2Snapshot",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libncurses.so.5",
+          "libtinfo.so.5",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pre-built binary shipped inside the conda package (not compiled at package build time)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 4.8.4-2ubuntu1~14.04.3 (GCC 4.8.4)",
+          "evidence": [
+            "listed verbatim in /usr/local/conda-meta/megapath-2-h43eeafb_4.json file list with no matching source/Makefile",
+            "strings: 'GCC: (Ubuntu 4.8.4-2ubuntu1~14.04.3) 4.8.4' - predates the conda gcc 12.3.0 toolchain",
+            "ET_EXEC (non-PIE), unlike the conda-compiled ET_DYN binaries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AC-DIAMOND 0.1-beta (vendored prebuilt, used by MegaPath)",
+        "arch": "amd64",
+        "binary": "/usr/local/MegaPath/ac-diamond-0.1-beta-linux64/ac-diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream-distributed linux64 binary tarball, repackaged by the conda recipe",
+          "compiler": "gcc",
+          "compiler_version": "GCC 4.4.7 20120313 (Red Hat 4.4.7-16 / 4.4.7-3)",
+          "evidence": [
+            "directory name 'ac-diamond-0.1-beta-linux64' plus README.rst and no source in the conda file list",
+            "strings: only 'GCC: (GNU) 4.4.7 ... Red Hat' - RHEL6-era toolchain, not the conda gcc 12.3.0",
+            "ET_EXEC non-PIE"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/megapath@sha256:ed65e1d6ba35a4e208240b640b307e9a5bd27f71a3aa32ba86281c43f75514c5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/megapath:2--h43eeafb_4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

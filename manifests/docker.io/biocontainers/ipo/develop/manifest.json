@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "IPO (Isotopologue Parameter Optimization, R/Bioconductor 1.4.1) \u2014 R interpreter entry point",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (Debian/Ubuntu r-base-core), R 3.4.x",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "R runtime at /usr/lib/R (distro layout), site packages installed into /usr/local/lib/R/site-library",
+            "libR.so NEEDED: libblas.so.3, libgomp.so.1, libpcre, liblzma, libreadline6 -> reference BLAS, OpenMP-capable threading",
+            "IPO/DESCRIPTION: NeedsCompilation: no; Built: R 3.4.4; 2018-05-22 -> IPO itself is pure R, executed via Rscript",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere under /usr (searched)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "IPO compute backend \u2014 xcms 3.0.0 native extension (peak picking / retention-time correction kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/site-library/xcms/libs/xcms.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "R CMD INSTALL (Bioconductor binary build)",
+          "compiler": "GCC (Ubuntu 5.4.0-6ubuntu1~16.04.5) 5.4.0 20160609",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings xcms.so: 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.5) 5.4.0', '-O2', 'GNU C++'",
+            "xcms/DESCRIPTION: Version 3.0.0, NeedsCompilation: yes, Built: R 3.4.2; x86_64-pc-linux-gnu; 2018-01-22",
+            "DESCRIPTION Enhances: Rmpi -- Rmpi is NOT installed in site-library and no libmpi* ELF exists in the image, so MPI path is unavailable",
+            "sibling native deps: mzR.so NEEDED libnetcdf.so.11/libz (pwiz+boost mzML/netCDF readers), MSnbase.so and BiocParallel.so link only libR/libstdc++"
+          ],
+          "flags": [
+            "-O2",
+            "GNU C++"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ipo@sha256:46b4f07ee4661faead89c84e4b8fd14f2eb49eab15b3d2305fc6e77d6ca998af",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ipo:develop",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

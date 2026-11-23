@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "planemo",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/planemo",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 15.3.0 (strings: 'GCC: (conda-forge gcc 15.3.0-1) 15.3.0', 'conda-linux-gnu')",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/planemo-0.75.47-pyhdfd78af_0.json: noarch=python, requested_spec planemo==0.75.47=pyhdfd78af_0, all payload files are .py/.pyc under lib/python3.14/site-packages",
+            "inspect_elf /usr/local/bin/python3.14: NEEDED = libpthread/libdl/libutil/libm/libc only",
+            "no libcudart/libamdhip64/libcuda anywhere under /usr/local (find returned empty)",
+            "no libmpi*/libfabric/libefa anywhere under /usr/local/lib (find returned empty)",
+            "h5py ext h5.cpython-314-x86_64-linux-gnu.so NEEDED = libc.so.6 only -> serial HDF5, no MPI-IO",
+            "bin has h5perf_serial and no h5pcc/mpicc, confirming serial HDF5 stack"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-O2/-O3 (generic conda x86-64 baseline)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/planemo@sha256:794188924b0c6429ee6670cf5516f7c29886805b087031cc5740b0bc94aaff3f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/planemo:0.75.47--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

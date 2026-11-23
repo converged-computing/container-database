@@ -1,0 +1,114 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ecomet - mzR/xcms/CAMERA native mass-spectrometry stack",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/site-library/mzR/libs/mzR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnetcdf.so.11",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "R CMD INSTALL (Bioconductor source build) into /usr/local/lib/R/site-library",
+          "compiler": "g++ / gcc",
+          "compiler_version": "GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.5)",
+          "evidence": [
+            "inspect_elf xcms.so: libR.so, libstdc++.so.6, libm, libgcc_s, libc",
+            "inspect_elf mzR.so: libnetcdf.so.11 + libz + libR.so",
+            "/usr/local/lib/R/site-library/xcms/DESCRIPTION Built: R 3.4.2; x86_64-pc-linux-gnu",
+            "scan_strings mzR.so: GCC (Ubuntu 5.4.0), pwiz, boost"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-fpic",
+            "-shared"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ecomet (PhenoMeNal ecological metabolomics workflow) - R engine",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (R configure) via Debian/Ubuntu packaging",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran",
+          "compiler_version": "GCC 5.4.0-6ubuntu1~16.04.5 (Ubuntu 16.04)",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf configure call and CFLAGS/CXXFLAGS",
+            "inspect_elf /usr/lib/R/bin/exec/R and /usr/lib/R/lib/libR.so NEEDED lists",
+            "GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.5) in package .so strings"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-Wl,-Bsymbolic-functions",
+            "-Wl,-z,relro"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/ecomet@sha256:13b9d1e8c046789e7990a89478975f35b79d9d636764a62e399841884294e5b0",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/ecomet:phenomenal-v1.1_cv0.3.39",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

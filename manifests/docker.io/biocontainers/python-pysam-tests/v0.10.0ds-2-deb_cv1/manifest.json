@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pysam (python-pysam-tests test suite)",
+        "arch": "amd64",
+        "binary": "/usr/share/doc/python-pysam-tests/run-nose-tests",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "debian package (dpkg) - biocontainers repackaging of Debian Med python-pysam-tests v0.10.0ds-2",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt is empty; /usr/local/{bin,lib} are empty",
+            "find for ELF matching *pysam* and *hts* over / returned no results",
+            "find for any ELF under /usr/share returned no results -> payload contains zero compiled objects",
+            "/usr/lib/python2.7/dist-packages contains only debconf.py - the python-pysam extension modules (pysam/*.so) are NOT installed in this image",
+            "no python or python3 interpreter in /usr/bin; only base Debian coreutils/apt/perl ELFs present",
+            "/usr/lib/x86_64-linux-gnu holds only base-OS libs: no libhts, libcudart, libamdhip64, libmpi*, libfabric or libefa anywhere",
+            "run-nose-tests expects to cd /usr/lib/python2.7/dist-packages/pysam and symlink *.x86_64-linux-gnu.so, which is absent -> suite cannot execute as shipped",
+            "detect_provenance on the doc/test dirs reports build_system=unknown, no compiler or flag metadata (no compiled artifacts to probe)",
+            "/tmp/pyroot/bin/python3.11 (RPATH $ORIGIN/../lib) is harness-injected tooling, not image content: python3.11 is incompatible with this stretch glibc-2.24 base"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/python-pysam-tests@sha256:9cd277d8397bd1f1075b75b470a1f724376047c1edec386dc70e98015698900e",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/python-pysam-tests:v0.10.0ds-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

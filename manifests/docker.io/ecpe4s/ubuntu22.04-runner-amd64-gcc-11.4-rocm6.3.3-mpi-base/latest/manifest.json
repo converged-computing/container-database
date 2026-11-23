@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MPICH (mpiexec/Hydra launcher + libmpi)",
+        "arch": "amd64",
+        "binary": "/usr/local/mpich/install/mpich/bin/mpiexec.hydra",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "/usr/local/mpich/spack.yaml (specs: mpich; mirror https://cache.e4s.io/25.06/mpi-base)",
+            "/usr/local/mpich/install/mpich/.spack/spec.json",
+            "spack build residue in install prefix"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpich/install/mpich/lib",
+          "/usr/local/mpich/install/gcc-runtime/lib",
+          "/usr/local/mpich/install/zlib-ng/lib",
+          "/usr/local/mpich/install/xz/lib",
+          "/usr/local/mpich/install/libiconv/lib",
+          "/usr/local/mpich/install/yaksa/lib",
+          "/usr/local/mpich/install/libxml2/lib",
+          "/usr/local/mpich/install/libpciaccess/lib",
+          "/usr/local/mpich/install/libfabric/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ROCm MIOpenDriver (MIOpen benchmark/driver, ROCm 6.3.3 toolkit)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-6.3.3/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "librocrand.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.4",
+          "libamdhip64.so.6",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package (AMD ROCm deb install, not spack)",
+          "compiler": "ROCm clang (amdclang/hipcc present in /opt/rocm-6.3.3/bin)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/rocm-6.3.3 + /opt/rocm symlink layout from AMD ROCm packages",
+            "detect_provenance on /opt/rocm-6.3.3 found no spack/cmake residue",
+            "image tag declares rocm6.3.3",
+            "ELF RUNPATH $ORIGIN/../lib typical of ROCm debs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm6.3.3-mpi-base@sha256:8d2f8fc2792d427ab4b3ed74533d4d7d7efd86ef6fabf656bed54c488c5ad5eb",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-gcc-11.4-rocm6.3.3-mpi-base:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

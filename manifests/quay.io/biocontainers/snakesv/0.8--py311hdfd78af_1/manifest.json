@@ -1,0 +1,220 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bcftools 1.9 (bundled SV/VCF toolkit used by snakeSV rules)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libm.so.6",
+          "libz.so.1",
+          "libdl.so.2",
+          "libgsl.so.23",
+          "libopenblas.so.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.23.0.452-d158)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bcftools-1.9-h68d8f2e_9.json",
+            "snakesv dependency pin 'bcftools 1.9.*'",
+            "scan_strings /usr/local/bin/bcftools: 'GCC: (crosstool-NG 1.23.0.452-d158)', '-O2', '1.9', 'openblas'",
+            "inspect_elf: ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib (relocatable conda env)"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "snakeSV 0.8 (Snakemake SV discovery pipeline driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (detect_provenance -> build_system=conda)",
+            "/usr/local/conda-meta/snakesv-0.8-py311hdfd78af_1.json: name=snakesv, version=0.8, build=py311hdfd78af_1, noarch=generic, package_type=noarch_generic",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/noarch (bioconda/biocontainers build)",
+            "metadata_conda_debug.yaml: source url https://github.com/RajLabMSSM/snakeSV/archive/refs/tags/v0.8.tar.gz; run deps snakemake=7.32.4, bcftools=1.9, python=3.11.6, mamba=1.4.2",
+            "/usr/local/bin/snakeSV is a bash wrapper that execs: snakemake -s /usr/local/opt/snakeSV/workflow/Snakefile",
+            "conda_build.sh: pure file-copy install (no compilation) into $PREFIX/opt/snakeSV"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "smoove (SV caller bundled in snakeSV resources) - static Go build",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/snakeSV/resources/smoove",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "prebuilt vendored binary (Go toolchain)",
+          "compiler": "Go",
+          "compiler_version": "go1.13.1",
+          "evidence": [
+            "listed in snakesv-0.8 conda package file list as opt/snakeSV/resources/smoove (25,835,471 bytes, hardlink)",
+            "inspect_elf: ET_EXEC, interpreter empty, NEEDED empty, no RPATH/RUNPATH -> fully static, no dynamic loader",
+            "scan_strings: 'go1.13.1'",
+            "accompanying opt/snakeSV/resources/LICENSE_SMOOVE"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "htslib CLI tools (tabix/bgzip/htsfile) used by snakeSV rules",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tabix",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "installed in the same conda prefix /usr/local (conda-meta present)",
+            "inspect_elf /usr/local/bin/tabix: ET_DYN, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib",
+            "sibling binaries bgzip and htsfile present in /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "somalier (relatedness/QC tool bundled in snakeSV resources) - static Nim/musl build",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/snakeSV/resources/somalier",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "prebuilt vendored binary (Nim + C toolchain, Alpine/musl static)",
+          "compiler": "GCC (Alpine) - two units: 9.2.0 and 8.3.0",
+          "compiler_version": "9.2.0 / 8.3.0",
+          "evidence": [
+            "listed in snakesv-0.8 conda package file list as opt/snakeSV/resources/somalier (29,851,960 bytes, hardlink)",
+            "inspect_elf: ET_EXEC, interpreter empty, NEEDED empty, no RPATH/RUNPATH -> fully static",
+            "scan_strings: 'GCC: (Alpine 9.2.0) 9.2.0', 'GCC: (Alpine 8.3.0) 8.3.0', 'nim', 'hts' (htslib statically linked in)",
+            "accompanying opt/snakeSV/resources/LICENSE_SOMALIER and resources/somalier_sites/* site VCFs + 1kg-somalier reference set"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/snakesv@sha256:52a16654d705dd9fd4acf307331153cf4607fcff284d7c319bd82d1eb2c57015",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/snakesv:0.8--py311hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

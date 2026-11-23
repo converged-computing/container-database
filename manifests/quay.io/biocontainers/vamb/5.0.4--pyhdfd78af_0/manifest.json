@@ -1,0 +1,85 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vamb",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vamb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_gnu_thread.so.2",
+          "libmkl_core.so.2",
+          "libsleef.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda-based install",
+            "/usr/local/conda-meta/vamb-5.0.4-pyhdfd78af_0.json: noarch python, package_type noarch_python, bin/vamb is unix_python_entry_point",
+            "/usr/local/bin/vamb is a 224-byte Python shebang script calling vamb.__main__:main",
+            "conda-meta build string 'pytorch-2.6.0-cpu_mkl_py312_...' explicitly marks the CPU+MKL PyTorch variant",
+            "inspect_elf libtorch.so NEEDED=[libtorch_cpu.so] only - no libtorch_cuda",
+            "inspect_elf libtorch_cpu.so NEEDED includes libmkl_intel_lp64/libmkl_core/libsleef/libomp/libgomp - no libcudart, no libamdhip64, no nccl",
+            "torch/lib contains only libc10, libshm, libtorch, libtorch_cpu, libtorch_global_deps, libtorch_python - no libtorch_cuda.so / libc10_cuda.so",
+            "find libcudart* under /usr/local -> [] ; find libamdhip64* -> []",
+            "find libmpi* -> [] ; find libfabric* -> [] (no MPI, no high-speed interconnect libs)",
+            "device_code empty on libtorch.so, libtorch_cpu.so, libtorch_python.so, vambcore -> no embedded fatbin/PTX",
+            "scan_strings libtorch_cpu.so matched 'AVX512' (runtime-dispatched SIMD kernels); no USE_CUDA/USE_ROCM matches"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/.",
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/vamb@sha256:6ac01f01372a7519ed51cd6cfa38a726418221e97ced61945663d99421e5fb8b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/vamb:5.0.4--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

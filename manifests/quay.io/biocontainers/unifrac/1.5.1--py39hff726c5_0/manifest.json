@@ -1,0 +1,376 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "unifrac (CPU backend, baseline x86-64)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libssu_cpu_basic.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblz4.so.1",
+          "liblapacke.so.3",
+          "libcblas.so.3",
+          "libgfortran.so.5",
+          "libquadmath.so.0",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libsz.so.2",
+          "libz.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0 (also gcc 10.4.0 objects)",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED includes libgomp.so.1 + liblapacke/libcblas; scan_strings on sibling v4 and this lib show -march=nocona, -mtune=haswell, GOMP/openmp",
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O2/-O3",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "unifrac (CPU backend, x86-64-v3)",
+        "arch": "amd64 (x86-64-v3 / AVX2+FMA)",
+        "binary": "/usr/local/lib/libssu_cpu_x86_v3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblz4.so.1",
+          "liblapacke.so.3",
+          "libcblas.so.3",
+          "libgfortran.so.5",
+          "libquadmath.so.0",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libsz.so.2",
+          "libz.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": "conda-meta file list; inspect_elf linkage; libssu.so contains dispatch literals 'x86_v3' and 'libssu_cpu_x86_v3.so'; sibling scan showed 'avx' in dispatcher CPU-feature logic",
+          "flags": [
+            "x86-64-v3 target",
+            "-O2/-O3",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "unifrac (ssu CLI driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ssu",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssu.so",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libsz.so.2",
+          "libz.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": "/usr/local/conda-meta/unifrac-binaries-1.5.1-h127010d_0.json lists bin/ssu; inspect_elf linkage; scan_strings found UNIFRAC_USE_GPU env knob and only libssu.so reference",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "unifrac (faithpd CLI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/faithpd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssu.so",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": "/usr/local/conda-meta/unifrac-binaries-1.5.1-h127010d_0.json lists bin/faithpd; inspect_elf linkage",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "unifrac (CPU backend, x86-64-v4)",
+        "arch": "amd64 (x86-64-v4 / AVX-512)",
+        "binary": "/usr/local/lib/libssu_cpu_x86_v4.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblz4.so.1",
+          "liblapacke.so.3",
+          "libcblas.so.3",
+          "libgfortran.so.5",
+          "libquadmath.so.0",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libsz.so.2",
+          "libz.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0 (also gcc 10.4.0 objects)",
+          "compiler_version": "",
+          "evidence": "scan_strings: 'GCC: (conda-forge gcc 13.4.0-4) 13.4.0', -O2/-O3, GOMP/openmp; inspect_elf NEEDED libgomp.so.1; libssu.so contains dispatch literals 'x86_v4' and 'libssu_cpu_x86_v4.so'",
+          "flags": [
+            "x86-64-v4 target",
+            "-O2/-O3",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "unifrac (libssu runtime dispatcher)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libssu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": "inspect_elf: only libdl+libc NEEDED, rpath $ORIGIN/.; scan_strings found dlopen plus literals libssu_cpu_basic.so, libssu_cpu_x86_v2.so, libssu_cpu_x86_v3.so, libssu_cpu_x86_v4.so and UNIFRAC_MAX_CPU/UNIFRAC_CPU_INFO",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "unifrac (OpenACC NVIDIA GPU backend)",
+        "arch": "amd64 + NVIDIA GPU (sm_50-sm_90)",
+        "binary": "/usr/local/lib/libssu_acc_nv.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgcc_s.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "NVIDIA HPC SDK nvc++ (OpenACC), with nvhpc clang 17.0.6 device backend; host objects from conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": "inspect_elf device_code = ['.nv_fatbin','__nv_relfatbin']; scan_strings found nvc++, nvhpc, OpenACC, -acc, acc_init, pgcc init_set_link_cuda.s/init_set_link_acc.s, SASS targets sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_89 sm_90 and PTX cc30..cc90",
+          "flags": [
+            "-acc",
+            "OpenACC"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "unifrac (CPU backend, x86-64-v2)",
+        "arch": "amd64 (x86-64-v2 / SSE4.2+POPCNT)",
+        "binary": "/usr/local/lib/libssu_cpu_x86_v2.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblz4.so.1",
+          "liblapacke.so.3",
+          "libcblas.so.3",
+          "libgfortran.so.5",
+          "libquadmath.so.0",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libsz.so.2",
+          "libz.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0",
+          "compiler_version": "",
+          "evidence": "conda-meta file list; inspect_elf linkage identical to other CPU tiers; libssu.so string table contains the literal 'x86_v2' and 'libssu_cpu_x86_v2.so' used for runtime dispatch",
+          "flags": [
+            "x86-64-v2 target",
+            "-O2/-O3",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/unifrac@sha256:5209807885d5bc6172a77064be958a401c6de741d52ad72874a9d48322caf437",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/unifrac:1.5.1--py39hff726c5_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

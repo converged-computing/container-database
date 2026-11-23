@@ -1,0 +1,165 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FlexRAN 5G NR gNB L1 (l1app)",
+        "arch": "amd64",
+        "binary": "/home/flexran/flexran/bin/nr5g/gnb/l1/l1app",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmkl_intel_lp64.so.2",
+          "libmkl_core.so.2",
+          "libmkl_intel_thread.so.2",
+          "libipps.so.11",
+          "libippe.so.11",
+          "libippcore.so.11",
+          "libiomp5.so",
+          "libcpadrv.so",
+          "libstdc++.so.6",
+          "libirc.so",
+          "libimf.so",
+          "libsvml.so",
+          "libatomic.so.1",
+          "libnuma.so.1",
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/spack in image; prebuilt Intel FlexRAN release tree)",
+          "compiler": "Intel oneAPI DPC++/C++ (icx) - sibling binaries embed 'Intel(R) oneAPI DPC++/C++ Compiler 2025.1.0 (2025.1.0.20250317)'",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED list",
+            "scan_strings l1app",
+            "list_dir /home/flexran/flexran/sdk",
+            "read_text l1.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlexRAN 5G NR gNB testmac (L2/MAC test harness, SYCL-linked)",
+        "arch": "amd64",
+        "binary": "/home/flexran/flexran/bin/nr5g/gnb/testmac/testmac",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libnuma.so.1",
+          "libstdc++.so.6",
+          "libirc.so",
+          "libimf.so",
+          "libipps.so.11",
+          "libsvml.so",
+          "libatomic.so.1",
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libsycl.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt Intel FlexRAN release tree)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2025.1.0 (2025.1.0.20250317) - version string embedded in binary",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED + empty device_code",
+            "scan_strings testmac",
+            "find libze_loader -> none",
+            "read_text flexran_dev/setup.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "xRAN O-RU sample application (sample-app-ru)",
+        "arch": "amd64",
+        "binary": "/home/flexran/flexran/xran/app/build-oru/sample-app-ru",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libirc.so",
+          "libimf.so",
+          "libipps.so.11",
+          "libsvml.so",
+          "libatomic.so.1",
+          "libnuma.so.1",
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "out-of-source build dir 'build-oru' (CMake-style layout, no CMakeCache retained)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2025.1.0 (2025.1.0.20250317) - version string embedded",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED",
+            "scan_strings sample-app-ru",
+            "read_text flexran_dev/setup.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/flexran_vdu@sha256:bbde884c418df6c38b11066d4c2c1f11bd2564d2b750dfaeeefcb8a0775dd626",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/flexran_vdu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

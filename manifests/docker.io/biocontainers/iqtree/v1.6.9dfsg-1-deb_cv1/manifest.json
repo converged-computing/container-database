@@ -1,0 +1,115 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "iqtree",
+        "arch": "amd64",
+        "binary": "/usr/bin/iqtree-mpi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/dpkg-buildpackage)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "embedded build path /build/iqtree-KkvsNi/iqtree-1.6.9+dfsg/ (same source tree as /usr/bin/iqtree)",
+            "banner string 'IQ-TREE MPI multicore version' and 'Please use only 1 MPI process! ... MPI parallelization of model selection' => MPI-enabled build",
+            "NEEDED libmpi.so.40 + libmpi_cxx.so.40 resolve to /usr/lib/x86_64-linux-gnu/libmpi.so.40.10.3 (Open MPI 3.1.x, SONAME libmpi.so.40) => Open MPI flavor, not MPICH",
+            "ompi_mpi symbol strings present",
+            "hybrid MPI+OpenMP: libgomp.so.1 also in NEEDED",
+            "no libcudart/libamdhip64 in NEEDED and no fatbin/device code sections => CPU only",
+            "interconnect: no libfabric/libefa/libibverbs/libpsm2 anywhere under /usr/lib; Open MPI stack needs only libhwloc/libevent => TCP/shared-memory (vader) transports only, no RDMA/EFA fabric support"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "iqtree",
+        "arch": "amd64",
+        "binary": "/usr/bin/iqtree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/dpkg-buildpackage)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "embedded build path /build/iqtree-KkvsNi/iqtree-1.6.9+dfsg/ in many source refs (main/phyloanalysis.cpp, model/*.cpp, ncl/*.cpp)",
+            "image tag v1.6.9dfsg-1-deb_cv1 matches +dfsg Debian source version",
+            "banner string 'IQ-TREE multicore version'",
+            "NEEDED libgomp.so.1 plus GOMP_/omp_get_num_threads symbols => OpenMP shared-memory parallelism",
+            "no libcudart/libamdhip64 in NEEDED and no fatbin/device code sections => CPU only",
+            "no MPI library in NEEDED => single-node only",
+            "biocontainers image: binary installed from Debian iqtree package into /usr/bin",
+            "/usr/bin/iqtree-omp is the same build (identical NEEDED list, identical /build/iqtree-KkvsNi/... paths and 'multicore' banner) - Debian compat alias, not a distinct variant"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/iqtree@sha256:9a3efeb1f4e00395706d1fdd959bb88d37db3c8f489d0a1fcad43ace16e0c3a9",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/iqtree:v1.6.9dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

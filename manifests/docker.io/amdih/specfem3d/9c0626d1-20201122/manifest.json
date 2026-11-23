@@ -1,0 +1,175 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPECFEM3D CPU-only MPI tools (xmeshfem3D / xgenerate_databases / xdecompose_mesh)",
+        "arch": "amd64",
+        "binary": "/opt/specfem3d/bin/xmeshfem3D",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi_mpifh.so.40",
+          "libgfortran.so.4",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools",
+          "compiler": "gfortran (GCC, libgfortran.so.4) via mpif90",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf of xmeshfem3D, xgenerate_databases, xdecompose_mesh",
+            "/opt/specfem3d/config.log",
+            "/opt/specfem3d/Makefile MPIFC = mpif90"
+          ],
+          "flags": [
+            "-g -O2"
+          ]
+        },
+        "rpath": [
+          "/opt/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPECFEM3D (xspecfem3D solver, HIP/ROCm GPU build)",
+        "arch": "amd64",
+        "binary": "/opt/specfem3d/bin/xspecfem3D",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.4"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libamdhip64.so.4",
+          "libgfortran.so.4",
+          "libmpi_usempif08.so.40",
+          "libmpi_usempi_ignore_tkr.so.40",
+          "libmpi_mpifh.so.40",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools",
+          "compiler": "gfortran (GCC, libgfortran.so.4) + hipcc/clang for HIP device code",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/specfem3d/config.log ($ ./configure --with-hip, FC=gfortran, MPIFC=mpif90, MPI_INC=/opt/ompi/include)",
+            "/opt/specfem3d/Makefile (HIP_FLAGS, MPIFC=mpif90)",
+            "inspect_elf linkage of /opt/specfem3d/bin/xspecfem3D",
+            "embedded .hip_fatbin strings gfx906/gfx908/gfx90a"
+          ],
+          "flags": [
+            "-g -O2 (FCFLAGS)",
+            "HIP_FLAGS -fPIC -ftemplate-depth-2048 -fno-gpu-rdc",
+            "-O2/-O3 strings in binary"
+          ]
+        },
+        "rpath": [
+          "/opt/rocm-4.5.0/hip/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPECFEM3D (xinverse_problem_for_model, HIP/ROCm GPU build)",
+        "arch": "amd64",
+        "binary": "/opt/specfem3d/bin/xinverse_problem_for_model",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.4"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libamdhip64.so.4",
+          "libgfortran.so.4",
+          "libmpi_usempif08.so.40",
+          "libmpi_usempi_ignore_tkr.so.40",
+          "libmpi_mpifh.so.40",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools",
+          "compiler": "gfortran + hipcc (HIP device code)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf linkage",
+            "/opt/specfem3d/config.log",
+            "same --with-hip build tree as xspecfem3D"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-4.5.0/hip/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "amdih/specfem3d@sha256:1b408214aeda542018b609d324b8fe5dc2380f68a0b6a10039339c0b0579806e",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/specfem3d:9c0626d1-20201122",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

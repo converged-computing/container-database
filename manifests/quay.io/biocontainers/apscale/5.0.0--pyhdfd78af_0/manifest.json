@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "apscale",
+        "arch": "noarch (python entry point; interpreter /usr/local/bin/python3.12 is amd64)",
+        "binary": "/usr/local/bin/apscale",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/apscale-5.0.0-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", subdir=noarch",
+            "/usr/local/bin/apscale is a #!/usr/local/bin/python3.12 console-script shim importing apscale.__main__",
+            "detect_provenance(/usr/local): build_system=conda, evidence=/usr/local/conda-meta",
+            "interpreter python3.12 ELF: no libcudart/libamdhip64/libmpi/libfabric in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vsearch (compute engine invoked by apscale)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.4.0-5 (plus GCC 4.8.5 objects from CentOS7 sysroot)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/vsearch-2.32.0-hd2be7a0_0.json: subdir=linux-64, depends __glibc>=2.17, libgcc>=14, libstdcxx>=14, libzlib, bzip2",
+            "scan_strings: 'GCC: (conda-forge gcc 14.4.0-5)'",
+            "inspect_elf: NEEDED has no libcudart/libamdhip64 (no GPU), no libmpi/libfabric (no MPI/interconnect); libpthread => shared-memory threads only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "cutadapt (compiled extension used by apscale primer trimming)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/cutadapt/_align.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Cython/CPython extension module naming cpython-312-x86_64-linux-gnu.so in conda env /usr/local",
+            "inspect_elf: NEEDED = [libc.so.6] only; no libcudart/libamdhip64/libmpi/libfabric",
+            "apscale conda metadata depends on 'cutadapt >=5.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/apscale@sha256:2659c83de495f70cc4de33d6226d18e25117f15706f37880f59b0e8a1c7bb610",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/apscale:5.0.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,96 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "RATT",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/ratt",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ratt-1.1.0-hdfd78af_0.json: noarch=generic, depends=[mummer, perl]",
+            "/usr/local/bin/ratt is a bash driver script (not ELF); payload is perl at /usr/local/lib/ratt/main.ratt.pl + ratt_correction.pm",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/noarch"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MUMmer (RATT alignment engine: nucmer/mummer/delta-filter/show-*)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/mummer-3.23/mummer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (driven by conda-build / bioconda recipe)",
+          "compiler": "conda-forge gcc/g++ 13.3.0 (gcc_linux-64 13.*, gxx_linux-64 13.*)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/opt/mummer-3.23/conda_build.sh: make CC=$CC CXX=$CXX CPPFLAGS=\"-O3 -DSIXTYFOURBITS\"",
+            "/usr/local/opt/mummer-3.23/metadata_conda_debug.yaml: source MUMmer3.23.tar.gz, build/number 21, gcc_linux-64 13.*",
+            "scan_strings mummer/show-coords: 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0'",
+            "inspect_elf: NEEDED libc.so.6 (C++ tools add libstdc++/libgcc_s/libm); no libcudart/libamdhip64/libmpi/libfabric",
+            "glibc symbol versions only up to GLIBC_2.14",
+            "/usr/local/bin/* are symlinks into /usr/local/opt/mummer-3.23"
+          ],
+          "flags": [
+            "-O3",
+            "-DSIXTYFOURBITS"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ratt@sha256:c24eee59ed6f13b4f182c22bd6cd216aca1aa2607c21350c33f56030521e60db",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ratt:1.1.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

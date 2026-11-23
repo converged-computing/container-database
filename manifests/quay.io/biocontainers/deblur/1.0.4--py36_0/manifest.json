@@ -1,0 +1,193 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sortmerna",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/sortmerna",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libgomp.so.1 -> OpenMP shared-memory threading",
+            "scan_strings: 'GCC: (GNU) 4.8.5', '-march=x86', '-msse2', 'openmp'",
+            "deblur CLI invokes build_index_sortmerna / remove_artifacts_seqs with --threads-per-sample"
+          ],
+          "flags": [
+            "-march=x86",
+            "-msse2",
+            "OpenMP"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vsearch",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libpthread only, no libgomp -> pthread threading, not OpenMP",
+            "scan_strings: 'GCC: (GNU) 4.8.5', '-msse2'",
+            "deblur remove_chimeras_denovo uses UCHIME (VSEARCH implementation)"
+          ],
+          "flags": [
+            "-msse2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mafft",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/mafft/mafft-profile",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libm/libpthread/libc only -> plain CPU, pthread threading",
+            "/usr/local/bin/mafft is a shell wrapper dispatching to /usr/local/libexec/mafft/* ELF binaries",
+            "mafft-distance shows the same minimal NEEDED set",
+            "deblur multiple_sequence_alignment shells out to mafft"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "deblur",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/deblur",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.6m.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda prefix)",
+            "/usr/local/conda-meta/deblur-1.0.4-py36_0.json",
+            "/usr/local/bin/deblur is a CPython script with shebang #!/usr/local/bin/python",
+            "interpreter /usr/local/bin/python3.6 NEEDED read via inspect_elf",
+            "numpy multiarray.cpython-36m NEEDED libmkl_rt.so (Intel MKL BLAS backend)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.19",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "8"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/deblur@sha256:de342b3bc7fced4408b73b402c0d91abf245e42339f00a78cae862c8d8165af6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/deblur:1.0.4--py36_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

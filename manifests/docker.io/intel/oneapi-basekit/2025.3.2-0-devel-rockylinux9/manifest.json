@@ -1,0 +1,385 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB) - GPU",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.17/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf shows no GPU lib in DT_NEEDED and no fatbin/device_code; GPU use is dlopen-only",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB) - CPU",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.17/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (.comment string)",
+          "compiler_version": "",
+          "evidence": "inspect_elf DT_NEEDED has no GPU runtime; scan_strings of libmpi.so.12 shows libfabric",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPL (Intel Distribution for LINPACK) - GPU",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2025.3/share/mkl/benchmarks/mp_linpack/xhpl_intel64_dynamic_gpu",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "Intel oneAPI DPC++/C++ Compiler 2025.3.0 + ifort (strings)",
+          "compiler_version": "",
+          "evidence": "inspect_elf shows no GPU lib in DT_NEEDED and no embedded fatbin; GPU access is dlopen-only (Intel GPU, not CUDA)",
+          "flags": []
+        },
+        "rpath": [
+          "/localdisk2/mkl/cache/stash/intel-mpi/2021.15.0/lnx/package/mpi/2021.15/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPL (Intel Distribution for LINPACK) - CPU",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2025.3/share/mkl/benchmarks/mp_linpack/xhpl_intel64_dynamic",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Intel MKL vendor build; static libhpl_intel64.a + runme_intel64_dynamic.txt driver in same dir",
+          "compiler": "Intel Fortran (ifort string present)",
+          "compiler_version": "",
+          "evidence": "inspect_elf: no GPU runtime in DT_NEEDED, no device code; MKL linked at runtime via MKL_* env/dlopen",
+          "flags": []
+        },
+        "rpath": [
+          "/localdisk2/mkl/cache/stash/intel-mpi/2021.15.0/lnx/package/mpi/2021.15/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPL-AI (mixed-precision LINPACK) - CPU",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2025.3/share/mkl/benchmarks/mp_linpack/xhpl-ai_intel64_dynamic",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Intel MKL vendor build from libhpl-ai_intel64.a",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf: CPU-only linkage, no GPU runtime, no device code",
+          "flags": []
+        },
+        "rpath": [
+          "/localdisk2/mkl/cache/stash/intel-mpi/2021.15.0/lnx/package/mpi/2021.15/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPL-AI (mixed-precision LINPACK) - GPU",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2025.3/share/mkl/benchmarks/mp_linpack/xhpl-ai_intel64_dynamic_gpu",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Intel MKL vendor build from libhpl-ai_intel64_gpu.a",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf shows no GPU lib in DT_NEEDED and no fatbin; sibling xhpl GPU binary shows Level Zero/OpenCL dlopen pattern",
+          "flags": []
+        },
+        "rpath": [
+          "/localdisk2/mkl/cache/stash/intel-mpi/2021.15.0/lnx/package/mpi/2021.15/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPCG (Intel Optimized) - GPU / SYCL (Data Center GPU Max, PVC)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2025.3/share/mkl/benchmarks/hpcg/hpcg_gpu/bin/xhpcg_impi_pvc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsycl.so.8",
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libhpcg_kernels_impi_pvc.so",
+          "libmpicxx.so.12",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2025.3.0 (string in libhpcg_kernels_impi_pvc.so)",
+          "compiler_version": "",
+          "evidence": "inspect_elf DT_NEEDED libsycl.so.8 (SYCL runtime, NOT libcudart/libamdhip64); scan_strings found spir64_gen AOT device image",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/localdisk2/mkl/cache/stash/intel-mpi/2021.17.0-RC_l339_w336/lnx/package/mpi/2021.17/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPCG (Intel Optimized) - CPU",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2025.3/share/mkl/benchmarks/hpcg/hpcg_cpu/bin/xhpcg_avx512",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libiomp5.so",
+          "libmkl_intel_lp64.so.2",
+          "libmkl_intel_thread.so.2",
+          "libmkl_core.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libmpicxx.so.12",
+          "libmpifort.so.12",
+          "libmpi.so.12",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf: links oneMKL + libiomp5 + Intel MPI; no GPU runtime, no device code",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/lib",
+          "/localdisk2/mkl/cache/stash/intel-mpi/2021.15.0/lnx/package/mpi/2021.15/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Optimized LINPACK Benchmark (shared-memory, non-MPI)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mkl/2025.3/share/mkl/benchmarks/linpack/xlinpack_xeon64",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf: ET_EXEC, no libmpi, no GPU runtime, no device code; oneMKL statically linked (10 MB binary, no libmkl_* NEEDED)",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rocky",
+      "os_version_id": "9.7"
+    },
+    "reproduce": {
+      "digest": "intel/oneapi-basekit@sha256:a4b0f5a3601e41545ccb8b88d6d08ab7c05a2ba138b94d524cca99d40ecaf546",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/oneapi-basekit:2025.3.2-0-devel-rockylinux9",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

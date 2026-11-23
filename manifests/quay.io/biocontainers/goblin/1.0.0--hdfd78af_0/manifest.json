@@ -1,0 +1,136 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cd-hit (goblin clustering engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cd-hit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 10.4.0 (conda-forge)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libgomp.so.1 => OpenMP shared-memory threading (cd-hit -T), no libcudart/libamdhip64, no libmpi/libfabric",
+            "inspect_elf: device_code=[] (no embedded fatbin)",
+            "scan_strings: 'GCC: (conda-forge gcc 10.4.0-16)'",
+            "/usr/local/conda-meta/cd-hit-4.8.1-h5b5514e_7.json: depends=[_openmp_mutex >=4.5, libgcc-ng >=12, libstdcxx-ng >=12, libzlib]"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "goblin",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/goblin",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/goblin-1.0.0-hdfd78af_0.json: noarch=generic, files=[bin/goblin], depends=[biopython, cd-hit, executor, ncbi-genome-download, pigz, python >=3.7, rich-click]",
+            "/usr/local/bin/goblin is a '#! /usr/bin/env python3' script, not an ELF",
+            "driver shells out to ncbi-genome-download, cd-hit, pigz"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pigz (goblin compression step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pigz",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (crosstool-NG 1.24.0 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libpthread.so.0 only for parallelism; no libgomp, no libcudart/libamdhip64, no MPI/libfabric",
+            "inspect_elf: device_code=[]",
+            "scan_strings: 'GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty)', 'pigz 2'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/goblin@sha256:4d0e9431beb155608c52c0a5692385dbc77d5d1972de64533b542dc8adeede23",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/goblin:1.0.0--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

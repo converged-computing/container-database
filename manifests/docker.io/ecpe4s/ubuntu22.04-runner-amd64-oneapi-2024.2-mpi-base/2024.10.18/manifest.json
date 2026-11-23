@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, GPU-aware)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.13/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "Intel oneAPI DPC++/C++ (icpx) 2024.1.0",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance /opt/intel/oneapi/mpi/2021.13/opt/mpi/benchmarks/imb -> Makefile",
+            "object files src_cpp/MPI1/GPU/IMB_ze.o, IMB_ze_api.o, IMB_cuda.o, IMB_cuda_api.o, IMB_gpu_common.o",
+            "strings: 'libze_loader.so.1', 'libcudart.so', 'level_zero', 'ZE_', 'DPC++'",
+            "strings: 'Intel(R) MPI Benchmarks %s, MPI-1 part (GPU)'",
+            "strings: 'Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MT, multithreaded/OpenMP)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.13/bin/IMB-MT",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "Intel oneAPI DPC++/C++ (icpx) 2024.1.0",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance /opt/intel/oneapi/mpi/2021.13/opt/mpi/benchmarks/imb -> Makefile",
+            "inspect_elf NEEDED includes libiomp5.so (Intel OpenMP runtime) -> distinct threaded build",
+            "strings: 'Intel(R) MPI Benchmarks 2021.8'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.13/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "Intel oneAPI DPC++/C++ (icpx) 2024.1.0",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance /opt/intel/oneapi/mpi/2021.13/opt/mpi/benchmarks/imb -> Makefile",
+            "strings: 'Intel(R) MPI Benchmarks 2021.8'",
+            "strings: 'Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240213)'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-oneapi-2024.2-mpi-base@sha256:d133982cb12b4659f52902bcf316509831e2e7d0a3be5b3212e4c7fe95e40f61",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-oneapi-2024.2-mpi-base:2024.10.18",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

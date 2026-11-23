@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "search-image-by-image-rest (Spring Boot REST service, JVM-hosted)",
+        "arch": "amd64",
+        "binary": "/usr/lib/jvm/jdk-20/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libjli.so",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMake/Spack/Make metadata; prebuilt vendor JDK + Maven-style jar layout)",
+          "compiler": "none for the application itself (Java bytecode); JDK is a prebuilt Oracle binary",
+          "compiler_version": "",
+          "evidence": [
+            "Application payload is pure Java: /opt/service/search-rest/search-image-by-image-rest.jar (218 KB) plus ~100 Maven dependency jars in /opt/service/search-rest/lib (Spring Boot 3.2.3, Spring 6.1.4, Jetty 12.0.6)",
+            "find for ELF under /opt returned zero results - no native/JNI code ships with the application",
+            "/usr/lib/jvm/jdk-20/release: IMPLEMENTOR=Oracle Corporation, JAVA_VERSION=20, OS_ARCH=x86_64, LIBC=gnu, SOURCE=.:git:82749901b149",
+            "inspect_elf on java launcher: interpreter /lib64/ld-linux-x86-64.so.2, NEEDED only libz/libjli/libpthread/libdl/libc, RUNPATH $ORIGIN:$ORIGIN/../lib, device_code empty",
+            "inspect_elf on /usr/lib/jvm/jdk-20/lib/server/libjvm.so: NEEDED only libdl/libpthread/librt/libm/libc/ld-linux, device_code empty",
+            "detect_provenance on /opt/service/search-rest and /usr/lib/jvm/jdk-20 both returned build_system=unknown with no evidence",
+            "Image-wide find for libcudart*, libamdhip*, libfabric*, *mpi* all returned zero matches",
+            "scan_strings on the jar yielded no matches (compressed archive)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/its-search-image-by-image@sha256:8ddb555c113bdfb6e0ce942951203448d641a048af84efbb4825c40cc9b1fbed",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/its-search-image-by-image:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

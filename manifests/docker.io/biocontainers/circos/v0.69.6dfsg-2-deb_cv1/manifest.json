@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "circos",
+        "arch": "amd64",
+        "binary": "/usr/bin/circos",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "(script: /usr/bin/perl ELF amd64)",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1",
+          "libgd.so.3 (via perl5/5.28/auto/GD/GD.so)"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg)",
+          "compiler": "Debian system gcc (distro perl 5.28 / libgd stack)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/circos is a Perl script with shebang #!/usr/bin/perl, not an ELF binary (inspect_elf: is_elf=false)",
+            "/var/lib/dpkg/info/circos.list lists all installed files: /usr/bin/circos, /usr/share/perl5/Circos/*.pm, /etc/circos/*.conf - no compiled binaries",
+            "/usr/share/doc/circos/{README.Debian,changelog.Debian.gz,copyright} present => Debian-packaged build",
+            "find for ELF under /usr/share/circos returned nothing",
+            "Only compiled dependency is the XS module /usr/lib/x86_64-linux-gnu/perl5/5.28/auto/GD/GD.so -> libgd.so.3 (rendering)",
+            "No libmpi/libcudart/libamdhip64/libfabric anywhere under /usr (find returned empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/circos@sha256:1955a18f0eb1970945b2e4694e27c931f099c137dad1fff845f8fdc10c11d48b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/circos:v0.69.6dfsg-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

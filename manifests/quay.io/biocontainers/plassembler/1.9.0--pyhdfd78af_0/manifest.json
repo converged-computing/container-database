@@ -1,0 +1,289 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes (plassembler short-read assembly engine) - shared-memory build",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-20",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/spades-core: NEEDED libgomp.so.1, no libmpi",
+            "scan_strings /usr/local/bin/spades-core: 'GCC: (conda-forge gcc 13.4.0-20)', '-O2'",
+            "/usr/local/conda-meta/spades-4.3.0-hde4eca7_2.json",
+            "this is the binary spades.py uses by default; spades-hpc is the separate MPI variant"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Raven (plassembler long-read assembly engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/raven",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/raven: no libcudart/libamdhip64, no fatbin device_code",
+            "find libcudart* under /usr/local/lib: no results",
+            "/usr/local/conda-meta/raven-assembler-1.8.3-h5ca1c30_3.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPAdes (plassembler short-read assembly engine) - MPI build",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-hpc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-20",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/spades-hpc: NEEDED libmpi.so.40 + libgomp.so.1",
+            "find libfabric* under /usr and /usr/local: no results",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json",
+            "scan_strings spades-core: 'GCC: (conda-forge gcc 13.4.0-20)', '-O2'"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Unicycler (plassembler plasmid assembly engine, C++ extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/unicycler/cpp_functions.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf cpp_functions.so: SONAME unicycler/cpp_functions.so, CPU-only linkage",
+            "/usr/local/conda-meta/unicycler-0.5.1-py312hdcc493e_5.json",
+            "/usr/local/bin/unicycler is a python3.12 entry-point script"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "plassembler (Python driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/plassembler",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/plassembler-1.9.0-pyhdfd78af_0.json: noarch_python package",
+            "/usr/local/bin/plassembler is a #!/usr/local/bin/python3.12 entry-point script calling plassembler.main()",
+            "linkage read from the interpreter it invokes: /usr/local/bin/python3.12"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Flye (plassembler long-read assembly engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/flye-modules",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0-18",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/flye-modules: NEEDED libpthread, no libmpi/libgomp/libcudart",
+            "scan_strings flye-modules: 'GCC: (conda-forge gcc 14.3.0-18)', '-O3', version '2.9.6'",
+            "/usr/local/conda-meta/flye-2.9.6-py312h734f728_1.json"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-O0"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/plassembler@sha256:3734de75c629cc87b4a13e8541ef2f0a2f47ba0ea6f2714982aa51fb9734e71e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/plassembler:1.9.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

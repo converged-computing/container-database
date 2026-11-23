@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OSU Micro-Benchmarks (OMB) 7.5.1 \u2014 MPI benchmarks (esme_omb_mpich_4_3_1)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libmpi.so.12",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge package esme_omb_mpich_4_3_1-7.5.1-h1826d43_0, installed into /usr/local via conda create --copy)",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 13.4.0-4 (13.4.0); also GCC 4.8.5 objects from system/toolchain",
+          "evidence": [
+            "/usr/local/conda-meta/history: conda create -c conda-forge -c bioconda esme_omb_mpich_4_3_1=7.5.1=h1826d43_0 -p /usr/local --copy",
+            "/usr/local/conda-meta/esme_omb_mpich_4_3_1-7.5.1-h1826d43_0.json (version 7.5.1, build h1826d43_0, files under libexec/osu-micro-benchmarks)",
+            "strings osu_latency: 'GCC: (conda-forge gcc 13.4.0-4) 13.4.0'",
+            "inspect_elf osu_bw: NEEDED libmpi.so.12 (MPICH ABI), rpath $ORIGIN/../../../../lib, no device code",
+            "inspect_elf /usr/local/lib/libmpi.so.12 -> mpich 4.3.1 NEEDED libfabric.so.1, libucp.so.0, libucs.so.0, libhwloc.so.15",
+            "conda env packages: mpich-4.3.1-h74c0cd0_102, libfabric-2.2.0, ucx-1.18.1, rdma-core-58.0; no cudatoolkit/cudart/hip packages",
+            "find libcudart* under /usr/local -> none"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/esme_omb_mpich_4_3_1@sha256:37905960bd931b5a379d4aed1e5dfdcbbf63e497edcea015bff9c1f54e721e34",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/esme_omb_mpich_4_3_1:7.5.1--h1826d43_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,177 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GUIDANCE2 (semphy / isEqualTree / removeTaxa, libEvolTree phylogeny tools)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/guidance/programs/semphy/semphy",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "g++ (GCC) 6.3.0 Debian 6.3.0-18+deb9u1",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'GCC: (Debian 6.3.0-18+deb9u1)'",
+            "/home/biodocker/guidance/programs/semphy/Makefile",
+            "libs/phylogeny/*.o objects present",
+            "isEqualTree and removeTaxa show identical linkage (libstdc++, libm, libgcc_s, libc)"
+          ],
+          "flags": [
+            "-O3",
+            "-Wall",
+            "-Wno-sign-compare",
+            "-DLOG"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GUIDANCE2 (msa_set_score)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/guidance/programs/msa_set_score/msa_set_score",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "g++ (GCC) 6.3.0 Debian 6.3.0-18+deb9u1",
+          "compiler_version": "",
+          "evidence": [
+            "/home/biodocker/guidance/Makefile",
+            "/home/biodocker/guidance/programs/Makefile.generic (CPPFLAGS= -O3 -Wall -Wno-sign-compare -DLOG, CXX=g++)",
+            "strings: 'GCC: (Debian 6.3.0-18+deb9u1)'",
+            "intermediate .o files left in tree (msa_set_score.o, count_functions.o, ...)"
+          ],
+          "flags": [
+            "-O3",
+            "-Wall",
+            "-Wno-sign-compare",
+            "-DLOG"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GUIDANCE2 (msa_set_score, vendored prebuilt copy in www/Guidance/exec)",
+        "arch": "amd64",
+        "binary": "/home/biodocker/guidance/www/Guidance/exec/msa_set_score",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (prebuilt upstream, shipped in repo)",
+          "compiler": "g++ (GNU) 4.1.2 20070626/20071124 (Red Hat 4.1.2-14 / 4.1.2-42)",
+          "compiler_version": "",
+          "evidence": [
+            "strings: multiple 'GCC: (GNU) 4.1.2 ... (Red Hat 4.1.2-...)' notes -> built on RHEL5-era toolchain, NOT the Debian 9 container toolchain",
+            "ELF type ET_EXEC (non-PIE) vs ET_DYN for the in-container build of the same program",
+            "no .o files alongside it; it is a committed binary under www/Guidance/exec used by guidance.pl"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MAFFT (aligner invoked by the GUIDANCE2 pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/mafft/mafft-distance",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Debian package (distro-provided)",
+          "compiler": "unknown (distro build)",
+          "compiler_version": "",
+          "evidence": [
+            "installed under /usr/bin and /usr/libexec/mafft, outside the guidance source tree",
+            "inspect_elf: ET_EXEC with no interpreter and empty NEEDED -> fully statically linked",
+            "no build artifacts/CMakeCache/spack metadata present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/guidance2@sha256:252221e7dfb942c8df8f3526944b7470bc4e7448ade7921180a248468de8522b",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/guidance2:v2.02_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

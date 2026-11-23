@@ -1,0 +1,206 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hifiadapterfilt (bamtools BAM->FASTQ/FASTA converter)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bamtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjsoncpp.so.26",
+          "libbamtools.so.2.5.3",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bamtools-2.5.3-he132191_0.json",
+            "/usr/local/conda-meta/jsoncpp-1.9.6-hf42df4d_1.json",
+            "detect_provenance /usr/local -> conda",
+            "invoked by hifiadapterfilt.sh and hifiadapterfiltFCS.sh: bamtools convert -format fastq/fasta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hifiadapterfilt (NCBI FCS-GX gx, optional FCS filtering path)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (repackaged upstream NCBI prebuilt binary)",
+          "compiler": "GCC 4.8.5 20150623 (Red Hat 4.8.5-44) - older than the conda toolchain used for the rest of the env, indicating a vendor prebuilt binary",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ncbi-fcs-gx-0.4.0-h4ac6f70_2.json (license NCBI-PD, ships bin/gx directly)",
+            "scan_strings gx: 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-44)'",
+            "scan_strings gx matched AVX/sse4/popcnt -> requires modern x86-64 ISA",
+            "ET_EXEC (non-PIE) unlike the conda-built ET_DYN binaries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hifiadapterfilt (pigz parallel gzip)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pigz",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pigz-2.8-h421ea60_2.json",
+            "/usr/local/conda-meta/libzlib-1.3.2-h25fd6f3_3.json",
+            "detect_provenance /usr/local -> conda",
+            "invoked by hifiadapterfilt.sh: pigz -cd -p ${threads} / pigz -p ${threads} --fast"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hifiadapterfilt (BLAST+ blastn search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-hb02a186_1.json",
+            "scan_strings blastn: 'GCC: (conda-forge gcc 14.4.0-3)'",
+            "detect_provenance /usr/local -> conda (/usr/local/conda-meta)",
+            "invoked by /usr/local/bin/hifiadapterfilt.sh: blastn -db $DBpath/pacbio_vectors_db -num_threads ${threads}"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hifiadapterfilt@sha256:4eae481b28a7e7dfb5bea93bf8027477e0e80a773c47ce02870f71a977def71d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hifiadapterfilt:3.0.0--hdfd78af_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

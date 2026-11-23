@@ -1,0 +1,161 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ai-3dpose (OpenVINO 3D human pose estimation service) - Intel GPU variant",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_gpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2460",
+          "libOpenCL.so.1",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt manylinux2014 binary, openvino 2024.6.0, wheel build 17404, cp312)",
+          "compiler": "GCC 10.2.1 20210130 (Red Hat 10.2.1-11)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/openvino-2024.6.0.dist-info/WHEEL: Tag cp312-cp312-manylinux2014_x86_64, Build 17404",
+            "INSTALLER: pip",
+            "strings libopenvino_intel_gpu_plugin.so: 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)', '2024.6.0', 'cl_intel', 'dg2', 'oneDNN'",
+            "inspect_elf NEEDED includes libOpenCL.so.1 -> Intel GPU via OpenCL (no libcudart/libamdhip64)",
+            "Intel compute runtime present in image: /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so, /usr/lib/x86_64-linux-gnu/libze_intel_gpu.so.1, /usr/local/lib/libigc.so.2 (IGC JIT)",
+            "/app/inference.py: POSE_3D_DEVICE defaults to 'GPU' (Intel iGPU), ov.Core().compile_model(model, device)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ai-3dpose (OpenVINO 3D human pose estimation service) - Intel NPU variant",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_npu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2460",
+          "libtbb.so.12",
+          "libze_loader.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt manylinux2014 binary, openvino 2024.6.0, wheel build 17404, cp312)",
+          "compiler": "GCC 10.2.1 20210130 (Red Hat 10.2.1-11)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libze_loader.so.1 -> oneAPI Level Zero (Intel NPU/VPU accelerator)",
+            "Level Zero loader present in image: /usr/lib/x86_64-linux-gnu/libze_loader.so.1.27.0",
+            "strings: 'level_zero', 'NPU', 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)'",
+            "dist-info WHEEL: cp312-cp312-manylinux2014_x86_64, Build 17404"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ai-3dpose (OpenVINO 3D human pose estimation service) - CPU variant",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/openvino/libs/libopenvino_intel_cpu_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenvino.so.2460",
+          "libtbb.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt manylinux2014 binary, openvino 2024.6.0, wheel build 17404, cp312)",
+          "compiler": "GCC 10.2.1 20210130 (Red Hat 10.2.1-11)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/openvino-2024.6.0.dist-info/WHEEL: Tag cp312-cp312-manylinux2014_x86_64, Build 17404",
+            "strings libopenvino_intel_cpu_plugin.so: 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)', 'oneDNN', 'avx512', '2024.6'",
+            "inspect_elf: no GPU runtime in NEEDED (no libOpenCL/libze_loader/libcudart/libamdhip64) -> pure CPU backend with runtime AVX-512 dispatch",
+            "Shipped libs include libtbb.so.12, libtbbbind_2_5.so.3, libhwloc.so.15"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/hl-ai-3dpose@sha256:5a0deb0766fb6c626b664197804f659ccbeb0bfb4a3d419aaf54f4f6bab20bce",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hl-ai-3dpose:2026.2.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "babappalign",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/babappalign",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libprotobuf.so.33.5.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/babappalign-1.4.0-pyhdfd78af_0.json: noarch python, depends on pytorch >=1.12 with no cuda constraint",
+            "/usr/local/conda-meta/pytorch-2.10.0-cpu_mkl_py312_h87a5e5b_104.json: 'cpu_mkl' build string",
+            "inspect_elf libtorch_cpu.so NEEDED lists libmkl_*/libomp/libsleef and no CUDA/HIP runtime; device_code empty",
+            "inspect_elf libtorch.so NEEDED = [libtorch_cpu.so] only (no libtorch_cuda.so)",
+            "find libcudart*/libamdhip64* under /usr/local returned empty",
+            "entry points bin/babappalign and bin/babappascore are Python wrappers calling babappalign.cli"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/.",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/babappalign@sha256:c620a0354904628499b1ee1feeb2d325f27357d742d1fd153b357f6690f4a9c7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/babappalign:1.4.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

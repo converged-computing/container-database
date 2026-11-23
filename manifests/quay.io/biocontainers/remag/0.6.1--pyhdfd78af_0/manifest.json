@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "miniprot",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/miniprot",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (conda env at /usr/local)",
+            "remag conda-meta depends includes \"miniprot\"",
+            "inspect_elf: dynamic PIE, amd64, only libz/libm/libpthread/libc NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "remag",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/remag",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libtorch_python.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/remag-0.6.1-pyhdfd78af_0.json",
+            "/usr/local/bin/remag is a python entry-point script (#!/usr/local/bin/python3.14, imports remag.cli)",
+            "torch backend: /usr/local/conda-meta/pytorch-2.14.1-cpu_mkl_py314_h0071e89_100.json (build string cpu_mkl)",
+            "torch/version.py: cuda=None, hip=None, rocm=None, xpu=None",
+            "no libtorch_cuda.so / libcudart / libamdhip64 anywhere under /usr/local",
+            "libtorch_cpu.so NEEDED is MKL+OpenMP only; no libmpi/libfabric/libefa present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/remag@sha256:0594050e31045c45b576c122fa4cc43228d46ca9ee95646d898ff114cddf65bb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/remag:0.6.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

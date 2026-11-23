@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "E-MEM",
+        "arch": "amd64",
+        "binary": "/usr/bin/e-mem",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg) of upstream Makefile build",
+          "compiler": "GCC/g++ (GCC marker and GLIBCXX symbol versions in binary)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/bin/e-mem: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libstdc++/libm/libgomp/libgcc_s/libpthread/libc, no RPATH/RUNPATH, device_code empty",
+            "/var/lib/dpkg/info/e-mem.list ships only /usr/bin/e-mem plus docs/man -> single build variant",
+            "/usr/share/doc/e-mem/README: E-MEM MEM computation for large genomes, built with 'make', serial/parallel (-t threads)",
+            "scan_strings: GCC, GLIBCXX, omp_ present; no mpi/cuda/hip strings"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/e-mem@sha256:8c3730026c59cfd21325ea83bf9536e231618d5809621d50ada94f2c8a68dc36",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/e-mem:v1.0.1-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

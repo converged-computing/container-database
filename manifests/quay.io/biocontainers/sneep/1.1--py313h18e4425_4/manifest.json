@@ -1,0 +1,194 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sneep (randomRsIds_2.0)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/randomRsIds_2.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, conda-build)",
+          "compiler": "conda-forge gcc 10.4.0 (g++)",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes bin/randomRsIds_2.0",
+            "Makefile rule: $(CC) sampleRandomRsIDs2.cpp $(CFLAGS) -o randomRsIds_2.0",
+            "NEEDED libgomp.so.1"
+          ],
+          "flags": [
+            "-std=c++11",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sneep (serial helpers: pvalue, Matrix, HandleInOutput, callBashCommand)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pvalue",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, conda-build)",
+          "compiler": "conda-forge gcc 10.4.0 (g++)",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes bin/pvalue, bin/Matrix, bin/HandleInOutput, bin/callBashCommand",
+            "inspect_elf: no libgomp.so.1 in NEEDED (serial despite -fopenmp in Makefile, OpenMP unused)"
+          ],
+          "flags": [
+            "-std=c++11"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (bundled runtime dependency of sneep)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "sneep conda-meta 'depends' includes bedtools >=2.27.1",
+            "/usr/local/bin/bedtools ELF with conda $ORIGIN/../lib rpath"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sneep (differentialBindingAffinity_multipleSNPs)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/differentialBindingAffinity_multipleSNPs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, conda-build)",
+          "compiler": "conda-forge gcc 10.4.0-19 (g++)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/sneep-1.1-py313h18e4425_4.json lists bin/differentialBindingAffinity_multipleSNPs",
+            "/usr/local/bin/Makefile: CC=g++, CFLAGS=-std=c++11 -fopenmp",
+            "strings: 'GCC: (conda-forge gcc 10.4.0-19)'",
+            "NEEDED libgomp.so.1 + GOMP_/omp_get symbols"
+          ],
+          "flags": [
+            "-std=c++11",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sneep@sha256:089561eae34abd6ee800a698e44b19f6587911078978ae469697757a9f62314c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sneep:1.1--py313h18e4425_4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

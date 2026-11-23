@@ -1,0 +1,130 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OSU Micro-Benchmarks 7.3 (ROCm-enabled, bundled in base image)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.6",
+          "libmpi.so.12",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/make in Dockerfile",
+          "compiler": "GCC (Ubuntu 12.3.0-17ubuntu1) via mpicc",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf osu_bw: NEEDED libamdhip64.so.6 + libmpi.so.12, RUNPATH /opt/rocm/lib",
+            "inspect_elf libmpi.so.12 -> libfabric.so.1; strings '3.4.3', 'ch4:ofi'",
+            "Dockerfile OSU_VERSION=7.3, OSU_CONFIGURE_OPTIONS --enable-rocm"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib64",
+          "/opt/rocm/lib",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "boltz-2 (v2.0.3, PyTorch/ROCm inference engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so",
+            "librccl.so",
+            "librocblas.so"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so",
+          "libhiprtc.so",
+          "libhipblas.so",
+          "libhipfft.so",
+          "libhiprand.so",
+          "libhipsparse.so",
+          "libhipsolver.so",
+          "libaotriton_v2.so.0.9.2",
+          "librccl.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libpthread.so.0",
+          "librocblas.so",
+          "libhipblaslt.so",
+          "libamdhip64.so",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools (boltz 2.0.3 installed from /opt/boltz source tree; PyTorch from ROCm wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtorch_hip.so: NEEDED libamdhip64.so/librccl.so, device_code .hip_fatbin",
+            "torch/version.py __version__='2.7.1+rocm6.3', hip='6.3.42131-fa1d09cbd'",
+            "/opt/boltz/pyproject.toml version=2.0.3",
+            "scan_strings gfx90a/gfx942/gfx950 in libtorch_hip.so",
+            "/opt/docker-recipes/buildrocm-mpich-base.dockerfile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/boltz2@sha256:0097b6a61d5eac319f00042e9ce415ed25ff91c874c3f123b5fdfc2e323a346e",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/boltz2:v2.0.3_rocm6.3.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

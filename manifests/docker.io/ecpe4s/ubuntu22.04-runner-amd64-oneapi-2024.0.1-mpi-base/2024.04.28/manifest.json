@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU, GPU-aware variant)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.11/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary (Intel oneAPI installer)",
+          "compiler": "icx (Intel oneAPI DPC++/C++ 2024.0)",
+          "compiler_version": "",
+          "evidence": [
+            "Separate GPU-enabled executable shipped alongside CPU IMB-MPI1 in /opt/intel/oneapi/mpi/2021.11/bin",
+            "inspect_elf: NEEDED adds libdl.so.2; NO libcudart/libamdhip64/libze_loader in NEEDED and NO embedded device code (no fatbin/CUDA/HIP sections)",
+            "scan_strings on binary: 'zeInit', 'level_zero', 'GPU', 'cuda' -> GPU memory buffers reached via runtime dlopen, not link-time",
+            "libmpi.so.12 also contains 'libze_loader' string (GPU-aware Intel MPI via dlopen)",
+            "Intel Level Zero loader IS present in image: /usr/lib/x86_64-linux-gnu/libze_loader.so.1.14.0; no CUDA runtime anywhere (find libcudart* -> empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MT, OpenMP multithreaded variant)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.11/bin/IMB-MT",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary (Intel oneAPI installer)",
+          "compiler": "icx (Intel oneAPI DPC++/C++ 2024.0)",
+          "compiler_version": "",
+          "evidence": [
+            "Distinct linkage from IMB-MPI1: adds libgomp.so.1 + libpthread.so.0 -> GNU OpenMP threaded build (hybrid MPI+threads)",
+            "Same vendor install tree /opt/intel/oneapi/mpi/2021.11/bin; no build system metadata found by detect_provenance",
+            "Sibling CPU-only benchmarks with identical linkage class: IMB-NBC, IMB-RMA (libmpi+libstdc++), IMB-P2P (libmpi+libm+libc only)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1)",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.11/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt binary (Intel oneAPI installer)",
+          "compiler": "icx (Intel oneAPI DPC++/C++ 2024.0)",
+          "compiler_version": "",
+          "evidence": [
+            "Image tag: ubuntu22.04-runner-amd64-oneapi-2024.0.1-mpi-base",
+            "Installed under /opt/intel/oneapi (not Spack): /opt/intel/oneapi/mpi/2021.11 with latest -> 2021.11 symlink dir",
+            "detect_provenance on /opt/intel/oneapi and /opt/intel/oneapi/mpi/2021.11 found no build system -> binary distribution, no build logs/CMakeCache",
+            "strings: 'Intel(R) MPI Benchmarks', 'icx' (compiled with Intel oneAPI DPC++/C++ icx), 'GNU C'",
+            "Intel MPI Library version string 2021.11 in libmpi.so.12"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-oneapi-2024.0.1-mpi-base@sha256:9b19001eaa7c17a94a425720e05aca28efad1ad5d45e3c029f7867a6917af4e1",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-oneapi-2024.0.1-mpi-base:2024.04.28",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

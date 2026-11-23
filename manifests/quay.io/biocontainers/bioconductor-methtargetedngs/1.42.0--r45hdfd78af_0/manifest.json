@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER 3.4 (MPI-enabled; compute backend invoked by MethTargetedNGS: hmmbuild/hmmsearch/hmmalign)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0 (.comment in hmmsearch)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf hmmsearch/hmmalign/nhmmer all NEEDED libmpi.so.40",
+            "/usr/local/conda-meta/hmmer-3.4-hb6cb901_4.json depends: openmpi >=4.1.6,<5.0a0, gsl >=2.7",
+            "/usr/local/bin/{mpirun,mpiexec,ompi_info} present",
+            "SIMD: 'sse' strings; easel built with SSE/AVX dispatch sources"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bioconductor-methtargetedngs 1.42.0 (R runtime; package is noarch pure-R)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 10.4.0 (libR.so .comment)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-methtargetedngs-1.42.0-r45hdfd78af_0.json: noarch_generic, files only under lib/R/library/MethTargetedNGS (R code, no .so)",
+            "/usr/local/conda-meta/r-base-4.5.2-h1fbe982_4.json",
+            "libR.so NEEDED: libblas.so.3 (-> libopenblas.so.0 / libopenblasp-r0.3.30.so, pthreaded), libgomp.so.1, libicuuc.so.78, libpcre2-8"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-methtargetedngs@sha256:41f1d8707af48c23ecd0009f63f0c34498743fcde4f4231044bc54ec17753f55",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-methtargetedngs:1.42.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

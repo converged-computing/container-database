@@ -1,0 +1,192 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minimap2 (microhapulator read-mapping dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.4.0-0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.28-he4a0461_3.json",
+            "scan_strings: 'GCC: (conda-forge gcc 12.4.0-0)', '-march=nocona', '-mtune=haswell'",
+            "inspect_elf NEEDED: only libm/libz/libpthread/libc - no GPU or MPI libs"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "-march=nocona",
+            "-mtune=haswell",
+            "sse4"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "microhapulator",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mhpl8r",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/microhapulator-0.8.4-pyhdfd78af_0.json: noarch=python, package_type=noarch_python",
+            "/usr/local/bin/mhpl8r is a #!/usr/local/bin/python3.8 script",
+            "inspect_elf of /usr/local/bin/python3.8: no libcudart/libamdhip64/libmpi/libfabric",
+            "/usr/local/conda-meta evidence of conda-built env"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (microhapulator BAM-processing dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.4.0-1",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.21-h50ea8bc_0.json",
+            "scan_strings: 'GCC: (conda-forge gcc 12.4.0-1)', '-march=nocona', '-mtune=haswell'",
+            "inspect_elf NEEDED: libhts.so.3 + ncurses only - no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FLASH (microhapulator read-merging dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/flash",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/flash-1.2.11-he45264a_1.json",
+            "inspect_elf NEEDED: libz/libpthread/libc only - no GPU, no MPI",
+            "rpath $ORIGIN/../lib (relocatable conda layout)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/microhapulator@sha256:975970262dda49228070e14a708c29a387889831ea0a2d34d16e170f90c221ae",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/microhapulator:0.8.4--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "workload-breakdown-collector (breakfast eBPF probe)",
+        "arch": "amd64",
+        "binary": "/breakfast",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libelf.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "native C build, libbpf statically linked (CO-RE)",
+          "compiler": "GCC 9.4.0 (Ubuntu 9.4.0-1ubuntu1~20.04.1) for userspace; clang 10.0.0-4ubuntu1 for BPF bytecode",
+          "compiler_version": "",
+          "evidence": [
+            ".comment strings: 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0' and 'clang version 10.0.0-4ubuntu1' -> dual-toolchain libbpf skeleton build on Ubuntu 20.04",
+            "inspect_elf ET_EXEC, NEEDED = libelf.so.1, libz.so.1, libc.so.6 only; libbpf not a NEEDED entry => linked static",
+            "strings: 'libbpf', 'BPF', 'bpf_', 'vmlinux' (CO-RE/BTF), 'perf_event', 'sched_', 'rdpmc', 'intel' => kernel PMU + tracepoint based CPU microarchitecture breakdown",
+            "strings path prefix '/build/' (distro-style build root); no RPATH/RUNPATH",
+            "no GPU, MPI or fabric libraries in linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "workload-breakdown-collector (collector)",
+        "arch": "amd64",
+        "binary": "/collector",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "deno compile (Rust/V8 single-file executable)",
+          "compiler": "rustc (LLVM) targeting x86_64-unknown-linux-gnu",
+          "compiler_version": "",
+          "evidence": [
+            "ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2, 105 MB self-contained binary at image root",
+            "inspect_elf NEEDED = libdl/libgcc_s/libpthread/libm/libc + ld-linux only: no libcudart, no libamdhip64, no libmpi, no libfabric (scan for those SONAMEs returned no match)",
+            "strings: 'DENO_', 'V8 ', 'v8::', github.com/denoland/deno, github.com/denoland/deno_std, github.com/rust-lang/rust, github.com/nodejs/node",
+            "strings: target triple 'x86_64-unknown-linux-gnu'; runtime ISA dispatch strings 'avx2','sse4' (no avx512 / no -march pinning)",
+            "no RPATH/RUNPATH; detect_provenance on / found no build system metadata (no CMakeCache, no spack spec)",
+            "bundles a relocatable CPython 3.11 runtime at /tmp/pyroot (python ELF with RPATH $ORIGIN/../lib, pip 26.1.2, setuptools 82.0.1) used as a helper interpreter"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "intel/workload-breakdown-collector@sha256:fef5006e3b625ea9d5bd4c00281326bae3099f4af3a1a15ca1b4534ff18bd74c",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/workload-breakdown-collector:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

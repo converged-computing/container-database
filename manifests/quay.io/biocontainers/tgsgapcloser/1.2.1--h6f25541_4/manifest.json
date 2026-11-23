@@ -1,0 +1,116 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minimap2",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.28-h577a1d6_4.json",
+            "strings: 'GCC: (conda-forge gcc 13.3.0-1)', version '2.28-r1209'",
+            "distinct compiler (gcc 13.3.0) and distinct NEEDED set from tgsgapcloser binaries -> separate build",
+            "required at runtime by the tgsgapcloser driver script (MiniMap2=minimap2)"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-msse2",
+            "-msse4.1"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tgsgapcloser",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tgsgapcloserbin/tgsgapcloser",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 11.4.0 (g++, GNU C++)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tgsgapcloser-1.2.1-h6f25541_4.json lists bin/tgsgapcloser + bin/tgsgapcloserbin/{tgsgapcandidate,tgsgapcloser,tgsseqgen,tgsseqsplit}",
+            "strings: 'GCC: (conda-forge gcc 11.4.0-13) 11.4.0', march=nocona/mtune=haswell",
+            "/usr/local/bin/tgsgapcloser is a bash driver script (VERSION=1.2.1) invoking the 4 ELF binaries + minimap2",
+            "sibling binaries tgsgapcandidate/tgsseqgen/tgsseqsplit have identical NEEDED, rpath and compiler -> same build"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/tgsgapcloser@sha256:8d3a913269be74119a770b14813c43b2d01c2bd1521f9f5f781a3005c9d78191",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/tgsgapcloser:1.2.1--h6f25541_4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

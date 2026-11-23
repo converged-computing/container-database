@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hl-ai-aggregator-service (FastAPI/gRPC aggregator, CPython 3.12 interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf (CPython configure/make) + pip wheels",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "/opt is empty; no HPC install trees under /opt, /usr/local/lib beyond CPython",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,nccl,hl*,Synapse*}* over / returned zero results",
+            "inspect_elf on python3.12, libpython3.12.so.1.0 and cygrpc .so show no GPU/MPI/fabric NEEDED entries and empty device_code (no fatbin)",
+            "scan_strings libpython3.12.so.1.0 -> 'GCC: (Debian 14.2.0-19)', version 3.12.12",
+            "_sysconfigdata__linux_x86_64-linux-gnu.py -> CC=gcc, CONFIG_ARGS='--build=x86_64-linux-gnu', CFLAGS='-fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall'",
+            "/etc/os-release -> Debian 13 trixie (python:3.12-slim style base)",
+            "/app/requirements.txt and /app/aggregator/server.py confirm a pure-Python FastAPI+gRPC service, despite the 'hl-' (Habana) image name there is no SynapseAI/habanalabs runtime present"
+          ],
+          "flags": [
+            "-fno-strict-overflow",
+            "-Wsign-compare",
+            "-DNDEBUG",
+            "-g",
+            "-O3",
+            "-Wall"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/hl-ai-aggregator-service@sha256:30185b1514ce6f1e478c21091a34bbe7d3258f038b0fbd640fa05fe583d1e3ea",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/hl-ai-aggregator-service:1.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,186 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AlphaFold3 (ROCm/HIP GPU backend via JAX PJRT plugin)",
+        "arch": "amd64",
+        "binary": "/opt/alphafold3_env/lib/python3.12/site-packages/jax_plugins/xla_rocm7/xla_rocm_plugin.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocprofiler-sdk-attach.so.1",
+          "librocprofiler-sdk-rocpd.so.1",
+          "librocprofiler-sdk-roctx.so.1",
+          "librocprofiler-sdk.so.1",
+          "librccl.so.1",
+          "libhipfft.so.0",
+          "libhipfftw.so",
+          "libMIOpen.so.1",
+          "libhipsolver.so.1",
+          "libhipsolver_fortran.so.1",
+          "libamdhip64.so.7",
+          "librocprofiler-register.so.0",
+          "librocsolver.so.0",
+          "librt.so.1",
+          "libnuma.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt pip wheel (bazel-built upstream)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED libamdhip64.so.7 + librccl.so.1 + libMIOpen.so.1; .hip_fatbin device code section present",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../rocm/lib",
+          "$ORIGIN/../../rocm/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AlphaFold3 3.0.1 native C++ data-pipeline extension (CPU)",
+        "arch": "amd64",
+        "binary": "/opt/alphafold3_env/lib/python3.12/site-packages/alphafold3/cpp.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip install . with scikit-build-core + cmake 3.28.3 + ninja + pybind11 (no build isolation)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": "inspect_elf shows no HIP/CUDA linkage and no device code; scan_strings GCC 13.3.0 build id",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "jaxlib 0.7.1 CPU backend (XLA CPU, fallback platform)",
+        "arch": "amd64",
+        "binary": "/opt/alphafold3_env/lib/python3.12/site-packages/jaxlib/libjax_common.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (upstream), shipped as manylinux_2_28_x86_64 wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf: no libamdhip64/libcudart NEEDED, no device code sections; 'bazel' strings and $ORIGIN/_solib_k8 runpaths in _jax.so",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_k8/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER 3.4 (jackhmmer - AlphaFold3 MSA search, CPU)",
+        "arch": "amd64",
+        "binary": "/hmmer/bin/jackhmmer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU autotools: ./configure --prefix /hmmer && make && make install (plus easel)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": "inspect_elf: only libm/libc NEEDED, PIE, no MPI/GPU linkage, no device code",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/alphafold3@sha256:c0a430a152124c23e55df616b4e92a735ce7fc75027e11e6ff65323b407b2e8f",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/alphafold3:v3.0.1_rocm7.1.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

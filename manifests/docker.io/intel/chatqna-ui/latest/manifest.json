@@ -1,0 +1,119 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nginx (debug build variant)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nginx-debug",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpcre2-8.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nginx autotools-style ./configure (official nginx.org Debian package, debug pass)",
+          "compiler": "gcc",
+          "compiler_version": "14.2.0-19 (Debian trixie)",
+          "evidence": [
+            "scan_strings /usr/sbin/nginx-debug -> 'nginx/1.29.8' plus '--with-debug' (distinguishes it from /usr/sbin/nginx)",
+            "scan_strings -> '-O2'",
+            "inspect_elf: identical NEEDED set and no RPATH/RUNPATH as release build; amd64 ET_DYN",
+            "no device code sections (device_code empty) -> CPU-only"
+          ],
+          "flags": [
+            "-O2",
+            "--with-debug"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nginx (ChatQnA UI static web frontend server)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/nginx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcrypt.so.1",
+          "libpcre2-8.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nginx autotools-style ./configure (official nginx.org Debian package)",
+          "compiler": "gcc",
+          "compiler_version": "14.2.0-19 (Debian trixie)",
+          "evidence": [
+            "scan_strings /usr/sbin/nginx -> 'nginx/1.29.8' and full ./configure argument list (--with-compat, --with-http_ssl_module, --with-stream_ssl_preread_module, ...)",
+            "scan_strings -> '-O2' in embedded cc-opt string",
+            "scan_strings -> GCC version marker '14.2.0-19' (Debian GCC 14)",
+            "inspect_elf: ET_DYN PIE, interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "image payload is static web assets at /opt/share/nginx/html (index.html + assets/index-DiSF6OC9.js, index-BAveZkmn.css, IBM Plex woff2 fonts) => Vite-built SPA, not a compiled HPC app",
+            "/docker-entrypoint.sh + /docker-entrypoint.d confirm stock nginx Docker image base",
+            "no CUDA/HIP/MPI/libfabric present: find for *cudart* and lib*{mpi,fabric,amdhip,efa,ucp,ze_loader,sycl}* over / returned []"
+          ],
+          "flags": [
+            "-O2",
+            "--with-compat",
+            "--with-threads",
+            "--with-file-aio",
+            "--with-http_ssl_module",
+            "--with-http_v2(+)",
+            "--with-stream",
+            "--with-mail",
+            "--with-cc-opt",
+            "--with-ld-opt"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/chatqna-ui@sha256:915050674aed1e6a573a9d291cb811beadacc07205fd12d7035e9155854effe2",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/chatqna-ui:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

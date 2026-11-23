@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "npyscreen",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.14",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda-forge gcc 14.3.0-16) [CPython interpreter; npyscreen itself is pure Python]",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/npyscreen-5.0.2-pyh7e72e81_0.json declares noarch:python / package_type noarch_python",
+            "all 72 package files are .py/.pyc under lib/python3.14/site-packages/npyscreen - zero ELF objects (find for *.so in npyscreen pkg dir returned empty)",
+            "no console_scripts/entry-point executable in /usr/local/bin",
+            "inspect_elf /usr/local/bin/python3.14: NEEDED libpthread/libdl/libutil/libm/libc only, RPATH $ORIGIN/../lib",
+            "inspect_elf _curses.cpython-314-x86_64-linux-gnu.so: NEEDED libncursesw.so.6, libtinfow.so.6 (ncurses TUI backend)",
+            "scan_strings python3.14: GCC (conda-forge gcc 14.3.0-16), -march=nocona, no cuda/libcudart/amdhip/libfabric matches",
+            "find lib{cudart,amdhip64,mpi,fabric}*.so* under /usr returned empty"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/npyscreen@sha256:e9d6b326e220c305b38308d331a0dc37a5dc99e82657ee66df9dc661d8a948c1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/npyscreen:5.0.2--pyh7e72e81_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

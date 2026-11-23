@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "X!Tandem",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/tandem-linux-15-12-15-2/bin/rhel_static_link/tandem.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hand-written GNU Make (src/Makefile), static-expat link line",
+          "compiler": "GCC (GNU) 4.4.7 20120313 (Red Hat 4.4.7-16) with objects from GCC 4.4.6 (Red Hat 4.4.6-3), per .comment section",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED list lacks libexpat.so.1 while dynamic build has it; read_text of src/Makefile shows libexpat.a link option; scan_strings GCC comments and 'X! TANDEM' banner",
+          "flags": "-O2 -DGCC4_3 with /usr/lib64/libexpat.a (and -static-libstdc++ variant) per commented LDFLAGS; -O9 string also present"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem",
+        "arch": "amd64",
+        "binary": "/home/biodocker/bin/tandem-linux-15-12-15-2/bin/tandem.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libexpat.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hand-written GNU Make (src/Makefile)",
+          "compiler": "GCC (GNU) 4.4.7 20120313 (Red Hat 4.4.7-16), per .comment section",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED list; read_text of src/Makefile; scan_strings GCC comment and 'X! TANDEM' banner; read_text of /home/biodocker/bin/tandem wrapper",
+          "flags": "CXXFLAGS = -O2 -DGCC4_3; LDFLAGS = -lpthread -L/usr/lib -lm -lexpat"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/xtandem@sha256:bb4221f8f0d263335e71e123a864510f7828493800fdd8ac974a10ec3a0cb42d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/xtandem:15-12-15-2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

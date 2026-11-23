@@ -1,0 +1,187 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "BLASR (NanoOK alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/blasr",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5_cpp.so.103",
+          "libpbbam.so.0.19.0",
+          "libblasr.so",
+          "libpbdata.so",
+          "libpbihdf.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (blasr + libblasr/libpbbam/libpbdata shared libs), gcc/g++ 8",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf blasr: links libhdf5_cpp.so.103 (serial HDF5)",
+            "inspect_elf /usr/lib/x86_64-linux-gnu/libhdf5_serial.so.103.0.0 NEEDED=[libpthread,libsz,libz,libdl,libm,libc] -> serial (non-MPI) HDF5, no libmpi",
+            "no libcudart/libamdhip64 in NEEDED; device_code empty",
+            "no libfabric/libefa interconnect libs"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NanoOK (nanook v1.33+dfsg)",
+        "arch": "noarch (Java bytecode; JVM is amd64)",
+        "binary": "/usr/share/java/nanook.jar (launched via /usr/bin/nanook -> /usr/lib/jvm/java-11-openjdk-amd64/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (debhelper/dpkg, Debian Med - Andreas Tille), biocontainers deb image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/nanook/copyright: Debian packaging, Upstream NanoOK github.com/TGAC/NanoOK, Files-Excluded: *.jar",
+            "/usr/share/doc/nanook/changelog.Debian.gz present",
+            "/usr/bin/nanook shell wrapper: exec java -Xmx2048m -jar /usr/share/java/nanook.jar, NANOOK_DIR=/usr/share/nanook",
+            "jar: /usr/share/java/nanook-1.33+dfsg.jar"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "LAST aligner (lastal/lastdb, NanoOK alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/lastal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (last-align), gcc/g++ 8 toolchain in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic PIE, interpreter /lib64/ld-linux-x86-64.so.2, libstdc++/libpthread only",
+            "no libcudart/libamdhip64/libmpi*/libfabric in NEEDED",
+            "find libmpi* under /usr/lib: none",
+            "scan_strings lastal: 'sse' present -> SIMD codepaths; no -fopenmp string",
+            "companion binaries lastal8/lastdb8/last-split present (Debian multi-variant build)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BWA (NanoOK alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Debian package (bwa), gcc 8",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic PIE, pthread-threaded C, no GPU/MPI libs in NEEDED",
+            "scan_strings bwa: '-O1' optimization flag string; no CUDA/HIP strings",
+            "no libmpi*/libfabric present in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/nanook@sha256:919a65ec84e13fee0bc17c493e40ce7e108b57fd4a51edb837a062a621fde4fb",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/nanook:v1.33dfsg-1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

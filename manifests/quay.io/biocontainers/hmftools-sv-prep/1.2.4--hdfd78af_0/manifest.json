@@ -1,0 +1,142 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GRIDSS gridsstools (native helper bundled with sv-prep pipeline) 2.13.2",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gridsstools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libdeflate.so.0",
+          "libcurl.so.4",
+          "libcrypto.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC (conda-forge gcc 12.3.0-5)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gridss-2.13.2-h50ea8bc_3.json lists bin/gridsstools",
+            "scan_strings: 'GCC: (conda-forge gcc 12.3.0-5)', 'htslib'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hmftools-sv-prep (SvPrep) 1.2.4",
+        "arch": "noarch (JVM bytecode); host JVM is amd64",
+        "binary": "/usr/local/share/hmftools-sv-prep-1.2.4-0/sv-prep.jar (launched via /usr/local/bin/svprep -> /usr/local/lib/jvm/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmftools-sv-prep-1.2.4-hdfd78af_0.json",
+            "/usr/local/bin/svprep wrapper runs: java -jar $JAR_DIR/sv-prep.jar",
+            "JVM launcher /usr/local/lib/jvm/bin/java NEEDED=libjli.so,libc.so.6 (no libcudart/libamdhip64/libmpi/libfabric)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GRIDSS 2.13.2 (Java JAR, required runtime dependency of sv-prep)",
+        "arch": "noarch (JVM bytecode); host JVM is amd64",
+        "binary": "/usr/local/share/gridss-2.13.2-3/gridss.jar (launched via /usr/local/bin/gridss, /usr/local/bin/gridss_svprep)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gridss-2.13.2-h50ea8bc_3.json lists share/gridss-2.13.2-3/gridss.jar",
+            "/usr/local/share/hmftools-sv-prep-1.2.4-0/gridss_shell_with_jar_entrypoint passes --jar gridss.jar",
+            "executed by same conda JVM: /usr/local/lib/jvm/bin/java (NEEDED libjli.so, libc.so.6)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/hmftools-sv-prep@sha256:8cbbd2731d58e5fe51ecc86384fb38bd447b97493aba9b2115f888cc2412e7f1",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/hmftools-sv-prep:1.2.4--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tiara",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tiara",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so",
+          "libmkl_gnu_thread.so",
+          "libmkl_core.so",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda install database)",
+            "/usr/local/conda-meta/history records exact mamba install command and resolved package set",
+            "/usr/local/conda-meta/tiara-1.0.3-pyhd8ed1ab_0.json",
+            "/usr/local/conda-meta/pytorch-1.7.1-cpu_py38h36eccb8_2.json -> 'cpu_' build string",
+            "inspect_elf libtorch_cpu.so NEEDED lists MKL+libgomp, no libcudart/libamdhip64",
+            "libtorch.so NEEDED only libtorch_cpu.so (no libtorch_cuda.so present)",
+            "find libtorch* -> no libtorch_cuda.so in torch/lib",
+            "find libcudart* under /usr/local -> no results",
+            "find lib{mpi,amdhip64,fabric,efa,nccl,cuda}* under /usr -> no results",
+            "device_code empty: no embedded CUDA/HIP fatbin in any torch library"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-c96497fda18f3faca2e2f332244ad0fe4fb20114@sha256:9b6daeb0c76c5a0df558a6db46d2acd22e6038f8cd0a7d40a0aa9bc73204eb39",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-c96497fda18f3faca2e2f332244ad0fe4fb20114:f48c3354bfd0e7f586b53f1986f858754e3ddc5c-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

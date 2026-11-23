@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpich",
+        "arch": "amd64 (x86_64_v3)",
+        "binary": "/opt/mpi/pkgs/mpich-4.3.1/lib/libmpi.so.12.5.1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libyaksa.so.0",
+          "libfabric.so.1",
+          "libm.so.6",
+          "libudev.so.1",
+          "libpciaccess.so.0",
+          "libxml2.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "spack",
+          "compiler": "gcc 13.3.1 (external, /opt/rh/gcc-toolset-13)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/mpi/spack.yaml specs: mpich@4.3.1~hwloc~wrapperrpath; require target=x86_64_v3; libfabric variants fabrics=sockets,tcp,udp,rxm",
+            "/opt/mpi/concretize.log: mpich@4.3.1~argobots~cuda+fortran~hwloc+hydra~level_zero+libxml2+pci~rocm+romio~slurm~vci~verbs~wrapperrpath device=ch4 netmod=ofi pmi=default arch=linux-rocky9-x86_64_v3 %gcc@13.3.1",
+            "/opt/mpi/concretize.log: ^libfabric@2.3.1~cuda~level_zero~rocm fabrics:=rxm,sockets,tcp,udp",
+            "/opt/mpi/pkgs/mpich-4.3.1 spack build residue (detect_provenance: build_system=spack)",
+            "strings in libmpi.so: --with-device=ch4:ofi --with-pm=hydra",
+            "builder script /opt/mpi/build-and-install-mpich.sh (spack env install from s3 buildcache, view at /opt/mpi/view)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/mpi/pkgs/mpich-4.3.1/lib",
+          "/opt/mpi/pkgs/gcc-runtime-13.3.1/lib",
+          "/opt/mpi/pkgs/zlib-ng-2.2.4/lib",
+          "/opt/mpi/pkgs/xz-5.6.3/lib",
+          "/opt/mpi/pkgs/libiconv-1.18/lib",
+          "/opt/mpi/pkgs/yaksa-0.4/lib",
+          "/opt/mpi/pkgs/libxml2-2.13.5/lib",
+          "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+          "/opt/mpi/pkgs/libfabric-2.3.1/lib",
+          "/opt/rh/gcc-toolset-13/root/usr/lib/gcc/x86_64-redhat-linux/13"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rocky",
+      "os_version_id": "9.6"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/e4s-mpi-cpu-rocky9.6-x86_64@sha256:080be998e13eb960f61fcb62729914d47fe0a619d95bb57582cc68665516e508",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/e4s-mpi-cpu-rocky9.6-x86_64:v4.3.1-1762392212",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

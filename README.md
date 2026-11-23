@@ -222,6 +222,18 @@ This writes three files:
 - `db/artifacts.jsonl`: one row per recorded binary with application, binary path, arch, accelerator, GPU libs, MPI, fabric flags, build system, compiler, number of variants and confidence, plus the image's digest, OS and libc.
 - `db/summary.json`: counts by status, source, accelerator and MPI, and any manifests that have no matching status record.
 
+## Static site (GitHub Pages)
+
+A dependency-free dashboard of the database lives in `docs/` — headline figures, charts of sources, GPU/MPI linkage, OS, libc, compilers and applications, plus a searchable, filterable table of every profiled image, each linking to its `manifest.json`. Enable GitHub Pages on the repository (Settings &rarr; Pages &rarr; deploy from `main`, folder `/docs`) and it is served as-is.
+
+Regenerate the site's data after adding manifests:
+
+```bash
+python3 scripts/build_site_data.py   # writes docs/data/containers.json
+```
+
+To preview locally: `python3 -m http.server -d docs` and open http://localhost:8000.
+
 ## Refresh or extend the catalog
 
 ```bash

@@ -1,0 +1,183 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rocopt (cuOpt ROCm port) \u2014 libcuopt HIP solver runtime (deployed, Python-facing)",
+        "arch": "amd64",
+        "binary": "/root/miniforge3/envs/cuopt_dev/lib/libcuopt.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhipblas.so.3",
+          "libhipsparse.so.4",
+          "libmps_parser.so",
+          "librmm.so",
+          "librapids_logger.so",
+          "libtbb.so.12",
+          "libamdhip64.so.7",
+          "libomp.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake+ninja (rapids-cmake/CPM)",
+          "compiler": "/opt/rocm/bin/amdclang++",
+          "compiler_version": "",
+          "evidence": [
+            "/rocopt-release/cpp/build/CMakeCache.txt GPU_TARGETS:STRING=gfx942;gfx950",
+            "inspect_elf device_code .hip_fatbin",
+            "NEEDED libamdhip64.so.7 libhipblas.so.3 libhipsparse.so.4"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/root/miniforge3/envs/cuopt_dev/lib",
+          "/opt/rocm/lib/llvm/lib",
+          "$ORIGIN",
+          "/opt/rocm/lib",
+          "/opt/rocm/llvm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocopt \u2014 libmps_parser standalone (CPU-only MPS file parser)",
+        "arch": "amd64",
+        "binary": "/rocopt-release/cpp/libmps_parser/build/libmps_parser.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake+ninja",
+          "compiler": "/opt/rocm/bin/amdclang++",
+          "compiler_version": "",
+          "evidence": [
+            "/rocopt-release/cpp/libmps_parser/build/CMakeCache.txt",
+            "/rocopt-release/cpp/libmps_parser/build/build.ninja",
+            "inspect_elf: no HIP/ROCm NEEDED, no .hip_fatbin"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-fPIC",
+            "-fstack-protector-strong"
+          ]
+        },
+        "rpath": [
+          "/root/miniforge3/envs/cuopt_dev/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocopt (cuOpt ROCm port) \u2014 cuopt_cli solver CLI",
+        "arch": "amd64",
+        "binary": "/rocopt-release/cpp/build/cuopt_cli",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuopt.so",
+          "libmps_parser.so",
+          "librmm.so",
+          "libamdhip64.so.7",
+          "librapids_logger.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake+ninja",
+          "compiler": "/opt/rocm/bin/amdclang++ (ROCm 7.2.3 in image)",
+          "compiler_version": "",
+          "evidence": [
+            "/rocopt-release/cpp/build/CMakeCache.txt",
+            "/rocopt-release/cpp/build/build.ninja",
+            "inspect_elf NEEDED libamdhip64.so.7"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell",
+            "-ftree-vectorize",
+            "-fPIC",
+            "-fstack-protector-strong",
+            "-fno-plt",
+            "-ffunction-sections"
+          ]
+        },
+        "rpath": [
+          "/root/miniforge3/envs/cuopt_dev/lib",
+          "/opt/rocm/lib/llvm/lib",
+          "/opt/rocm/lib",
+          "/rocopt-release/cpp/build",
+          "/rocopt-release/cpp/build/libmps_parser",
+          "/rocopt-release/cpp/build/_deps/rmm-build",
+          "/rocopt-release/cpp/build/_deps/rapids_logger-build",
+          "/opt/rocm-7.1.1/lib/llvm/lib",
+          "/opt/rocm-7.1.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rocm/rocopt@sha256:f8acbf16099d259d1ef301dabdb328cc182161b6677b1b749a71d96fd901e3fe",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/rocopt:rocopt-1.0.0.amd0_rocm7.2.3.ubuntu24.04_py3.13",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

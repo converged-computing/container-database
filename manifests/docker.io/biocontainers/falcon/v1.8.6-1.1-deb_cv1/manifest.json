@@ -1,0 +1,96 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FALCON (falcon/DALIGNER-DAZZ_DB CPU tool suite)",
+        "arch": "amd64",
+        "binary": "/usr/lib/falcon/bin/daligner",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debhelper / Debian source package (biocontainers deb_cv1)",
+          "compiler": "gcc-6 (Debian stretch toolchain present at /usr/bin/gcc-6)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/share/doc/falcon/copyright lists Upstream-Name: falcon, Source: github.com/PacificBiosciences/FALCON-integrate, debian/* (c) Afif Elghraoui -> Debian packaging",
+            "/usr/share/lintian/overrides/falcon present -> installed from .deb",
+            "install layout /usr/lib/falcon/{bin,pylib} with /usr/bin/fc_run bash wrapper setting PATH/PYTHONPATH",
+            "binaries stripped: no GCC/-O/-march strings recoverable via scan_strings",
+            "no libmpi*/libcudart* anywhere under /usr (find returned [])"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FALCON (falcon_kit Python 2.7 C extension)",
+        "arch": "amd64",
+        "binary": "/usr/lib/falcon/pylib/falcon_kit-0.7-py2.7-linux-x86_64.egg/ext_falcon.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/distutils egg built inside the Debian falcon package",
+          "compiler": "gcc-6 (Debian stretch); CPython 2.7 (/usr/bin/python2.7)",
+          "compiler_version": "",
+          "evidence": [
+            "egg directory name encodes py2.7-linux-x86_64 build target",
+            "ET_DYN shared object with no interpreter -> loadable Python extension, consumed by fc_consensus/fc_run via PYTHONPATH=/usr/lib/falcon/pylib",
+            "inspect_elf NEEDED = libpthread, libc only; device_code empty (no .nv_fatbin / HIP fatbin)",
+            "lintian override references usr/lib/falcon/pylib/falcon_kit-*.egg -> built during deb build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "biocontainers/falcon@sha256:48ff3d8136e4250f397f1274c9bb48c2f53b26fc406722da848e51af6537531d",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/falcon:v1.8.6-1.1-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

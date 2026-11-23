@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "accusnv",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/accusnv",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "liblapack.so.3",
+          "libcblas.so.3",
+          "libblas.so.3",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/accusnv-1.1.1-pyhdfd78af_0.json",
+            "/usr/local/conda-meta/pytorch-2.6.0-cpu_generic_py313_h4767f55_0.json",
+            "inspect_elf libtorch.so -> NEEDED [libtorch_cpu.so]",
+            "inspect_elf libtorch_cpu.so -> no cuda/hip libs, device_code empty",
+            "find lib*cud* -> only libicudata (ICU, not CUDA)",
+            "find lib*mpi* -> empty",
+            "scan_strings libtorch_cpu.so -> no libcudart/cudaMalloc/hipMalloc"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/accusnv@sha256:5633f0fae3162ed626dfc714c8c5ca5929d6680027429820fe770a13a5e22f14",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/accusnv:1.1.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TeloSearchLR 1.0.1",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/TeloSearchLR.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/telosearchlr-1.0.1-pyhdfd78af_0.json: noarch=python, files=[bin/TeloSearchLR.py]",
+            "shebang #!/usr/bin/env python3 -> /usr/local/bin/python3.12 (conda python-3.12.7-hc5c86c4_0_cpython, ELF amd64)",
+            "depends: bio, pillow, plotly, svgutils, tidehunter, python>=3.9",
+            "script imports: Bio.SeqIO, PIL.Image, plotly, svgutils; shells out to TideHunter",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere in /usr/local/lib (searched)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TideHunter 1.5.5 (TeloSearchLR tandem-repeat engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/TideHunter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC (conda gcc toolchain; libgcc-ng>=12 / libstdcxx-ng>=12)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tidehunter-1.5.5-h43eeafb_2.json: subdir=linux-64, files=[bin/TideHunter, lib/libabpoa.a]",
+            "inspect_elf: ET_DYN amd64 PIE, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib",
+            "linkage read: libz, libpthread, libstdc++, libm, libgcc_s, libc only -> no GPU, no MPI, no libfabric",
+            "strings: 'GCC', 'abpoa', 'sse' present; no AVX/avx512 or cuda/hip strings",
+            "abpoa SIMD POA linked statically from bundled libabpoa.a"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/telosearchlr@sha256:2f1a5fa68a57cb4adc9956c11448d81bb2533d78b618109c4ce4b3d328769c15",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/telosearchlr:1.0.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

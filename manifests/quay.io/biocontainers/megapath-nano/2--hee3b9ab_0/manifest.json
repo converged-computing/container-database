@@ -1,0 +1,274 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "megapath-nano (Clair-ensemble merge helper)",
+        "arch": "amd64",
+        "binary": "/usr/local/MegaPath-Nano/bin/Clair-ensemble/Clair.beta.ensemble.cpu/clair/ensemble",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe), g++ from source",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "package json lists clair/ensemble and clair/ensemble.cpp",
+            "Dockerfile: cd .../Clair.beta.ensemble.cpu/clair/ && g++ ensemble.cpp -o ensemble",
+            "directory name 'Clair.beta.ensemble.cpu' indicates the CPU Clair variant is vendored"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "megapath-nano (bundled samtools 1.13)",
+        "arch": "amd64",
+        "binary": "/usr/local/MegaPath-Nano/bin/samtools-1.13/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf configure+make inside conda-build of megapath-nano",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "package json lists MegaPath-Nano/bin/samtools-1.13/* including config.log, config.mk, libhts.a and .o object files",
+            "prefix_placeholder /opt/conda/conda-bld/megapath-nano_1631526576031 recorded for samtools-1.13/bin/samtools",
+            "Dockerfile: cd MegaPath-Nano/bin/samtools-1.13 && ./configure && make && make install"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "megapath-nano",
+        "arch": "amd64",
+        "binary": "/usr/local/MegaPath-Nano/bin/realignment/realign/realigner",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "gcc/g++ 9.4.0 (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/megapath-nano-2-hee3b9ab_0.json lists MegaPath-Nano/bin/realignment/realign/realigner",
+            "prefix_placeholder /opt/conda/conda-bld/megapath-nano_1631526576031/_h_env_placehold...",
+            "channel file:///home/circleci/project/miniconda/conda-bld/linux-64",
+            "strings in realigner: 'GCC: (GNU) 9.4.0', '-O2'",
+            "Dockerfile in package shows g++ -std=c++14 -O1 ... -o realigner ssw_cpp.cpp ssw.c realigner.cpp"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (conda runtime dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.9-h10a08f8_12.json",
+            "megapath-nano depends on 'samtools 1.9.*'",
+            "dynamically links libhts.so.2 from the conda prefix (distinct from the vendored static samtools-1.13 build)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (megapath-nano alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.22-h5bf99c6_0.json",
+            "megapath-nano package depends on 'minimap2'",
+            "RPATH $ORIGIN/../lib points at the conda prefix lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "clair/tensorflow backend (megapath-nano variant calling)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.6/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libcurl.so.4",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (conda tensorflow-base package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tensorflow-1.13.1-h76b4ce7_7.json and tensorflow-base-1.13.1-py36h76b4ce7_7.json",
+            "RUNPATH contains bazel _solib_k8 layout",
+            "no libcudart/libcublas/libcudnn in NEEDED and find for libcudart* under /usr/local returned nothing",
+            "megapath-nano depends on 'clair 2.1.1.*' whose inference runs on this TensorFlow"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/megapath-nano@sha256:215cb59ded7cc5bd5a9900fd731ec7abf0dd78dbc3483ff84b578d35c1728500",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/megapath-nano:2--hee3b9ab_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

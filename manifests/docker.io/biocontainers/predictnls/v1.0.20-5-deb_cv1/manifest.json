@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "predictnls",
+        "arch": "amd64",
+        "binary": "/usr/bin/predictnls",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg), biocontainers deb_cv1 image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/predictnls is NOT an ELF: inspect_elf -> is_elf=false; file starts with '#!/usr/bin/perl -w'",
+            "script self-reports version: 'print \"predictnls 1.0.20\\n\"' matching image tag v1.0.20-5-deb_cv1",
+            "/var/lib/dpkg/info/predictnls.list shows package payload is only the Perl script, /usr/share/predictnls/grep_NLS_update.pl and flat-file data (no .so / no compiled executable)",
+            "/usr/share/doc/predictnls/{changelog.Debian.gz,copyright} present -> Debian/Rost Lab packaging, upstream GPLv3",
+            "detect_provenance on /usr/bin and /usr/share/predictnls found no build system, compiler or flags (nothing was compiled in-image)",
+            "runtime engine is the distro Perl: /usr/bin/perl (also /usr/bin/perl5.28.1) inspect_elf -> amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libdl/libm/libpthread/libc/libcrypt, no RPATH/RUNPATH",
+            "strings in /usr/bin/perl: 'Debian', 'x86_64-linux-gnu' -> stock Debian buster perl 5.28, not a custom HPC build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/predictnls@sha256:3ce8b0a929ac078aa54454d4942c04eb176d4af4b152da6b987cf03d1e6d2609",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/predictnls:v1.0.20-5-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

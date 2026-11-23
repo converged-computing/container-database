@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "qualimap",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/qualimap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda), noarch_generic package",
+          "compiler": "none - prebuilt Java bytecode JARs (no native compile); JVM = conda openjdk-17.0.3-hafdced1_4",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/qualimap is a bash launcher: QUALIMAP_HOME=/usr/local/share/qualimap-2.2.2d-2, exec java with classpath of JARs",
+            "/usr/local/conda-meta/qualimap-2.2.2d-hdfd78af_2.json: package_type noarch_generic, subdir noarch, depends openjdk, bioconductor-noiseq, bioconductor-rsamtools, bioconductor-rtracklayer, r-optparse, r-xml",
+            "listing of /usr/local/share/qualimap-2.2.2d-2 shows qualimap.jar + picard-1.70.jar/samtools-1.70.jar/jfreechart + scripts/*.r",
+            "linkage read from the JVM launcher it invokes: inspect_elf /usr/local/lib/jvm/bin/java -> NEEDED libjli.so, libc.so.6; RPATH $ORIGIN/../..,$ORIGIN,$ORIGIN/../lib",
+            "R component: inspect_elf /usr/local/bin/Rscript -> NEEDED libc.so.6, RPATH $ORIGIN/../lib/R/lib"
+          ],
+          "flags": [
+            "-Xms32m",
+            "-Xmx1200M (JAVA_MEM_DEFAULT_SIZE, override --java-mem-size)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 10.4.0 (GCC note also shows RH 4.4.7 sysroot objs)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.16.1-h6899075_1.json (url, build h6899075_1, requested_spec samtools=1.16.1, conda-bld prefix placeholder /opt/conda/conda-bld/samtools_1665435019136)",
+            "inspect_elf /usr/local/bin/samtools -> NEEDED libhts.so.3, RPATH $ORIGIN/../lib",
+            "scan_strings -> 'GCC: (conda-forge gcc 10.4.0-16)', '-O2'",
+            "/usr/local/lib/libhts.so.1.16 SONAME libhts.so.3 -> libdeflate/liblzma/libbz2/libz (htslib 1.16)"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-d3934ca6bb4e61334891ffa2e9a4c87a530e3188@sha256:17f046e188c15935b031c54a2d1569da8c435d0eebaec5b8576636e13c60902a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-d3934ca6bb4e61334891ffa2e9a4c87a530e3188:00d3c18496ddf07ea580fd00d1dd203cf31ab630-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

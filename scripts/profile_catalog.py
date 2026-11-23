@@ -245,6 +245,9 @@ def main():
     p.add_argument("--timeout", type=int, default=0, metavar="SECONDS",
                    help="limit on profiling one image, not counting the pull (default 0 = none)")
     p.add_argument("--retry-failed", action="store_true", help="rerun failed and timed-out refs")
+    p.add_argument("--retry-skipped", action="store_true",
+                   help="rerun refs recorded as skipped (not skipped-arch); the new status "
+                        "row supersedes the old one")
     p.add_argument("--dry-run", action="store_true", help="print the plan without running")
     p.add_argument("--keep-images", action="store_true")
     p.add_argument("--allow-network", action="store_true")
@@ -288,9 +291,12 @@ def main():
             counts["other_shard"] += 1
             continue
         prev = done.get(ref)
-        if prev and (prev["status"] in TERMINAL or not args.retry_failed):
-            counts["done"] += 1
-            continue
+        if prev:
+            rerun = (args.retry_failed and prev["status"] not in TERMINAL) or \
+                    (args.retry_skipped and prev["status"] == "skipped")
+            if not rerun:
+                counts["done"] += 1
+                continue
         plan.append(ref)
     if args.limit:
         plan = plan[: args.limit]

@@ -1,0 +1,177 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1 / IMB-NBC / IMB-RMA / IMB-P2P) \u2014 CPU build",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.16/bin/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI MPI 2021.16 package, /build/impi build root)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240213)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED shows only libmpi.so.12 + libstdc++/libm/libgcc_s/libdl/libc",
+            "scan_strings found compiler banner 'Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0' and NO matches for GPU_ENABLE, libcudart, libze_loader, IMB_gpu_backend",
+            "image is ecpe4s spack CI runner: /opt/intel/oneapi with compiler, mkl, mpi 2021.16; /usr/local/spack-tools holds only build tools (cmake, ninja, ccache)"
+          ],
+          "flags": [
+            "--driver-mode=g++",
+            "--intel",
+            "-D MPI1",
+            "-g",
+            "-O0",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-fveclib=SVML",
+            "-fheinous-gnu-extensions"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MT) \u2014 CPU + OpenMP multithreaded build",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.16/bin/IMB-MT",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI MPI 2021.16 package)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libiomp5.so and libpthread.so.0, distinguishing it from the other IMB binaries",
+            "same Intel oneAPI DPC++ 2024.1.0 toolchain as the rest of the IMB suite",
+            "libiomp5.so must be resolved from /opt/intel/oneapi/compiler/*/lib (no RPATH/RUNPATH set - needs setvars.sh / LD_LIBRARY_PATH)"
+          ],
+          "flags": [
+            "--driver-mode=g++",
+            "--intel",
+            "-qopenmp (implied by libiomp5)",
+            "-fveclib=SVML"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1-GPU / IMB-RMA-GPU) \u2014 GPU-enabled build",
+        "arch": "amd64",
+        "binary": "/opt/intel/oneapi/mpi/2021.16/bin/IMB-MPI1-GPU",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.12",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (Intel oneAPI MPI 2021.16 package, /build/impi build root)",
+          "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2024.1.0 (2024.1.0.20240213)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has no GPU library and device_code is empty -> no embedded fatbin; GPU use is purely dlopen-based",
+            "scan_strings found 'libze_loader', 'zeMemAllocDevice', 'libcudart', 'level_zero', and IMB_gpu_common/IMB_cuda symbols with dll_name_cuda / dll_name_ze and gpu_backend_type_t {GPU_BACKEND_ZE, GPU_BACKEND_CUDA}",
+            "embedded build command line: '-D GPU_ENABLE -D CUDA_INCLUDE_DIR -D ZE_INCLUDE_DIR -I .../cuda/12.0.0/include -I /build/impi/src/mpl/src/gpu/intel/include/ze/api -o MPI1/GPU/IMB_*.o'",
+            "no CUDA or Level Zero runtime is present in the image, so a host-mounted driver stack (libcudart/libze_loader) is required for GPU mode; falls back to host-memory benchmarking otherwise"
+          ],
+          "flags": [
+            "--driver-mode=g++",
+            "--intel",
+            "-D MPI1",
+            "-D GPU_ENABLE",
+            "-D CUDA_INCLUDE_DIR",
+            "-D ZE_INCLUDE_DIR",
+            "-g",
+            "-O0",
+            "-Wall",
+            "-Werror",
+            "-fveclib=SVML",
+            "-fheinous-gnu-extensions"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/ubuntu22.04-runner-amd64-oneapi-2025.2@sha256:a83830ece67430b0e036a97150ae55aa16ffdf26b2ee27f7a54dd82c0882a7c8",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/ubuntu22.04-runner-amd64-oneapi-2025.2:2025.07.18",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

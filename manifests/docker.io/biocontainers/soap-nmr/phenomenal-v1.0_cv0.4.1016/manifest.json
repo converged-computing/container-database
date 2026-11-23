@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SOAP-NMR (R/PepsNMR NMR pipeline) - in-container compiled R package extensions",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/site-library/data.table/libs/datatable.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "R CMD INSTALL / install.packages + BiocInstaller (source build inside container)",
+          "compiler": "GCC 5.4.0 20160609 (Ubuntu 5.4.0-6ubuntu1~16.04.4)",
+          "compiler_version": "",
+          "evidence": [
+            "GCC version string embedded in datatable.so",
+            "-fopenmp/openmp strings and NEEDED libgomp.so.1 in datatable.so",
+            "site-library path /usr/local/lib/R/site-library distinct from distro /usr/lib/R/library",
+            "SHLIB_OPENMP_CFLAGS=-fopenmp in /usr/lib/R/etc/Makeconf"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "-march=x86",
+            "-fpic",
+            "-fopenmp",
+            "-fstack-protector-strong"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SOAP-NMR (R/PepsNMR NMR pipeline) - R interpreter runtime",
+        "arch": "amd64",
+        "binary": "/usr/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure) via Debian/Ubuntu dpkg packaging",
+          "compiler": "gcc -std=gnu99 / g++ / gfortran (GCC 5.4.0 20160609, Ubuntu 5.4.0-6ubuntu1~16.04.4)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/R/etc/Makeconf records the full configure call and CFLAGS",
+            "libR.so NEEDED: libblas.so.3 (reference BLAS), libgomp.so.1",
+            "/usr/lib/R/modules/lapack.so NEEDED: liblapack.so.3 (reference LAPACK)",
+            "target triple string x86_64-pc-linux-gnu in libR.so"
+          ],
+          "flags": [
+            "-g",
+            "-O2",
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=2",
+            "-Wl,-Bsymbolic-functions",
+            "-Wl,-z,relro"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/soap-nmr@sha256:d6565bdd373ef1cbcc73920f53f4cdef838aa9620bfbb4e2fab2045f2479d355",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/soap-nmr:phenomenal-v1.0_cv0.4.1016",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

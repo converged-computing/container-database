@@ -1,0 +1,223 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "psosp",
+        "arch": "noarch (python entrypoint; interpreter /usr/local/bin/python3.12, amd64)",
+        "binary": "/usr/local/bin/psosp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/psosp-1.1.2-pyhdfd78af_2.json: noarch=python, package_type=noarch_python",
+            "/usr/local/bin/psosp is a #!/usr/local/bin/python3.12 entrypoint calling psosp.main",
+            "depends: biopython, checkv>=1.0.3, diamond>=2.0.4, meme>=5.5.5, prodigal, python>=3.10, scikit-learn"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "meme (MEME Suite, psosp motif engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/meme",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/meme-5.5.7-pl5321hca22f42_0.json",
+            "scan_strings: 'GCC: (conda-forge gcc 12.4.0-1)'",
+            "no libmpi in NEEDED -> serial build, no meme_p binary present in /usr/local/libexec/meme-5.5.7"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "diamond (psosp LexA alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 12.3.0 / 11.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda install)",
+            "scan_strings: 'GCC: (conda-forge gcc 12.3.0-0)'",
+            "scan_strings: 'avx2','sse4' -> runtime SIMD dispatch, no GPU libs in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "hmmsearch (HMMER 3, CheckV dependency) - MPI-enabled build",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED includes libmpi.so.40 -> MPI flavor = OpenMPI (in-image /usr/local/lib/libmpi.so.40.30.6 = OpenMPI 4.1.x)",
+            "libopen-pal.so.40 NEEDED has no libfabric/libefa/libucp -> no high-speed interconnect provider; TCP/shared-memory only",
+            "no libfabric* found under /usr/local/lib",
+            "/usr/local/bin/.openmpi-post-link.sh present (conda openmpi package)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "prodigal / prodigal-gv (psosp + CheckV gene caller)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal-gv",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda install)",
+            "inspect_elf: plain libc/libm/libz only - serial CPU, no MPI, no GPU runtime",
+            "sibling /usr/local/bin/prodigal: NEEDED libm.so.6, libc.so.6 (same CPU-only profile)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/psosp@sha256:12e50a529213262109bcd1b99e6a85b7ec28b77f61b5082c6859e00b55b7e9f4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/psosp:1.1.2--pyhdfd78af_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

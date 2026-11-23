@@ -1,0 +1,122 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes (spades-hpc, MPI-parallel assembler)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-hpc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda conda-build)",
+          "compiler": "conda-forge gcc 13.4.0-20",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/spades-4.3.0-hde4eca7_2.json lists bin/spades-hpc",
+            "inspect_elf: DT_NEEDED includes libmpi.so.40 (only SPAdes binary that does)",
+            "/usr/local/lib/libmpi.so.40 -> libmpi.so.40.30.6 SONAME libmpi.so.40 (Open MPI 4.x ABI)",
+            "/usr/local/conda-meta/openmpi-4.1.6-hc5af2df_101.json and mpi-1.0-openmpi.json",
+            "find for *fabric* under /usr/local/lib returned no results",
+            "GCC note string: 'GCC: (conda-forge gcc 13.4.0-20)'"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SPAdes (spades-core, serial/OpenMP assembler)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda conda-build)",
+          "compiler": "conda-forge gcc 13.4.0-20",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/spades-4.3.0-hde4eca7_2.json lists bin/spades-core",
+            "DT_NEEDED read via inspect_elf: no libmpi, libgomp.so.1 only",
+            "GCC note string: 'GCC: (conda-forge gcc 13.4.0-20)'",
+            "conda-build prefix placeholder /opt/conda/conda-bld/spades_1791100979039",
+            "channel file:///opt/mambaforge/envs/bioconda/conda-bld/linux-64"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/spades@sha256:90a6d8d2fef8eb932e2e2712ed2ef797cce7117f7dd0403cc6e62c349408ba9a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/spades:4.3.0--hde4eca7_2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,85 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "msfiddle",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/msfiddle",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libomp.so",
+          "libgomp.so.1",
+          "libsleef.so.3",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/msfiddle-2.3.0-pyhdfd78af_0.json declares noarch:python, package_type noarch_python, zero compiled objects in package file list",
+            "/usr/local/bin/msfiddle is a #!/usr/local/bin/python3.12 entrypoint calling msfiddle.main:main",
+            "find for *.so under site-packages/msfiddle returned empty -> application layer is pure Python",
+            "compute backend: /usr/local/conda-meta/pytorch-2.14.1-cpu_mkl_py312_hd8394b6_100.json (build string cpu_mkl)",
+            "torch/version.py: __version__=2.14.1, cuda=None, hip=None, rocm=None, xpu=None",
+            "torch/lib contains libtorch_cpu.so only; no libtorch_cuda.so anywhere on filesystem (find / returned empty)",
+            "libtorch_cpu.so NEEDED reads MKL (libmkl_intel_lp64/gnu_thread/core) + libomp/libgomp -> CPU BLAS + OpenMP threading",
+            "inspect_elf device_code empty on libtorch.so, libtorch_cpu.so, libtorch_python.so -> no embedded fatbin/CUDA device code",
+            "env-activate.sh sources libblas_mkl_activate.sh confirming MKL BLAS variant",
+            "AVX512/avx2 strings present in libtorch_cpu.so = ATen runtime ISA dispatch, not a hard baseline requirement"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/msfiddle@sha256:8ac129189324e9c01da0190d082625200c878bfa29f020c3c22bf2ed4c2853d8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/msfiddle:2.3.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

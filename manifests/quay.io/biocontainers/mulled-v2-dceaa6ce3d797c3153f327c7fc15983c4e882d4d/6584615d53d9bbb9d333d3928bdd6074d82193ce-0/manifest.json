@@ -1,0 +1,158 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mzR (ProteoWizard MS file-I/O backend used by recetox-aplcms)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/mzR/libs/mzR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, R CMD INSTALL of Bioconductor mzR)",
+          "compiler": "gcc/g++ 9.3.0 (conda crosstool-NG)",
+          "compiler_version": "9.3.0",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-mzr-2.26.0-r41h399db7b_0.json (channel bioconda/linux-64)",
+            "history line: +bioconda/linux-64::bioconductor-mzr-2.26.0-r41h399db7b_0",
+            "scan_strings mzR.so: 'pwiz', 'boost' (ProteoWizard + Boost statically embedded; no libpwiz NEEDED)",
+            "scan_strings mzR.so: GCC: (crosstool-NG 1.24.0.133_b0863d8_dirty) -> conda gcc 9.3.0 toolchain"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "recetox-aplcms (R package recetox.aplcms 0.9.3, via Rscript)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 9.3.0 (conda crosstool-NG) for the R runtime",
+          "compiler_version": "9.3.0",
+          "evidence": [
+            "/usr/local/conda-meta exists (conda prefix, detect_provenance)",
+            "/usr/local/conda-meta/history cmd: conda install -c conda-forge -c bioconda r-recetox-aplcms=0.9.3 r-base=4.1.0 r-arrow=4.0.1 -p /usr/local --copy --yes --quiet",
+            "/usr/local/conda-meta/r-recetox-aplcms-0.9.3-r41hdfd78af_0.json: noarch_generic, channel bioconda/noarch, pure-R (no libs/ dir in file list)",
+            "r-base-4.1.0-h9e01966_1 provides /usr/local/lib/R/lib/libR.so"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "r-arrow (Apache Arrow 4.0.1 R bindings, co-installed package of this mulled image)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/arrow/libs/arrow.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libarrow_dataset.so.400",
+          "libparquet.so.400",
+          "libarrow.so.400",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc/g++ 9.3.0 (conda crosstool-NG)",
+          "compiler_version": "9.3.0",
+          "evidence": [
+            "/usr/local/conda-meta/r-arrow-4.0.1-r41h9c3ff4c_0.json (conda-forge/linux-64)",
+            "history requested spec: r-arrow=4.0.1",
+            "/usr/local/conda-meta/arrow-cpp-4.0.1-py39h96e570c_1_cpu.json -> build string '_cpu' (CPU-only Arrow C++, not the _cuda variant)"
+          ],
+          "flags": [
+            "conda-forge defaults: -march=nocona -mtune=haswell -O2 (same toolchain as other R libs)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-dceaa6ce3d797c3153f327c7fc15983c4e882d4d@sha256:d5d485d3fba0ae51c1820e1ed17deef465afd8740d17aae2d0423903cd62fa9e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-dceaa6ce3d797c3153f327c7fc15983c4e882d4d:6584615d53d9bbb9d333d3928bdd6074d82193ce-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

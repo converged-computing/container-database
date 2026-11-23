@@ -1,0 +1,165 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kraken-ocr (kraken/ketos CLI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kraken",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kraken-ocr-7.1.1-py313h78bf25f_0.json",
+            "/usr/local/bin/kraken is a /bin/sh+python shim exec'ing /usr/local/bin/python -> kraken.kraken:cli",
+            "detect_provenance(/usr/local) -> build_system=conda, evidence /usr/local/conda-meta"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch / libtorch (kraken compute backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.33.5.0",
+          "libabsl_log_internal_check_op.so.2601.0.0",
+          "libabsl_raw_hash_set.so.2601.0.0",
+          "libabsl_synchronization.so.2601.0.0",
+          "libabsl_strings.so.2601.0.0",
+          "libabsl_base.so.2601.0.0",
+          "libutf8_validity.so.33.5.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda build string 'cpu_mkl_py313_hd36123b_105' in /usr/local/conda-meta/pytorch-2.10.0-cpu_mkl_py313_hd36123b_105.json",
+            "conda build string 'cpu_mkl_h67c4968_105' in libtorch json",
+            "inspect_elf NEEDED shows libmkl_intel_lp64/libmkl_gnu_thread/libmkl_core + libomp/libgomp and NO libcudart/libamdhip64",
+            "no libtorch_cuda.so / libtorch_hip.so present (find libtorch* returned only cpu/global_deps/python)",
+            "inspect_elf device_code = [] (no embedded fatbin/PTX)",
+            "scan_strings matched 'cpu_mkl'; 'CUDA' appears only as API/error text, no sm_XX arch strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision (native extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda build string 'cpu_py313_h99fdf71_0' in /usr/local/conda-meta/torchvision-0.26.0-cpu_py313_h99fdf71_0.json",
+            "inspect_elf NEEDED links libtorch_cpu.so only; no libcudart",
+            "inspect_elf device_code = [] (no fatbin)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-cfb985953f05ecc9e0bdef5fcb46d10e12841aa8@sha256:a3a4dee12418fc2c02a6f0877fb13ba36be2ded208fe596d76c9cd08b415024d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-cfb985953f05ecc9e0bdef5fcb46d10e12841aa8:254fd455b3cb29ed7137adce6760b320fdc38b83-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

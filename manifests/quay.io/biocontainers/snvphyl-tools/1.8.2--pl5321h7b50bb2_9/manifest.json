@@ -1,0 +1,226 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vcftools (snvphyl-tools dependency: VCF manipulation)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda env at /usr/local with /usr/local/conda-meta (detect_provenance: build_system=conda)",
+            "snvphyl-tools package depends on 'vcftools'",
+            "inspect_elf: C++ build (libstdc++/libgcc_s), relocatable RPATH $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools 1.x (snvphyl-tools dependency: BAM handling / depth)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings on /usr/local/bin/samtools: 'GCC: (crosstool-NG 1.23.0.449-a04d0)', '-O2', 'core2', 'conda-bld'",
+            "links bundled libhts.so.2 (soname of /usr/local/lib/libhts.so.1.9) via $ORIGIN/../lib"
+          ],
+          "flags": [
+            "-O2",
+            "-march=/-mtune= core2 (conda default baseline)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bcftools 1.9 + snvphyl filter_snv_density plugin (variant calling/filtering)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libm.so.6",
+          "libz.so.1",
+          "libdl.so.2",
+          "libgsl.so.23",
+          "libopenblas.so.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.23.0.452-d158)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings on /usr/local/bin/bcftools: 'GCC: (crosstool-NG 1.23.0.452-d158)', '-march=', '-mtune='",
+            "/usr/local/conda-meta/bcftools-snvphyl-plugin-1.9-h2559242_7.json -> libexec/bcftools/filter_snv_density.so",
+            "inspect_elf /usr/local/libexec/bcftools/filter_snv_density.so: NEEDED libc.so.6, RPATH $ORIGIN/../../lib, dlopen-ed plugin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "snvphyl-tools (Perl driver scripts, executed by bundled perl 5.32.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/snvphyl-tools-1.8.2-pl5321h7b50bb2_9.json lists only bin/*.pl scripts and lib/perl5/site_perl/*.pm - no ELF of its own",
+            "depends: perl >=5.32.1,<5.33.0a0, perl-bioperl, perl-vcftools-vcf, samtools >=1.9, bcftools-snvphyl-plugin >=1.9, mummer, vcftools, grep, libgcc >=13",
+            "conda build prefix placeholder /opt/conda/conda-bld/snvphyl-tools_1734317593129"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MUMmer 3.23 (snvphyl-tools dependency: repeat/SNV meta-alignment, nucmer/show-snps)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/mummer-3.23/show-snps",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "installed under /usr/local/opt/mummer-3.23 with wrappers in /usr/local/bin (mummer, nucmer, show-snps, delta-filter, dnadiff)",
+            "inspect_elf /usr/local/opt/mummer-3.23/mummer: NEEDED libc.so.6 only, RPATH $ORIGIN/../../lib",
+            "snvphyl-tools depends: mummer"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/snvphyl-tools@sha256:2bfb8fc596a49e6e746d83e050e821bd8f0128cd424957dc72145cd4e58cd15c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/snvphyl-tools:1.8.2--pl5321h7b50bb2_9",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

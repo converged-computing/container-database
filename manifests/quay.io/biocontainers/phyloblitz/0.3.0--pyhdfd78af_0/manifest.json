@@ -1,0 +1,183 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minimap2 (phyloblitz alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.3.0-2",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.30-h577a1d6_0.json",
+            "scan_strings: 'GCC: (conda-forge gcc 13.3.0-2)'",
+            "scan_strings SIMD: sse2/sse4/msse",
+            "inspect_elf needed: no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": [
+            "-O2",
+            "-O3",
+            "-msse",
+            "sse2",
+            "sse4"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "spoa (phyloblitz consensus/POA engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spoa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/spoa-4.1.5-h077b44d_0.json",
+            "scan_strings: 'GCC: (conda-forge gcc 13.4.0-5)'",
+            "inspect_elf needed: C++ runtime + zlib only; no libcudart/libamdhip64/libmpi/libfabric",
+            "no libpthread/libgomp in NEEDED -> effectively serial per invocation"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "phyloblitz (orchestrator, noarch Python)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/phyloblitz",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/phyloblitz-0.3.0-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "/usr/local/bin/phyloblitz is a 226-byte #!/usr/local/bin/python3.13 console entry point calling phyloblitz.main:main",
+            "no ELF, no compiled extension shipped by the package (files list is .py/.pyc only)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "isONclust3 (phyloblitz read clustering engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/isONclust3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "rustc 1.91.1 (ed61e7d7e 2025-11-07) with conda-forge gcc 15.2.0-16",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/isonclust3-0.3.0-h4349ce8_0.json",
+            "scan_strings: 'rustc version 1.91.1', 'cargo', 'GCC: (conda-forge gcc 15.2.0-16)'",
+            "scan_strings mentions avx2 (runtime-dispatch string, not a -march guarantee)",
+            "inspect_elf needed: no GPU/MPI/libfabric linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/phyloblitz@sha256:43f9d926d987e5d8aa56137a88c93e36b9b06b52f9fc1f5ca46420d52da75636",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/phyloblitz:0.3.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

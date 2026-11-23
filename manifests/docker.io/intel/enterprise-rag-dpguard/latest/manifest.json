@@ -1,0 +1,116 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel Enterprise RAG dpguard (LLM-Guard Dataprep Guardrail Microservice) - ONNX Runtime / Optimum backend",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/onnxruntime/capi/libonnxruntime.so.1.29.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel (setuptools 80.9.0), manylinux_2_28_x86_64, cp311",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "capi/build_and_package_info.py: package_name='onnxruntime', __version__='1.29.0' (no cuda_version field -> CPU package)",
+            "WHEEL: Tag cp311-cp311-manylinux_2_28_x86_64",
+            "inspect_elf NEEDED is libc/libstdc++ only - no libcudart, no libamdhip64; device_code empty",
+            "only libonnxruntime_providers_shared.so present; no libonnxruntime_providers_cuda/rocm -> CPU execution provider only",
+            "pyproject.toml llm-guard group: optimum[onnxruntime]==2.1.0, transformers==4.57.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel Enterprise RAG dpguard (LLM-Guard Dataprep Guardrail Microservice) - PyTorch/Transformers backend",
+        "arch": "amd64",
+        "binary": "/home/user/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel (setuptools 81.0.0), manylinux_2_28_x86_64, cp311",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.11.0+cpu', cuda=None, hip=None, rocm=None, xpu=None, git_version=70d99e998b4955e0049d13a98d77ae1b14db1f45",
+            "dist-info dir name: torch-2.11.0+cpu.dist-info",
+            "WHEEL: Tag cp311-cp311-manylinux_2_28_x86_64",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libtorch_cuda; device_code empty (no fatbin)",
+            "no libcudart*/libamdhip64* anywhere in image (find over /)",
+            "strings: oneDNN, OpenMP/libgomp, AVX512, GCC -> CPU-vectorized threaded build",
+            "env managed by uv venv at /home/user/.venv; app code at /home/user/comps/guardrails"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "intel/enterprise-rag-dpguard@sha256:194cd4a16c635bb80ec249dea5c42176c0ac3763d4cfa727d0952dde4a4c5833",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/enterprise-rag-dpguard:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

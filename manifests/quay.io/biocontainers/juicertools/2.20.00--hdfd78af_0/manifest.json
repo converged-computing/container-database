@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "juicertools 2.20.00 (Juicer Tools, Java/JVM application)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/juicer_tools -> /usr/local/share/juicertools/juicer_tools.jar (launched by JVM /usr/local/lib/jvm/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda prefix)",
+            "/usr/local/conda-meta/juicertools-2.20.00-hdfd78af_0.json: noarch generic, files = bin/juicer_tools, share/juicertools/juicer_tools.jar",
+            "/usr/local/bin/juicer_tools is a bash wrapper doing 'java -jar $JAR_DIR/juicer_tools.jar' with default -Xms512m -Xmx1g",
+            "inspect_elf(/usr/local/bin/java) -> amd64 ET_DYN, NEEDED libjli.so, libc.so.6; resolves to /usr/local/lib/jvm/bin/java",
+            "inspect_elf(/usr/local/lib/jvm/lib/server/libjvm.so) -> amd64, NEEDED libstdc++/libpthread/librt/libm/libdl/libc only; no device_code",
+            "jar strings contain jcuda/JCuda/nvrtc/HiCCUPS/GPU (optional JCuda GPU path for HiCCUPS) but NO native JCuda/CUDA libs exist in the image: find libJCuda* -> [], find *cud*.so -> only libicudata (ICU)",
+            "find libmpi* -> [], find libfabric* -> [] : no MPI, no high-speed-fabric linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/juicertools@sha256:86de541f8a329b9097c6c47eb687d00921610f5552bfa069d72a16758626b3c9",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/juicertools:2.20.00--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

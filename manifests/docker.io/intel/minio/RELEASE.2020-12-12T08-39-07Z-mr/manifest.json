@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minio",
+        "arch": "amd64",
+        "binary": "/usr/bin/minio",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go build), prebuilt upstream release artifact",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.15.6",
+          "evidence": [
+            "inspect_elf /usr/bin/minio: arch=amd64, type=ET_EXEC, interpreter='' , needed=[], rpath=[], device_code=[]",
+            "scan_strings: 'go1.15.6', 'GOARCH', 'GOOS', 'linux/amd64', 'github.com/minio/minio/cmd', 'ReleaseTag', 'CommitID'",
+            "scan_strings: no libcudart / libamdhip64 / libfabric / MPI library references found",
+            "/usr/bin/minio.sha256sum: 'addca7ca38b514187d265447babefa8a550dc45bea6d1bc1f240c9e267bbf870  minio.RELEASE.2020-12-12T08-39-07Z' -> binary matches tagged upstream release",
+            "/usr/bin/verify-minio.sh: verifies sha256sum and minisign signature (key RWTx5Zr1tiHQLwG9keckT0c45M3AGeHD6IvimQHpyRywVWGbP1aVSGav) => binary fetched, not built in image",
+            "/usr/bin/minio.minisig present (upstream detached signature)",
+            "detect_provenance /usr/bin: build_system=unknown, no CMakeCache/spack/build logs in image",
+            "find / '*minio*': only one minio ELF -> single build variant",
+            "runtime CPU dispatch strings only (avx512/avx2/sse4 via klauspost/cpuid), not compile-time ISA pinning"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "8.3"
+    },
+    "reproduce": {
+      "digest": "intel/minio@sha256:6a68d49efeeae55da27b8bcba271f9b8961e95ff5a50b874bd3b566d60ef41aa",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/minio:RELEASE.2020-12-12T08-39-07Z-mr",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Xilinx fpga-util (XRT FPGA management utility)",
+        "arch": "amd64",
+        "binary": "/opt/xilinx/amdinfer/bin/fpga-util",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt vendor binary (Red Hat toolchain), not built with the amdinfer tree",
+          "compiler": "gcc",
+          "compiler_version": "GCC 4.8.5 (Red Hat 4.8.5-44) and GCC 10.2.1 (Red Hat 10.2.1-11) \u2014 mixed, differs from the Ubuntu 9.4.0 amdinfer build",
+          "evidence": [
+            "inspect_elf: ET_EXEC, mostly static link closure (only libdl/libz/libpthread/libc) \u2014 XRT statically linked in",
+            "scan_strings: 'XRT' present; .comment shows Red Hat GCC 4.8.5 + 10.2.1",
+            "Different compiler provenance and link style from /usr/local/bin/amdinfer-server => separate build variant",
+            "Companion FPGA stack present: /opt/xilinx/xrt, /opt/xilinx/xrm, /opt/xilinx/overlaybins"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AMD Inference Server (amdinfer) \u2014 Python 3.8 bindings",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/_amdinfer.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdinfer.so.0",
+          "libpython3.8.so.1.0",
+          "libopencv_imgcodecs4.so.407",
+          "libopencv_imgproc4.so.407",
+          "libopencv_core4.so.407",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake + pybind11 extension, vcpkg deps",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.1",
+          "evidence": [
+            "inspect_elf: CPython 3.8 extension module, RUNPATH $ORIGIN, NEEDED libamdinfer.so.0 + libpython3.8.so.1.0 + OpenCV 4.7",
+            "Distinct link closure from the server binary (adds libpython3.8 and OpenCV) => separately compiled artifact of the same 0.4.0 source tree",
+            "No device-code sections; inherits Vitis AI FPGA capability through libamdinfer.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AMD Inference Server (amdinfer) \u2014 C++ server, Vitis AI FPGA backend",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/amdinfer-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdinfer.so.0",
+          "libfmt.so.9",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake + vcpkg (/opt/vcpkg/x64-linux-dynamic dependency tree)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.1 (GCC note in .comment)",
+          "evidence": [
+            "inspect_elf /usr/local/bin/amdinfer-server: NEEDED libamdinfer.so.0, no rpath/runpath",
+            "inspect_elf /usr/local/lib/libamdinfer.so.0.4.0: NEEDED libvart-runner.so.3, libxir.so.3, libaks.so.3 (Vitis AI runtime), libdrogon/libtrantor/libjsoncpp (HTTP/REST), libgrpc++.so.1.51 + libprotobuf.so.32 (gRPC)",
+            "scan_strings: 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)', backend name strings vitis/xmodel/migraphx/tfzendnn/ptzendnn present but only vitis libs are linked",
+            "find: no libcudart*, no libamdhip64*, no libmigraphx* anywhere in image",
+            "Vitis AI deps resolved from vcpkg: /opt/vcpkg/x64-linux-dynamic/lib/libvart-runner.so.3.5.0",
+            "Worker plugins in /usr/local/lib: libworkerXmodel.so (libvart-runner, libtarget-factory, libxir), libworkerAksdetect.so (libaks, libvart-runner)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/serve@sha256:420c5c754ff63c83c8923ca77efb98ff660125b68644bcefefe954518bd8e2b8",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/serve:uif1.2_vai_amdinfer_0.4.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

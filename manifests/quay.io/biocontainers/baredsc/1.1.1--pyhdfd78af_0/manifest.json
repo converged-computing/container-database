@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "baredSC",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/baredSC_1d",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libcblas.so.3 (via numpy _multiarray_umath -> libopenblas.so.0)",
+          "libgfortran.so.5 (via libopenblas)"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env)",
+            "/usr/local/conda-meta/baredsc-1.1.1-pyhdfd78af_0.json: \"noarch\": \"python\", package_type noarch_python, depends numpy/scipy/matplotlib-base/anndata/samsam/corner",
+            "read_text /usr/local/bin/baredSC_1d -> #!/usr/local/bin/python, imports baredSC.baredSC_1d:main",
+            "inspect_elf python3.9 -> NEEDED libpthread/libdl/libutil/librt/libm/libc, RPATH $ORIGIN/../lib",
+            "inspect_elf numpy _multiarray_umath -> NEEDED libcblas.so.3",
+            "inspect_elf libopenblasp-r0.3.17.so -> SONAME libopenblas.so.0, NEEDED libgfortran.so.5"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/baredsc@sha256:7c68e8bc91e75aab98e1d869807c9940fac36eabede9240b1b33fb5d11345967",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/baredsc:1.1.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

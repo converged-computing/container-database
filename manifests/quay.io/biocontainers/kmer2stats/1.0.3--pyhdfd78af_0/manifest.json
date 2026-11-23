@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kmer2stats",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kmer2stats",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libcblas.so.3",
+          "libopenblas.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libgfortran.so.5"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 14.3.0 (native dependency stack; kmer2stats itself is pure Python)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kmer2stats-1.0.3-pyhdfd78af_0.json declares noarch:python, package_type noarch_python",
+            "inspect_elf(/usr/local/bin/kmer2stats) -> is_elf: false (shell/Python wrapper script)",
+            "read_text core.py: pandas/numpy/skbio.diversity.alpha_diversity, pure-Python serial loop over 28 alpha-diversity metrics",
+            "inspect_elf(python3.14) NEEDED: libpthread, libdl, libutil, libm, libc; device_code []",
+            "inspect_elf(numpy _multiarray_umath) NEEDED libcblas.so.3, device_code []",
+            "inspect_elf(skbio stats/distance/_cutils) NEEDED libgomp.so.1, device_code []",
+            "find *cuda* under /usr -> only libicudata.so.78",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local -> empty",
+            "scan_strings numpy ext -> 'GCC: (conda-forge gcc 14.3.0-18) 14.3.0', AVX512/AVX2/SSE4 runtime dispatch"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/kmer2stats@sha256:c49c0cfe6a02b4ad8f26233d44326c344126248099e6eb61da1a1b6fc1bb55ae",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/kmer2stats:1.0.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

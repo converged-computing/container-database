@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "egt",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/egt",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local (CONDA_PREFIX=/usr/local in env-activate.sh)",
+            "egt itself is noarch:python; bin/egt is a unix_python_entry_point text script with shebang #!/usr/local/bin/python3.12 importing egt.cli:main",
+            "executing ELF is the conda CPython 3.12 interpreter: NEEDED=libpthread,libdl,libutil,libm,libc; RPATH=$ORIGIN/../lib",
+            "numpy _multiarray_umath.so -> libcblas.so.3 -> libopenblas.so.0 (libopenblasp-r0.3.34.so, pthread-threaded OpenBLAS, needs libgfortran.so.5)",
+            "no libcudart/libcudnn anywhere under /usr/local (find for *cudart* returned empty)",
+            "no libamdhip64 (find for *amdhip* returned empty)",
+            "no libmpi* and no libfabric* -> no MPI, no high-speed interconnect support",
+            "no fatbin/device code sections in interpreter or numpy extension (device_code empty)",
+            "toolchain strings in python3.12 include 'x86_64-conda' and 'GCC' -> conda-forge gcc crosstool toolchain, generic x86-64 baseline"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/egt@sha256:ea67cabfa16369ceb1dfc412834bde08621102b3369d2e1b0c92d8488ce7d516",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/egt:0.2.6--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,199 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PanTax (pantax-gb \u2014 Gurobi-only solver build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pantax-gb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgurobi110.so",
+          "librt.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "/usr/local/conda-meta/pantax-2.1.0-py310h850c8ab_0.json lists bin/pantax-gb",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18)'",
+            "inspect_elf NEEDED: libgurobi110.so only (no GLPK/CBC); C++ runtime statically linked (no libstdc++ NEEDED)",
+            "/usr/local/lib/libgurobi110.so is a dangling 0-byte symlink -> requires external licensed Gurobi 11 runtime + license at job time",
+            "no GPU/MPI/interconnect libraries in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PanTax (pantax \u2014 default solver build, Gurobi + CBC/GLPK)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pantax",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libglpk.so.40",
+          "libCbcSolver.so.3",
+          "libgurobi110.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "/usr/local/conda-meta/pantax-2.1.0-py310h850c8ab_0.json lists bin/pantax and lib/libgurobi110.so",
+            "detect_provenance: conda (/usr/local/conda-meta)",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18)'",
+            "inspect_elf NEEDED: libglpk.so.40, libCbcSolver.so.3, libgurobi110.so",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED",
+            "/usr/local/lib/libgurobi110.so is a 0-byte dangling symlink to libgurobi.so.11.0.3 (proprietary Gurobi not shipped) -> this binary needs an external Gurobi install bind-mounted to load"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PanTax (pantax-free \u2014 open-source solver build, CBC/GLPK only)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pantax-free",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libglpk.so.40",
+          "libCbcSolver.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "/usr/local/conda-meta/pantax-2.1.0-py310h850c8ab_0.json lists bin/pantax-free",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18)'",
+            "inspect_elf NEEDED has libglpk/libCbcSolver but NO libgurobi110.so -> fully self-contained in image",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PanTax (pantax-md \u2014 metadata/abundance helper tool)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pantax-md",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-18)",
+          "evidence": [
+            "/usr/local/conda-meta/pantax-2.1.0-py310h850c8ab_0.json lists bin/pantax-md",
+            "scan_strings: 'GCC: (conda-forge gcc 14.3.0-18) 14.3.0' and 'PanTax'",
+            "inspect_elf NEEDED: only libc/libgcc_s/libpthread -> no solver, no GPU, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pantax@sha256:25114f527dcb9a41996acec0551fe59214a54efb3927aec1e5fe3d0db4dc0eec",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pantax:2.1.0--py310h850c8ab_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,274 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SchemaRefinery 0.5.1 (driver, pure Python)",
+        "arch": "noarch python (runs on amd64 CPython 3.11)",
+        "binary": "/usr/local/bin/SchemaRefinery",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/schemarefinery-0.5.1-pyhdfd78af_0.json: \"noarch\": \"python\", package_type noarch_python",
+            "/usr/local/bin/SchemaRefinery is a #!/usr/local/bin/python3.11 entry-point script calling SchemaRefinery.schema_refinery:entry_point",
+            "interpreter ELF /usr/local/bin/python3.11 is amd64, CPython 3.11.15 (conda-meta python-3.11.15-h7508c33_1_cpython)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.17.0 (search engine used by SchemaRefinery)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0-4",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.17.0-h66d330f_0.json",
+            "scan_strings /usr/local/bin/blastp: 'GCC: (conda-forge gcc 13.4.0-4)'",
+            "inspect_elf: only NCBI C++ toolkit shared libs + libgcc_s/libc; no libcudart/libamdhip64/libmpi/libfabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree 2.2.0 (serial CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0-12",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fasttree-2.2.0-h7b50bb2_1.json lists bin/FastTree, bin/FastTreeMP, bin/fasttree",
+            "inspect_elf /usr/local/bin/FastTree: NEEDED = libm, libc only -> no libgomp, serial variant",
+            "/usr/local/bin/fasttree is the same sha256 as FastTree (serial)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastTree 2.2.0 (OpenMP multithreaded build, FastTreeMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/FastTreeMP",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.4.0-12 (-O2, GNU OpenMP)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/FastTreeMP: NEEDED includes libgomp.so.1 + libpthread -> OpenMP build (distinct from serial FastTree)",
+            "scan_strings: 'OpenMP', '-O2', 'GCC: (conda-forge gcc 13.4.0-12)'",
+            "conda-meta fasttree-2.2.0-h7b50bb2_1 depends on _openmp_mutex >=4.5, libgomp"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pyrodigal 3.7.1 (gene-prediction CPython extension, multi-ISA SIMD dispatch)",
+        "arch": "amd64 (runtime-dispatched SSE2 / AVX2 / AVX512 / SWAR64 / generic kernels)",
+        "binary": "/usr/local/lib/python3.11/site-packages/pyrodigal/lib.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "conda-forge gcc 14.3.0-18",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pyrodigal-3.7.1-py311h26ae33e_1.json",
+            "separate ISA modules present: impl/{generic,sse2,avx2,avx512,swar64}.cpython-311-x86_64-linux-gnu.so",
+            "scan_strings avx512 module: 'GCC: (conda-forge gcc 14.3.0-18)', 'avx512'",
+            "inspect_elf: NEEDED libc.so.6 only; no CUDA/HIP/MPI linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MAFFT 7.526 (alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/mafft/mafft-profile",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mafft-7.526-h4bc722e_0.json",
+            "/usr/local/bin/mafft is a shell driver script; compiled kernels live in /usr/local/libexec/mafft (mafft-profile, mafft-distance)",
+            "inspect_elf: NEEDED libm/libpthread/libc only -> CPU-only, pthread threading (--thread N)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/schemarefinery@sha256:0f8eb221d4802efdc871715c48a3dc0307403114efb163a1bdfc9d3a95741c1c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/schemarefinery:0.5.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

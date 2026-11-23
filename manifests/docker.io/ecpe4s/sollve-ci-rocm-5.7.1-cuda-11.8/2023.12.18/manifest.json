@@ -1,0 +1,249 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MIOpen (MIOpenDriver)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-5.7.1/bin/MIOpenDriver",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librocblas.so.3"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libMIOpen.so.1",
+          "libamd_comgr.so.2",
+          "librocblas.so.3",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package (AMD ROCm apt repo)",
+          "compiler": "ROCm clang 17.0.0 (string in binary: 'clang version 17.0.0')",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /opt/rocm-5.7.1/lib pins it to the ROCm 5.7.1 tree",
+            "/opt/rocm-5.7.1/.info/version = 5.7.1-98",
+            "libMIOpen.so.1 contains kernels for gfx908, gfx90a, gfx1030, gfx942",
+            "detect_provenance on /opt/rocm-5.7.1 found no spack/cmake metadata -> prebuilt distro package, not built in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/opt/rocm-5.7.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rocminfo (ROCm HSA agent enumerator)",
+        "arch": "amd64",
+        "binary": "/opt/rocm-5.7.1/bin/rocminfo",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor package (AMD ROCm apt repo)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ET_DYN PIE executable with RUNPATH $ORIGIN/../lib inside /opt/rocm-5.7.1",
+            "links libhsa-runtime64.so.1 (ROCr) -> requires /dev/kfd + amdgpu kernel driver",
+            "no spack/cmake build metadata in /opt/rocm-5.7.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA Demo Suite - deviceQuery",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-11.8/extras/demo_suite/deviceQuery",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor package (NVIDIA CUDA 11.8 runfile installer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "same CUDA 11.8 demo-suite install tree as bandwidthTest",
+            "statically linked CUDA runtime (no libcudart.so in NEEDED); .nv_fatbin section is the GPU evidence",
+            "needs CUDA driver libcuda.so.1 injected at runtime (not present in image)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA Demo Suite - bandwidthTest (headless CUDA benchmark)",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-11.8/extras/demo_suite/bandwidthTest",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor package (NVIDIA CUDA 11.8 runfile installer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/cuda-11.8/version.json lists cuda_demo_suite 11.8.86 and nvidia_driver 520.61.05",
+            "installer /cuda_11.8.0_520.61.05_linux.run present at image root",
+            "no libcudart.so in NEEDED -> CUDA runtime linked statically; GPU use proven only by .nv_fatbin/.nvFatBinSegment",
+            "embedded device code string: sm_90",
+            "detect_provenance found no spack/cmake metadata -> prebuilt by NVIDIA"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA Demo Suite - nbody (CUDA + OpenGL/X11 variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-11.8/extras/demo_suite/nbody",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libGL.so.1",
+          "libGLU.so.1",
+          "libX11.so.6",
+          "libglut.so.3",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor package (NVIDIA CUDA 11.8 runfile installer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "version.json cuda_demo_suite 11.8.86",
+            "distinct build variant: additionally links OpenGL/GLU/GLUT/X11, so needs a display or -benchmark mode",
+            "CUDA runtime static (no libcudart.so); .nv_fatbin + .nvFatBinSegment present",
+            "embedded device code string: sm_90"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ecpe4s/sollve-ci-rocm-5.7.1-cuda-11.8@sha256:9d4c66300345dbe81f761f678d1672594f03533f47989971763ab1f13be4a92f",
+      "pulled_by_us": false,
+      "reference": "docker.io/ecpe4s/sollve-ci-rocm-5.7.1-cuda-11.8:2023.12.18",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

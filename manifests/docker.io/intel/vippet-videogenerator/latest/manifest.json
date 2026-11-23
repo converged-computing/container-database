@@ -1,0 +1,163 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vippet-videogenerator (Pillow native frame compositor)",
+        "arch": "amd64",
+        "binary": "/usr/src/app/.venv/lib/python3.12/site-packages/PIL/_imaging.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtiff-fc87e79d.so.6.2.0",
+          "libjpeg-31e2ca52.so.62.4.0",
+          "libopenjp2-b07f72ad.so.2.5.4",
+          "libz.so.1",
+          "libxcb-ad31f5a3.so.1.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt manylinux PyPI wheel (pillow==12.3.0) installed with uv into venv /usr/src/app/.venv",
+          "compiler": "wheel-provided (vendored deps with mangled sonames in pillow.libs)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/src/app/requirements.txt = pillow==12.3.0",
+            "/usr/src/app/.venv/pyvenv.cfg: python3.12.3, created by python3 -m venv",
+            "inspect_elf: rpath $ORIGIN/../pillow.libs, vendored libtiff/libjpeg/libopenjp2 -> manylinux wheel",
+            "/usr/local/bin/uv present (uv-managed install)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../pillow.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vippet-videogenerator (GStreamer encode engine, gst-launch-1.0)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/gstreamer/bin/gst-launch-1.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson/ninja (GStreamer 1.28.x bundled in Intel DL Streamer 2026.3.0)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf gst-launch-1.0: NEEDED only gstreamer/glib/gobject/libc, no rpath/runpath",
+            "scan_strings gst-launch-1.0: GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+            "find libmpi*/libfabric*/libcudart* -> empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel DL Streamer 2026.3.0 video analytics plugin (GPU/NPU-capable, co-installed)",
+        "arch": "amd64",
+        "binary": "/opt/intel/dlstreamer/lib/libgstvideoanalytics.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libgstva-1.0.so.0",
+          "libOpenCL.so.1",
+          "libopenvino.so.2631",
+          "libopenvino_genai.so.2631",
+          "libopencv_imgproc.so.413",
+          "libopencv_core.so.413",
+          "libopencv_imgcodecs.so.413",
+          "libopencv_calib3d.so.413",
+          "libva.so.2",
+          "libgstaudio-1.0.so.0",
+          "libgstanalytics-1.0.so.0",
+          "libgstallocators-1.0.so.0",
+          "libdlstreamer_gst_meta.so",
+          "libgstvideo-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libglib-2.0.so.0",
+          "libcurl.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake Release (runpath /home/dlstreamer/dlstreamer/build/intel64/Release/lib; __FILE__ strings from src/monolithic/gst/elements/*)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libOpenCL.so.1 + libva.so.2 + libopenvino.so.2631 + libopenvino_genai.so.2631",
+            "runpath: /opt/intel/openvino_genai/runtime/lib/intel64, /home/dlstreamer/dlstreamer/build/intel64/Release/lib",
+            "scan_strings: 'Release', OpenVINO 2026.2, device strings GPU/NPU/VAAPI, gvawatermark renderer/gpu/renderer source path",
+            "host runtime present: /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so, libze_intel_gpu.so.1, libze_intel_npu.so.1, /usr/lib/libopenvino.so.2026.3.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/intel/openvino_genai/runtime/lib/intel64",
+          "/home/dlstreamer/dlstreamer/build/intel64/Release/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/vippet-videogenerator@sha256:c9d888138ff03250e1cc2b3d17f26a7a283b79b703cdd75f726dffa4d3db0245",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/vippet-videogenerator:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mimick (CLI driver, CPython interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.15",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mimick-3.1-pyh106432d_1.json: noarch=python, subdir=noarch",
+            "/usr/local/bin/mimick is a python entry-point script shebanged to /usr/local/bin/python3.15",
+            "detect_provenance /usr/local -> conda (/usr/local/conda-meta)",
+            "python3.15 built by conda toolchain (strings: conda-linux-gnu, GCC)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mimick Julia backend launcher (juliaup/julialauncher for MimickLinkedReads.jl)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/julia",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda + cargo (rust)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/.crates2.json: juliaup 1.19.9, profile release, target x86_64-unknown-linux-gnu, rustc 1.93.1, built from conda feedstock_root build_artifacts",
+            "/usr/local/conda-meta/juliaup-1.19.9-hdab8a38_0.json",
+            "strings in /usr/local/bin/julia: juliaup, julialauncher, JULIA_DEPOT -> this is the juliaup launcher shim, not the Julia runtime",
+            "no libjulia* found anywhere under /usr/local -> Julia runtime is NOT bundled; juliaup fetches it at first run (needs network/writable depot)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mimick@sha256:ff94484d3904c3fb3ed0eed5b9fbd26f98684954e3d0d706c6fbd83123e91b77",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mimick:3.1--pyh106432d_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,120 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mini-HACC",
+        "arch": "amd64",
+        "binary": "/opt/minihacc/bin/mini-HACC",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hipcc (ROCm clang/LLVM driver)",
+          "compiler": "AMD ROCm clang (hipcc)",
+          "compiler_version": "clang 15.0.0 (RadeonOpenCompute/llvm-project roc-5.3.0, 22362 3cf23f77f8)",
+          "evidence": [
+            "DT_NEEDED libamdhip64.so.5 -> HIP runtime, dynamically linked",
+            "DT_RUNPATH /opt/rocm-5.3.0/lib:/opt/rocm/lib matches in-image ROCm 5.3.0 install",
+            ".hip_fatbin + .hipFatBinSegment sections present -> embedded AMD GPU device code",
+            "amdhsa.target strings: amdgcn-amd-amdhsa--gfx906 / gfx908 / gfx90a (hipv4 bundles)",
+            ".comment: clang version 15.0.0 ... roc-5.3.0 / Linker: AMD LLD 15.0.0 / GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)",
+            "kernel symbol _ZL6nBodyDPK5RangePKfS3_S3_S3_PfS4_S4_ffj -> float (fp32) nBody kernel",
+            "amdhsa.kernels metadata: wavefront_size 64, max_flat_workgroup_size 1024"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-5.3.0/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mini-HACC",
+        "arch": "amd64",
+        "binary": "/opt/minihacc/bin/mini-HACC-fp64",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "hipcc (ROCm clang/LLVM driver)",
+          "compiler": "AMD ROCm clang (hipcc)",
+          "compiler_version": "clang 15.0.0 (RadeonOpenCompute/llvm-project roc-5.3.0, 22362 3cf23f77f8)",
+          "evidence": [
+            "DT_NEEDED libamdhip64.so.5 -> HIP runtime, dynamically linked",
+            "DT_RUNPATH /opt/rocm-5.3.0/lib:/opt/rocm/lib matches in-image ROCm 5.3.0 install",
+            ".hip_fatbin + .hipFatBinSegment sections present -> embedded AMD GPU device code",
+            "amdhsa.target strings: amdgcn-amd-amdhsa--gfx906 / gfx908 / gfx90a",
+            ".comment: clang version 15.0.0 ... roc-5.3.0 / Linker: AMD LLD 15.0.0 / GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)",
+            "kernel symbol _ZL6nBodyDPK5RangePKdS3_S3_S3_PdS4_S4_ddj -> double (fp64) nBody kernel; 8-byte by_value kernargs vs 4-byte in fp32 build",
+            "higher register usage than fp32 variant (vgpr_count 0x38 vs 0x22 on gfx90a)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-5.3.0/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/minihacc@sha256:34e71a41a6ea486c65128c457e74d6b234728bb976ab36f63931fa40f5ae3b56",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/minihacc:1.0.amd3_129",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

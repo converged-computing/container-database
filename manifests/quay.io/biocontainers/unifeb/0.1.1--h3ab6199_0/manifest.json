@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "unifeb",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/unifeb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "rustc 1.83.0 (90b35a623 2024-11-26); conda-forge gcc 13.3.0 for C components (GCC 4.8.5 RedHat strings from vendored/prebuilt objects)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/unifeb-0.1.1-h3ab6199_0.json lists exactly one file: bin/unifeb",
+            "detect_provenance on /usr/local -> build_system=conda, evidence /usr/local/conda-meta",
+            "scan_strings: 'rustc version 1.83.0', 'GCC: (conda-forge gcc 13.3.0-1) 13.3.0', 'cargo'",
+            "inspect_elf NEEDED has no libmpi/libcudart/libamdhip64/libfabric",
+            "scan_strings for libmpi|MPI_Init|libcudart|libamdhip64|libfabric returned no matches",
+            "inspect_elf device_code empty (no CUDA fatbin / HIP bundle)",
+            "find /usr -name *unifeb* kind=elf returned only one binary -> single variant",
+            "/usr/local/lib contains only GCC runtime libs (libgcc_s, libgomp, libstdc++, libatomic, libitm, libquadmath) - no MPI/GPU libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/unifeb@sha256:625598953ecce1d52eebc5ffa5a24c00d4f9c5fa33f4672456ea410ec91d7c3a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/unifeb:0.1.1--h3ab6199_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

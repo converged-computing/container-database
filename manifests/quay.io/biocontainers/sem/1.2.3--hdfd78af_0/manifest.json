@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sem",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/sem",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "none (noarch: bytecode JAR, no native compilation in recipe)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/sem-1.2.3-hdfd78af_0.json: noarch=generic, package_type=noarch_generic, subdir=noarch",
+            "/usr/local/share/sem-1.2.3-0/conda_build.sh: no compiler invocation, only cp/mv of prebuilt jar",
+            "inspect_elf /usr/local/bin/java: needed=[libjli.so, libc.so.6], device_code=[]",
+            "inspect_elf libjvm.so: needed=[libdl, libpthread, libstdc++, libm, libc, ld-linux], device_code=[]",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr: no matches",
+            "scan_strings sem.jar: no cuda/libcudart/amdhip/openmp matches"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sem@sha256:df5c0158389d3a44e8734ecf5e884f70b19feb03caa09ca09d92cc7559014a1d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sem:1.2.3--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

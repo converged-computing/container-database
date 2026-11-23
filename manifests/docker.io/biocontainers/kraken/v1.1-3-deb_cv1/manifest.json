@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kraken",
+        "arch": "amd64",
+        "binary": "/usr/lib/kraken/classify",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg/debhelper)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/kraken.list lists /usr/lib/kraken/classify and the perl wrappers in /usr/bin",
+            "/usr/share/doc/kraken/copyright: Upstream-Name kraken, debian/* Copyright 2015 Andreas Tille",
+            "/usr/share/doc/kraken/changelog.Debian.gz present",
+            "no CMakeCache/spack/configure artifacts in image; detect_provenance on /usr/lib/kraken found no build system files"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "jellyfish (kraken-build dependency)",
+        "arch": "amd64",
+        "binary": "/usr/lib/jellyfish1/jellyfish",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjellyfish-1.1.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "debian package (dpkg/debhelper)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/jellyfish1 wrapper plus /usr/lib/jellyfish1/jellyfish",
+            "shared lib /usr/lib/x86_64-linux-gnu/libjellyfish-1.1.so.1.0.1 (Debian multiarch path)",
+            "/usr/lib/kraken/check_for_jellyfish.sh in kraken package requires it",
+            "detect_provenance found no in-image build system files"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/kraken@sha256:aa64353cfff7277a237a4279d8bdf7131084e8721303c734509acf464de6c4cd",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/kraken:v1.1-3-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

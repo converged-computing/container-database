@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MySQL Server (mysqld) 8.0.31",
+        "arch": "amd64",
+        "binary": "/usr/sbin/mysqld",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libprotobuf-lite.so.3.19.4",
+          "libaio.so.1",
+          "libnuma.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake 3.22.1 (Unix Makefiles)",
+          "compiler": "GNU GCC",
+          "compiler_version": "11.2.0",
+          "evidence": [
+            "/usr/share/mysql-8.0/docs/INFO_BIN (full CMake cache + compiler flags)",
+            "/usr/share/mysql-8.0/docs/INFO_SRC (source commit/branch)",
+            "inspect_elf /usr/sbin/mysqld (NEEDED + RUNPATH)",
+            "scan_strings: only -O3 string (from bundled lib), no Intel compiler/oneAPI/AVX-512 markers"
+          ],
+          "flags": [
+            "-std=c++17",
+            "-O2",
+            "-g",
+            "-flto=auto",
+            "-ffat-lto-objects",
+            "-fno-omit-frame-pointer",
+            "-ftls-model=initial-exec",
+            "-fstack-protector-strong",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [
+          "/usr/lib/mysql/private",
+          "$ORIGIN/../lib/mysql/private"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "intel/intel-optimized-mysql@sha256:331daba2b33b72990298dbd2c85c52e6af3b6d4172e0fbb9fa14fdd5d48fc155",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-optimized-mysql:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

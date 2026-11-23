@@ -1,0 +1,340 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GMAP (rnaQUAST default aligner) - baseline no-SIMD variant",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gmap.nosimd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gmap-2025.07.31-pl5321hb1d24b7_1.json",
+            "identical NEEDED set to gmap.sse42, separate binary image",
+            "gmapl/gsnap/gsnapl ship the same nosimd+sse42 pair"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GMAP (rnaQUAST default aligner) - SSE4.2 variant",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gmap.sse42",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 13.4.0-5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gmap-2025.07.31-pl5321hb1d24b7_1.json",
+            "strings: 'GCC: (conda-forge gcc 13.4.0-5)', 'popcnt'",
+            "rnaQUAST.py calls UtilsTools.run_gmap()"
+          ],
+          "flags": [
+            "-O1 (observed string)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rnaQUAST (driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/rnaQUAST.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rnaquast-2.3.2-h9ee0642_0.json",
+            "requested_spec: rnaquast==2.3.2=h9ee0642_0",
+            "pure-Python driver: bin/rnaQUAST.py softlink to share/rnaquast-2.3.2-0/",
+            "depends: blast, busco>=5, emboss, gffutils, gmap>=2020.03.12, joblib, matplotlib-base, python, samtools, star, ucsc-blat, ucsc-pslsort"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "UCSC BLAT (rnaQUAST --blat alignment path)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blat",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmysqlclient.so.18",
+          "libstdc++.so.6",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libpng16.so.16",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "rnaquast depends on 'ucsc-blat' and 'ucsc-pslsort'",
+            "rnaQUAST UtilsTools.run_blat() / general/parallel_blat_run.py",
+            "single-threaded; rnaQUAST parallelizes by splitting input across processes"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ blastn (rnaQUAST misassembly detection)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "rnaquast depends on 'blast'",
+            "rnaQUAST.py resolves blastn_run and sets args.blast",
+            "dynamically linked against NCBI C++ toolkit shared libs in lib/ncbi-blast+"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STAR (rnaQUAST read-coverage aligner) - baseline plain variant",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/STAR-plain",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "larger text size than SIMD siblings (2046640 vs 2043056 bytes) = distinct compile",
+            "same NEEDED set incl. libgomp.so.1",
+            "STARlong-* mirror the same variant set"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STAR (rnaQUAST read-coverage aligner) - AVX2 variant",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/STAR-avx2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "rnaquast depends on 'star' (conda-meta json)",
+            "rnaQUAST metrics/ReadsCoverage.py aligns reads",
+            "NEEDED includes libgomp.so.1 -> OpenMP",
+            "sibling SIMD binaries STAR-plain/sse3/ssse3/sse4.1/avx/avx2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rnaquast@sha256:4dd90ad6c266428673a02c66a364facc474622c0e1852a38996e1c8b4aeb0ac7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rnaquast:2.3.2--h9ee0642_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

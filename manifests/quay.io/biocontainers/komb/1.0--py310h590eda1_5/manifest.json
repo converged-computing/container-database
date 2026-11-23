@@ -1,0 +1,114 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "abyss",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ABYSS-P",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libdl.so.2",
+          "libmpi.so.40",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/abyss-2.0.2-h51208dd_5.json",
+            "inspect_elf /usr/local/bin/ABYSS-P NEEDED includes libmpi.so.40",
+            "inspect_elf /usr/local/lib/libmpi.so.40 -> soname libmpi.so.40, real file libmpi.so.40.30.4",
+            "find libfabric* under /usr/local/lib returned []",
+            "find libuc* under /usr/local returned []",
+            "/usr/local/bin/mpirun, ompi_info, orted present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "komb",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/komb",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libigraph.so.0",
+          "libbifrost.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "10.4.0 (conda-forge gcc 10.4.0-16)",
+          "evidence": [
+            "/usr/local/conda-meta/komb-1.0-py310h590eda1_5.json lists files: bin/komb",
+            "inspect_elf NEEDED has no libmpi/libcudart",
+            "scan_strings: 'GCC: (conda-forge gcc 10.4.0-16) 10.4.0', 'openmp', 'GOMP_'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/komb@sha256:1b221bf323a83d188ab53844a2fb7bf37b37ad9b5340c5043ce57cff12b56d1b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/komb:1.0--py310h590eda1_5",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

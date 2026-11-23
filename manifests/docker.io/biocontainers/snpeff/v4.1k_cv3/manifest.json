@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SnpEff",
+        "arch": "amd64 (JVM launcher /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java; JAR itself is arch-independent bytecode)",
+        "binary": "/home/biodocker/bin/snpEff/snpEff.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6",
+          "libjvm.so (libstdc++.so.6, libm.so.6, libdl.so.2, libpthread.so.0, libc.so.6)"
+        ],
+        "provenance": {
+          "build_system": "maven (JAR, 'maven' string in archive); pre-built JAR shipped in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf on java + libjvm.so",
+            "find for lib{cudart,amdhip64,fabric,mpi}* returned no results",
+            "scan_strings libjvm.so -> 1.8.0_191, Debian, -b12"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SnpSift",
+        "arch": "amd64 (JVM launcher /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java; JAR itself is arch-independent bytecode)",
+        "binary": "/home/biodocker/bin/snpEff/SnpSift.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6",
+          "libjvm.so (libstdc++.so.6, libm.so.6, libdl.so.2, libpthread.so.0, libc.so.6)"
+        ],
+        "provenance": {
+          "build_system": "maven (JAR); pre-built JAR shipped alongside snpEff.jar",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "list_dir /home/biodocker/bin/snpEff shows SnpSift.jar 18.6 MB",
+            "read_text /home/biodocker/bin/snpsift",
+            "inspect_elf on shared JVM"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "biocontainers/snpeff@sha256:200e81221e5aa964c8988691d8f85351a394cb0b96eac13b3cc4593155fc0297",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/snpeff:v4.1k_cv3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

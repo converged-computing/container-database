@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "novae",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so.3",
+          "libmkl_gnu_thread.so.3",
+          "libmkl_core.so.3",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libsleef.so.3",
+          "libomp.so",
+          "libprotobuf.so.35.1.0",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/novae-1.1.2-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, pure-Python (no compiled extensions in file list)",
+            "conda build string 'cpu_mkl' on both pytorch and libtorch packages indicates CPU-only variant",
+            "inspect_elf libtorch_cpu.so NEEDED lists libmkl_intel_lp64/libmkl_core/libmkl_gnu_thread + libomp/libgomp, no libcudart/libamdhip64",
+            "torch/lib contains no libtorch_cuda.so (only libtorch_cpu.so, libc10.so, libshm.so, libtorch_python.so)",
+            "find for libcudart*/libamdhip64*/libmpi*/libfabric* under /usr/local returned empty",
+            "device_code/fatbin sections empty in libtorch_cpu.so and libtorch_python.so",
+            "scan_strings: AVX512 kernels present; no USE_CUDA/USE_ROCM/USE_MPI markers"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/novae@sha256:96fdf033b700d7c1c976510a25db14f4e83654cc83a1f4edc54c7fb2f35d5197",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/novae:1.1.2--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

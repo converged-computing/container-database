@@ -1,0 +1,200 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "libxgboost (core shared library)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libxgboost.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.2 conda toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta json lists lib/libxgboost.so in package libxgboost cpu_h6728c87_1",
+            "inspect_elf: no CUDA/HIP/NCCL/MPI in NEEDED",
+            "device_code empty - no embedded fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "xgboost (R binding)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/xgboost/libs/xgboost.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.2 conda toolchain, R 4.3.3",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-xgboost-2.0.3-cpu_r43had0c348_1.json build 'cpu_r43had0c348_1', depends '_r-xgboost-mutex 2.0 cpu_0'",
+            "/usr/local/conda-meta/_r-xgboost-mutex-2.0-cpu_0.json present (CPU side of the cpu/gpu mutex)",
+            "inspect_elf: links libR.so only; no libcudart/libnccl",
+            "device_code empty",
+            "distinct 6.98MB object - separate compile from lib/libxgboost.so (xgboost statically linked into the R shim)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "xgboost (CLI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/xgboost",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 13.2 conda toolchain (libgcc-ng>=12, libstdcxx-ng>=12)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/libxgboost-2.0.3-cpu_h6728c87_1.json declares build 'cpu_h6728c87_1', depends only on _openmp_mutex/libgcc-ng/libstdcxx-ng",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libnccl/libmpi",
+            "no .nv_fatbin device code section",
+            "no libcudart*/libnccl* anywhere under /usr (find returned empty)",
+            "USE_CUDA/USE_NCCL strings present only as build-config key names, not linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "catboost (R binding)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/catboost/libs/libcatboostr.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "nvcc + gcc (conda-forge build)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code: .nvFatBinSegment + .nv_fatbin -> embedded CUDA device code",
+            "NEEDED has NO libcudart/libnccl: CUDA runtime is statically linked, so fatbin is the only linkage evidence of GPU capability",
+            "scan_strings found cudaMalloc, cudaGetDeviceCount, cudaRuntimeGetVersion and sm_20..sm_90",
+            "conda-meta r-catboost json: libs/libcatboostr.so size 289,943,600 bytes",
+            "no libcudart*.so present in image - needs host NVIDIA driver (libcuda.so) injected at runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-692d258ed9b47154e9758d48900c15e5b111621a@sha256:1f0f00313665af3799cb08e5181e15811994a29093b6da3f62aca8a56826959f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-692d258ed9b47154e9758d48900c15e5b111621a:580db8d669fc2a201df3688d474555a00b37ce5e-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

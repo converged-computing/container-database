@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HCE AI inference gRPC local pipeline test harness",
+        "arch": "amd64",
+        "binary": "/opt/hce-core/middleware/ai/build/bin/testGRPCLocalPipeline",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_filesystem.so.1.81.0",
+          "libhva.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "same binary tarball / CMake build as HceAILLInfServer (same bin/ directory, same RUNPATHs)",
+          "compiler": "GCC (Debian 12.2.0-14) 12.2.0 (toolchain of sibling binaries in same tarball)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/hce-core/middleware/ai/build/bin contains test harnesses: testGRPCLocalPipeline, testGRPCLocalRTSPPipeline, testLocalPipeline, testAiNode, testMultiStreamAiPipeline, testQueryPipeline, testStrucPipeline",
+            "statically embedded gRPC (45 MB binary) - no libgrpc NEEDED entry; links bundled libhva.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/opt/hce-core/middleware/ai/ai_inference/3rdParty/hva/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HCE AI Low-Latency Inference Server (Intel EVI / hce-core middleware ai)",
+        "arch": "amd64",
+        "binary": "/opt/hce-core/middleware/ai/build/bin/HceAILLInfServer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_program_options.so.1.81.0",
+          "libuv.so.1",
+          "libhva.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "binary tarball install into Docker image (ai_inference_gpu_latest.tar.gz) built from source with CMake",
+          "compiler": "GCC (Debian 12.2.0-14) 12.2.0",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/Dockerfile.debian: ADD ai_inference_gpu_latest.tar.gz -> /opt/hce-core/middleware/ai/build/{bin,lib}",
+            "/opt/run_service.sh sources /opt/intel/openvino*/setupvars.sh, /opt/intel/oneapi/setvars.sh, /opt/vpl_env.sh, then runs ./bin/HceAILLInfServer -C .../AiInference.config",
+            "scan_strings HceAILLInfServer: 'GCC: (Debian 12.2.0-14) 12.2.0', 'cmake'",
+            "RUNPATH /opt/hce-core/middleware/ai/ai_inference/3rdParty/hva/lib (bundled libhva.so dataflow framework)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/opt/hce-core/middleware/ai/ai_inference/3rdParty/hva/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "intel/evi-ai-inference-gpu@sha256:2405132437de9081c8217c3aa52520a575344cd71fcfccd880396d0ad4f826dd",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/evi-ai-inference-gpu:master-3c19a50dd23bc0f094c40a4ca76d3b8a62b0e876",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

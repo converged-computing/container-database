@@ -1,0 +1,172 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "metabinkit (BLAST search engine: blastn)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-build)",
+          "compiler": "conda-forge gcc 13.3.0 (strings: \"GCC: (conda-forge gcc 13.3.0-1) 13.3.0\")",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.16.0-h66d330f_4.json",
+            "/usr/local/conda-meta/metabinkit-0.2.3-r44h1104d80_3.json depends: 'blast >=2.9.0'",
+            "detect_provenance(/usr/local) -> conda, evidence /usr/local/conda-meta",
+            "scan_strings(/usr/local/bin/blastn)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metabinkit (R binning driver: metabin via Rscript/libR)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/lib/libR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblas.so.3",
+          "libm.so.6",
+          "libreadline.so.8",
+          "libpcre2-8.so.0",
+          "libdeflate.so.0",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.75",
+          "libicui18n.so.75",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge)",
+          "compiler": "conda-forge GCC/GFortran toolchain (gcc 13.x; /usr/local/bin/x86_64-conda-linux-gnu-gcc present)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-base-4.4.2-h64c9cd0_0.json",
+            "/usr/local/conda-meta/metabinkit-0.2.3-r44h1104d80_3.json depends: r-base >=4.4,<4.5.0a0, r-data.table, r-matrix, r-optparse, r-stringr",
+            "inspect_elf(/usr/local/lib/R/lib/libR.so)",
+            "inspect_elf(/usr/local/lib/R/library/data.table/libs/data_table.so) -> libgomp.so.1",
+            "inspect_elf(/usr/local/lib/libblas.so.3) resolved to libopenblasp-r0.3.28.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metabinkit (taxonomy engine: taxonkit)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/taxonkit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda) packaging of a statically linked Go binary",
+          "compiler": "Go toolchain (strings: go1.14 / go1.13), GOARCH amd64",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/taxonkit-0.6.0-0.json",
+            "metabinkit conda-meta depends: taxonkit 0.6.0.*",
+            "inspect_elf: ET_EXEC, no interpreter, empty NEEDED -> fully static",
+            "/usr/local/exe/metabinkit_blast COMMANDS_NEEDED=blastn taxonkit taxonkit_children.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/metabinkit@sha256:1561eea9b58c4adf957472a36e01926dfc272e401d603d4ed633324956fe1f98",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/metabinkit:0.2.3--r44h1104d80_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Intel EII Edge-to-Azure IoT Edge Runtime Bridge (edge_to_azure_bridge 3.0) \u2014 EII Message Bus / ConfigManager native stack",
+        "arch": "amd64",
+        "binary": "/app/.local/lib/python3.8/site-packages/eii/msgbus.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libeiimsgbus.so",
+          "libeiiutils.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Cython extension (.pyx) + hand/CMake-built C libraries; no CMakeCache or spack spec present",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.1 (GCC 9.4.0)",
+          "evidence": [
+            "/app/module.json: {\"description\": \"EII to Azure IoT Edge Runtime Bridge\", \"language\": \"python\", platforms: amd64}",
+            "scan_strings libeiimsgbus.so -> 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)'",
+            "scan_strings eii/msgbus...so -> 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0' and '.pyx' (Cython-generated)",
+            "inspect_elf libeiimsgbus.so NEEDED: libpthread, libeiimsgenv, libeiiutils, libzmq.so.5, libsafestring, libgcc_s, libc",
+            "inspect_elf libeiiconfigmanager.so NEEDED: libcjson.so.1, libeiiutils, libsafestring, libz, libstdc++, libm",
+            "find / for *mpi*, libcud*, libfabric* -> no MPI, no CUDA/HIP, no libfabric/libefa present",
+            "all extensions are cpython-38-x86_64-linux-gnu -> single CPython 3.8 x86-64 ABI build; only /app/.local/lib/python3.8 exists"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "intel/edge_to_azure_bridge@sha256:c0e982f5599aee2ddb34f23f7a754d2effffe812a0c2bb2570a9eebe116a7dff",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/edge_to_azure_bridge:3.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

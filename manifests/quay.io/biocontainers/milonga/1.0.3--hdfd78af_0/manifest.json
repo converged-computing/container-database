@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "milonga compute backend (bundled bioconda ELF tools: SPAdes 'spades-core' representative)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda/conda-forge toolchain)",
+          "compiler": "conda-forge gcc 9.5.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/local/bin/spades-core: 'GCC: (conda-forge gcc 9.5.0-16) 9.5.0'",
+            "inspect_elf spades-core/spades-hammer: NEEDED libgomp.so.1 (OpenMP shared-memory threading), no libmpi*, no libcudart/libamdhip64, no libfabric/libefa",
+            "RPATH $ORIGIN/../lib = relocatable conda prefix layout",
+            "inspect_elf bowtie2-align-s: libtbb.so.12/libtbbmalloc.so.2 + libpthread (TBB threads, CPU)",
+            "inspect_elf flye-modules and minimap2: libz/libm/libpthread only, CPU",
+            "inspect_elf racon: libz/libstdc++/libpthread only; 'CUDA' appears only as a help/string literal with no libcudart linkage and no fatbin/device code -> CPU build of racon",
+            "find libcud*/libmpi*/libfabric* under /usr: no results"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "milonga (Snakemake hybrid-assembly pipeline) 1.0.3",
+        "arch": "noarch (interpreted Python/R/shell; symlink to /usr/local/opt/milonga/milonga.py)",
+        "binary": "/usr/local/bin/milonga.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda-build (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/milonga-1.0.3-hdfd78af_0.json: \"noarch\": \"generic\", \"package_type\": \"noarch_generic\", build hdfd78af_0",
+            "conda_build.sh only does mkdir/cp/ln -s of .py/.smk/.R/.sh into $PREFIX/opt/milonga - no compilation step",
+            "file list contains only milonga.py, pipeline.smk, rules/*.smk, scripts/*.R|*.sh|*.Rmd",
+            "depends: snakemake-minimal>=7.12.0, pandas, biopython, spades, flye, racon, bowtie2, minimap2, samtools, bcftools, blast, diamond, kraken2, checkm-genome, r-base ..."
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/milonga@sha256:267ed3f8c56119f6fe5d3c343bbf685871a5a55e443e964f96d8b5161c611208",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/milonga:1.0.3--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

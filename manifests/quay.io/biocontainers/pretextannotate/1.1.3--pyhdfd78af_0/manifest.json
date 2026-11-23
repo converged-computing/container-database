@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pretextannotate",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pretextannotate",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libtiff.so.6",
+          "libjpeg.so.8",
+          "libopenjp2.so.7",
+          "libz-ng.so.2",
+          "libxcb.so.1",
+          "libfreetype.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "14.3.0 (conda-forge gcc 14.3.0-17)",
+          "evidence": [
+            "/usr/local/conda-meta (conda env, detect_provenance -> build_system=conda)",
+            "/usr/local/conda-meta/pretextannotate-1.1.3-pyhdfd78af_0.json: noarch=python, package_type=noarch_python, depends=[pillow>=12.1.0, python>=3.12]; file list contains only .py/.pyc/.ttf plus unix_python_entry_point bin/pretextannotate",
+            "/usr/local/bin/pretextannotate is a 230-byte CPython shebang script (#!/usr/local/bin/python3.14) calling pretextannotate.cli:main - no compiled code of its own",
+            "inspect_elf /usr/local/bin/python3.14: amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, device_code=[]",
+            "inspect_elf PIL/_imaging.cpython-314-x86_64-linux-gnu.so: NEEDED libtiff.so.6, libjpeg.so.8, libopenjp2.so.7, libz-ng.so.2, libxcb.so.1, libc.so.6; RPATH $ORIGIN/../../..; device_code=[]",
+            "inspect_elf PIL/_imagingft.cpython-314-x86_64-linux-gnu.so: NEEDED libfreetype.so.6, libc.so.6; device_code=[]",
+            "find /usr for *{cudart,amdhip64,mpi,fabric,efa}* ELF -> [] (no CUDA/HIP/MPI/libfabric present)",
+            "scan_strings _imaging.so -> 'GCC: (conda-forge gcc 14.3.0-17)'; no cuda/openmp matches"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pretextannotate@sha256:52b79d004d378445a388c3f94cec892a1fbd161e88142cf87b701ef7f8acc009",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pretextannotate:1.1.3--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

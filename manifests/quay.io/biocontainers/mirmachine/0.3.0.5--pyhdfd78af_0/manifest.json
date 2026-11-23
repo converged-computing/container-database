@@ -1,0 +1,186 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MirMachine (Python driver, noarch)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/MirMachine.py (interpreted by /usr/local/bin/python3.13)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mirmachine-0.3.0.5-pyhdfd78af_0.json: build pyhdfd78af_0, channel conda-bld/noarch",
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "depends: infernal 1.1.5, bedtools, samtools, snakemake-minimal, numpy, biopython"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (MirMachine dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda env at /usr/local (conda-meta)",
+            "mirmachine depends: samtools >=1.6",
+            "inspect_elf: links libhts.so.3, CPU-only, no GPU/MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Infernal cmsearch/cmscan (MirMachine compute engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/infernal-1.1.5-pl5321h7b50bb2_4.json: url conda.anaconda.org/bioconda/linux-64, build pl5321h7b50bb2_4",
+            "inspect_elf cmsearch/cmscan/cmalign: NEEDED only libpthread/libm/libc, no libmpi*, no libcudart/libamdhip64",
+            "strings: SSE present (HMMER/Infernal SSE vector impl), 'MPI' string present but no MPI library linked -> MPI support not compiled in",
+            "sibling tools cmscan/cmalign/cmbuild identical linkage from same package"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (MirMachine dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda env at /usr/local (conda-meta)",
+            "mirmachine depends: bedtools >=2.31.1",
+            "inspect_elf: C++ (libstdc++) CPU-only, no GPU/MPI libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mirmachine@sha256:cecb45fbaa315f32ddd1547b647d91d4bb64902aac6a934523b9a6e231fc50c6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mirmachine:0.3.0.5--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

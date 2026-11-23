@@ -1,0 +1,192 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FastSpar (SparCC engine used by SCNIC)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastspar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenblas.so.0",
+          "libarmadillo.so.12",
+          "libgsl.so.25",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 12.2.0-19",
+          "evidence": [
+            "/usr/local/conda-meta/fastspar-1.0.0-hac4c98c_5.json",
+            "strings: 'GCC: (conda-forge gcc 12.2.0-19)'",
+            "NEEDED libgomp.so.1 => OpenMP threading",
+            "depends: openblas * *openmp*, armadillo >=12.2, gsl >=2.7",
+            "/usr/local/lib/libopenblasp-r0.3.25.so present (OpenMP-threaded OpenBLAS)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SCNIC",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/SCNIC_analysis.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1",
+          "libcblas.so.3 (via numpy -> libopenblas.so.0, OpenMP-threaded)"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/scnic-0.6.6-pyhdfd78af_0.json",
+            "shebang #!/usr/local/bin/python in /usr/local/bin/SCNIC_analysis.py",
+            "numpy _multiarray_umath NEEDED libcblas.so.3 -> /usr/local/lib/libopenblas.so.0 (libopenblasp-r0.3.25.so, links libgomp)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastSpar (reduce utility)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastspar_reduce",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda-forge gcc 12.2.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fastspar-1.0.0-hac4c98c_5.json lists bin/fastspar_reduce",
+            "inspect_elf: no BLAS, no libgomp, no GPU/MPI libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FastSpar (bootstrap/pvalues, MKL-linked variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastspar_pvalues",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.25",
+          "libmkl_rt.so.2",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda-forge gcc 12.2.0-19)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fastspar-1.0.0-hac4c98c_5.json lists bin/fastspar_bootstrap and bin/fastspar_pvalues",
+            "inspect_elf: NEEDED libmkl_rt.so.2 (not libopenblas/armadillo like bin/fastspar)",
+            "find libmkl* under /usr returned [] -> libmkl_rt.so.2 is NOT present in the image",
+            "NEEDED libgomp.so.1 => OpenMP"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scnic@sha256:21913756d94b4c15d328075d56ffa2c1d9138d078d3b204f711d89398ccaed47",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scnic:0.6.6--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

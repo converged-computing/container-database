@@ -1,0 +1,186 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "onnxruntime",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.14/site-packages/onnxruntime/capi/libonnxruntime.so.1.29.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/pip wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/venv/lib/python3.14/site-packages/onnxruntime-1.29.0.dist-info/WHEEL: Generator: setuptools (83.0.0), Tag: cp314-cp314-manylinux_2_28_x86_64",
+            "dist-info name onnxruntime-1.29.0 (no +rocm local version)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "onnxruntime-ep-migraphx",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.14/site-packages/onnxruntime_ep_migraphx/libmigraphx-ep.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmigraphx_c.so.3",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/pip wheel (AMD UFB CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "UFB_MANIFEST: repo https://github.com/onnxruntime/onnxruntime-ep-amdgpu.git commit 7d4bda2ff194296e50cd747503702fcb63c87cfa",
+            "UFB_MANIFEST: rocm: 10.1.0, rocm_sdk: 10.1.0rc3, python 3.14.7, glibc 2.28, core_image ufb_core_manylinux_ml2_28_py3.14_gfx_906_rocm10.1.0rc3",
+            "UFB_MANIFEST arch: gfx906;gfx908;gfx90a;gfx942;gfx950;gfx1030;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1200;gfx1201",
+            "direct_url.json: onnxruntime_ep_migraphx-1.0.0+rocm10.1.0-cp314-cp314-manylinux_2_28_x86_64.whl"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../migraphx_libs",
+          "$ORIGIN/../_rocm_sdk_libraries/lib",
+          "$ORIGIN/../_rocm_sdk_devel/lib",
+          "$ORIGIN/../_rocm_sdk_core/lib",
+          "$ORIGIN/../onnxruntime/capi",
+          "/opt/rocm/lib",
+          "/opt/rocm/extras-10/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.14/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libtorch_rocshmem.so",
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "libhiprtc.so.7",
+          "libhipblas.so.3",
+          "libhipfft.so.0",
+          "libhiprand.so.1",
+          "libhipsparse.so.4",
+          "libhipsolver.so.1",
+          "librocsolver.so.0",
+          "libhipsparselt.so.0",
+          "libaotriton_v2.so.0.14.50",
+          "librccl.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux CI, amdclang/hipcc toolchain)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: torch-2.12.0+rocm10.1.0.dist-info",
+            "torch/version.py: __version__='2.12.0+rocm10.1.0', hip='7.16.26385', rocm='10.1.0', cuda=None, git_version=d0d6373148ec6cdb1e11e9d9379a22cf1f8fe2e7",
+            "inspect_elf device_code: .hip_fatbin + .hipFatBinSegment present",
+            "runpath references /opt/python/cp314-cp314/lib/python3.14/site-packages/_rocm_sdk_devel/lib (rocm-sdk wheel build env)",
+            "scan_strings gfx targets: gfx9, gfx950, gfx11, gfx12, gfx93, gfx91 families"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/_internal/cpython-3.14.0b1/lib/python3.14/site-packages/_rocm_sdk_devel/lib",
+          "/opt/python/cp314-cp314/lib/python3.14/site-packages/_rocm_sdk_devel/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "rocm/onnxruntime@sha256:f98e7a201afe8bdd0ba6621042991024c63ead09607ec840d057a29bb6cb4892",
+      "pulled_by_us": false,
+      "reference": "docker.io/rocm/onnxruntime:rocm10.1.0_ub22.04_ort1.29_torch2.12.0_py3.14",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

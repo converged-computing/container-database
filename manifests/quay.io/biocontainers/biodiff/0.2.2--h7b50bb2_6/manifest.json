@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "biodiff",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/biodiff",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libperl.so",
+          "libc.so.6",
+          "libcrypt.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libresolv.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/biodiff-0.2.2-h7b50bb2_6.json lists only bin/biodiff, bin/udiff2vcf and two man pages - no ELF objects",
+            "/usr/local/bin/biodiff is a POSIX /bin/sh script wrapping perl + diff + udiff2vcf",
+            "/usr/local/bin/udiff2vcf is a #!/usr/bin/env perl script",
+            "inspect_elf /usr/local/bin/perl -> amd64 ET_DYN, NEEDED libperl.so, libc.so.6, RPATH $ORIGIN/../lib",
+            "inspect_elf libperl.so -> NEEDED libpthread, libdl, libm, libcrypt.so.2, libc; RPATH /usr/local/lib + conda feedstock build_artifacts path",
+            "inspect_elf /usr/bin/diff (GNU diffutils, base image) -> amd64, NEEDED libm, libresolv, libc",
+            "no libcudart/libamdhip64/libmpi/libfabric anywhere in /usr/local/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/perl5/5.32/core_perl/CORE",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/biodiff@sha256:3e6bb31ad454fbae7380af68e7f2e80515a4508b87804da07e04d32558db763b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/biodiff:0.2.2--h7b50bb2_6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

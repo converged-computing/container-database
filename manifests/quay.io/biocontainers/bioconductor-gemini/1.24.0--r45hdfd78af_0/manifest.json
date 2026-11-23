@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-gemini (GEMINI 1.24.0, pure-R package on R 4.5.2 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "conda-forge gcc 10.4.0-19",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda-managed prefix (detect_provenance: build_system=conda)",
+            "/usr/local/conda-meta/bioconductor-gemini-1.24.0-r45hdfd78af_0.json: noarch_generic, subdir=noarch, file list contains only .R/.rdb/.rdx/.rda/.html -> no compiled objects",
+            "/usr/local/lib/R/library/gemini/DESCRIPTION: 'NeedsCompilation: no', 'Built: R 4.5.2', Bioconductor 3.22, git_last_commit 3da3898",
+            "find *.so under /usr/local/lib/R/library/gemini -> [] (no package shared objects)",
+            "inspect_elf /usr/local/lib/R/bin/exec/R -> NEEDED [libR.so, libc.so.6]",
+            "inspect_elf /usr/local/lib/R/lib/libR.so -> NEEDED [libblas.so.3, libm, libreadline.so.8, libpcre2-8, libdeflate, libzstd, liblzma, libbz2, libz, librt, libdl, libiconv, libicuuc.so.75, libicui18n.so.75, libgomp.so.1, libpthread, libc]",
+            "libblas.so.3 resolves to /usr/local/lib/libopenblasp-r0.3.30.so (SONAME libopenblas.so.0, pthread-threaded OpenBLAS, needs libgfortran.so.5)",
+            "libgomp.so.1 in libR.so NEEDED -> OpenMP shared-memory threading available",
+            "scan_strings libR.so -> 'GCC: (conda-forge gcc 10.4.0-19)', -O2, -march=x86-64, -mtune=generic",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local/lib -> [] (no GPU runtime, no MPI, no libfabric/EFA)",
+            "device_code empty on exec/R and libR.so -> no embedded CUDA fatbin / HIP code objects"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-gemini@sha256:fd444e84d3ae74d5cb3e859f5b59b52cf74e2e0cd8dad021fef4a31ba9ce6471",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-gemini:1.24.0--r45hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

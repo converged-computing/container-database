@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CPython interpreter 3.11.15 (only compiled runtime in the scenescape-camcalibration sources image; no camcalibration application binary present)",
+        "arch": "amd64",
+        "binary": "/tmp/pyroot/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (CPython configure/make)",
+          "compiler": "clang",
+          "compiler_version": "",
+          "evidence": [
+            "/tmp/pyroot/lib/python3.11/_sysconfigdata__linux_x86_64-linux-gnu.py: CONFIG_ARGS, CC='clang -pthread', CFLAGS, LLVM_PROFDATA=/tools/llvm/bin/llvm-profdata",
+            "inspect_elf /tmp/pyroot/bin/python3.11: NEEDED only libc/libm/libpthread/libdl/librt/libutil, rpath $ORIGIN/../lib, no device_code",
+            "strings: 'GCC: (GNU) 15.2.0', 'clang version 22.1.3', '-march=x86-64', '3.11.15'"
+          ],
+          "flags": [
+            "-O3",
+            "-flto",
+            "-fprofile-instr-use=code.profclangd (PGO)",
+            "-fstack-protector",
+            "-fstack-clash-protection",
+            "-D_FORTIFY_SOURCE=2",
+            "-fno-omit-frame-pointer",
+            "-fPIC",
+            "-march=x86-64 (baseline)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "intel/scenescape-camcalibration@sha256:1fb43933e46c823df5dbc7efae3cea6d823e2eb04c23797c1c29861450d4ab6f",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/scenescape-camcalibration:v2025.2-sources",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

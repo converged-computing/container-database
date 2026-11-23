@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "adapt",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10 (entry points: /usr/local/bin/design.py, design_naively.py, analyze_coverage.py, pick_test_targets.py)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/history: '+conda-forge/linux-64::tensorflow-2.11.0-cpu_py310hd1aba9c_0' and '+file:///...conda-bld/noarch::adapt-1.6.0-pyhdfd78af_0'",
+            "detect_provenance /usr/local -> build_system=conda (/usr/local/conda-meta)",
+            "inspect_elf _pywrap_tensorflow_internal.so NEEDED = libtensorflow_framework, libgrpc, libprotobuf, libcurl, libjpeg, libpng, libz, libstdc++ - no GPU runtime, device_code=[]",
+            "inspect_elf libtensorflow_framework.so.2 device_code=[] , no GPU runtime in NEEDED",
+            "find libcudart*/libmpi*/libfabric*/libamdhip64* under /usr/local -> empty",
+            "find *.so under site-packages/adapt -> empty (pure Python, no compiled extensions)",
+            "note: literal strings 'cuda'/'gfx9'/'XLA' appear in the TF blob but are inert device-registry symbols - no GPU linkage or embedded device code backs them"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/adapt@sha256:3a5f50552e7fdf37ade4b4ff36c0440291ed94a61a4750970258362b19eda343",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/adapt:1.6.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

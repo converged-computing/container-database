@@ -1,0 +1,210 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "FreeBindCraft (OpenMM HIP relax/minimization platform)",
+        "arch": "amd64",
+        "binary": "/opt/miniforge3/lib/python3.10/site-packages/OpenMM.libs/lib/plugins/libOpenMMHIP.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libOpenMM.so",
+          "libhiprtc.so.7",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream PyPI wheel (OpenMM-HIP-7 8.5.2) installed via pip/mamba",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/docker-recipes/env.yml pip deps: OpenMM==8.5.2, OpenMM-HIP-7==8.5.2, pdbfixer",
+            "inspect_elf: NEEDED libamdhip64.so.7 + libhiprtc.so.7 (kernels compiled at runtime via HIP RTC, hence no fatbin section)",
+            "scan_strings: gfx908/gfx90a/gfx94/gfx11 arch strings, -O3",
+            "sibling plugins libOpenMMAmoebaHIP.so/libOpenMMDrudeHIP.so/libOpenMMRPMDHIP.so link the same HIP stack",
+            "/opt/docker-recipes/Dockerfile ENV OPENMM_DEFAULT_PLATFORM=HIP, OPENMM_PLATFORM_ORDER=HIP,OpenCL,CPU"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FreeBindCraft (JAX/XLA ROCm GPU backend)",
+        "arch": "amd64",
+        "binary": "/opt/miniforge3/lib/python3.10/site-packages/jax_plugins/xla_rocm7/xla_rocm_plugin.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocprofiler-sdk-rocpd.so.1",
+          "librocprofiler-sdk-roctx.so.1",
+          "librocprofiler-sdk.so.1",
+          "librccl.so.1",
+          "libhipsolver.so.1",
+          "libhipsolver_fortran.so",
+          "librocsolver.so.0",
+          "libhipfft.so.0",
+          "libMIOpen.so.1",
+          "libamdhip64.so.7",
+          "librocprofiler-register.so.0",
+          "librt.so.1",
+          "libnuma.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream wheel (Bazel-built), installed via pip in conda base env",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/docker-recipes/env.yml pins jaxlib 0.6.0 + jax_rocm7_plugin/pjrt 0.6.0 ROCm wheels and jax==0.6.0",
+            "/opt/docker-recipes/Dockerfile FROM quay.io/pawsey/rocm-mpich-base:rocm7.0.2-mpich3.4.3-ubuntu24.04; ENV ROCM_PATH=/opt/rocm-7.0.2; JAX_PLATFORMS=rocm,cpu",
+            "inspect_elf: NEEDED libamdhip64.so.7, librccl.so.1, libMIOpen.so.1, libhipfft/hipsolver/rocsolver; RUNPATH /opt/rocm/lib",
+            "device_code sections .hip_fatbin/.hipFatBinSegment present",
+            "scan_strings gfx93/gfx13 target strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../rocm/lib",
+          "$ORIGIN/../../rocm/lib",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FreeBindCraft (CPU JAX/XLA fallback backend)",
+        "arch": "amd64",
+        "binary": "/opt/miniforge3/lib/python3.10/site-packages/jaxlib/xla_extension.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjax_common.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream Bazel-built manylinux2014 wheel (jaxlib 0.6.0), pip installed",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/docker-recipes/env.yml pip dep: jaxlib-0.6.0-cp310-cp310-manylinux2014_x86_64.whl + jax==0.6.0",
+            "inspect_elf: no HIP/CUDA libraries in NEEDED, no device_code sections -> CPU-only core",
+            "Bazel runfiles-style RUNPATH ($ORIGIN/../_solib_k8/...) confirms upstream Bazel wheel",
+            "JAX_PLATFORMS='rocm,cpu' in Dockerfile allows CPU fallback when no AMD GPU is visible"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_k8/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/lib_jax_17_shared_object.so.runfiles/__main__/_solib_k8/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/../",
+          "$ORIGIN/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FreeBindCraft (CPU helper executables: DAlphaBall/dssp/sc/FASPR)",
+        "arch": "amd64",
+        "binary": "/app/FreeBindCraft/functions/DAlphaBall.gcc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgmp.so.10",
+          "libm.so.6",
+          "libgfortran.so.5",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt binaries shipped in the FreeBindCraft v1.0.5 git repo (chmod +x in Dockerfile); DAlphaBall originally built under a Spack/GCC toolchain",
+          "compiler": "gcc 11.3.0 (Spack, linux-rhel8-x86_64_v2) for DAlphaBall; Debian GCC for dssp",
+          "compiler_version": "",
+          "evidence": [
+            "RPATH /ssoft/spack/syrah/v1/opt/spack/linux-rhel8-x86_64_v2/gcc-8.5.0/gcc-11.3.0-.../lib64 -> Spack-built gfortran toolchain",
+            "Dockerfile: chmod +x functions/dssp functions/sc functions/DAlphaBall.gcc after git clone of v1.0.5",
+            "dssp and sc inspect_elf: no NEEDED entries -> statically linked; dssp GCC note '(Debian 4.x)'",
+            "no HIP/CUDA linkage and no device code -> CPU-only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/ssoft/spack/syrah/v1/opt/spack/linux-rhel8-x86_64_v2/gcc-8.5.0/gcc-11.3.0-yrewh277xaqlocj7zcuxnv2m4fq4p3tw/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/freebindcraft@sha256:70c94b2307e3b7314a39b6953bcc9911d5c58a56a1e014a534ab359dc49b75c4",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/freebindcraft:v1.0.5_rocm7.0.2_nopyrosetta",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

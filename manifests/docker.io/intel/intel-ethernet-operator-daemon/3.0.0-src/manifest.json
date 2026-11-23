@@ -1,0 +1,93 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ethtool (bundled helper tool invoked by the daemon)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/ethtool",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmnl.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (distro RPM build)",
+          "compiler": "gcc (glibc/ELF dynamic, PIE)",
+          "compiler_version": "",
+          "evidence": [
+            "ET_DYN PIE with interpreter /lib64/ld-linux-x86-64.so.2",
+            "DT_NEEDED: libm, libmnl, libc only",
+            "/third-party-src/ethtool-6.7 source tree shipped for GPL compliance -> version 6.7"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "intel-ethernet-operator fwddp_daemon (firmware/DDP update daemon)",
+        "arch": "amd64",
+        "binary": "/fwddp_daemon",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go toolchain (go build)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.22.3",
+          "evidence": [
+            "ET_EXEC with no PT_INTERP and empty DT_NEEDED -> fully static link",
+            "strings: 'go1.22.3', 'GOARCH', 'GOOS', 'CGO_ENABLED', 'buildmode', 'build\\t-' (Go buildinfo block)",
+            "strings: 'intel-ethernet-operator' module path",
+            "/licenses/LICENSE.txt and /third-party-src present (src-flavored Intel operator image)"
+          ],
+          "flags": [
+            "static"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.3"
+    },
+    "reproduce": {
+      "digest": "intel/intel-ethernet-operator-daemon@sha256:8269863dbb57c72aada07beabc5610caae4e222a42972c308142ed9726f56ecd",
+      "pulled_by_us": false,
+      "reference": "docker.io/intel/intel-ethernet-operator-daemon:3.0.0-src",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,350 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bwa (metastrand alignment stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.3.0-2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric -> CPU-only, pthread-threaded (bwa mem -t $THREADS)",
+            "scan_strings: GCC (conda-forge gcc 13.3.0-2), -march=nocona -mtune=haswell (conda baseline x86-64)",
+            "/usr/local/conda-meta/bwa-0.7.19-h577a1d6_1.json"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-mtune=haswell",
+            "-O3",
+            "SSE2 path (sse strings)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (metastrand BAM stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic libhts.so.3 resolved via RPATH $ORIGIN/../lib; no GPU/MPI/fabric libs",
+            "/usr/local/conda-meta/samtools-1.23.1-ha83d96e_0.json and htslib-1.23.1-h633afcb_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metastrand (pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/metastrand",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_python package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metastrand-0.1.1-hdfd78af_0.json: noarch=python, package_type=noarch_python, channel conda-bld/noarch",
+            "/usr/local/bin/metastrand is a bash script (not ELF), dispatches share/metastrand/scripts/run_pipeline.sh",
+            "depends: bbmap>=39.52, bedtools>=2.31.1, bwa, htslib>=1.23, samtools>=1.23, sambamba>=1.0.1, subread>=2.1.1, numpy/pandas/scipy/pysam, python>=3.9"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "featureCounts / subread (metastrand counting stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/featureCounts",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "conda-forge gcc 13.3.0-2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: CPU-only linkage, no libcudart/libamdhip64/libmpi",
+            "scan_strings: -march=x86-64 (generic baseline), omp_/pthread symbols present",
+            "/usr/local/conda-meta/subread-2.1.1-h577a1d6_0.json"
+          ],
+          "flags": [
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sambamba (metastrand BAM utility)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/sambamba",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "liblz4.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "LDC (D compiler), per embedded strings",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: CPU-only linkage (libz/liblz4/pthread); no GPU/MPI/fabric libs",
+            "scan_strings: LDC/dmd runtime strings, sse4/avx2 code-path strings present",
+            "/usr/local/conda-meta/sambamba-1.0.1-he614052_4.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (metastrand strand-filter stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: C++ (libstdc++.so.6), CPU-only; no GPU/MPI/fabric libs",
+            "used by share/metastrand/scripts/dna_strand_filter.sh (bamtobed/intersect)",
+            "/usr/local/conda-meta/bedtools-2.31.1-h13024bc_3.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BBMap (metastrand repair.sh / pileup.sh stage, JVM)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/bbmap-39.81-1/bbtools.jar (launched via /usr/local/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda); Java bytecode jar + optional C JNI shared lib",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bbmap-39.81-h9b5c0a0_1.json; payload in /usr/local/opt/bbmap-39.81-1 (bbtools.jar, *.sh wrappers)",
+            "inspect_elf /usr/local/bin/java -> /usr/local/lib/jvm/bin/java, needs libjli.so only; openjdk-25.0.2-ha668962_0",
+            "optional native accelerator /usr/local/opt/bbmap-39.81-1/jni/libbbtoolsjni.so (CPU SIMD aligners, no GPU)",
+            "invoked by run_bwa.sh (repair.sh -Xmx4g) and run_DNA_counts.sh (pileup.sh -Xmx180g)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metastrand Python analysis stage (numpy/scipy/pandas on OpenBLAS)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.13/site-packages/numpy/_core/_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcblas.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge packages inside bioconda env)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: numpy links libcblas.so.3 -> conda libcblas/libblas 3.11.0 with openblas backend; no libcudart/libamdhip64, no MPI",
+            "/usr/local/conda-meta/libopenblas-0.3.32-pthreads_h94d23a6_0.json -> pthreads (not OpenMP) OpenBLAS variant",
+            "/usr/local/conda-meta/{numpy-2.4.3,scipy-1.17.1,pandas-3.0.2,pysam-0.23.3}*.json, python-3.13.13",
+            "used by compute_lambda.py / run_tpm_norm.py / merge_mgx_counts.py / binom_model.py"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/metastrand@sha256:8e9a24ef0a6d8794c36ba36acabb67737560863c5b349b2a332481444f7a546f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/metastrand:0.1.1--hdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

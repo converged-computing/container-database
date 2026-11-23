@@ -1,0 +1,164 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "geneocr-api (TensorFlow 2.9.1 inference engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/site-packages/tensorflow-2.9.1.dist-info/WHEEL",
+            "/geneocr-api/app/requirements.txt lists tensorflow==2.9.1",
+            "/geneocr-api/Dockerfile: FROM python:3.10-slim + pip install -r requirements.txt"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Clibtensorflow_Uframework_Uimport_Ulib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "geneocr-api (OpenCV image preprocessing)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/site-packages/cv2/cv2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libavcodec-65fa80df.so.58.134.100",
+          "libavformat-8ef5c7db.so.58.76.100",
+          "libavutil-9c768859.so.56.70.100",
+          "libswscale-e6451464.so.5.9.100",
+          "libQt5Widgets-e69d94fb.so.5.15.0",
+          "libQt5Gui-ba0a2070.so.5.15.0",
+          "libQt5Test-c38a5234.so.5.15.0",
+          "libQt5Core-39545cc7.so.5.15.0",
+          "libz.so.1",
+          "libopenblas-r0-f650aae0.3.3.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/geneocr-api/app/requirements.txt",
+            "vendored, name-mangled deps under $ORIGIN/../opencv_contrib_python.libs (auditwheel/manylinux)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../opencv_contrib_python.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "geneocr-api (Tesseract OCR engine, invoked via pytesseract)",
+        "arch": "amd64",
+        "binary": "/usr/bin/tesseract",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtesseract.so.4",
+          "liblept.so.5",
+          "libarchive.so.13",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/geneocr-api/Dockerfile: apt-get install tesseract-ocr libtesseract-dev tesseract-ocr-eng tesseract-ocr-script-latn",
+            "/geneocr-api/app/requirements.txt: pytesseract==0.3.9 (wrapper that execs this binary)",
+            "PIE dynamic exe, distro libs only (libtesseract.so.4 in /usr/lib/x86_64-linux-gnu)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "biocontainers/geneocr-api@sha256:62e0d5f3720ad879019d533336505194f9318c0f51a7382de2e747bd6bcc1ed2",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/geneocr-api:1.0_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,224 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes (assembly engine for GetOrganelle)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 9.5.0-16",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/spades-3.15.5-h95f258a_1.json",
+            "scan_strings spades-core: 'GCC: (conda-forge gcc 9.5.0-16) 9.5.0'",
+            "scan_strings spades-core: '-march=nocona' (conda x86-64 baseline, portable)",
+            "NEEDED libgomp.so.1 => OpenMP shared-memory threading",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED; no fatbin/device code sections"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-O2",
+            "openmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GetOrganelle (driver, noarch Python)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "librt.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/getorganelle-1.7.7.1-pyhdfd78af_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\"",
+            "pipeline entrypoints are .py scripts: /usr/local/bin/get_organelle_from_reads.py, get_organelle_from_assembly.py",
+            "declared depends: blast>=2.3, bowtie2>=2.3, spades>=3.9, numpy, scipy, sympy, pigz, tbb<=2020.2",
+            "/usr/local/conda-meta (detect_provenance: build_system=conda)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bowtie2 (read mapping engine for GetOrganelle)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libzstd.so.1",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda-forge gcc 10.4.0-16",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bowtie2-2.4.5-py310he297e0b_3.json",
+            "scan_strings bowtie2-align-s: 'GCC: (conda-forge gcc 10.4.0-16)'",
+            "scan_strings bowtie2-align-s: '-march=nocona'; runtime ISA strings sse2/avx2/popcnt",
+            "NEEDED libtbb.so.2 + libtbbmalloc.so.2 => Intel TBB threading (matches getorganelle 'tbb<=2020.2' pin)",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED; no device code sections"
+          ],
+          "flags": [
+            "-march=nocona"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastn, annotation/slimming engine for GetOrganelle)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxcleanup.so",
+          "libvalid.so",
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libgbseq.so",
+          "libxblast.so",
+          "libutrtprof.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxconnect.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.15.0-pl5321h6f7f691_1.json",
+            "inspect_elf blastn: NEEDED is entirely NCBI C++ Toolkit shared libs (libxblast, libseqdb, libxncbi, ...)",
+            "RPATH $ORIGIN/../lib, $ORIGIN/../lib/ncbi-blast+, $ORIGIN/../lib64 => relocatable conda prefix layout",
+            "no libcudart/libamdhip64/libmpi/libfabric in NEEDED; no device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+",
+          "$ORIGIN/../lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/getorganelle@sha256:8254b6f5591ee106d23d9c5841fb642b382ab784dad176a7244610d0e1f4b13d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/getorganelle:1.7.7.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "trilinos (installed solver library stack: Tpetra/MueLu/Belos/Kokkos)",
+        "arch": "amd64",
+        "binary": "/opt/trilinos/lib/libtpetra.so.13.5",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libkokkoskernels.so.13",
+          "libkokkoscore.so.13",
+          "libteuchoscomm.so.13",
+          "libepetra.so.13",
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libmpi.so.40",
+          "libamdhip64.so.5",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake/TriBITS, shared libs (Trilinos_BUILD_SHARED_LIBS=ON), version 13.5",
+          "compiler": "AMD clang 15.0.0 (ROCm 5.3.0) via OpenMPI mpicxx; C/Fortran = GNU",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/trilinos/lib/cmake/Trilinos/TrilinosConfig.cmake",
+            "/opt/trilinos/TrilinosRepoVersion.txt",
+            "inspect_elf of libtpetra.so.13.5 / libkokkoscore.so.13.5",
+            "no CUDA linkage: no libcudart in any NEEDED; only libamdhip64.so.5"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/trilinos/lib",
+          "/opt/mpi/ompi/lib",
+          "/opt/rocm-5.3.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "trilinos (benchmark_krylov driver)",
+        "arch": "amd64",
+        "binary": "/benchmark/benchmark_krylov.exe",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.5",
+            "librocblas.so.0"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librocsparse.so.0",
+          "librocblas.so.0",
+          "libamdhip64.so.5",
+          "libmpi.so.40",
+          "libmuelu.so.13",
+          "libifpack2.so.13",
+          "libbelos.so.13",
+          "libtpetra.so.13",
+          "libkokkoskernels.so.13",
+          "libkokkoscore.so.13",
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake/TriBITS (Trilinos 13.5)",
+          "compiler": "AMD clang 15.0.0 (ROCm 5.3.0 hipcc) driven via OpenMPI mpicxx",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/trilinos/lib/cmake/Trilinos/TrilinosConfig.cmake",
+            "inspect_elf NEEDED/RUNPATH of /benchmark/benchmark_krylov.exe",
+            "strings: gfx906/gfx908/gfx90a, 'AMD clang', 'clang version 15.0.0', 'rocm-5.3.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/trilinos/lib",
+          "/opt/mpi/ompi/lib",
+          "/opt/rocm-5.3.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "amdih/trilinos@sha256:0fee29b2ff7a3e79d30f25c46d4a362a9004120eb4c5936291387c65ca1997e5",
+      "pulled_by_us": false,
+      "reference": "docker.io/amdih/trilinos:1.7",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

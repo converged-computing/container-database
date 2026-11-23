@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "microbiomeutil-data (MicrobiomeUtil 16S reference database; data-only, no compiled binary)",
+        "arch": "amd64",
+        "binary": "/usr/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libcrypt.so.1"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) - biocontainers repackaging of Debian Med microbiomeutil-data v20101212dfsg1-2",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/microbiomeutil-data.list contains only /usr/share data + docs, no files under /usr/bin, /usr/lib or /usr/local",
+            "detect_provenance on /usr/share/microbiomeutil-data and /usr/share/doc/microbiomeutil-data: build_system=unknown, no compiler/flags evidence (no compiled objects)",
+            "find kind=elf under /usr/share returned [] - package ships no ELF at all",
+            "/usr/share/microbiomeutil-data/RESOURCES holds rRNA16S.gold.fasta (8.7MB), rRNA16S.gold.NAST_ALIGNED.fasta (40MB), legacy NCBI BLAST indices (.nhr/.nin/.nsq) and cdbfasta .cidx indices",
+            "Only executable content is Perl: RESOURCES/genus_counter.pl (#!/usr/bin/perl) and example runMe.sh scripts",
+            "examples/ChimeraSlayer/runMe.sh invokes /usr/lib/ChimeraSlayer/ChimeraSlayer.pl, which is ABSENT (list_dir /usr/lib/ChimeraSlayer -> empty): the compute tools live in the separate microbiomeutil package",
+            "/usr/bin/perl is the Debian 5.28.1 interpreter from the base image (debian buster, gcc-8 in /usr/share/gcc-8)",
+            "/usr/bin and /usr/lib contain only base-OS utilities and libraries - no BLAST, cdbfasta, MPI, or GPU runtimes",
+            "copyright: upstream http://microbiomeutil.sourceforge.net/, Broad Institute, BSD-3-clause"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "biocontainers/microbiomeutil-data@sha256:60460c9c8a605f7d62ad276c894f887a363680550bdce1d93fe2679b5eeff385",
+      "pulled_by_us": false,
+      "reference": "docker.io/biocontainers/microbiomeutil-data:v20101212dfsg1-2-deb_cv1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

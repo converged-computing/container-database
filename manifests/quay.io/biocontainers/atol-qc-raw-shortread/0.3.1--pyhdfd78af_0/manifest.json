@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools 1.23 (CRAM/BAM engine used by the pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64 samtools-1.23-h96c455f_0)",
+          "compiler": "gcc 13.4.0 (conda-forge)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.23-h96c455f_0.json: channel https://conda.anaconda.org/bioconda/linux-64, subdir linux-64, depends htslib >=1.23,<1.24, libgcc >=13, ncurses, libzlib",
+            "conda-bld prefix placeholder /opt/conda/conda-bld/samtools_1765917324003/_h_env_placehold...",
+            "scan_strings on binary: 'GCC: (conda-forge gcc 13.4.0-16)', '-march=nocona', '-mtune=haswell', '-O2'",
+            "inspect_elf: dynamically linked to libhts.so.3 (htslib 1.23 conda pkg), RPATH $ORIGIN/../lib"
+          ],
+          "flags": [
+            "-O2",
+            "-march=nocona",
+            "-mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BBMap/BBTools 38.95 (bbduk/reformat/repair/dedupe steps; JVM + optional JNI native kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/bbmap-38.95-1/jni/libbbtoolsjni.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda linux-64 bbmap-38.95-h5c4e2a8_1)",
+          "compiler": "gcc (SUSE Linux) - prebuilt JNI object shipped by upstream BBTools",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bbmap-38.95-h5c4e2a8_1.json: channel bioconda/linux-64, depends openjdk >=7.0, pbzip2, samtools, libgcc-ng >=10.3.0, bzip2",
+            "bbmap payload is Java bytecode: /usr/local/opt/bbmap-38.95-1/current/**/*.class with shell launchers in /usr/local/bin (bbduk.sh, reformat.sh, repair.sh, dedupe.sh)",
+            "native JNI library /usr/local/opt/bbmap-38.95-1/jni/libbbtoolsjni.so plus .o objects (MultiStateAligner11tsJNI, BBMergeOverlapper, BandedAlignerJNI, IceCreamAlignerJNI)",
+            "scan_strings on libbbtoolsjni.so: 'GCC: (SUSE Linux)', string 'omp' present, no CUDA/HIP fatbin",
+            "JVM: /usr/local/bin/java -> /usr/local/lib/jvm/bin/java (openjdk 25.0.1), NEEDED libjli.so, libc.so.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "atol-qc-raw-shortread (Snakemake pipeline driver, 0.3.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/atol-qc-raw-shortread",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda noarch_python package atol-qc-raw-shortread-0.3.1-pyhdfd78af_0)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/atol-qc-raw-shortread-0.3.1-pyhdfd78af_0.json: \"noarch\": \"python\", package_type noarch_python, channel file:///opt/mambaforge/envs/bioconda/conda-bld/noarch",
+            "entrypoint /usr/local/bin/atol-qc-raw-shortread is a #!/usr/local/bin/python3.12 script calling atol_qc_raw_shortread.__main__:main",
+            "workflow Snakefile at /usr/local/lib/python3.12/site-packages/atol_qc_raw_shortread/workflow/Snakefile shells out to samtools import/index/flagstat and bbduk.sh/reformat.sh/repair.sh/dedupe.sh",
+            "declared deps: bbmap <=38.95, samtools >=1.23, snakemake >=9.11.6, pandas, python 3.12",
+            "linkage read from the interpreter ELF /usr/local/bin/python3.12 (amd64, no GPU/MPI/libfabric libs)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/atol-qc-raw-shortread@sha256:e3cbb23d454666f963473c5daf3f6f7e2fbb1cf76c975d08764cbdd2ba1ee870",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/atol-qc-raw-shortread:0.3.1--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

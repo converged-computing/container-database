@@ -1,0 +1,164 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HH-suite (hhblits/hhsearch/hhalign, OpenFold MSA pipeline)",
+        "arch": "amd64",
+        "binary": "/opt/hhsuite/bin/hhblits",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "prebuilt upstream static release tarball (not compiled in image)",
+          "compiler": "GCC 5.4.0 (static, x86-64)",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC with zero NEEDED entries and no interpreter -> fully static binary",
+            "strings: 'HH-suite', 'hhsuite'; 'GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.12) 5.4.0' - much older toolchain than the Ubuntu 24.04 base",
+            "AppleDouble artefacts (/opt/hhsuite/._bin, ._LICENSE) indicate an unpacked downloaded tarball",
+            "_omp variants present (hhblits_omp/hhsearch_omp/hhalign_omp) -> OpenMP thread parallel, no MPI variant installed"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ESMFold/OpenFold (PyTorch ROCm backend)",
+        "arch": "amd64",
+        "binary": "/opt/miniforge3/lib/python3.9/site-packages/torch/lib/libtorch_hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so",
+            "librccl.so",
+            "librocblas.so"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_hip.so",
+          "libMIOpen.so",
+          "libhiprtc.so",
+          "libhipblas.so",
+          "libhipfft.so",
+          "libhiprand.so",
+          "libhipsparse.so",
+          "libhipsolver.so",
+          "libaotriton_v2.so.0.9.2",
+          "librccl.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libpthread.so.0",
+          "librocblas.so",
+          "libhipblaslt.so",
+          "libamdhip64.so",
+          "libmagma.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt upstream ROCm wheel) inside conda/miniforge3 base env",
+          "compiler": "AMD clang (hipcc, ROCm 6.3)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/miniforge3/lib/python3.9/site-packages/torch-2.7.0+rocm6.3.dist-info (also torchvision-0.22.0+rocm6.3, torchaudio-2.7.0+rocm6.3, pytorch_triton_rocm-3.3.0)",
+            "libtorch_hip.so NEEDED libamdhip64.so/librccl.so/libMIOpen.so/librocblas.so -> HIP/ROCm build, no libcudart",
+            "strings: 'AMD clang versiongit (https://github.com/RadeonOpenCompute...)', 'rocm-6.3.0'",
+            "vendored ROCm runtime bundled in torch/lib with RPATH $ORIGIN (self-contained, does not use /opt/rocm-6.3.3)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OSU Micro-Benchmarks 7.3 (MPICH+ROCm base-image validation stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.6",
+          "libmpi.so.12",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make) in /opt/docker-recipes/buildrocm-mpich-base.dockerfile",
+          "compiler": "gcc-12/g++-12 via mpicc/mpicxx",
+          "compiler_version": "",
+          "evidence": [
+            "recipe: OSU_CONFIGURE_OPTIONS='--prefix=/usr/local CC=mpicc CXX=mpicxx CFLAGS=-O3 --enable-rocm --with-rocm=/opt/rocm' + -D__HIP_PLATFORM_AMD__",
+            "NEEDED libmpi.so.12 -> MPICH ABI (MPICH 3.4.3 built with --with-device=ch4:ofi, lustre/ufs/nfs, /usr/local/bin/mpichversion,mpiexec present)",
+            "NEEDED libamdhip64.so.6 with RUNPATH /opt/rocm/lib64:/opt/rocm/lib -> host ROCm 6.3.3 at /opt/rocm",
+            "interconnect: libfabric 1.18.1 built in base (fi_info/fi_pingpong in /usr/local/bin) plus aws-ofi-rccl plugin; Setonix/Slingshot CXI env vars (FI_CXI_*, NCCL_SOCKET_IFNAME=hsn) baked in",
+            "mpi4py 3.1.5 (/usr/local/lib/python3.12/dist-packages/mpi4py) links libmpi.so.12 as well"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib64",
+          "/opt/rocm/lib",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/pawsey/esmfold_openfold@sha256:431562db370c584ac7ccfc8d0320541515fd67f1d5438ce2dfbac82eb878444f",
+      "pulled_by_us": false,
+      "reference": "quay.io/pawsey/esmfold_openfold:rocm6.3.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

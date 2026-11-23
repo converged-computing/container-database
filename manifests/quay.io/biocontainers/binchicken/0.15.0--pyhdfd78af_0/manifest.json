@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "binchicken",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/binchicken",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/binchicken-0.15.0-pyhdfd78af_0.json declares \"subdir\":\"noarch\", \"package_type\":\"noarch_python\", build \"pyhdfd78af_0\"",
+            "/usr/local/bin/binchicken is a 232-byte Python entry-point script with shebang #!/usr/local/bin/python3.11 calling binchicken.binchicken:main",
+            "detect_provenance on /usr/local reports build_system=conda (evidence /usr/local/conda-meta)",
+            "interpreter /usr/local/bin/python3.11 inspect_elf: amd64 ET_DYN, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib, device_code []",
+            "no GPU runtime present: find *cud* under /usr only matches libicudata.so.78 (ICU unicode data, not CUDA); no libcudart/libamdhip64 anywhere",
+            "no MPI: find *mpi* ELF under /usr returns empty; no libfabric/libefa",
+            "native compute deps are CPU-only Rust/C++ extensions: /usr/local/lib/libsourmash.so (NEEDED libstdc++/libgcc_s/librt/libpthread/libm/libdl/libc, RPATH $ORIGIN/, device_code []), sourmash_plugin_branchwater.cpython-311-x86_64-linux-gnu.so (same CPU-only set, RPATH $ORIGIN/../../.., device_code []), _polars_runtime.abi3.so (device_code [])",
+            "declared deps: snakemake-minimal >=9.22.0, sourmash 4.8.*, sourmash_plugin_branchwater 0.9.*, polars 1.36.*, pyarrow, pixi, parallel, pigz"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/binchicken@sha256:aa9785a7efd12610452a0f4cd6642ac3906029427484f8504ba9c356240685e5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/binchicken:0.15.0--pyhdfd78af_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}
