@@ -35,8 +35,8 @@ lookup followed by a policy choice on a cost and urgency curve. Joining a
 second dataset of 784K public HPC jobscripts prices that curve from the
 demand side: the median request costs $0.54 per performance-adjusted
 node-hour to satisfy, pinning a GPU model raises the price 8× over asking
-for cores, and for 46% of model-pinned demand no strictly native instance
-exists on either cloud. Agents appear
+for cores, and for one in six model-pinned requests no strictly native
+instance exists on either cloud. Agents appear
 throughout the system as assistants that manufacture and maintain facts, and
 never on the dispatch path, where they are orders of magnitude too slow. We
 release the database, the site, and the scoring tools as a standing instrument
@@ -367,6 +367,27 @@ not taken on faith: a `-verify` mode re-runs the naive per-pair engine
 and requires exact agreement, and the registered matchers (quotient,
 two-stage, exhaustive) are raced against each other on every benchmark.
 
+Fast compared to what? To answer that, we wired two established engines
+into the same matcher interface and made them solve the identical
+problem, under the rule that every matcher must return exactly the same
+answers (the benchmark fails loudly if any two disagree — which also
+cross-checks our code against implementations that share nothing with
+it). The first baseline is a relational database: DuckDB, with the match
+relation written as SQL over instance and GPU-child tables. The second is
+subgraph isomorphism, the formalism behind traversal-style matchers:
+each request–machine pair becomes a labelled-star embedding problem
+solved by VF2 (igraph's C implementation). Porting the problem to a
+subgraph solver is itself revealing. Everything countable has to be
+expanded into vertices, and everything ordered — capability floors,
+architecture wildcards, memory amounts — has to be pre-resolved into
+labels, because isomorphism can only test labels for equality. And VF2
+cannot refuse a request that is one core too big in reasonable time: all
+the core vertices look alike, so it retries every ordering of them, and
+refusal time grows factorially (34 seconds to refuse an 11-core request
+on a 10-core machine, measured). It needs the label-counting shortcut
+that stronger solvers build in before it can run at all. Section 5.3
+reports the measured gaps.
+
 ### 4.6 Where the agents are
 
 To make the division of labor explicit, the life of one container
@@ -528,22 +549,25 @@ the fleet priced). This is the first dollar-denominated picture of what
 being specific costs:
 
 - The median request costs **$0.54 per performance-adjusted node-hour** to
-  satisfy under a cheapest-choice policy, and 8.7% of demand runs in some
+  satisfy under a cheapest-choice policy, and 9.5% of demand runs in some
   degraded mode (shared CPU threads, slower networking) even under the
   cheapest choice.
 - Being specific is expensive. The median cost is **$0.20 for CPU-only
-  requests, $1.37 for requests that ask for some GPUs, and $1.58 for
+  requests, $1.18 for requests that ask for some GPUs, and $1.54 for
   requests that pin an exact GPU model** — an 8× jump from "some cores"
   to "this exact chip."
-- Pinning a model often cannot be honored at all: **46.2% of model-pinned
-  demand has no exactly-matching instance anywhere in the 1,847-type
-  fleet.** (The harvested AWS catalog has no A10G family, which sits
-  behind the most common pin; a newer-than-requested GPU is the only
-  option.) Where an exact match does exist, it costs a **median 3.1×
-  more** than the cheapest machine that is just as capable.
+- Pinning a model sometimes cannot be honored at all: **16% of
+  model-pinned demand has no exactly-matching instance anywhere in the
+  1,847-type fleet.** The stranded pins tell two stories: chips the
+  clouds no longer rent (K80, P100, P4 — pins outliving the hardware),
+  and the A10G-class family (compute capability 8.6), which the
+  harvested AWS catalog lacks entirely; in both cases a
+  newer-than-requested GPU is the only option. Where an exact match does
+  exist, it costs a **median 3.7× more** than the cheapest machine that
+  is just as capable.
 
 The frontier is what makes these statements possible. "No exact match
-exists" and "an exact match exists at 3.1× the price" are different points
+exists" and "an exact match exists at 3.7× the price" are different points
 on the same curve; a yes/no matcher would collapse them into the same
 answer. The degraded-mode multipliers are still estimates until [E2], but
 the dollar findings above compare exact-match choices and do not depend on
@@ -551,7 +575,7 @@ them.
 
 **What each pin costs, one at a time.** Because requests are structured,
 we can drop one constraint at a time and measure what comes back —
-machines, exact-match options, and dollars (`matchbox relax`, 5.6 seconds
+machines, exact-match options, and dollars (`matchbox relax`, 864 ms
 for all 32,078 shapes). Each dropped constraint tells a different story:
 
 ![What you get back when you drop one constraint from a request.
@@ -594,6 +618,32 @@ caching, on a fleet spanning two clouds. The agent that produced the
 facts needs a minute per image; the lookup that spends them needs
 microseconds. That gap is the paper's argument in one measurement.
 
+The baselines of Section 4.5 put those numbers in company. Every engine
+below returns the identical 15,939,260 matches; only the time differs:
+
+| Engine | One new request | All 32,078 requests |
+|---|---|---|
+| quotient (ours) | **60 µs, priced frontier** | **0.36 s** |
+| two-stage per-instance (ours) | ~31 µs, match only | 1.0 s |
+| DuckDB, query per request | 2.4 ms, match only | 77.5 s |
+| DuckDB, one batch join | — | 3.1 s (0.47 s hand-tuned) |
+| VF2 subgraph isomorphism | 9.4 ms, match only | (projected ~5 min) |
+
+Two honest observations. A columnar database handed the *whole batch* at
+once, plus the sensible hand optimization, lands within a factor of two
+of our batch time — but that optimization is precisely the quotient idea
+rediscovered in SQL (precompute the GPU-eligibility sums once per
+distinct constraint combination), and the join only answers yes/no; it
+does not grade, price, or pick. And per request — the number dispatch
+lives on — the database is 40× slower than our complete priced answer,
+and the subgraph solver 150× slower, both while doing strictly less
+work. The subgraph route also required us to hand it the counting
+shortcut it lacks (Section 4.5); general graph matching is not just
+slower here, it is the wrong shape for the problem. That is the point of
+Section 4.5 stated with measurements: traversal and general solvers
+belong *after* compilation, on the small residual problems, not in front
+of every request.
+
 ### 5.4 Planned experiments
 
 - **[E1] Selected-tier recall.** The claim verification of Section 5.2 audits
@@ -607,9 +657,11 @@ microseconds. That gap is the paper's argument in one measurement.
   many decisions flip when a field is masked; launches on sampled flipped
   pairs determine which side of each flip was right, converting flip counts
   into true mis-dispatch rates per field.
-- **[E4] Dispatch latency and the agent boundary.** Measure end-to-end
-  decision latency of the compiled path against (a) per-request graph
-  traversal and (b) an agent-in-the-loop baseline, across request rates.
+- **[E4] Dispatch latency and the agent boundary.** Partially done: the
+  compiled path is measured against a relational engine and a subgraph
+  solver on identical workloads (Section 5.3). What remains is (a) an
+  agent-in-the-loop dispatch baseline and (b) behavior under sustained
+  request rates rather than single-shot latency.
 
 ## 6. Discussion
 

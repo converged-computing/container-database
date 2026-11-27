@@ -150,6 +150,15 @@ instance type -> resources), not per-instance queries.
   *Learnings:* compiled verdicts answer the whole ecosystem in seconds on
   one node — the quantitative case that this layer belongs in front of
   traversal-time scheduling (Fluxion) rather than replacing it.
+  *Status (2026-11-27): largely done, in `matchbox` (paper §4.5/§5.3).*
+  Ablations = the exhaustive/twostage/quotient race. External baselines
+  racing as `match.Matcher` adapters with exact-agreement checks: DuckDB
+  (per-request 2.4 ms and one-shot join 3.1 s naive / 0.47 s staged) and
+  igraph VF2 (9.4 ms/request; the label-discretization blowup is
+  measured — factorial refusal, 34 s for one 11-on-10-core pair,
+  `matchbox/baselines/vf2_blowup.py`). Glasgow Subgraph Solver adapter
+  still open (needs a local build). DuckPGQ superseded by plain DuckDB
+  SQL (the relation is one join; no path queries needed).
 
 ## Assets to release
 
