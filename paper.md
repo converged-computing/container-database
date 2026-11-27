@@ -374,12 +374,14 @@ measured prediction error of the manifests.
 
 ### 5.1 Placement debt, measured (current results)
 
-Scoring all 12,868 images against all 1,847 instance types under strict
-(SASS) semantics. The scorer substitutes the measured per-binary target
-lists from Section 5.2's verification for the manifests' claimed lists on
-the 841 verified images, treats noarch artifacts as ISA-independent, lets
-32-bit x86 run on amd64 hosts, and treats missing fabric as a degraded rung
-rather than a filter:
+We scored every image against every instance type — 12,868 × 1,847 — and
+asked a strict question each time: does this binary carry code that this
+machine can run as-is? The scorer plays fair in both directions. It uses
+the measured code-target lists from Section 5.2 for the 841 verified
+images, because the manifests' own lists are summaries. It lets "noarch"
+artifacts (scripts and bytecode) run on any CPU. It lets 32-bit x86 run on
+amd64 machines. And it treats a missing fast network as a slowdown, never
+as a rejection.
 
 | Cohort | n | Median % of fleet | Median % of GPU types |
 |---|---|---|---|
@@ -388,28 +390,29 @@ rather than a filter:
 | ROCm | 132 | 0.0% | 0.0% |
 | CUDA+ROCm | 29 | 4.5% | 67.7% |
 
-Measured targets moved the numbers in both directions, and both movements
-are informative. The CUDA median rose (a median image reaches half the
-GPU-bearing types, up from 40% under claimed lists) because binaries ship
-code for more architectures than their manifests name — the summarization
-effect of Section 5.2, now paid back as feasibility. The ROCm median fell
-to zero because measured gfx lists eliminate presence-only optimism: 94 of
-132 ROCm images (71%) have no feasible instance at all.
+Using measured code targets instead of claimed ones moved the numbers in
+both directions, and each move teaches something. The CUDA number went up:
+the median image now reaches half the GPU types, up from 40%, because
+binaries carry code for more GPU generations than their manifests bother
+to name. The ROCm number fell to zero: 94 of the 132 ROCm images (71%)
+cannot land anywhere at all. Before, an image with an unreadable target
+list got the benefit of the doubt on any AMD device. Measurement removed
+the doubt, and the benefit went with it.
 
-Three findings stand out. The missing quarter for CPU-only images is ARM:
-amd64-only binaries cannot land on the Graviton and ARM types that now make
-up a quarter of the fleet, a measured tax on not building multi-arch. Among
-CUDA images with recoverable code targets (now 89% of the cohort, up from
-54% before verification repaired coverage), 23% carry no sm 9.0-or-newer
-code and so cannot run natively on the H100-and-newer devices that dominate
-current GPU fleets — and with PTX now measured rather than assumed, the JIT
-rescue turns out to be nearly mythical: exactly 3 of 339 accelerated images
-are saved by embedded PTX. And ROCm images target CDNA ISAs (gfx942,
-gfx908, gfx906) while the only AMD GPU type on either cloud is an RDNA
-workstation part, so AMD-targeted HPC containers have effectively nowhere
-to land on AWS or Google Cloud: a GPU monoculture measured from the
-binaries up, with direct consequences for anyone planning cloud burst
-capacity for an AMD-based site.
+Three findings stand out. First, a quarter of the fleet is ARM machines,
+and an amd64-only binary cannot land on any of them. That missing quarter
+is the measured price of not building multi-arch images. Second, among
+CUDA images whose code targets we can read (now 89% of the cohort, up from
+54% before verification), 23% carry no code for sm 9.0 or newer — the
+H100 class of GPU that clouds now buy. The supposed escape hatch is PTX,
+an intermediate form that the driver can re-compile for a newer GPU at
+startup. Now that we measure PTX instead of assuming it, the escape hatch
+turns out to be nearly a myth: exactly 3 of 339 accelerated images are
+saved by it. Third, ROCm images carry code for AMD's data-center GPUs
+(gfx942, gfx908, gfx906), but the only AMD GPU for rent on either cloud
+is a workstation part from a different family. AMD-targeted HPC containers
+have almost nowhere to land on AWS or Google Cloud. Anyone planning cloud
+burst capacity for an AMD-based site should know this before they need it.
 
 ![Feasibility of the ecosystem across the fleet. (a) Share of each cohort's
 images that can land on at least a given fraction of all 1,847 instance
@@ -425,116 +428,139 @@ needs classes and 27 capability classes, from 12,868 images and 1,847 types
 (the count rose from 114 when measured target lists replaced claimed ones —
 truth is slightly more diverse than summaries).
 
-**What each field is worth, without launching anything.** Because the scorer
-is cheap, we can already measure the dry half of the ablation question: mask
-one manifest field and count how many image-by-type placement decisions flip.
-Masking architecture flips 24% of all 23.8 million pairs and touches 95% of
-images; it is the field that protects everyone, by keeping amd64-only binaries
-off the quarter of the fleet that is ARM. Masking GPU linkage entirely flips
-1.9% of pairs but ruins all 339 accelerated images, admitting each to roughly
-three quarters of the fleet wrongly. Masking the GPU code targets flips few
-pairs in absolute terms (5,026) but changes the verdict on about 18 of the 92
-GPU-bearing types for each of the 272 affected images, and those are the
-expensive mistakes: GPU instances cost an order of magnitude more than the
-CPU types the other fields guard. Field importance is cohort-conditional, and
-the costly errors concentrate exactly where registry metadata is most silent.
+**What each field is worth, without launching anything.** Because the
+scorer is cheap, we can ask: if we blind it to one manifest field, how many
+of the 23.8 million image-by-machine decisions flip? Hiding the CPU
+architecture flips 24% of all decisions and touches 95% of images — it is
+the field that protects everyone, by keeping amd64-only binaries off the
+ARM quarter of the fleet. Hiding GPU linkage flips only 1.9% of decisions,
+but it ruins all 339 accelerated images, wrongly admitting each to about
+three quarters of the fleet. Hiding the GPU code targets flips the fewest
+decisions (5,026), but each one lands on a GPU machine — about 18 of the
+92 GPU types per affected image — and those are the expensive mistakes,
+because GPU machines cost ten times what CPU machines do. So each field
+matters to a different group, and the costly errors sit exactly where
+registry metadata says the least.
 What launches add to this picture [E3] is ground truth about which side of
 each flip was correct.
 
 ### 5.2 Verifying the manifests' claims
 
-The validation question for agent-extracted data is usually framed as "did
-the agent hallucinate?" We answer it directly and cheaply: re-open the image,
-find the claimed binary, and check every checkable claim against it with
-independent tooling (`docker create` and `cp` to extract files without
-executing anything, then `readelf`, `file`, and `cuobjdump`-style fatbin
-parsing). This checks existence, ELF architecture, direct dynamic
-dependencies, GPU and MPI library linkage, rpath/runpath, and embedded GPU
-code targets (SASS sm values, PTX presence, ROCm gfx ISAs).
+The first question anyone asks about agent-extracted data is: did the
+agent make things up? We answer it the direct way. We re-open the image,
+find each claimed binary, and check every claim we can check, using
+independent tools and never running anything (`docker create` and `cp` to
+pull files out, then `readelf`, `file`, and fatbin parsing). This checks
+that the file exists, its CPU architecture, the libraries it links, its
+GPU and MPI linkage, its search paths, and the GPU code baked inside it.
 
-On the CPU-only stratum, 97.3% of sampled images verify completely clean. On
-the MPI-linked stratum (20 images sampled across MPI flavors and
-namespaces), all 20 verify clean: of 287 claims, zero are refuted — every
-claimed MPI library is present and linked exactly as recorded, and the only
-non-ok verdicts are the wrapper-script and RPATH/RUNPATH mechanics described
-below. On the harder GPU-linked stratum — 339 images covering every CUDA-
-and ROCm-linked namespace, 325 of them still pullable and inspectable — 271
-images (83.4%) are completely clean, and of 5,975 individual claims, 113
-(1.9%) are refuted. The refutations are the interesting part, because they
-are not noise; they decompose almost entirely into four systematic causes:
+The results, by stratum. CPU-only images: 97.3% verify completely clean.
+MPI-linked images (20 sampled across MPI flavors): all 20 clean — 287
+claims, zero wrong. Every claimed MPI library is there, linked exactly as
+recorded. GPU-linked images are the hard case: of 339 sampled (325 still
+pullable), 271 (83.4%) are completely clean, and of 5,975 individual
+claims, 113 (1.9%) are refuted. Those 113 are the interesting part,
+because they are not random. Almost all of them come from four causes:
 
-1. **Tag drift, not hallucination.** Every one of the 51 refuted
-   file-existence claims is on a rolling tag (`:latest` and friends) whose
-   image was rebuilt between extraction and verification, moving
-   content-hashed install paths. On pinned tags, zero claimed files are
-   missing. The failure mode is the registry's mutability, not the agent's
-   imagination — and the remedy (record digests, not tags) is free.
-2. **One linkage confusion, 32 times.** Every refuted GPU-library claim is
-   the same mistake: listing `libcublasLt` as a direct dependency of a
-   framework library that actually loads it indirectly. The library is
-   present in every affected image; the error is about linkage mechanism and
-   has zero feasibility impact.
-3. **RPATH versus RUNPATH.** 384 claims say "rpath" where the ELF carries
-   RUNPATH, the modern linker default. We count these separately as swapped,
-   not refuted; the paths themselves are correct.
-4. **Wrapper scripts.** 21 architecture claims point at Python or shell
-   entry points and call them amd64. For placement these are effectively
-   noarch — less constrained than claimed, an error in the safe direction.
+1. **The image moved, not the agent.** All 51 "file does not exist"
+   failures are on rolling tags like `:latest`, where the image was
+   rebuilt after we profiled it and the install paths changed. On pinned
+   tags, zero claimed files are missing. The fix is free: record digests,
+   not tags.
+2. **One library mix-up, 32 times.** Every refuted GPU-library claim is
+   the same mistake: listing `libcublasLt` as a direct dependency when it
+   is actually loaded indirectly. The library is present in every affected
+   image. Nothing about placement changes.
+3. **Two names for the same thing.** 384 claims say "rpath" where the
+   binary actually uses RUNPATH, the modern default for the same job. The
+   paths themselves are correct, so we count these as swapped, not wrong.
+4. **Scripts called binaries.** 21 architecture claims point at Python or
+   shell launcher scripts and call them amd64. A script runs anywhere, so
+   the truth is less restrictive than the claim — an error in the safe
+   direction.
 
-Netting these out, genuinely wrong facts on pinned tags amount to roughly 8
-of 5,975 claims (0.13%).
+Take those out, and the genuinely wrong facts on pinned tags come to about
+8 claims out of 5,975 — 0.13%.
 
-The complement of refutation is *incompleteness*, and here the data supports
-a precision/recall framing rather than an error framing. Of GPU code-target
-claims where the binary's full target list is recoverable, 62% name a strict
-subset of what the binary actually ships: the binary embeds code for five to
-twelve architectures, the manifest names one or two, usually the newest. In
-every checkable case the named targets are present — the agent summarizes,
-it does not invent. The manifests are therefore high-precision and
-deliberately low-recall, which dictates how downstream consumers must treat
-them: a named capability can be trusted, an absent one cannot be inferred,
-and our scorer substitutes the measured per-binary target lists from this
-verification wherever they exist rather than treating claimed lists as
-complete.
+The other side of the coin is what the manifests leave out. Where we can
+read a binary's full list of GPU code targets, 62% of the manifests' lists
+name only part of it: the binary carries code for five to twelve GPU
+generations, and the manifest names one or two, usually the newest. In
+every case we could check, the named targets are really there. So the
+agent summarizes; it does not invent. That gives a simple rule for anyone
+using this data: trust what a manifest names, never assume its lists are
+complete, and use measured lists where they exist — which is exactly what
+our scorer does.
 
 ### 5.3 The demand side: what specificity costs
 
-Containers are supply-side evidence of what software needs. To measure the
-demand side we join a second dataset: 784,203 HPC jobscripts harvested from
-48,601 public repositories across six schedulers, each reduced to a canonical
-resource-request tree (RFC 14 jobspec semantics). Deduplication is dramatic:
-the 784K scripts collapse to 32,078 exact templates, the 429 most common of
-which cover half of all repository-weighted demand. The single largest
-template is the fully unconstrained request — some cores on some node —
-from 15.4K repositories; asking for nothing specific is the most common
-request in public computational science. Unconstrained counts are treated as
-elastic (fit anywhere, zero waste), never as unknowns.
+Containers show what software needs. To see what people *ask for*, we join
+a second dataset: 784,203 HPC jobscripts from 48,601 public repositories,
+across six schedulers, each reduced to a canonical resource-request tree
+(RFC 14 jobspec semantics). The deduplication is dramatic: 784K scripts
+collapse into 32,078 distinct request shapes, and the 429 most common
+shapes cover half of all repository-weighted demand. The single biggest
+shape is the request that asks for nothing specific — some cores on some
+node — from 15.4K repositories. Asking for nothing specific is the most
+common request in public computational science. We treat unstated counts
+as flexible (they fit anywhere and waste nothing), never as unknowns.
 
-Matching all templates against the two-cloud fleet (Section 4.5) and
-collapsing each row into a priced frontier using the November 2026 on-demand
-price snapshot (96.6% of the fleet priced) gives the first dollar-denominated
-picture of the specificity gradient:
+We matched every request shape against the two-cloud fleet (Section 4.5)
+and priced every match with the November 2026 on-demand snapshot (96.6% of
+the fleet priced). This is the first dollar-denominated picture of what
+being specific costs:
 
-- The demand-weighted median cost of satisfying a request under a min-cost
-  policy is **$0.54 per performance-adjusted node-hour**, and 8.7% of demand
-  rides a degraded rung (SMT oversubscription, TCP fallback) even under the
+- The median request costs **$0.54 per performance-adjusted node-hour** to
+  satisfy under a cheapest-choice policy, and 8.7% of demand runs in some
+  degraded mode (shared CPU threads, slower networking) even under the
   cheapest choice.
-- Specificity is expensive: median $/perf-hour is **$0.20 for CPU-only
-  requests, $1.37 for GPU-count requests, and $1.58 for GPU-model-pinned
-  requests** — an 8× gradient from "some cores" to "this exact accelerator."
-- Pinning a GPU model often cannot be satisfied natively at all: **46.2% of
-  model-pinned repository mass has no strictly native instance anywhere in
-  the 1,847-type fleet** (the harvested AWS catalog lacks the A10G family
-  behind the most common pin, and capability-upgraded substitutes are the
-  only option). Where a native instance does exist, it carries a **median
-  3.1× price premium** over the cheapest capability-equivalent pick.
+- Being specific is expensive. The median cost is **$0.20 for CPU-only
+  requests, $1.37 for requests that ask for some GPUs, and $1.58 for
+  requests that pin an exact GPU model** — an 8× jump from "some cores"
+  to "this exact chip."
+- Pinning a model often cannot be honored at all: **46.2% of model-pinned
+  demand has no exactly-matching instance anywhere in the 1,847-type
+  fleet.** (The harvested AWS catalog has no A10G family, which sits
+  behind the most common pin; a newer-than-requested GPU is the only
+  option.) Where an exact match does exist, it costs a **median 3.1×
+  more** than the cheapest machine that is just as capable.
 
-The frontier, not a feasible set, is what makes these statements possible:
-"no native instance" and "native at 3.1× the price" are different points on
-the same curve, and a boolean matcher would collapse them into the same
-answer. Degradation multipliers remain mechanism-derived estimates until
-[E2]; the dollar gradient and the native-scarcity findings are insensitive
-to them because they compare native rungs.
+The frontier is what makes these statements possible. "No exact match
+exists" and "an exact match exists at 3.1× the price" are different points
+on the same curve; a yes/no matcher would collapse them into the same
+answer. The degraded-mode multipliers are still estimates until [E2], but
+the dollar findings above compare exact-match choices and do not depend on
+them.
+
+**What each pin costs, one at a time.** Because requests are structured,
+we can drop one constraint at a time and measure what comes back —
+machines, exact-match options, and dollars (`matchbox relax`, 5.6 seconds
+for all 32,078 shapes). Each dropped constraint tells a different story:
+
+![What you get back when you drop one constraint from a request.
+(a) Median savings per performance-hour. (b) Median percentage points of
+the 1,847-type fleet regained. Dropping the exact GPU model saves no money
+under a cheapest-choice policy — but it is the pin that decides whether an
+exact match exists at all.](figures/relaxation_bars.png)
+
+- **Dropping the exact GPU model saves no money at the median (0%), but it
+  un-strands demand.** Of the model-pinned demand that has no exact match
+  anywhere in the fleet, dropping the pin cures 95%. The pin's cost is not
+  dollars; it is the difference between "native" and "nothing."
+- **Dropping the GPU vendor saves 29% of the bill.** Vendor loyalty, not
+  the model pin, is where the money is: once any capable accelerator with
+  enough devices qualifies, the cheapest choice gets 29% cheaper at the
+  median (10% of repository-weighted demand is affected).
+- **A hard fabric requirement is the single most expensive constraint:
+  dropping it saves 53% of the bill and regains 42 percentage points of
+  the fleet.** Machines with EFA-class networking are rare (Google Cloud's
+  catalog records none), so requiring the fabric shrinks the world more
+  than any other single word in a jobscript. Very few scripts say it
+  (0.1% of demand) — the ones that do pay heavily.
+- **Pinning a CPU architecture is almost unheard of in jobscripts** (23
+  shapes), unlike in container images, where the binary pins it for you.
+  That asymmetry is the point of joining the two datasets: scripts
+  under-specify exactly the things binaries hard-code.
 
 ### 5.4 Planned experiments
 

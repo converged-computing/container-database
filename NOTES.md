@@ -190,8 +190,29 @@ survey conclusions are inside MATCHING.md.
 ## How to talk to the user
 
 - Plain, simple language. No dense jargon walls, no academic phrasing in
-  chat. Explain like talking to an 8th grader; save the technical register
-  for the paper itself. (User correction, 2026-11-26.)
+  chat. Explain like talking to an 8th grader. (User correction,
+  2026-11-26.)
+- PAPER RESULTS TOO: user asked 2026-11-27 that all results be written
+  into the paper at an 8th-grade reading level. §5 rewritten that way;
+  keep new results in that register (short sentences, common words,
+  explain terms like PTX inline).
+- Commits: HER SIGN-OFF ONLY (`git commit -s`, Signed-off-by: vsoch).
+  No Claude attribution lines in commits. (User request, 2026-11-27.)
+
+## Relaxation study (cost of specificity, DONE 2026-11-27)
+
+- matchbox `relax` subcommand (commit aa35ffc): Template.Relax(dim) for
+  gpu_model / gpu_vendor / fabric / arch; tree never relaxed. Full sweep
+  5.6s. Driver `experiments/matching/waterfall.py` -> summary
+  `results/matching-relax-summary.json`; figure
+  `experiments/matching/plot_relax.py` -> `figures/relaxation_bars.*`.
+- Findings (repo-weighted medians, in paper §5.3): drop exact GPU model =
+  0% cheaper BUT cures 95.4% of no-native-anywhere demand; drop GPU
+  vendor = 29.3% cheaper (9.8% of demand affected); drop hard fabric =
+  53% cheaper + 41.6pp fleet regained (only 0.1% of demand carries it;
+  GCP records no EFA equivalent); arch pins in jobscripts ~nonexistent
+  (23 templates) — the asymmetry vs containers (binaries pin arch) is a
+  paper point.
 
 ## Context quirks
 
