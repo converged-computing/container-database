@@ -83,7 +83,8 @@ survey conclusions are inside MATCHING.md.
   are mechanism-derived ESTIMATES until [E2] (gpu upgraded 1.0, SMT 0.6,
   TCP 0.5). max_native = verdict 0 on EVERY ladder (an upgraded GPU is not
   native — that distinction is the cost-of-specificity result).
-- First M2 headlines (one region/cloud, on-demand): demand-weighted median
+- First M2 headlines (STALE — see "M2 headline corrections" below; kept
+  for history) (one region/cloud, on-demand): demand-weighted median
   $/perf under min-cost $0.54/hr; 8.7% of demand rides a degraded rung under
   min-cost; segment $/perf cpu-only $0.20 / gpu-count $1.37 / model-pinned
   $1.58; GPU-model-pinned demand: 46.2% of repo mass has NO strictly-native
@@ -241,6 +242,53 @@ survey conclusions are inside MATCHING.md.
   GCP records no EFA equivalent); arch pins in jobscripts ~nonexistent
   (23 templates) — the asymmetry vs containers (binaries pin arch) is a
   paper point.
+
+## M5 baselines (DONE 2026-11-27, paper §4.5 + §5.3)
+
+- External engines as `match.Matcher` adapters (matchbox
+  `pkg/match/extern.go`, workers in `matchbox/baselines/`, JSONL
+  protocol; `pip install duckdb igraph`). bench gained `-matchers`;
+  every raced matcher must return identical answers (and all do, incl.
+  full 32,078-template run: 15,939,260 matches everywhere).
+- Numbers: quotient 358ms full batch; DuckDB per-request 2.4ms (77.5s
+  total, 217x); DuckDB one-shot join (`baselines/duckdb_join.py` on
+  `matchbox export`) 3.1s naive / 465ms staged — the staging IS the
+  quotient idea in SQL (precompute gpu-eligible sums per distinct
+  vendor/floor). VF2 (igraph) 9.4ms/request; REQUIRES label-count
+  precheck: refusal of a cardinality-short pair is factorial (34s for
+  11-cores-on-10 target, growth factor = m; `baselines/vf2_blowup.py` —
+  note pattern must be smaller than whole target or VF2's total-count
+  precheck hides the blowup).
+- Glasgow Subgraph Solver adapter NOT done: cloning+building external
+  C++ was denied by the permission classifier. Needs user to build it
+  (cmake) or allow the clone; adapter would spawn per pair.
+- Per-request comparison for the paper: quotient 60µs PRICED FRONTIER vs
+  DuckDB 2.4ms / VF2 9.4ms match-only (40x / 150x).
+
+## M2 headline corrections (2026-11-27 — paper updated, NOTES §"First
+M2 headlines" above is STALE)
+
+- Old 46.2% no-native-for-pinned was inflated by the since-fixed
+  a100->8.6 caps bug. Current engine: ~15% (relax: 2,566/16,224 repos;
+  frontier view 14.6%). Paper now says "one in six / 16%". Stranded
+  pins decompose: cap 8.6 (A10G/A40 — absent from harvested AWS
+  catalog) + retired chips (K80, P100, P4).
+- Other refreshed values (from `experiments/matching/frontier_summary.py`
+  over matchbox frontiers.jsonl): degraded under min-cost 8.7 -> 9.5%;
+  gradient $0.20 / $1.18 / $1.54 (was /1.37/1.58); pinned native premium
+  3.1x -> 3.7x. $0.54 overall median unchanged. GPU grouping must be
+  tree-based ("gpu[" in node_shape), not signature-based.
+
+## Housekeeping (2026-11-27)
+
+- Retired pre-matchbox pipeline: topology_classes.py, verdicts.py,
+  frontier.py (git rm). KEPT: templates.py + caps.py (produce matchbox's
+  templates.jsonl input), waterfall.py, plot_relax.py, new
+  frontier_summary.py (aggregates matchbox output to §5.3 headlines).
+- experiments/PROTOCOL.md rewritten around the two validation layers
+  (static claim verification DONE vs execution E1-E3 planned); samples
+  pin digests (tag-drift lesson); H2 = recall audit on the free CPU
+  host; scoring uses `score_feasibility.py --verified`.
 
 ## Context quirks
 
