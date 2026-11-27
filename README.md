@@ -56,7 +56,7 @@ export SECRETARY_MODEL=<model name>   # optional; omit to use the Claude Code de
 Start with a small source and a few images, then look at the results before scaling up:
 
 ```bash
-python3 scripts/profile_catalog.py --backend aws --source dockerhub/amdih --limit 3
+python3 scripts/harvest.py --backend aws --source dockerhub/amdih --limit 3
 ```
 
 Use `--backend claude` for the Anthropic API. `--model` defaults to `$SECRETARY_MODEL`.
@@ -73,14 +73,14 @@ export SECRETARY_MODEL=us.anthropic.claude-opus-5
 docker login                      # Docker Hub, to avoid anonymous pull limits
 
 # 2. preview, then run every source
-python3 scripts/profile_catalog.py --backend aws --dry-run
-python3 scripts/profile_catalog.py --backend aws
+python3 scripts/harvest.py --backend aws --dry-run
+python3 scripts/harvest.py --backend aws
 
 # 3. rerun anything that failed
-python3 scripts/profile_catalog.py --backend aws --retry-failed
+python3 scripts/harvest.py --backend aws --retry-failed
 
 # 4. optional: the 17 NGC images that refuse anonymous pulls (after docker login nvcr.io)
-python3 scripts/profile_catalog.py --backend aws --refs catalog/refs-by-source/_anonymous_pull_denied.txt
+python3 scripts/harvest.py --backend aws --refs catalog/refs-by-source/_anonymous_pull_denied.txt
 
 # 5. build the index
 python3 scripts/build_index.py
@@ -93,17 +93,17 @@ Seventy-one E4S refs ship only arm64 or ppc64le images and are recorded as `skip
 Preview what will run without running it:
 
 ```bash
-python3 scripts/profile_catalog.py --backend aws --dry-run
+python3 scripts/harvest.py --backend aws --dry-run
 ```
 
 A suggested order is to run the smaller HPC sources first, then the biocontainers:
 
 ```bash
 for s in dockerhub/ecpe4s dockerhub/rocm dockerhub/amdih quay/pawsey ngc/hpc dockerhub/intel ngc/nvidia-hpc-label; do
-  python3 scripts/profile_catalog.py --backend aws --source "$s"
+  python3 scripts/harvest.py --backend aws --source "$s"
 done
-python3 scripts/profile_catalog.py --backend aws --source dockerhub/biocontainers
-python3 scripts/profile_catalog.py --backend aws --source quay/biocontainers
+python3 scripts/harvest.py --backend aws --source dockerhub/biocontainers
+python3 scripts/harvest.py --backend aws --source quay/biocontainers
 ```
 
 **Resuming.** Re-running the same command skips every image that already has a final status (`ok`, `skipped`, `skipped-arch`). Add `--retry-failed` to rerun `failed` and `timeout` images.
@@ -111,8 +111,8 @@ python3 scripts/profile_catalog.py --backend aws --source quay/biocontainers
 **Sharding across hosts.** Give each host its own slice with `--shard i/n`. The split uses a stable hash of the ref, and each shard appends to its own `status/profile.<i>-of-<n>.jsonl`, so results from all hosts can be committed together without conflicts:
 
 ```bash
-python3 scripts/profile_catalog.py --backend aws --shard 0/4   # host 1
-python3 scripts/profile_catalog.py --backend aws --shard 1/4   # host 2
+python3 scripts/harvest.py --backend aws --shard 0/4   # host 1
+python3 scripts/harvest.py --backend aws --shard 1/4   # host 2
 ```
 
 **Options.**
@@ -204,7 +204,7 @@ The instance role supplies the credentials, so no keys are needed. Then run the 
 tmux new -s profile
 . .venv/bin/activate && export SECRETARY_MODEL=<inference profile id>
 for s in dockerhub/amdih dockerhub/rocm quay/pawsey ngc/hpc dockerhub/ecpe4s dockerhub/intel ngc/nvidia-hpc-label dockerhub/biocontainers quay/biocontainers; do
-  python3 scripts/profile_catalog.py --backend aws --source "$s"
+  python3 scripts/harvest.py --backend aws --source "$s"
 done
 ```
 

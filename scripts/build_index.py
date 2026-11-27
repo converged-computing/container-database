@@ -9,7 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from profile_catalog import load_candidates, load_status  # noqa: E402
+from harvest import load_candidates, load_status  # noqa: E402
 
 
 def artifact_rows(ref, doc, source):
