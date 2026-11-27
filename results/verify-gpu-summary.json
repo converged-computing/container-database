@@ -1,0 +1,2191 @@
+{
+ "images": 325,
+ "clean": 271,
+ "excluded": {
+  "pull-failed": 10,
+  "create-failed": 4
+ },
+ "per_claim": {
+  "exists": {
+   "ok": 1200,
+   "refuted": 51
+  },
+  "arch": {
+   "ok": 1177,
+   "not-elf": 21,
+   "refuted": 2
+  },
+  "needed": {
+   "ok": 1068,
+   "indirect": 19,
+   "incomplete": 72,
+   "refuted": 4
+  },
+  "gfx_targets": {
+   "ok": 46,
+   "unverifiable": 106,
+   "incomplete": 157,
+   "refuted": 2
+  },
+  "gpu_libs": {
+   "ok": 434,
+   "indirect": 9,
+   "refuted": 32
+  },
+  "mpi_libs": {
+   "ok": 227,
+   "indirect": 1
+  },
+  "rpath": {
+   "swapped": 384,
+   "incomplete": 86,
+   "refuted": 17,
+   "ok": 527
+  },
+  "code_targets": {
+   "incomplete": 206,
+   "unverifiable": 82,
+   "ok": 40,
+   "refuted": 5
+  }
+ },
+ "refuted": [
+  {
+   "ref": "docker.io/amdih/gromacs:2022.3.amd1_174",
+   "binary": "/usr/local/gromacs/bin/gmx",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/../lib",
+     "/opt/rocm-5.3.0/lib",
+     "/opt/rocm/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN/../lib",
+     "/opt/rocm-5.3.0/lib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/biocontainers/cellpose:4.0.7_cv1",
+   "binary": "/usr/local/bin/cellpose -> /usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "docker.io/ecpe4s/cuda:latest",
+   "binary": "/usr/local/TensorRT-8.2.0.6/targets/x86_64-linux-gnu/bin/trtexec",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.11",
+    "libcublaslt.so.11",
+    "libcudart.so.11.0",
+    "libcudnn.so.8"
+   ],
+   "missing": [
+    "libcublaslt.so.11"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-x4ftxwsx4tiymppsruelrdgq4knj4cma/bin/gmx_mpi",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-x4ftxwsx4tiymppsruelrdgq4knj4cma/bin/gmx_mpi",
+   "detail": "emon: Could not find the file /spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-x4ftxwsx4tiymppsruelrdgq4knj4cma/bin/gmx_mpi in container 3c54dbc68759cf4ec2984bd584b38002fcde311da4483a2e0bbc1cfc91431d59"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-otecgdpapktozekse62lzbhj2ijuiuof/bin/lmp",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-otecgdpapktozekse62lzbhj2ijuiuof/bin/lmp",
+   "detail": "aemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-otecgdpapktozekse62lzbhj2ijuiuof/bin/lmp in container 3c54dbc68759cf4ec2984bd584b38002fcde311da4483a2e0bbc1cfc91431d59"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/cp2k-2026.1-muc7jdotf3okzyu6is7qaird5bwxsng4/bin/cp2k.psmp",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/cp2k-2026.1-muc7jdotf3okzyu6is7qaird5bwxsng4/bin/cp2k.psmp",
+   "detail": "aemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/cp2k-2026.1-muc7jdotf3okzyu6is7qaird5bwxsng4/bin/cp2k.psmp in container 3c54dbc68759cf4ec2984bd584b38002fcde311da4483a2e0bbc1cfc91431d59"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-jyrotqsrv45ux3gwlaz2amnvjiylyv5i/bin/pw.x",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-jyrotqsrv45ux3gwlaz2amnvjiylyv5i/bin/pw.x",
+   "detail": "n: Could not find the file /spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-jyrotqsrv45ux3gwlaz2amnvjiylyv5i/bin/pw.x in container 3c54dbc68759cf4ec2984bd584b38002fcde311da4483a2e0bbc1cfc91431d59"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-4jahxlzg44bqqc6pcqrvj2rwn7istgth/main/wrf.exe",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-4jahxlzg44bqqc6pcqrvj2rwn7istgth/main/wrf.exe",
+   "detail": "m daemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-4jahxlzg44bqqc6pcqrvj2rwn7istgth/main/wrf.exe in container 3c54dbc68759cf4ec2984bd584b38002fcde311da4483a2e0bbc1cfc91431d59"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/warpx-26.05-lz57q5gg5uoc7z4eu6dyw5ziwjsn6e3o/bin/warpx.3d.MPI.OMP.DP.PDP.OPMD.FFT.EB.QED",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/warpx-26.05-lz57q5gg5uoc7z4eu6dyw5ziwjsn6e3o/bin/warpx.3d.MPI.OMP.DP.PDP.OPMD.FFT.EB.QED",
+   "detail": " /spack/opt/spack/linux-x86_64_v3/warpx-26.05-lz57q5gg5uoc7z4eu6dyw5ziwjsn6e3o/bin/warpx.3d.MPI.OMP.DP.PDP.OPMD.FFT.EB.QED in container 3c54dbc68759cf4ec2984bd584b38002fcde311da4483a2e0bbc1cfc91431d59"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/openfoam-2512-wdqiw7s7ceasogivb66mm442crra6cj5/platforms/linux64GccDPInt32-spack/bin/simpleFoam",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/openfoam-2512-wdqiw7s7ceasogivb66mm442crra6cj5/platforms/linux64GccDPInt32-spack/bin/simpleFoam",
+   "detail": "/opt/spack/linux-x86_64_v3/openfoam-2512-wdqiw7s7ceasogivb66mm442crra6cj5/platforms/linux64GccDPInt32-spack/bin/simpleFoam in container 3c54dbc68759cf4ec2984bd584b38002fcde311da4483a2e0bbc1cfc91431d59"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/laghos-3.1-viohiapfk6rzv6keqhzylpgzm6qhthnm/bin/laghos",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/laghos-3.1-viohiapfk6rzv6keqhzylpgzm6qhthnm/bin/laghos",
+   "detail": "om daemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/laghos-3.1-viohiapfk6rzv6keqhzylpgzm6qhthnm/bin/laghos in container 3c54dbc68759cf4ec2984bd584b38002fcde311da4483a2e0bbc1cfc91431d59"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-2uqw25r3wxp4uwzukoyu3syjoll6mj2v/main/wrf.exe",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-2uqw25r3wxp4uwzukoyu3syjoll6mj2v/main/wrf.exe",
+   "detail": "m daemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-2uqw25r3wxp4uwzukoyu3syjoll6mj2v/main/wrf.exe in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-nqdofl5dxeaufk6angcuvuxdg5krn3wo/bin/gmx_mpi",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-nqdofl5dxeaufk6angcuvuxdg5krn3wo/bin/gmx_mpi",
+   "detail": "emon: Could not find the file /spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-nqdofl5dxeaufk6angcuvuxdg5krn3wo/bin/gmx_mpi in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-eqdmfcmhlhdrhtxgagqm3blvmdjd7bfg/main/wrf.exe",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-eqdmfcmhlhdrhtxgagqm3blvmdjd7bfg/main/wrf.exe",
+   "detail": "m daemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/wrf-4.7.1-eqdmfcmhlhdrhtxgagqm3blvmdjd7bfg/main/wrf.exe in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-aaoutazmfikegxronm3sisqhzxrhfe2n/bin/lmp",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-aaoutazmfikegxronm3sisqhzxrhfe2n/bin/lmp",
+   "detail": "aemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-aaoutazmfikegxronm3sisqhzxrhfe2n/bin/lmp in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/warpx-26.05-bhey2qhc7mfelnq2sejzbb3mkzdyemzr/bin/warpx.3d.MPI.OMP.DP.PDP.OPMD.FFT.EB.QED",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/warpx-26.05-bhey2qhc7mfelnq2sejzbb3mkzdyemzr/bin/warpx.3d.MPI.OMP.DP.PDP.OPMD.FFT.EB.QED",
+   "detail": " /spack/opt/spack/linux-x86_64_v3/warpx-26.05-bhey2qhc7mfelnq2sejzbb3mkzdyemzr/bin/warpx.3d.MPI.OMP.DP.PDP.OPMD.FFT.EB.QED in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/openfoam-2512-v6vgj2vkl7eje4nu5tmvu5ph22p67mqx/platforms/linux64GccDPInt32-spack/bin/simpleFoam",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/openfoam-2512-v6vgj2vkl7eje4nu5tmvu5ph22p67mqx/platforms/linux64GccDPInt32-spack/bin/simpleFoam",
+   "detail": "/opt/spack/linux-x86_64_v3/openfoam-2512-v6vgj2vkl7eje4nu5tmvu5ph22p67mqx/platforms/linux64GccDPInt32-spack/bin/simpleFoam in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-qakjssg2qlnzssitbqvebwm7m2b2bmiq/bin/pw.x",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-qakjssg2qlnzssitbqvebwm7m2b2bmiq/bin/pw.x",
+   "detail": "n: Could not find the file /spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-qakjssg2qlnzssitbqvebwm7m2b2bmiq/bin/pw.x in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/cp2k-2026.1-7qr4t4vazfovby3vfopv3l76gkc5iphh/bin/cp2k.psmp",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/cp2k-2026.1-7qr4t4vazfovby3vfopv3l76gkc5iphh/bin/cp2k.psmp",
+   "detail": "aemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/cp2k-2026.1-7qr4t4vazfovby3vfopv3l76gkc5iphh/bin/cp2k.psmp in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cpu:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/laghos-3.1-4vv5y6zhtp76mkhpjtzzpct772inqb6z/bin/laghos",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/laghos-3.1-4vv5y6zhtp76mkhpjtzzpct772inqb6z/bin/laghos",
+   "detail": "om daemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/laghos-3.1-4vv5y6zhtp76mkhpjtzzpct772inqb6z/bin/laghos in container 8f2e2092967ef3a432a0333bc5e502869bb66f23b526c37df480568757773eed"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda-rocky-x86_64:cuda90-26.11.1791500809",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-cq33uvwh2hecfxnfkbczgekmew6h567z/bin/lmp",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-cq33uvwh2hecfxnfkbczgekmew6h567z/lib",
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-cq33uvwh2hecfxnfkbczgekmew6h567z/lib64",
+     "/opt/mpi/pkgs/mpich-5.0.1/lib",
+     "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.1-czreltfca7ehpys3qvfcacuhgwipowgw/lib",
+     "/spack/opt/spack/linux-x86_64_v3/voropp-0.4.6-kxj4pq6tarmdbyk5otaaqxbanq55d3kd/lib",
+     "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-ixgw6th6a7jk225mzsbmualr45q56tcy/lib",
+     "/usr/local/cuda-12.9/lib64",
+     "/usr/local/cuda-12.9/lib64/stubs",
+     "/opt/rh/gcc-toolset-13/root/usr/lib/gcc/x86_64-redhat-linux/13"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-cq33uvwh2hecfxnfkbczgekmew6h567z/lib",
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-cq33uvwh2hecfxnfkbczgekmew6h567z/lib64",
+     "/opt/mpi/pkgs/mpich-5.0.1/lib",
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-cq33uvwh2hecfxnfkbczgekmew6h567z/lib",
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-cq33uvwh2hecfxnfkbczgekmew6h567z/lib64",
+     "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.1-czreltfca7ehpys3qvfcacuhgwipowgw/lib",
+     "/spack/opt/spack/linux-x86_64_v3/voropp-0.4.6-kxj4pq6tarmdbyk5otaaqxbanq55d3kd/lib",
+     "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-ixgw6th6a7jk225mzsbmualr45q56tcy/lib",
+     "/usr/local/cuda-12.9/lib64",
+     "/opt/rh/gcc-toolset-13/root/usr/lib/gcc/x86_64-redhat-linux/13"
+    ],
+    "runpath": []
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda-rocky9.6-x86_64:25.11-cuda120",
+   "binary": "/usr/local/visit/3.4.2/linux-x86_64/bin/engine_par",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "/home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-13.3/lib",
+     "/usr/local/lib",
+     "/home/visit/third-party/conduit/v0.9.2/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/vtk/9.2.6/linux-x86_64_gcc-13.3/lib64",
+     "/home/visit/third-party/ospray/3.0.0/linux-x86_64_gcc-13.3/ospray/lib64",
+     "/home/visit/third-party/mesagl/17.3.9/linux-x86_64_gcc-13.3/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "/home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-13.3/lib",
+     " /usr/local/lib /home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/conduit/v0.9.2/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/hdf5/1.8.14/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/szip/2.1/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/zlib/1.2.13/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/mfem/4.6/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/icet/77c708f9090236b576669b74c53e9f105eedbd7e/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/vtk/9.2.6/linux-x86_64_gcc-13.3/lib64",
+     "/home/visit/third-party/python/3.9.18/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/ospray/3.0.0/linux-x86_64_gcc-13.3/ospray/lib64",
+     "/home/visit/third-party/mesagl/17.3.9/linux-x86_64_gcc-13.3/lib",
+     "/home/visit/third-party/llvm/6.0.1/linux-x86_64_gcc-13.3/lib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-4p4crremhy33kpx7y6y32occhwzib3ww/bin/gmx_mpi",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-4p4crremhy33kpx7y6y32occhwzib3ww/bin/gmx_mpi",
+   "detail": "emon: Could not find the file /spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-4p4crremhy33kpx7y6y32occhwzib3ww/bin/gmx_mpi in container 5b605fee560b3783c18afd35deeba1f890543b8f25058691c44f1e0b06a8593c"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-oyabsrvdq4ocrwgqasotltg4vez3glqe/bin/lmp",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-oyabsrvdq4ocrwgqasotltg4vez3glqe/bin/lmp",
+   "detail": "aemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-oyabsrvdq4ocrwgqasotltg4vez3glqe/bin/lmp in container 5b605fee560b3783c18afd35deeba1f890543b8f25058691c44f1e0b06a8593c"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda-rocky:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-jf5y4o4nc6nd2ciowtnm35aikhxi4rtw/bin/cp2k.psmp",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-jf5y4o4nc6nd2ciowtnm35aikhxi4rtw/bin/cp2k.psmp",
+   "detail": "aemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-jf5y4o4nc6nd2ciowtnm35aikhxi4rtw/bin/cp2k.psmp in container 5b605fee560b3783c18afd35deeba1f890543b8f25058691c44f1e0b06a8593c"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda-x86_64:cuda90-26.11.1791498933",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/bin/lmp",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/lib",
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/lib64",
+     "/opt/mpi/pkgs/mpich-5.0.1/lib",
+     "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.0-7gu2miwwmkoy2hgaieki2xgj6xnlggmw/lib",
+     "/spack/opt/spack/linux-x86_64_v3/voropp-0.4.6-gznqfgny76mh5bfao5ifvrz7y7m3b7m4/lib",
+     "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-e7i4vgsbu7ia7kr3mvmywmrgkjqkxb65/lib",
+     "/usr/local/cuda-12.9/lib64",
+     "/usr/local/cuda-12.9/lib64/stubs"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/lib",
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/lib64",
+     "/opt/mpi/pkgs/mpich-5.0.1/lib",
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/lib",
+     "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.6-wikrw2uuzaajfjim3qs7senjmweorhri/lib64",
+     "/spack/opt/spack/linux-x86_64_v3/gcc-runtime-13.3.0-7gu2miwwmkoy2hgaieki2xgj6xnlggmw/lib",
+     "/spack/opt/spack/linux-x86_64_v3/voropp-0.4.6-gznqfgny76mh5bfao5ifvrz7y7m3b7m4/lib",
+     "/spack/opt/spack/linux-x86_64_v3/fftw-3.3.11-e7i4vgsbu7ia7kr3mvmywmrgkjqkxb65/lib",
+     "/usr/local/cuda-12.9/lib64"
+    ],
+    "runpath": []
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-btxcizwgwh5pxdeni64adq5gm4x5vrv2/bin/gmx_mpi",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-btxcizwgwh5pxdeni64adq5gm4x5vrv2/bin/gmx_mpi",
+   "detail": "emon: Could not find the file /spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-btxcizwgwh5pxdeni64adq5gm4x5vrv2/bin/gmx_mpi in container a2a802f7d6340c0a5577fdecfc16a49054023abeab37e84fe9c3ed0b5f0ac669"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-lrn54wxn2xqywxgv2svftinbafkglx5e/bin/cp2k.psmp",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-lrn54wxn2xqywxgv2svftinbafkglx5e/bin/cp2k.psmp",
+   "detail": "aemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/cp2k-2025.2-lrn54wxn2xqywxgv2svftinbafkglx5e/bin/cp2k.psmp in container a2a802f7d6340c0a5577fdecfc16a49054023abeab37e84fe9c3ed0b5f0ac669"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-cuda:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-v4ysjlthyjpqxoi5o4kg3vvdotpspijz/bin/lmp",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-v4ysjlthyjpqxoi5o4kg3vvdotpspijz/bin/lmp",
+   "detail": "aemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/lammps-20250722.3-v4ysjlthyjpqxoi5o4kg3vvdotpspijz/bin/lmp in container a2a802f7d6340c0a5577fdecfc16a49054023abeab37e84fe9c3ed0b5f0ac669"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-oneapi-x86_64:26.11.1791504027",
+   "binary": "/opt/demo/NPB3.3-MZ-MPI/bin/lu-mz.A.4",
+   "claim": "arch",
+   "claimed": "ppc64le (NOT runnable on this x86_64 image)",
+   "actual": "ppc64le",
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-oneapi:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-vsbv2g2bnwjrkyfo7yuqi5yyuyvyres7/bin/gmx_mpi",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-vsbv2g2bnwjrkyfo7yuqi5yyuyvyres7/bin/gmx_mpi",
+   "detail": "emon: Could not find the file /spack/opt/spack/linux-x86_64_v3/gromacs-2026.1-vsbv2g2bnwjrkyfo7yuqi5yyuyvyres7/bin/gmx_mpi in container cdd9291038d74d7810837e88a5b5dc5326ba7d8e5bba03469b2972548ff905e3"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-oneapi:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/openfoam-2512-bt2tlm4vnjqbzhj3aupqedumvec5e5ez/platforms/linux64GccDPInt32-spack/bin/simpleFoam",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/openfoam-2512-bt2tlm4vnjqbzhj3aupqedumvec5e5ez/platforms/linux64GccDPInt32-spack/bin/simpleFoam",
+   "detail": "/opt/spack/linux-x86_64_v3/openfoam-2512-bt2tlm4vnjqbzhj3aupqedumvec5e5ez/platforms/linux64GccDPInt32-spack/bin/simpleFoam in container cdd9291038d74d7810837e88a5b5dc5326ba7d8e5bba03469b2972548ff905e3"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-oneapi:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/laghos-3.1-ifr2atxhd422ndmfzpcuqycbsej2i7y5/bin/laghos",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/laghos-3.1-ifr2atxhd422ndmfzpcuqycbsej2i7y5/bin/laghos",
+   "detail": "om daemon: Could not find the file /spack/opt/spack/linux-x86_64_v3/laghos-3.1-ifr2atxhd422ndmfzpcuqycbsej2i7y5/bin/laghos in container cdd9291038d74d7810837e88a5b5dc5326ba7d8e5bba03469b2972548ff905e3"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-oneapi:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-6vjtata4oci4yvvrerj6e7m3ev6l454d/bin/pw.x",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-6vjtata4oci4yvvrerj6e7m3ev6l454d/bin/pw.x",
+   "detail": "n: Could not find the file /spack/opt/spack/linux-x86_64_v3/quantum-espresso-7.5-6vjtata4oci4yvvrerj6e7m3ev6l454d/bin/pw.x in container cdd9291038d74d7810837e88a5b5dc5326ba7d8e5bba03469b2972548ff905e3"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-oneapi:latest",
+   "binary": "/spack/opt/spack/linux-x86_64_v3/h5bench-1.4-jwqxfez32n4drw5o3msihkvlcmbzkuoc/bin/h5bench_write",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/spack/opt/spack/linux-x86_64_v3/h5bench-1.4-jwqxfez32n4drw5o3msihkvlcmbzkuoc/bin/h5bench_write",
+   "detail": "n: Could not find the file /spack/opt/spack/linux-x86_64_v3/h5bench-1.4-jwqxfez32n4drw5o3msihkvlcmbzkuoc/bin/h5bench_write in container cdd9291038d74d7810837e88a5b5dc5326ba7d8e5bba03469b2972548ff905e3"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-rocm:26.06-gfx942",
+   "binary": "/usr/local/visit/3.4.2/linux-x86_64/bin/engine_par",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "/home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/conduit/v0.9.2/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/hdf5/1.8.14/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/mfem/4.6/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/icet/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/vtk/9.2.6/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/mesagl/17.3.9/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/llvm/6.0.1/linux-x86_64_gcc-14.2/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "/home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-14.2/lib",
+     " /usr/local/lib /home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/conduit/v0.9.2/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/hdf5/1.8.14/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/szip/2.1/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/zlib/1.2.13/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/mfem/4.6/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/icet/77c708f9090236b576669b74c53e9f105eedbd7e/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/mpich/3.3.1/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/vtk/9.2.6/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/python/3.9.18/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/ospray/3.0.0/linux-x86_64_gcc-14.2/ospray/lib",
+     "/home/visit/third-party/mesagl/17.3.9/linux-x86_64_gcc-14.2/lib",
+     "/home/visit/third-party/llvm/6.0.1/linux-x86_64_gcc-14.2/lib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-spack-rocm:latest",
+   "binary": "/opt/mpi/pkgs/mpich-5.0.1/bin/mpiexec.hydra",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "/opt/mpi/pkgs/mpich-5.0.1/lib",
+     "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+     "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+     "/opt/mpi/pkgs/xz-5.8.3/lib",
+     "/opt/mpi/pkgs/libiconv-1.18/lib",
+     "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+     "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+     "/opt/mpi/pkgs/libfabric-2.5.1/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [
+     "/opt/mpi/pkgs/mpich-5.0.1/lib",
+     "/opt/mpi/pkgs/gcc-runtime-13.3.0/lib",
+     "/opt/mpi/pkgs/zlib-ng-2.3.3/lib",
+     "/opt/mpi/pkgs/xz-5.8.3/lib",
+     "/opt/mpi/pkgs/libiconv-1.18/lib",
+     "/opt/mpi/pkgs/libxml2-2.15.3/lib",
+     "/opt/mpi/pkgs/libpciaccess-0.17/lib",
+     "/opt/mpi/pkgs/libfabric-2.7.0/lib"
+    ],
+    "runpath": []
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-spack-rocm:latest",
+   "binary": "/opt/rocm-7.2.3/bin/MIOpenDriver",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm-7.2.3/bin/MIOpenDriver",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm-7.2.3/bin/MIOpenDriver in container bfefcb8f8cd7a3eebd65096538d45c6a414cb13c0010b26f321172a862a7be99"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-spack-rocm:latest",
+   "binary": "/opt/rocm-7.2.3/bin/migraphx-driver",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm-7.2.3/bin/migraphx-driver",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm-7.2.3/bin/migraphx-driver in container bfefcb8f8cd7a3eebd65096538d45c6a414cb13c0010b26f321172a862a7be99"
+  },
+  {
+   "ref": "docker.io/ecpe4s/e4s-spack-rocm:latest",
+   "binary": "/opt/mpi/pkgs/libfabric-2.5.1/bin/fi_pingpong",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/mpi/pkgs/libfabric-2.5.1/bin/fi_pingpong",
+   "detail": "Error response from daemon: Could not find the file /opt/mpi/pkgs/libfabric-2.5.1/bin/fi_pingpong in container bfefcb8f8cd7a3eebd65096538d45c6a414cb13c0010b26f321172a862a7be99"
+  },
+  {
+   "ref": "docker.io/intel/aig-server:2026.2.0",
+   "binary": "/python3venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/intel/fpga-ai-suite:latest",
+   "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.12",
+    "libcublaslt.so.12",
+    "libcudart.so.12",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.12"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/intel/inference-router:latest",
+   "binary": "/usr/local/lib/python3.13/site-packages/openvino/libs/libopenvino_intel_gpu_plugin.so",
+   "claim": "needed",
+   "claimed": [
+    "ld-linux-x86-64.so.2",
+    "libOpenCL.so.1",
+    "libc.so.6",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libopenvino.so.2630",
+    "libpthread.so.0",
+    "libstdc++.so.6",
+    "libtbb.so.12"
+   ],
+   "actual": [
+    "ld-linux-x86-64.so.2",
+    "libOpenCL.so.1",
+    "libc.so.6",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libopenvino.so.2620",
+    "libpthread.so.0",
+    "libstdc++.so.6",
+    "libtbb.so.12"
+   ],
+   "missing": [
+    "libopenvino.so.2630"
+   ],
+   "indirect": [],
+   "extra": [
+    "libopenvino.so.2620"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/intel/inference-router:latest",
+   "binary": "/usr/local/lib/python3.13/site-packages/openvino/libs/libopenvino_intel_cpu_plugin.so",
+   "claim": "needed",
+   "claimed": [
+    "ld-linux-x86-64.so.2",
+    "libc.so.6",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libopenvino.so.2630",
+    "libpthread.so.0",
+    "libstdc++.so.6",
+    "libtbb.so.12"
+   ],
+   "actual": [
+    "ld-linux-x86-64.so.2",
+    "libc.so.6",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libopenvino.so.2620",
+    "libpthread.so.0",
+    "libstdc++.so.6",
+    "libtbb.so.12"
+   ],
+   "missing": [
+    "libopenvino.so.2630"
+   ],
+   "indirect": [],
+   "extra": [
+    "libopenvino.so.2620"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/intel/inference-router:latest",
+   "binary": "/usr/local/lib/python3.13/site-packages/torch/lib/libtorch_cuda.so",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/usr/local/lib/python3.13/site-packages/torch/lib/libtorch_cuda.so",
+   "detail": "Error response from daemon: Could not find the file /usr/local/lib/python3.13/site-packages/torch/lib/libtorch_cuda.so in container b2ff3fb1c0bf7b0268398793332280538282177b29a7b97b3d645e531e6eaab3"
+  },
+  {
+   "ref": "docker.io/intel/intel-optimized-ml:2024.7.0-idp-jupyter",
+   "binary": "/opt/conda/envs/idp/lib/python3.10/site-packages/xgboost/lib/libxgboost.so",
+   "claim": "code_targets",
+   "claimed_sm": [
+    "30",
+    "50",
+    "60",
+    "70",
+    "80",
+    "90"
+   ],
+   "actual_sass": [
+    "50",
+    "60",
+    "70",
+    "80",
+    "90"
+   ],
+   "actual_ptx": [
+    "90"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/intel/llm-scaler-omni:0.2.0-b2",
+   "binary": "/opt/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libcudart.so.13"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/intel/order-accuracy-take-away:2026.2.3",
+   "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/rocm/composable_kernel:ck_ub24.04_rocm10.1_therock",
+   "binary": "/opt/rocm/bin/bilinear_contraction_test_m1n1k1",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/bin/bilinear_contraction_test_m1n1k1",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/bin/bilinear_contraction_test_m1n1k1 in container 48dfa0dc058798d0a1e42657fa2eb01475fed6cea5dfde84c1f4d70506419a96"
+  },
+  {
+   "ref": "docker.io/rocm/composable_kernel:ck_ub24.04_rocm10.1_therock",
+   "binary": "/opt/rocm/bin/gemm_PGR1_LB2_MP0_MB_CP_WG-validate",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/bin/gemm_PGR1_LB2_MP0_MB_CP_WG-validate",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/bin/gemm_PGR1_LB2_MP0_MB_CP_WG-validate in container 48dfa0dc058798d0a1e42657fa2eb01475fed6cea5dfde84c1f4d70506419a96"
+  },
+  {
+   "ref": "docker.io/rocm/composable_kernel:ck_ub24.04_rocm10.1_therock",
+   "binary": "/opt/rocm/bin/rocshmem_functional_tests",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/bin/rocshmem_functional_tests",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/bin/rocshmem_functional_tests in container 48dfa0dc058798d0a1e42657fa2eb01475fed6cea5dfde84c1f4d70506419a96"
+  },
+  {
+   "ref": "docker.io/rocm/composable_kernel:ck_ub24.04_rocm10.1_therock",
+   "binary": "/opt/rocm/bin/all_reduce_perf",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/bin/all_reduce_perf",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/bin/all_reduce_perf in container 48dfa0dc058798d0a1e42657fa2eb01475fed6cea5dfde84c1f4d70506419a96"
+  },
+  {
+   "ref": "docker.io/rocm/composable_kernel:ck_ub24.04_rocm10.1_therock",
+   "binary": "/opt/rocm/bin/rocblas-bench",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/bin/rocblas-bench",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/bin/rocblas-bench in container 48dfa0dc058798d0a1e42657fa2eb01475fed6cea5dfde84c1f4d70506419a96"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-22.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/rocminfo",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/rocminfo",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/rocminfo in container 86b9d0c4a450ec932a1e400f82b2f0a67343b1da285d4a5cf56426657ecba35d"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-22.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/rocshmem_info",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/rocshmem_info",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/rocshmem_info in container 86b9d0c4a450ec932a1e400f82b2f0a67343b1da285d4a5cf56426657ecba35d"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-22.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/MIOpenDriver",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/MIOpenDriver",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/MIOpenDriver in container 86b9d0c4a450ec932a1e400f82b2f0a67343b1da285d4a5cf56426657ecba35d"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-24.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/rocshmem_info",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/rocshmem_info",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/rocshmem_info in container c7880f0890ce4ec8c34ca34091c13c8c531b9ba5d3839f556175362f04477f53"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-24.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/rocminfo",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/rocminfo",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/rocminfo in container c7880f0890ce4ec8c34ca34091c13c8c531b9ba5d3839f556175362f04477f53"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-24.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/MIOpenDriver",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/MIOpenDriver",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/MIOpenDriver in container c7880f0890ce4ec8c34ca34091c13c8c531b9ba5d3839f556175362f04477f53"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-26.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/rocminfo",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/rocminfo",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/rocminfo in container b55cf4eb6ec65fe2a45b7a78827e56919bacef1cbe4e3518bad2afc13fa810ea"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-26.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/rocshmem_info",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/rocshmem_info",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/rocshmem_info in container b55cf4eb6ec65fe2a45b7a78827e56919bacef1cbe4e3518bad2afc13fa810ea"
+  },
+  {
+   "ref": "docker.io/rocm/dev-ubuntu-26.04:latest",
+   "binary": "/opt/rocm/core-10.1/bin/MIOpenDriver",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/rocm/core-10.1/bin/MIOpenDriver",
+   "detail": "Error response from daemon: Could not find the file /opt/rocm/core-10.1/bin/MIOpenDriver in container b55cf4eb6ec65fe2a45b7a78827e56919bacef1cbe4e3518bad2afc13fa810ea"
+  },
+  {
+   "ref": "docker.io/rocm/migraphx-torchbench-base:latest",
+   "binary": "/opt/conda/envs/py_3.10/lib/python3.10/site-packages/torch-2.3.0-py3.10-linux-x86_64.egg/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.12",
+    "libcublaslt.so.12",
+    "libcudart.so.12",
+    "libcudnn.so.8",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.12"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/rocm/onnxruntime:rocm10.1.0_ub22.04_ort1.29_torch2.12.0_py3.14",
+   "binary": "/opt/venv/lib/python3.14/site-packages/onnxruntime_ep_migraphx/libmigraphx-ep.so",
+   "claim": "gfx_targets",
+   "claimed": [
+    "1030",
+    "1100",
+    "1101",
+    "1102",
+    "1103",
+    "1150",
+    "1151",
+    "1152",
+    "1153",
+    "1200",
+    "1201",
+    "906",
+    "908",
+    "942",
+    "950"
+   ],
+   "actual": [
+    "1150",
+    "1151",
+    "1200",
+    "1201"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/rocm/primus:latest",
+   "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so",
+   "claim": "needed",
+   "claimed": [
+    "libMIOpen.so.1",
+    "libamdhip64.so.7",
+    "libaotriton_v2.so.0.14.50",
+    "libc.so.6",
+    "libc10.so",
+    "libc10_hip.so",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libhipblas.so.3",
+    "libhipblaslt.so.1",
+    "libhipfft.so.0",
+    "libhiprand.so.1",
+    "libhiprtc.so.7",
+    "libhipsolver.so.1",
+    "libhipsparse.so.4",
+    "libhipsparselt.so.0",
+    "libm.so.6",
+    "libpthread.so.0",
+    "librccl.so.1",
+    "librocblas.so.5",
+    "librocsolver.so.0",
+    "libstdc++.so.6",
+    "libtorch_cpu.so",
+    "libtorch_rocshmem.so"
+   ],
+   "actual": [
+    "ld-linux-x86-64.so.2",
+    "libMIOpen.so.1",
+    "libamd_smi.so.27",
+    "libamdhip64.so.7",
+    "libaotriton_v2.so.0.14.1",
+    "libc.so.6",
+    "libc10.so",
+    "libc10_hip.so",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libhipblas.so.3",
+    "libhipblaslt.so.1",
+    "libhipfft.so.0",
+    "libhiprand.so.1",
+    "libhiprtc.so.7",
+    "libhipsolver.so.1",
+    "libhipsparse.so.4",
+    "libhipsparselt.so.0",
+    "libm.so.6",
+    "libpthread.so.0",
+    "librccl.so.1",
+    "librocblas.so.5",
+    "librocsolver.so.0",
+    "libstdc++.so.6",
+    "libtorch_cpu.so",
+    "libtorch_rocshmem.so"
+   ],
+   "missing": [
+    "libaotriton_v2.so.0.14.50"
+   ],
+   "indirect": [],
+   "extra": [
+    "ld-linux-x86-64.so.2",
+    "libamd_smi.so.27",
+    "libaotriton_v2.so.0.14.1"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/rocm/primus:latest",
+   "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN",
+     "/opt/_internal/cpython-3.12.10/lib/python3.12/site-packages/_rocm_sdk_devel/lib",
+     "/opt/python/cp312-cp312/lib/python3.12/site-packages/_rocm_sdk_devel/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN",
+     "$ORIGIN/../../_rocm_sdk_core/lib/llvm/lib",
+     "$ORIGIN/../../_rocm_sdk_core/lib/llvm/lib/x86_64-unknown-linux-gnu",
+     "/opt/_internal/cpython-3.12.16/lib/python3.12/site-packages/_rocm_sdk_devel/lib",
+     "/opt/python/cp312-cp312/lib/python3.12/site-packages/_rocm_sdk_devel/lib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/rocm/sgl-dev:v0.5.23-rocm724-gfx1151-20261031",
+   "binary": "/opt/venv/lib/python3.12/site-packages/petit_kernel/ops.cpython-312-x86_64-linux-gnu.so",
+   "claim": "gfx_targets",
+   "claimed": [
+    "1151",
+    "942"
+   ],
+   "actual": [
+    "942"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/rocm/tensorflow-serving:rocm6.3-ubuntu22-py3.10-r2.15-dev",
+   "binary": "/usr/local/bin/tensorflow_model_server",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/../../_solib_local/...hipsparse...",
+     "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/...",
+     "../local_config_rocm/rocm/rocm/lib",
+     "/opt/rocm-6.3.0/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipsparse___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipsparse___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crccl___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crccl___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Cmiopen___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Cmiopen___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipfft___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipfft___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocblas___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/tensorflow_model_server.runfiles/tf_serving/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocblas___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "../local_config_rocm/rocm/rocm/lib",
+     "/opt/rocm-6.3.0/lib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/rocm/verl:verl-0.7.1.amd0_rocm7.0.2_ubuntu22.04_py3.12_vllm0.20.2",
+   "binary": "/workspace/aiter/hsa/gfx950/f8_block_scale_mi350_x128.co",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "AMD GPU",
+   "verdict": "refuted"
+  },
+  {
+   "ref": "docker.io/rocm/vllm:latest",
+   "binary": "/opt/python/lib/python3.14/site-packages/vllm/_C_stable_libtorch.abi3.so",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/python/lib/python3.14/site-packages/vllm/_C_stable_libtorch.abi3.so",
+   "detail": "ror response from daemon: Could not find the file /opt/python/lib/python3.14/site-packages/vllm/_C_stable_libtorch.abi3.so in container 2b8e7d456fb4d598a986151ffeccee04eeb80c5a5d25f52f234217355dd7fed8"
+  },
+  {
+   "ref": "docker.io/rocm/vllm:latest",
+   "binary": "/opt/python/lib/python3.14/site-packages/vllm/_C.abi3.so",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/python/lib/python3.14/site-packages/vllm/_C.abi3.so",
+   "detail": "Error response from daemon: Could not find the file /opt/python/lib/python3.14/site-packages/vllm/_C.abi3.so in container 2b8e7d456fb4d598a986151ffeccee04eeb80c5a5d25f52f234217355dd7fed8"
+  },
+  {
+   "ref": "docker.io/rocm/vllm:latest",
+   "binary": "/opt/python/lib/python3.14/site-packages/vllm/_rocm_C.abi3.so",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/python/lib/python3.14/site-packages/vllm/_rocm_C.abi3.so",
+   "detail": "Error response from daemon: Could not find the file /opt/python/lib/python3.14/site-packages/vllm/_rocm_C.abi3.so in container 2b8e7d456fb4d598a986151ffeccee04eeb80c5a5d25f52f234217355dd7fed8"
+  },
+  {
+   "ref": "docker.io/rocm/vllm:latest",
+   "binary": "/opt/python/lib/python3.14/site-packages/aiter/jit/module_attention.so",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/python/lib/python3.14/site-packages/aiter/jit/module_attention.so",
+   "detail": "Error response from daemon: Could not find the file /opt/python/lib/python3.14/site-packages/aiter/jit/module_attention.so in container 2b8e7d456fb4d598a986151ffeccee04eeb80c5a5d25f52f234217355dd7fed8"
+  },
+  {
+   "ref": "docker.io/rocm/vllm:latest",
+   "binary": "/opt/python/lib/python3.14/site-packages/torch/lib/libtorch_hip.so",
+   "claim": "exists",
+   "verdict": "refuted",
+   "claimed": "/opt/python/lib/python3.14/site-packages/torch/lib/libtorch_hip.so",
+   "detail": "Error response from daemon: Could not find the file /opt/python/lib/python3.14/site-packages/torch/lib/libtorch_hip.so in container 2b8e7d456fb4d598a986151ffeccee04eeb80c5a5d25f52f234217355dd7fed8"
+  },
+  {
+   "ref": "nvcr.io/hpc/qmcpack/qmcpack:v3.12.0-cuda",
+   "binary": "/usr/local/qmcpack/sm60/bin/qmcpack",
+   "claim": "code_targets",
+   "claimed_sm": [
+    "60"
+   ],
+   "actual_sass": [
+    "70"
+   ],
+   "actual_ptx": [
+    "70"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/hpc/qmcpack/qmcpack:v3.12.0-cuda",
+   "binary": "/usr/local/qmcpack/sm75/bin/qmcpack",
+   "claim": "code_targets",
+   "claimed_sm": [
+    "75"
+   ],
+   "actual_sass": [
+    "70"
+   ],
+   "actual_ptx": [
+    "70"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/hpc/qmcpack/qmcpack:v3.12.0-cuda",
+   "binary": "/usr/local/qmcpack/sm80/bin/qmcpack",
+   "claim": "code_targets",
+   "claimed_sm": [
+    "80"
+   ],
+   "actual_sass": [
+    "70"
+   ],
+   "actual_ptx": [
+    "70"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/hpc/quantum_espresso:qe-7.3.1",
+   "binary": "/usr/local/qe/bin/pw.x",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.12",
+    "libcublaslt.so.12",
+    "libcudart.so.12"
+   ],
+   "missing": [
+    "libcublaslt.so.12"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/hpc/tinkerhp:2021.03",
+   "binary": "/usr/local/tinker-hp/bin/dynamic",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.11",
+    "libcublaslt.so.11",
+    "libcudart.so.11.0"
+   ],
+   "missing": [
+    "libcublaslt.so.11"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/hpc/tinkerhp:2021.03",
+   "binary": "/usr/local/tinker-hp/bin/dynamic.mixed",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.11",
+    "libcublaslt.so.11",
+    "libcudart.so.11.0"
+   ],
+   "missing": [
+    "libcublaslt.so.11"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/dynamo-frontend-enterprise:1.6.1",
+   "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/dynamo-frontend-nightly:latest",
+   "binary": "/opt/dynamo/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/sglang-runtime-enterprise:1.6.1",
+   "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm100/common_ops.abi3.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libcudart.so.13"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/sglang-runtime-enterprise:1.6.1",
+   "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm90/common_ops.abi3.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libcudart.so.13"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/sglang-runtime-enterprise:1.6.1",
+   "binary": "/opt/sglang/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/sglang-runtime-nightly:latest-efa",
+   "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm90/common_ops.abi3.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libcudart.so.13"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/sglang-runtime-nightly:latest-efa",
+   "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm100/common_ops.abi3.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libcudart.so.13"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/tensorrtllm-runtime-enterprise:1.6.1",
+   "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/tensorrtllm-runtime-nightly:latest-efa",
+   "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/tensorrtllm-runtime-nightly:latest-efa",
+   "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "/usr/local/mpi/lib",
+     "$ORIGIN",
+     "$ORIGIN/../../../..",
+     "/usr/local/cuda-13.4/targets/x86_64-linux/lib",
+     "/src/tensorrt_llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention",
+     "/opt/hpcx/ompi5/lib",
+     "/usr/local/lib/python3.12/dist-packages/torch/lib",
+     "/src/tensorrt_llm/cpp/build/tensorrt_llm/runtime/utils"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "/usr/local/mpi/lib",
+     "$ORIGIN",
+     "$ORIGIN/../../../..",
+     "/lib/intel64",
+     "/lib/intel64_win",
+     "/lib/win-x64",
+     "/usr/local/cuda-13.4/targets/x86_64-linux/lib",
+     "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention",
+     "/opt/hpcx/ompi5/lib",
+     "/usr/local/lib/python3.12/dist-packages/torch/lib",
+     "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/runtime/utils"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/ai-dynamo/tensorrtllm-runtime-nightly:latest-efa",
+   "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/bindings.cpython-312-x86_64-linux-gnu.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/libs",
+     "$ORIGIN/../../..",
+     "$ORIGIN/../nvidia/nccl/lib",
+     "/usr/local/lib/python3.12/dist-packages/torch/lib",
+     "/usr/local/cuda-13.4/targets/x86_64-linux/lib",
+     "/src/tensorrt_llm/cpp/build/tensorrt_llm/thop",
+     "/src/tensorrt_llm/cpp/build/tensorrt_llm",
+     "/opt/hpcx/ompi5/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "/usr/local/mpi/lib",
+     "$ORIGIN/libs",
+     "$ORIGIN/../../..",
+     "$ORIGIN/../nvidia/nccl/lib",
+     "/usr/local/lib/python3.12/dist-packages/torch/lib",
+     "/lib/intel64",
+     "/lib/intel64_win",
+     "/lib/win-x64",
+     "/usr/local/cuda-13.4/targets/x86_64-linux/lib",
+     "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/thop",
+     "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/runtime/utils",
+     "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm",
+     "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention",
+     "/opt/hpcx/ompi5/lib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/clara/monai-toolkit:3.0",
+   "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.12",
+    "libcublaslt.so.12",
+    "libcudart.so.12",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.12"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/clara/monai-toolkit:3.0",
+   "binary": "/usr/local/lib/python3.10/dist-packages/torch_tensorrt/lib/libtorchtrt.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/../../_solib_k8/_U@tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/...",
+     "$ORIGIN/../../_solib_k8/_U@cuda_S_S_Ccudart___Ulib64",
+     "$ORIGIN/../../_solib_k8/_U@libtorch_S_S_Ctorch___Ulib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN/../../_solib_k8/_U@tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/_U@tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/../../_solib_k8/_U@tensorrt_S_S_Cnvinfer_Ulib___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/_U@tensorrt_S_S_Cnvinfer_Ulib___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/../../_solib_k8/_U@cuda_S_S_Ccudart___Ulib64",
+     "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/_U@cuda_S_S_Ccudart___Ulib64",
+     "$ORIGIN/../../_solib_k8/_U@libtorch_S_S_Ctorch___Ulib",
+     "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/_U@libtorch_S_S_Ctorch___Ulib",
+     "$ORIGIN/../../_solib_k8/_U@libtorch_S_S_Cc10_Ucuda___Ulib",
+     "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/_U@libtorch_S_S_Cc10_Ucuda___Ulib",
+     "$ORIGIN/../../_solib_k8/_U@libtorch_S_S_Cc10___Ulib",
+     "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/_U@libtorch_S_S_Cc10___Ulib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/hpc-benchmarks:26.02.01",
+   "binary": "/workspace/hpl-mxp-linux-x86_64/xhpl_mxp",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/hpc-benchmarks:26.02.01",
+   "binary": "/workspace/hpl-linux-x86_64/xhpl",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/hpc-benchmarks:26.02.01",
+   "binary": "/workspace/hpcg-linux-x86_64/xhpcg",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/physicsnemo/physicsnemo:26.08",
+   "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/physicsnemo/physicsnemo:26.08",
+   "binary": "/usr/local/lib/python3.12/dist-packages/transformer_engine/libtransformer_engine.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/pytorch:26.10-py3",
+   "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/pytorch:26.10-py3",
+   "binary": "/usr/local/lib/python3.12/dist-packages/transformer_engine/libtransformer_engine.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcublasmp.so.0",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/pytorch:26.10-py3",
+   "binary": "/usr/local/lib/python3.12/dist-packages/torch_tensorrt/lib/libtorchtrt.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/libtorchtrt.so.runfiles/_main/_solib_k8/...",
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~cuda_S_S_Ccudart___Ulib64",
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Ctorch___Ulib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/libtorchtrt.so.runfiles/_main/_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinfer_Ulib___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/libtorchtrt.so.runfiles/_main/_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinfer_Ulib___Ulib_Sx86_U64-linux-gnu",
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~cuda_S_S_Ccudart___Ulib64",
+     "$ORIGIN/libtorchtrt.so.runfiles/_main/_solib_k8/_U_A_A_Umain~_Urepo_Urules~cuda_S_S_Ccudart___Ulib64",
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Ctorch___Ulib",
+     "$ORIGIN/libtorchtrt.so.runfiles/_main/_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Ctorch___Ulib",
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Cc10_Ucuda___Ulib",
+     "$ORIGIN/libtorchtrt.so.runfiles/_main/_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Cc10_Ucuda___Ulib",
+     "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Cc10___Ulib",
+     "$ORIGIN/libtorchtrt.so.runfiles/_main/_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Cc10___Ulib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/sglang:26.10-py3",
+   "binary": "/usr/local/lib/python3.12/dist-packages/sgl_kernel/sm90/common_ops.abi3.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libcudart.so.13"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/sglang:26.10-py3",
+   "binary": "/usr/local/lib/python3.12/dist-packages/sgl_kernel/sm100/common_ops.abi3.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcuda.so.1",
+    "libcudart.so.13"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "nvcr.io/nvidia/vllm:26.10-py3",
+   "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.13",
+    "libcublaslt.so.13",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.13"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/biocontainers/bifidoannotator:2.0.0--pyhdfd78af_0",
+   "binary": "/usr/local/bin/bifidoAnnotator",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/cagecleaner:1.5.2--pyhdfd78af_1",
+   "binary": "/usr/local/bin/cagecleaner (python3.13 entry point; interpreter /usr/local/bin/python3.13)",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/captus:1.6.6--pyh05cac1d_0",
+   "binary": "/usr/local/bin/captus",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: POSIX shell script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/cenote-taker3:3.4.4--pyhdfd78af_0",
+   "binary": "/usr/local/bin/cenotetaker3",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/cloci:0.4.0--pyhdfd78af_0",
+   "binary": "/usr/local/bin/cloci",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/eggnog-mapper:2.1.15--pyhdfd78af_0",
+   "binary": "/usr/local/bin/emapper.py",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/enzywizard-mut-batch:1.0.3--pyhdfd78af_0",
+   "binary": "/usr/local/bin/enzywizard-mut-batch",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: POSIX shell script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/famus:0.2.4--py312hdfd78af_0",
+   "binary": "/usr/local/bin/famus-train",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/famus:0.2.4--py312hdfd78af_0",
+   "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+   "claim": "needed",
+   "claimed": [
+    "ld-linux-x86-64.so.2",
+    "libabsl_*.so.2407.0.0",
+    "libblas.so.3",
+    "libc.so.6",
+    "libc10.so",
+    "libcblas.so.3",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libgomp.so.1",
+    "liblapack.so.3",
+    "libm.so.6",
+    "libprotobuf.so.28.3.0",
+    "libpthread.so.0",
+    "librt.so.1",
+    "libsleef.so.3",
+    "libstdc++.so.6"
+   ],
+   "actual": [
+    "ld-linux-x86-64.so.2",
+    "libabsl_bad_optional_access.so.2407.0.0",
+    "libabsl_bad_variant_access.so.2407.0.0",
+    "libabsl_base.so.2407.0.0",
+    "libabsl_city.so.2407.0.0",
+    "libabsl_civil_time.so.2407.0.0",
+    "libabsl_cord.so.2407.0.0",
+    "libabsl_cord_internal.so.2407.0.0",
+    "libabsl_cordz_functions.so.2407.0.0",
+    "libabsl_cordz_handle.so.2407.0.0",
+    "libabsl_cordz_info.so.2407.0.0",
+    "libabsl_crc32c.so.2407.0.0",
+    "libabsl_crc_cord_state.so.2407.0.0",
+    "libabsl_crc_cpu_detect.so.2407.0.0",
+    "libabsl_crc_internal.so.2407.0.0",
+    "libabsl_debugging_internal.so.2407.0.0",
+    "libabsl_decode_rust_punycode.so.2407.0.0",
+    "libabsl_demangle_internal.so.2407.0.0",
+    "libabsl_demangle_rust.so.2407.0.0",
+    "libabsl_die_if_null.so.2407.0.0",
+    "libabsl_examine_stack.so.2407.0.0",
+    "libabsl_exponential_biased.so.2407.0.0",
+    "libabsl_flags_commandlineflag.so.2407.0.0",
+    "libabsl_flags_commandlineflag_internal.so.2407.0.0",
+    "libabsl_flags_config.so.2407.0.0",
+    "libabsl_flags_internal.so.2407.0.0",
+    "libabsl_flags_marshalling.so.2407.0.0",
+    "libabsl_flags_private_handle_accessor.so.2407.0.0",
+    "libabsl_flags_program_name.so.2407.0.0",
+    "libabsl_flags_reflection.so.2407.0.0",
+    "libabsl_graphcycles_internal.so.2407.0.0",
+    "libabsl_hash.so.2407.0.0",
+    "libabsl_hashtablez_sampler.so.2407.0.0",
+    "libabsl_int128.so.2407.0.0",
+    "libabsl_kernel_timeout_internal.so.2407.0.0",
+    "libabsl_leak_check.so.2407.0.0",
+    "libabsl_log_entry.so.2407.0.0",
+    "libabsl_log_globals.so.2407.0.0",
+    "libabsl_log_initialize.so.2407.0.0",
+    "libabsl_log_internal_check_op.so.2407.0.0",
+    "libabsl_log_internal_conditions.so.2407.0.0",
+    "libabsl_log_internal_fnmatch.so.2407.0.0",
+    "libabsl_log_internal_format.so.2407.0.0",
+    "libabsl_log_internal_globals.so.2407.0.0",
+    "libabsl_log_internal_log_sink_set.so.2407.0.0",
+    "libabsl_log_internal_message.so.2407.0.0",
+    "libabsl_log_internal_nullguard.so.2407.0.0",
+    "libabsl_log_internal_proto.so.2407.0.0",
+    "libabsl_log_severity.so.2407.0.0",
+    "libabsl_log_sink.so.2407.0.0",
+    "libabsl_low_level_hash.so.2407.0.0",
+    "libabsl_malloc_internal.so.2407.0.0",
+    "libabsl_random_distributions.so.2407.0.0",
+    "libabsl_random_internal_platform.so.2407.0.0",
+    "libabsl_random_internal_pool_urbg.so.2407.0.0",
+    "libabsl_random_internal_randen.so.2407.0.0",
+    "libabsl_random_internal_randen_hwaes.so.2407.0.0",
+    "libabsl_random_internal_randen_hwaes_impl.so.2407.0.0",
+    "libabsl_random_internal_randen_slow.so.2407.0.0",
+    "libabsl_random_internal_seed_material.so.2407.0.0",
+    "libabsl_random_seed_gen_exception.so.2407.0.0",
+    "libabsl_random_seed_sequences.so.2407.0.0",
+    "libabsl_raw_hash_set.so.2407.0.0",
+    "libabsl_raw_logging_internal.so.2407.0.0",
+    "libabsl_spinlock_wait.so.2407.0.0",
+    "libabsl_stacktrace.so.2407.0.0",
+    "libabsl_status.so.2407.0.0",
+    "libabsl_statusor.so.2407.0.0",
+    "libabsl_str_format_internal.so.2407.0.0",
+    "libabsl_strerror.so.2407.0.0",
+    "libabsl_string_view.so.2407.0.0",
+    "libabsl_strings.so.2407.0.0",
+    "libabsl_strings_internal.so.2407.0.0",
+    "libabsl_symbolize.so.2407.0.0",
+    "libabsl_synchronization.so.2407.0.0",
+    "libabsl_throw_delegate.so.2407.0.0",
+    "libabsl_time.so.2407.0.0",
+    "libabsl_time_zone.so.2407.0.0",
+    "libabsl_utf8_for_code_point.so.2407.0.0",
+    "libabsl_vlog_config_internal.so.2407.0.0",
+    "libblas.so.3",
+    "libc.so.6",
+    "libc10.so",
+    "libcblas.so.3",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libgomp.so.1",
+    "liblapack.so.3",
+    "libm.so.6",
+    "libprotobuf.so.28.3.0",
+    "libpthread.so.0",
+    "librt.so.1",
+    "libsleef.so.3",
+    "libstdc++.so.6"
+   ],
+   "missing": [
+    "libabsl_*.so.2407.0.0"
+   ],
+   "indirect": [],
+   "extra": [
+    "libabsl_bad_optional_access.so.2407.0.0",
+    "libabsl_bad_variant_access.so.2407.0.0",
+    "libabsl_base.so.2407.0.0",
+    "libabsl_city.so.2407.0.0",
+    "libabsl_civil_time.so.2407.0.0",
+    "libabsl_cord.so.2407.0.0",
+    "libabsl_cord_internal.so.2407.0.0",
+    "libabsl_cordz_functions.so.2407.0.0",
+    "libabsl_cordz_handle.so.2407.0.0",
+    "libabsl_cordz_info.so.2407.0.0",
+    "libabsl_crc32c.so.2407.0.0",
+    "libabsl_crc_cord_state.so.2407.0.0",
+    "libabsl_crc_cpu_detect.so.2407.0.0",
+    "libabsl_crc_internal.so.2407.0.0",
+    "libabsl_debugging_internal.so.2407.0.0",
+    "libabsl_decode_rust_punycode.so.2407.0.0",
+    "libabsl_demangle_internal.so.2407.0.0",
+    "libabsl_demangle_rust.so.2407.0.0",
+    "libabsl_die_if_null.so.2407.0.0",
+    "libabsl_examine_stack.so.2407.0.0",
+    "libabsl_exponential_biased.so.2407.0.0",
+    "libabsl_flags_commandlineflag.so.2407.0.0",
+    "libabsl_flags_commandlineflag_internal.so.2407.0.0",
+    "libabsl_flags_config.so.2407.0.0",
+    "libabsl_flags_internal.so.2407.0.0",
+    "libabsl_flags_marshalling.so.2407.0.0",
+    "libabsl_flags_private_handle_accessor.so.2407.0.0",
+    "libabsl_flags_program_name.so.2407.0.0",
+    "libabsl_flags_reflection.so.2407.0.0",
+    "libabsl_graphcycles_internal.so.2407.0.0",
+    "libabsl_hash.so.2407.0.0",
+    "libabsl_hashtablez_sampler.so.2407.0.0",
+    "libabsl_int128.so.2407.0.0",
+    "libabsl_kernel_timeout_internal.so.2407.0.0",
+    "libabsl_leak_check.so.2407.0.0",
+    "libabsl_log_entry.so.2407.0.0",
+    "libabsl_log_globals.so.2407.0.0",
+    "libabsl_log_initialize.so.2407.0.0",
+    "libabsl_log_internal_check_op.so.2407.0.0",
+    "libabsl_log_internal_conditions.so.2407.0.0",
+    "libabsl_log_internal_fnmatch.so.2407.0.0",
+    "libabsl_log_internal_format.so.2407.0.0",
+    "libabsl_log_internal_globals.so.2407.0.0",
+    "libabsl_log_internal_log_sink_set.so.2407.0.0",
+    "libabsl_log_internal_message.so.2407.0.0",
+    "libabsl_log_internal_nullguard.so.2407.0.0",
+    "libabsl_log_internal_proto.so.2407.0.0",
+    "libabsl_log_severity.so.2407.0.0",
+    "libabsl_log_sink.so.2407.0.0",
+    "libabsl_low_level_hash.so.2407.0.0",
+    "libabsl_malloc_internal.so.2407.0.0",
+    "libabsl_random_distributions.so.2407.0.0",
+    "libabsl_random_internal_platform.so.2407.0.0",
+    "libabsl_random_internal_pool_urbg.so.2407.0.0",
+    "libabsl_random_internal_randen.so.2407.0.0",
+    "libabsl_random_internal_randen_hwaes.so.2407.0.0",
+    "libabsl_random_internal_randen_hwaes_impl.so.2407.0.0",
+    "libabsl_random_internal_randen_slow.so.2407.0.0",
+    "libabsl_random_internal_seed_material.so.2407.0.0",
+    "libabsl_random_seed_gen_exception.so.2407.0.0",
+    "libabsl_random_seed_sequences.so.2407.0.0",
+    "libabsl_raw_hash_set.so.2407.0.0",
+    "libabsl_raw_logging_internal.so.2407.0.0",
+    "libabsl_spinlock_wait.so.2407.0.0",
+    "libabsl_stacktrace.so.2407.0.0",
+    "libabsl_status.so.2407.0.0",
+    "libabsl_statusor.so.2407.0.0",
+    "libabsl_str_format_internal.so.2407.0.0",
+    "libabsl_strerror.so.2407.0.0",
+    "libabsl_string_view.so.2407.0.0",
+    "libabsl_strings.so.2407.0.0",
+    "libabsl_strings_internal.so.2407.0.0",
+    "libabsl_symbolize.so.2407.0.0",
+    "libabsl_synchronization.so.2407.0.0",
+    "libabsl_throw_delegate.so.2407.0.0",
+    "libabsl_time.so.2407.0.0",
+    "libabsl_time_zone.so.2407.0.0",
+    "libabsl_utf8_for_code_point.so.2407.0.0",
+    "libabsl_vlog_config_internal.so.2407.0.0"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/biocontainers/fastoma:0.5.1--pyhdfd78af_0",
+   "binary": "/usr/local/bin/fastoma-infer-subhogs",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: POSIX shell script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/genomad:1.13.0--pyhdfd78af_0",
+   "binary": "/usr/local/bin/genomad",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/gget:0.29.0--pyhdfd78af_0",
+   "binary": "/usr/local/bin/gget",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/immunebuilder:1.2--pyhdfd78af_0",
+   "binary": "/usr/local/bin/ABodyBuilder2",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/instanovo:1.2.2--pyhdfd78af_1",
+   "binary": "/usr/local/bin/batched-wav-nnet3-cuda",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.12",
+    "libcublaslt.so.12",
+    "libcuda.so.1",
+    "libcudart.so.12"
+   ],
+   "missing": [
+    "libcublaslt.so.12"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/biocontainers/metatracer:0.1.2--pyhdfd78af_0",
+   "binary": "/usr/local/bin/metatracer",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/mulled-v2-0d4ab658d39c2bae4cd0c0113ded5ab657098667:70bc551ad4e230dcdac90173a31f670a1dc4fe45-0",
+   "binary": "/usr/local/lib/libtorch_cuda.so",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.12",
+    "libcublaslt.so.12",
+    "libcudart.so.12",
+    "libcudnn.so.9",
+    "libnccl.so.2"
+   ],
+   "missing": [
+    "libcublaslt.so.12"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/biocontainers/mulled-v2-692d258ed9b47154e9758d48900c15e5b111621a:580db8d669fc2a201df3688d474555a00b37ce5e-0",
+   "binary": "/usr/local/lib/R/library/catboost/libs/libcatboostr.so",
+   "claim": "code_targets",
+   "claimed_sm": [
+    "20",
+    "90"
+   ],
+   "actual_sass": [
+    "35",
+    "52",
+    "61",
+    "70",
+    "80",
+    "86",
+    "89",
+    "90"
+   ],
+   "actual_ptx": [
+    "50",
+    "60",
+    "61",
+    "70"
+   ],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/biocontainers/orthofinder:3.2--hdfd78af_0",
+   "binary": "/usr/local/bin/orthofinder",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/pangenomerge:0.9.2--pyh106432d_0",
+   "binary": "/usr/local/bin/pangenomerge",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: POSIX shell script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/pgap2:2.4.1--pyhdfd78af_0",
+   "binary": "/usr/local/bin/pgap2",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/roundabout:0.7.26160--pyh106432d_0",
+   "binary": "/usr/local/bin/roundabout",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/suvtk:0.2.0--pyhdfd78af_0",
+   "binary": "/usr/local/bin/suvtk",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/td2:1.0.7--pyhdfd78af_0",
+   "binary": "/usr/local/bin/TD2",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: Python script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/biocontainers/td2:1.0.7--pyhdfd78af_0",
+   "binary": "/usr/local/bin/batched-wav-nnet3-cuda",
+   "claim": "gpu_libs",
+   "claimed": [
+    "libcublas.so.12",
+    "libcublaslt.so.12",
+    "libcuda.so.1",
+    "libcudart.so.12"
+   ],
+   "missing": [
+    "libcublaslt.so.12"
+   ],
+   "indirect": [],
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/biocontainers/vcontact3:3.1.6--pyhdfd78af_1",
+   "binary": "/usr/local/bin/vcontact3",
+   "claim": "arch",
+   "claimed": "amd64",
+   "actual": "not-elf: POSIX shell script, ASCII text executable",
+   "verdict": "not-elf"
+  },
+  {
+   "ref": "quay.io/pawsey/alphafold2-amd-gpu:v2.3.2_rocm6.2.4",
+   "binary": "/opt/miniforge3/lib/python3.11/site-packages/jax_plugins/xla_rocm60/xla_rocm_plugin.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/../../_solib_local/...rocm/lib",
+     "../local_config_rocm/rocm/rocm/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crccl___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crccl___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipfft___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipfft___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Cmiopen___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Cmiopen___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocblas___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocblas___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chip___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chip___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "../local_config_rocm/rocm/rocm/lib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/pawsey/alphafold2:v2.3.2_rocm6.2.4",
+   "binary": "/opt/miniforge3/lib/python3.11/site-packages/jax_plugins/xla_rocm60/xla_rocm_plugin.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/../../_solib_local/...rocm...lib",
+     "../local_config_rocm/rocm/rocm/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipsolver___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crccl___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crccl___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipfft___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chipfft___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Cmiopen___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Cmiopen___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocblas___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Crocblas___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chip___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/pjrt_c_api_gpu_plugin.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chip___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "../local_config_rocm/rocm/rocm/lib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/pawsey/alphafold2:v2.3.2_rocm6.2.4",
+   "binary": "/opt/miniforge3/lib/python3.11/site-packages/jaxlib/xla_extension.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/../../../../_solib_local/...rocm...lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN/../../../../_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chip___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/xla_extension.so.runfiles/__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chip___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib",
+     "$ORIGIN/../../../__main__/_solib_local/_U@local_Uconfig_Urocm_S_Srocm_Chip___Uexternal_Slocal_Uconfig_Urocm_Srocm_Srocm_Slib"
+    ]
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/pawsey/alphafold3:v3.0.1_rocm7.1.1",
+   "binary": "/opt/alphafold3_env/lib/python3.12/site-packages/jaxlib/libjax_common.so",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/../_solib_k8/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+     "$ORIGIN/"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": []
+   },
+   "verdict": "refuted"
+  },
+  {
+   "ref": "quay.io/pawsey/tensorflow:2.21.0-rocm7.2.4",
+   "binary": "/usr/local/lib/python3.12/dist-packages/tensorflow/libtensorflow_cc.so.2",
+   "claim": "rpath",
+   "claimed": {
+    "rpath": [
+     "$ORIGIN/",
+     "$ORIGIN/../../_solib_local/...",
+     "/opt/rocm/lib"
+    ],
+    "runpath": []
+   },
+   "actual": {
+    "rpath": [],
+    "runpath": [
+     "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Spython_Ctensorflow_Uframework_Uimport___Utensorflow_Spython",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_S_Stensorflow_Spython_Ctensorflow_Uframework_Uimport___Utensorflow_Spython",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Chipsparse___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Chipsparse___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crccl___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crccl___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Chip_Uruntime___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Chip_Uruntime___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocprofiler-sdk___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocprofiler-sdk___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocm-core___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocm-core___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocm_Uhip___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocm_Uhip___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Camd_Ucomgr___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Camd_Ucomgr___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Chsa_Urocr___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Chsa_Urocr___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocm_Usmi___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocm_Usmi___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/../../_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocprofiler_Uregister___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_local/_U_A_Alocal_Uconfig_Urocm_S_Srocm_Crocprofiler_Uregister___Urocm_Srocm_Udist_Slib",
+     "$ORIGIN/"
+    ]
+   },
+   "verdict": "refuted"
+  }
+ ]
+}

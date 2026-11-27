@@ -1,0 +1,658 @@
+# Manifests as Predictions: Graded Compatibility for Dispatching Scientific Containers Across Clouds
+
+**Authors:** Vanessa Sochat (LLNL), [TBD]
+
+**Status:** working draft. Experiments marked [E1]–[E4] are planned; all other
+numbers are measured and current as of November 2026. Claim verification
+(Section 5.2, all three strata) and the demand-side frontier study
+(Section 5.3) are complete.
+
+## Abstract
+
+Containers promise that an application runs anywhere. For most CPU-only
+scientific software this is close to true. The moment a binary links a GPU
+runtime, an MPI library, or a network fabric, the promise ends: the image now
+depends on hardware and host software outside of it, and none of that
+dependency is visible in registry metadata. We built a database of binary-level
+manifests for 12,868 pre-built HPC and scientific container images, extracted
+by a language model agent that inspects each image with standard tools. We
+treat each manifest as a set of predictions: claims about which hardware the
+image can land on and how well it will run there, which can be confirmed or
+refuted — cheaply by independent re-inspection of the binaries, and at full
+strength by launches. Verifying 5,975 claims across a stratified sample of
+GPU-linked images refutes 1.9%, and nearly all of those trace to rolling
+tags rebuilt after extraction or to one systematic linkage confusion, not to
+invented facts. Scoring these predictions against a topology of 1,847 cloud
+instance types we have access to on AWS and Google Cloud, we find that the
+scientific container ecosystem is accumulating placement debt: a median
+CPU-only image can land on 74% of the fleet (the rest is ARM), a median
+CUDA-linked image on 50% of GPU-bearing types, 23% of CUDA images carry no
+code for the GPUs clouds now buy, and ROCm images have effectively nowhere to
+run on either cloud. We describe a dispatch architecture that compiles
+manifests and instance catalogs into a small matrix of graded compatibility
+verdicts, so that choosing where to run a container becomes a constant-time
+lookup followed by a policy choice on a cost and urgency curve. Joining a
+second dataset of 784K public HPC jobscripts prices that curve from the
+demand side: the median request costs $0.54 per performance-adjusted
+node-hour to satisfy, pinning a GPU model raises the price 8× over asking
+for cores, and for 46% of model-pinned demand no strictly native instance
+exists on either cloud. Agents appear
+throughout the system as assistants that manufacture and maintain facts, and
+never on the dispatch path, where they are orders of magnitude too slow. We
+release the database, the site, and the scoring tools as a standing instrument
+others can extend with their own registries and clusters.
+
+## 1. Introduction
+
+A scheduler that spans many clusters or clouds has to answer a question that
+single-cluster schedulers rarely ask: can this work run *there* at all, and if
+so, how well? Within one cluster the question is settled by construction; the
+site built its images against its own hardware. Across sites it is open, and
+the information needed to answer it is not where schedulers look. A container
+registry will say that an image is `linux/amd64`. It will not say that the
+binaries inside carry GPU code only for architectures NVIDIA shipped before
+2022, that they link Open MPI and would use EFA if present, or that the glibc
+inside sets a floor on what can be composed into the container later.
+
+These facts live in the binaries, and until recently extracting them at
+ecosystem scale was not practical: images are large, layouts are idiosyncratic,
+and deciding which of the thousands of files in an image *is* the application
+takes judgment. Language model agents make the extraction tractable. We used
+one (artifact-secretary, driving standard inspection tools inside sealed
+containers) to profile 12,868 images drawn from 16,820 references across nine
+public registry namespaces, at a median cost of 64 seconds of agent time per
+image and 278 compute-hours in total.
+
+That cost is also the paper's central design constraint. An agent that takes a
+minute to think cannot sit in a dispatch loop that must answer in
+milliseconds; a single such agent saturates below 0.02 jobs per second. So we
+take the opposite position from recent work that puts a model in the
+scheduler: agents belong at the edges, turning unstructured reality into
+structured facts offline, repairing and enriching those facts nearline, and
+advising on exceptions asynchronously. Dispatch itself is a lookup.
+
+The second idea organizing this paper is that **a manifest is a set of
+predictions**. "This binary needs an sm_70 through sm_90 NVIDIA device" is a
+claim the world can check at two costs: cheaply, by reopening the image and
+reading the same binary with independent tooling; and at full strength, by
+launching on a given instance type and observing the predicted tier. We do
+the first at scale in this paper (Section 5.2) and reserve launches for what
+only they can measure — the throughput of degraded modes [E2]. This turns
+validation of agent-derived data, usually an awkward afterthought, into the
+paper's experimental engine, and it turns the deployed system into a
+self-calibrating predictor, because every dispatch outcome scores a
+prediction.
+
+We make four contributions:
+
+1. **An open database** of binary-level manifests for 12,868 scientific
+   container images, with a validation taxonomy that separates what an agent
+   *measured*, what it *selected*, and what it *inferred*, and a failure
+   taxonomy from profiling 16.8K references.
+2. **A feasibility study** of this ecosystem against a real two-cloud topology
+   of 1,847 instance types, quantifying placement debt by cohort, hardware
+   generation, and vendor — and, on the demand side, a priced study of
+   784,203 HPC jobscripts from 48.6K repositories matched against the same
+   fleet, measuring what specificity costs in dollars.
+3. **A dispatch architecture** that compiles both sides into equivalence
+   classes and a memoized matrix of graded verdicts, reducing placement to a
+   hash lookup plus a policy choice on a cost/urgency curve, with a graph
+   search strategy (templates, pruning, residual traversal) that avoids the
+   scaling limits of per-request graph matching.
+4. **Validation by claim verification**: a static audit that re-opens a
+   stratified sample of images and checks every checkable manifest claim
+   against the binaries, yielding per-claim error rates, a taxonomy of the
+   failure modes (tag drift, linkage confusion, summarization), and the
+   finding that the manifests are precise but deliberately low-recall —
+   plus planned launches that calibrate the graded verdicts [E2–E3].
+
+We scope this paper to the cloud case: the request is a container to run, the
+targets are Kubernetes clusters built from cloud instance types we have quota
+for. Section 6 discusses the general case, where a request is an intent ("run
+LAMMPS") that may resolve to existing software on a site rather than an image.
+
+## 2. Background and Related Work
+
+**Multi-cluster and cloud scheduling.** Sky computing and SkyPilot dispatch
+work across clouds using instance catalogs: what a cloud offers and at what
+price. Our work is complementary and sits one level deeper: catalogs describe
+the infrastructure side, and we add the application side at binary resolution,
+so that feasibility is computed rather than assumed. Flux Framework and its
+scheduler Fluxion model resources as graphs and match jobspecs against them by
+traversal. We start from that style of thinking but do not adopt per-request
+graph traversal, which does not scale to graphs the size of two public clouds;
+Section 4.5 describes how we compile most of the problem away first.
+
+**Container introspection and compatibility.** Image scanners (for
+vulnerabilities, SBOMs) enumerate packages but stop short of linking binary
+capabilities to hardware. Compatibility specifications such as compspec and
+the OCI image-compatibility working group define vocabularies for declaring
+what an image needs; our manifests can be seen as a way to *derive* such
+declarations from the binaries when nobody wrote them, which in public
+registries is nearly always.
+
+**Agents for systems tasks.** A growing literature places language models
+inside systems loops, including scheduling. Our measurements argue for the
+opposite decomposition on latency grounds, while still using agents heavily:
+of the six stages in our pipeline, five involve agents and none is on the
+dispatch path.
+
+**Ecosystem studies.** Prior work has characterized container ecosystems
+through Dockerfiles, package manifests, and build reproducibility
+[CITE: prior ecosystem thread, including our own]. We differ in studying
+*pre-built* images as they exist in registries, through their binaries, and in
+auditing the extracted claims against those binaries.
+
+## 3. A Database of Container Manifests
+
+### 3.1 Collection
+
+We enumerated nine public namespaces oriented toward HPC and scientific
+computing (quay.io and Docker Hub biocontainers, Intel, E4S, ROCm, AMD
+Infinity Hub, Pawsey, and two NVIDIA NGC groups), taking one tag per
+repository: 16,820 references. For each, the profiling agent pulls the image,
+starts it sealed (no network, capabilities dropped), copies an inspection
+toolkit inside, and explores: it finds candidate application binaries, reads
+their ELF structure, dynamic dependencies, rpaths, and embedded strings, and
+writes a manifest recording the application artifacts, what they link against
+(GPU runtime, MPI flavor, fabric libraries), their provenance (compiler, build
+system, evidence), and the image platform (OS, libc flavor and version).
+
+The run completed 12,868 manifests (77% of references). The remainder is
+itself informative. 3,478 skips shared one cause we initially misread as an
+environment problem: the harness held containers open with `sleep infinity`,
+busybox's sleep does not accept `infinity`, and 2016–2017-era biocontainers
+are built on a busybox base, so their containers died before inspection and
+the tooling reported a misleading error. A further 178 references refused
+anonymous pulls, 71 ship no amd64 variant, and 52 images cannot host the
+inspector at all. We report this taxonomy because robustness of containerized
+introspection is a result: naive assumptions about what a container can do
+(sleep, run a shell, host a Python) fail on a measurable fraction of the real
+ecosystem, concentrated in its oldest and most minimal images.
+
+### 3.2 What a manifest claims, and how much to trust it
+
+The fields of a manifest are not one kind of claim, and they should not be
+validated one way. We distinguish three tiers:
+
+- **Measured** fields transcribe tool output: dynamic dependencies, rpaths,
+  interpreter, libc version, OS release. The tools are ground truth; the only
+  error is transcription. These validate deterministically, by re-running the
+  same inspection and diffing.
+- **Selected** fields record judgment about scope: which of the thousands of
+  ELF files are "the application," what it is called, how variants group.
+  Tools cannot answer this; it is why an agent is involved at all. Errors of
+  *recall* (a missed binary) leave no trace in the manifest, so validation
+  requires independently enumerating every executable in a sample of images
+  and checking the agent's selection against the full inventory.
+- **Inferred** fields interpret evidence: compiler family, build system,
+  "this is CUDA-accelerated," the agent's own confidence. Every tool call can
+  be real and the inference still wrong.
+
+In our data, 98.6% of artifacts carry "high" confidence, so confidence alone
+is nearly uninformative; the meaningful calibration question is the error rate
+*within* high-confidence claims, per tier. Section 5.2 answers it for the
+measured tier by re-inspecting a stratified sample of images and checking
+every checkable claim against the binaries: 97.3% of CPU-only images and
+83.4% of GPU-linked images verify completely clean, 1.9% of individual GPU
+claims are refuted, and nearly all refutations decompose into four systematic
+causes rather than invented facts. We already have one small concrete example
+of a selected-tier defect: free-text architecture values ("noarch (Java
+bytecode); JVM is amd64/x86-64") that required normalization before matching,
+and that inflated the count of distinct requirement signatures threefold
+until cleaned.
+
+### 3.3 The ecosystem at a glance
+
+The 12,868 images divide into a large homogeneous majority and a small
+heterogeneous minority, and the split is exactly the split between where the
+container abstraction holds and where it leaks. 12,529 images (97%) link no
+GPU runtime and no MPI: single-tool bioinformatics builds, overwhelmingly
+Debian (glibc 2.36 and 2.28 account for 91%). The minority links CUDA (178),
+ROCm (132), both (29), and MPI (528, almost all Open MPI); 57 images link
+libfabric or verbs, and exactly one references EFA. Observed glibc spans 2.17 through 2.43,
+a decade of ABI surface. GCC dominates provenance (9,458 images), with the
+long tail (clang, Intel, ROCm/HIP toolchains, Go, Rust) concentrated in the
+accelerated minority.
+
+## 4. From Manifests to Dispatch
+
+### 4.1 Overview
+
+The architecture has a fast path and three slow loops. The fast path is a
+lookup: an image resolves to a *needs class*, the needs class indexes a row of
+precomputed verdicts against *capability classes* of instance types, and a
+policy picks a point on the resulting curve. The slow loops are where agents
+live: ingest (profiling images into manifests), compilation and enrichment
+(normalizing both sides into classes, mapping product names to device
+architectures), and reconciliation (triaging mispredictions, filling unknown
+verdicts, tracking drift). Nothing on the fast path waits for a model.
+
+### 4.2 Compiling needs
+
+A deterministic normalizer reduces a manifest to a requirement vector:
+instruction set, GPU stack and its code targets (sm values recovered from
+fatbin evidence; gfx ISAs for ROCm), MPI flavor, fabric linkage, and the
+toolchain surface (glibc, C++ runtime, OS family). Hashing the vector yields
+the needs class. Across all 12,868 images there are only 145 needs classes,
+because the ecosystem is stamped from molds: bioconda builds share a handful
+of toolchains, and GPU images cluster around a few CUDA release lines. Agents
+enter only at the ragged edge, when a field does not normalize or evidence is
+missing (155 of 339 accelerated images carried no recoverable code targets at
+extraction; the verification pass of Section 5.2 re-inspects those binaries
+and recovers full fatbin target lists and PTX presence where the image is
+still obtainable, and the scorer uses measured lists in place of claimed ones
+wherever they exist).
+
+The toolchain surface deserves a note, because it looks like it should not
+matter: the container brings its own libc, so why record it? It matters
+because images are composed with host-side and deploy-time components. GPU
+container runtimes inject driver userspace libraries into the container; the
+Flux Operator injects a Flux installation into pods at startup so that
+arbitrary images can join a Flux cluster. Injected components are built
+somewhere else, against some toolchain, and they must run against the image's
+libc and C++ runtime: inject a Flux built on a newer glibc or GCC runtime than
+the image carries and it fails to start. So the manifest's platform and
+provenance fields are not interior detail; they are the contract for anything
+the orchestration layer wants to add to the container on the fly, and
+Kubernetes-era deployment adds things constantly.
+
+### 4.3 Compiling capabilities
+
+The infrastructure side comes from cloud-topology, a catalog of the machine
+types our accounts can actually request: 1,244 AWS types and 603 Google Cloud
+types, with architecture, accelerator models and counts, and network
+capability (EFA support on AWS) per type, plus zone and quota data. A
+normalizer maps these to capability vectors, folding product names to device
+architectures (H100 → sm 9.0, L4 → sm 8.9, Radeon Pro V520 → gfx1011). The
+1,847 types collapse to 27 capability classes. This mapping is agent-assisted
+in the same offline way as needs compilation: when a new SKU appears, an agent
+proposes the catalog entry with evidence, and review accepts it.
+
+### 4.4 The verdict matrix: graded, not boolean
+
+A needs class against a capability class yields a verdict *vector*, one entry
+per dimension, each graded on an ordered ladder rather than pass/fail:
+
+- **GPU code path:** native SASS match; same-major forward compatibility
+  (sm_80 code on an sm_86 device); PTX JIT on a newer architecture (works only
+  if PTX is embedded, with startup cost and possible performance loss); CPU
+  fallback where the image ships CPU variants; fail.
+- **Fabric:** native EFA through libfabric; TCP fallback (runs, scales
+  worse); fail only where a binary hard-requires a fabric device at startup.
+- **Instruction set:** native; emulation (an order of magnitude slower, which
+  is still sometimes the right answer for a short job); fail.
+- **Composition:** the image's toolchain surface versus what deploy-time
+  injection requires (Section 4.2): compatible, marginal, incompatible.
+
+Each entry carries provenance and confidence, and **unknown is a first-class
+verdict** with explicit optimistic and strict bounds, never a guess. The
+collapse to a scalar happens last: each degraded mode has an estimated
+throughput multiplier, so a row reads as expected performance per instance
+class. Multipliers come from three sources in increasing cost: mechanism
+knowledge encoded once (CUDA compatibility rules, emulation overheads),
+measurement [E2], and agent investigation of residual odd cells.
+
+A job's options are therefore a curve: the fraction of the fleet available at
+each minimum acceptable performance level, priced. Dispatch is choosing a
+point on that curve given cost and urgency: an urgent job pays for the native
+corner; a patient one rides the cheap degraded edge; a risk-tolerant one
+gambles on an unknown-leaning cell. We believe this frontier, not a feasible
+set, is the right object for a hyper-scheduler to reason about, and the right
+interface between it and site-level schedulers.
+
+### 4.5 Searching efficiently
+
+Matching a request against a resource graph by traversal, in the style of
+Fluxion, is exact and expressive, but it is work per request and it scales
+with graph size; two clouds of instance types across regions and zones, times
+thousands of images, is far past where per-request traversal is comfortable.
+Our approach is to compile most of the problem away before any search runs,
+in three steps.
+
+First, **canonicalization**: both sides collapse into equivalence classes
+(145 × 27 here), and the full verdict matrix is a few thousand memoized
+cells. The lookup is constant time, and the matrix only changes when a class
+appears or a fact changes, not per request.
+
+Second, **templates**: most requests are instances of a few shapes, because
+the needs classes themselves are few. A template is a partially evaluated
+query: with the needs class fixed, everything static is resolved at compile
+time, and what remains at dispatch is a small residual query over the only
+live inputs, price, quota, and current load.
+
+Third, **pruning**: hard impossibilities never enter the search. An
+amd64-only image prunes every ARM class; a CDNA ROCm image prunes both clouds
+outright (Section 5); within what remains, capability classes dominated by a
+cheaper equivalent for this needs class are dropped.
+
+What is left after these steps is a small subgraph, and it is only there that
+graph search proper needs to run: placing a multi-node job within a zone,
+reasoning about network adjacency, packing against quota. A Fluxion-style
+traversal is a good residual solver at that scale. The design point is that
+graph matching is the last resort, not the front door, and the compile
+pipeline is what lets the front door answer in microseconds.
+
+We implemented the matching stage as *matchbox*, an open-source Go library
+and CLI with pluggable matcher, grader, and policy interfaces. Its production
+matcher is two-stage: local per-resource predicates vectorized over all
+instances (prune), then an exact embedding of the request's per-node tree
+into the instance's containment subtree, with slots packed as virtual bundles
+in the Flux sense (verify). On the full demand-side workload of Section 5.3 —
+32,078 request templates against 1,847 instance types, 59.2 million pairs —
+the prefilter eliminates 73.1% of pairs and the exact stage overturns zero
+survivors, because cloud instance trees are one level deep and local
+predicates decide everything; that flatness of the supply side is itself a
+finding, and the exact stage earns its keep only when supply graphs gain
+depth (racks, zones, on-prem topologies). The full sweep runs in 1.1 seconds
+single-threaded (58M pairs per second), the collapse of every match into a
+priced frontier takes 5.3 seconds, and a no-pruning exhaustive baseline
+returns bit-identical answers, which the tool verifies on every benchmark
+run.
+
+### 4.6 Where the agents are
+
+To make the division of labor explicit, the life of one container
+(`nvcr.io/hpc/lammps:patch_15Jun2023`, CUDA with SASS for sm 6.0–9.0, Open
+MPI, no hard fabric requirement):
+
+| Stage | Timescale | Agent role |
+|---|---|---|
+| 0. Ingest: image → manifest | minutes, once per digest | the instrument: explores, selects, infers |
+| 1. Compile needs → class | milliseconds | repairs the normalizer's edge cases |
+| 2. Compile topology → classes | on fleet change | maps product names to architectures, watches for new SKUs |
+| 3. Fill verdict matrix | memoized | resolves `unknown` cells by re-inspection or micro-launch |
+| 4. Dispatch: lookup + policy | microseconds | **none** |
+| 5. Reconcile outcomes | minutes, nearline | triages mispredictions, routes fixes to the right stage |
+| 6. Exceptions | asynchronous | advises (e.g., "a rebuild targeting sm_90 unlocks 38 classes"); never holds the dispatch lock |
+
+Stage 5 is what makes the system self-calibrating: every launch outcome
+scores a stage-0 prediction, and the running mis-dispatch rate *is* the
+measured prediction error of the manifests.
+
+## 5. Evaluation
+
+### 5.1 Placement debt, measured (current results)
+
+Scoring all 12,868 images against all 1,847 instance types under strict
+(SASS) semantics. The scorer substitutes the measured per-binary target
+lists from Section 5.2's verification for the manifests' claimed lists on
+the 841 verified images, treats noarch artifacts as ISA-independent, lets
+32-bit x86 run on amd64 hosts, and treats missing fabric as a degraded rung
+rather than a filter:
+
+| Cohort | n | Median % of fleet | Median % of GPU types |
+|---|---|---|---|
+| CPU-only | 12,529 | 74.3% | — |
+| CUDA | 178 | 3.4% | 50.0% |
+| ROCm | 132 | 0.0% | 0.0% |
+| CUDA+ROCm | 29 | 4.5% | 67.7% |
+
+Measured targets moved the numbers in both directions, and both movements
+are informative. The CUDA median rose (a median image reaches half the
+GPU-bearing types, up from 40% under claimed lists) because binaries ship
+code for more architectures than their manifests name — the summarization
+effect of Section 5.2, now paid back as feasibility. The ROCm median fell
+to zero because measured gfx lists eliminate presence-only optimism: 94 of
+132 ROCm images (71%) have no feasible instance at all.
+
+Three findings stand out. The missing quarter for CPU-only images is ARM:
+amd64-only binaries cannot land on the Graviton and ARM types that now make
+up a quarter of the fleet, a measured tax on not building multi-arch. Among
+CUDA images with recoverable code targets (now 89% of the cohort, up from
+54% before verification repaired coverage), 23% carry no sm 9.0-or-newer
+code and so cannot run natively on the H100-and-newer devices that dominate
+current GPU fleets — and with PTX now measured rather than assumed, the JIT
+rescue turns out to be nearly mythical: exactly 3 of 339 accelerated images
+are saved by embedded PTX. And ROCm images target CDNA ISAs (gfx942,
+gfx908, gfx906) while the only AMD GPU type on either cloud is an RDNA
+workstation part, so AMD-targeted HPC containers have effectively nowhere
+to land on AWS or Google Cloud: a GPU monoculture measured from the
+binaries up, with direct consequences for anyone planning cloud burst
+capacity for an AMD-based site.
+
+![Feasibility of the ecosystem across the fleet. (a) Share of each cohort's
+images that can land on at least a given fraction of all 1,847 instance
+types: the cpu-only cliff at 74% is the ARM share of the fleet, and the
+accelerated cohorts live below 5% of the total fleet. (b) The accelerated
+cohorts against the 92 GPU-bearing types: ROCm images are gone by 6%, CUDA
+images hold above 90% of GPU types until the sm 9.0 generation boundary
+cuts the cohort to about a quarter, and images that ship both stacks fare
+best.](figures/feasibility_ccdf.png)
+
+The compression that Section 4.5 relies on is also an empirical result: 145
+needs classes and 27 capability classes, from 12,868 images and 1,847 types
+(the count rose from 114 when measured target lists replaced claimed ones —
+truth is slightly more diverse than summaries).
+
+**What each field is worth, without launching anything.** Because the scorer
+is cheap, we can already measure the dry half of the ablation question: mask
+one manifest field and count how many image-by-type placement decisions flip.
+Masking architecture flips 24% of all 23.8 million pairs and touches 95% of
+images; it is the field that protects everyone, by keeping amd64-only binaries
+off the quarter of the fleet that is ARM. Masking GPU linkage entirely flips
+1.9% of pairs but ruins all 339 accelerated images, admitting each to roughly
+three quarters of the fleet wrongly. Masking the GPU code targets flips few
+pairs in absolute terms (5,026) but changes the verdict on about 18 of the 92
+GPU-bearing types for each of the 272 affected images, and those are the
+expensive mistakes: GPU instances cost an order of magnitude more than the
+CPU types the other fields guard. Field importance is cohort-conditional, and
+the costly errors concentrate exactly where registry metadata is most silent.
+What launches add to this picture [E3] is ground truth about which side of
+each flip was correct.
+
+### 5.2 Verifying the manifests' claims
+
+The validation question for agent-extracted data is usually framed as "did
+the agent hallucinate?" We answer it directly and cheaply: re-open the image,
+find the claimed binary, and check every checkable claim against it with
+independent tooling (`docker create` and `cp` to extract files without
+executing anything, then `readelf`, `file`, and `cuobjdump`-style fatbin
+parsing). This checks existence, ELF architecture, direct dynamic
+dependencies, GPU and MPI library linkage, rpath/runpath, and embedded GPU
+code targets (SASS sm values, PTX presence, ROCm gfx ISAs).
+
+On the CPU-only stratum, 97.3% of sampled images verify completely clean. On
+the MPI-linked stratum (20 images sampled across MPI flavors and
+namespaces), all 20 verify clean: of 287 claims, zero are refuted — every
+claimed MPI library is present and linked exactly as recorded, and the only
+non-ok verdicts are the wrapper-script and RPATH/RUNPATH mechanics described
+below. On the harder GPU-linked stratum — 339 images covering every CUDA-
+and ROCm-linked namespace, 325 of them still pullable and inspectable — 271
+images (83.4%) are completely clean, and of 5,975 individual claims, 113
+(1.9%) are refuted. The refutations are the interesting part, because they
+are not noise; they decompose almost entirely into four systematic causes:
+
+1. **Tag drift, not hallucination.** Every one of the 51 refuted
+   file-existence claims is on a rolling tag (`:latest` and friends) whose
+   image was rebuilt between extraction and verification, moving
+   content-hashed install paths. On pinned tags, zero claimed files are
+   missing. The failure mode is the registry's mutability, not the agent's
+   imagination — and the remedy (record digests, not tags) is free.
+2. **One linkage confusion, 32 times.** Every refuted GPU-library claim is
+   the same mistake: listing `libcublasLt` as a direct dependency of a
+   framework library that actually loads it indirectly. The library is
+   present in every affected image; the error is about linkage mechanism and
+   has zero feasibility impact.
+3. **RPATH versus RUNPATH.** 384 claims say "rpath" where the ELF carries
+   RUNPATH, the modern linker default. We count these separately as swapped,
+   not refuted; the paths themselves are correct.
+4. **Wrapper scripts.** 21 architecture claims point at Python or shell
+   entry points and call them amd64. For placement these are effectively
+   noarch — less constrained than claimed, an error in the safe direction.
+
+Netting these out, genuinely wrong facts on pinned tags amount to roughly 8
+of 5,975 claims (0.13%).
+
+The complement of refutation is *incompleteness*, and here the data supports
+a precision/recall framing rather than an error framing. Of GPU code-target
+claims where the binary's full target list is recoverable, 62% name a strict
+subset of what the binary actually ships: the binary embeds code for five to
+twelve architectures, the manifest names one or two, usually the newest. In
+every checkable case the named targets are present — the agent summarizes,
+it does not invent. The manifests are therefore high-precision and
+deliberately low-recall, which dictates how downstream consumers must treat
+them: a named capability can be trusted, an absent one cannot be inferred,
+and our scorer substitutes the measured per-binary target lists from this
+verification wherever they exist rather than treating claimed lists as
+complete.
+
+### 5.3 The demand side: what specificity costs
+
+Containers are supply-side evidence of what software needs. To measure the
+demand side we join a second dataset: 784,203 HPC jobscripts harvested from
+48,601 public repositories across six schedulers, each reduced to a canonical
+resource-request tree (RFC 14 jobspec semantics). Deduplication is dramatic:
+the 784K scripts collapse to 32,078 exact templates, the 429 most common of
+which cover half of all repository-weighted demand. The single largest
+template is the fully unconstrained request — some cores on some node —
+from 15.4K repositories; asking for nothing specific is the most common
+request in public computational science. Unconstrained counts are treated as
+elastic (fit anywhere, zero waste), never as unknowns.
+
+Matching all templates against the two-cloud fleet (Section 4.5) and
+collapsing each row into a priced frontier using the November 2026 on-demand
+price snapshot (96.6% of the fleet priced) gives the first dollar-denominated
+picture of the specificity gradient:
+
+- The demand-weighted median cost of satisfying a request under a min-cost
+  policy is **$0.54 per performance-adjusted node-hour**, and 8.7% of demand
+  rides a degraded rung (SMT oversubscription, TCP fallback) even under the
+  cheapest choice.
+- Specificity is expensive: median $/perf-hour is **$0.20 for CPU-only
+  requests, $1.37 for GPU-count requests, and $1.58 for GPU-model-pinned
+  requests** — an 8× gradient from "some cores" to "this exact accelerator."
+- Pinning a GPU model often cannot be satisfied natively at all: **46.2% of
+  model-pinned repository mass has no strictly native instance anywhere in
+  the 1,847-type fleet** (the harvested AWS catalog lacks the A10G family
+  behind the most common pin, and capability-upgraded substitutes are the
+  only option). Where a native instance does exist, it carries a **median
+  3.1× price premium** over the cheapest capability-equivalent pick.
+
+The frontier, not a feasible set, is what makes these statements possible:
+"no native instance" and "native at 3.1× the price" are different points on
+the same curve, and a boolean matcher would collapse them into the same
+answer. Degradation multipliers remain mechanism-derived estimates until
+[E2]; the dollar gradient and the native-scarcity findings are insensitive
+to them because they compare native rungs.
+
+### 5.4 Planned experiments
+
+- **[E1] Selected-tier recall.** The claim verification of Section 5.2 audits
+  precision; recall (did the agent find all the application binaries?)
+  requires independently enumerating every executable in a sample of images
+  and checking the agent's selections against the full inventory.
+- **[E2] Calibrating the ladders.** For pairs that run degraded (PTX JIT, TCP
+  fallback, emulation), measure achieved throughput against native pairs and
+  compare with the mechanism-predicted multipliers.
+- **[E3] What each field buys, grounded.** Section 5.1 already measures how
+  many decisions flip when a field is masked; launches on sampled flipped
+  pairs determine which side of each flip was right, converting flip counts
+  into true mis-dispatch rates per field.
+- **[E4] Dispatch latency and the agent boundary.** Measure end-to-end
+  decision latency of the compiled path against (a) per-request graph
+  traversal and (b) an agent-in-the-loop baseline, across request rates.
+
+## 6. Discussion
+
+**Scope, and the general ingest.** We assumed the request names a container.
+In the system we are building toward, ingest is an intent, often written in
+plain language: "run LAMMPS at this scale by Friday." That request may resolve
+to a container (profile it if unseen, then proceed as here), but it may
+equally resolve to software that already exists on some site, in which case
+the thing to match is the site's software subsystem, not an image. The
+architecture extends naturally: intents compile to the same requirement
+vectors, software subsystems are another capability source beside instance
+catalogs, and the agent's translation of intent to structured request is one
+more offline compile step. We scoped this paper to the container-on-Kubernetes
+case to keep claims testable, and we flag the general case as the setting
+where the agent-as-translator becomes essential rather than convenient.
+
+**Limitations.** One tag per repository understates per-repository variety,
+and recording tags rather than digests lets rolling images drift out from
+under their manifests — the single largest source of refuted claims in
+Section 5.2, and the first thing we would change in a future extraction.
+Requirement extraction is incomplete where evidence is missing (no recoverable
+code targets for 46% of accelerated images at extraction time, reduced to 17%
+after the verification pass measured targets directly), which we handle as
+bounded unknowns
+rather than guesses, but bounds are only as useful as they are tight. The
+manifests' deliberate low recall means absence of a claim is never evidence
+of absence, which constrains every downstream consumer. The degradation
+multipliers are estimates until [E2] lands, though the dollar-gradient
+findings of Section 5.3 compare native rungs and do not depend on them.
+The jobscript corpus is public GitHub, which over-represents tutorial and
+template scripts and under-represents closed industrial workloads. Quota and
+spot dynamics are joined at dispatch but not modeled in this paper. And our
+two clouds are a sample of the hyper-scheduler's world; on-prem sites bring
+subsystems (fabrics, filesystems, licensed software) this topology does not
+exercise.
+
+**The invitation.** The database, the dashboard, the manifest schema, and the
+scoring tools are public. A site can score its own capability vector against
+the ecosystem and see what it can host and why images fall out; a registry can
+profile its catalog and publish manifests; both grow the instrument. The
+interesting version of this work is the one where the predictions and their
+scoreboards accumulate across many hands.
+
+## 7. Conclusion
+
+Binary-level manifests turn container compatibility from folklore into
+predictions, and predictions into a scheduling instrument. The scientific
+container ecosystem, measured this way, is already carrying placement debt,
+invisible at the registry level and sharp at the binary level; the demand
+side, measured from 784K jobscripts, shows what that debt costs in dollars
+and how much of it comes from specificity that the fleet cannot natively
+satisfy at any price. Auditing the agent-extracted facts against the
+binaries shows they can be trusted the way a careful summary can: what they
+name is there, what they omit must be measured, and what they get wrong is
+mostly the world moving underneath a mutable tag. A hyper-scheduler can
+spend these facts in microseconds if they are compiled into graded verdicts
+ahead of time, and language model agents are the right tool for
+manufacturing and maintaining the facts, precisely because they are the
+wrong tool for the dispatch loop itself.
+
+## Acknowledgments
+
+[TBD]
+
+## References
+
+Confirmed (format for the venue later):
+
+- Z. Yang, Z. Wu, M. Luo, W.-L. Chiang, R. Bhardwaj, W. Kwon, S. Zhuang,
+  F. S. Luan, G. Mittal, S. Shenker, I. Stoica. "SkyPilot: An Intercloud
+  Broker for Sky Computing." NSDI 2023.
+- I. Stoica, S. Shenker. "From Cloud Computing to Sky Computing." HotOS 2021.
+- D. H. Ahn, J. Garlick, M. Grondona, D. Lipari, B. Springmeyer,
+  M. Schulz. "Flux: A Next-Generation Resource Management Framework for
+  Large HPC Centers." ICPP Workshops 2014.
+- D. H. Ahn et al. "Flux: Overcoming Scheduling Challenges for Exascale
+  Workflows." Future Generation Computer Systems, 2020.
+- B. Burns, B. Grant, D. Oppenheimer, E. Brewer, J. Wilkes. "Borg, Omega,
+  and Kubernetes." CACM 59(5), 2016.
+- F. da Veiga Leprevost et al. "BioContainers: an open-source and
+  community-driven framework for software standardization." Bioinformatics
+  33(16), 2017.
+- V. Sochat, A. Culquicondor, A. Ojea, D. Milroy. "The Flux Operator."
+  F1000Research, 2024.
+- NVIDIA. "CUDA Compatibility." Developer documentation (SASS/PTX
+  compatibility rules). https://docs.nvidia.com/deploy/cuda-compatibility/
+- OCI Image Compatibility Working Group.
+  https://github.com/opencontainers/wg-image-compatibility
+- compspec. https://github.com/compspec
+- artifact-secretary.
+  https://github.com/converged-computing/artifact-secretary
+- cloud-topology. https://github.com/converged-computing/cloud-topology
+
+To add (verify exact citations before submission):
+
+- [TODO] The author's prior container-ecosystem analysis paper (which one —
+  needed for Section 2 "including our own").
+- [TODO] E4S reference (paper or URL).
+- [TODO] 2–3 representative "LLM/agent inside the scheduler or systems loop"
+  papers to contrast with in Sections 1–2.
+- [TODO] A container introspection / SBOM-scanner citation (e.g., Syft or an
+  academic scanner study) for Section 2.
+- [TODO] Kueue, or whichever Kubernetes batch layer we name when the
+  Kubernetes scoping is made concrete in Section 6.
