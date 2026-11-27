@@ -334,21 +334,38 @@ graph matching is the last resort, not the front door, and the compile
 pipeline is what lets the front door answer in microseconds.
 
 We implemented the matching stage as *matchbox*, an open-source Go library
-and CLI with pluggable matcher, grader, and policy interfaces. Its production
-matcher is two-stage: local per-resource predicates vectorized over all
-instances (prune), then an exact embedding of the request's per-node tree
-into the instance's containment subtree, with slots packed as virtual bundles
-in the Flux sense (verify). On the full demand-side workload of Section 5.3 —
-32,078 request templates against 1,847 instance types, 59.2 million pairs —
-the prefilter eliminates 73.1% of pairs and the exact stage overturns zero
-survivors, because cloud instance trees are one level deep and local
-predicates decide everything; that flatness of the supply side is itself a
-finding, and the exact stage earns its keep only when supply graphs gain
-depth (racks, zones, on-prem topologies). The full sweep runs in 1.1 seconds
-single-threaded (58M pairs per second), the collapse of every match into a
-priced frontier takes 5.3 seconds, and a no-pruning exhaustive baseline
-returns bit-identical answers, which the tool verifies on every benchmark
-run.
+and CLI with pluggable matcher, grader, and policy interfaces. Its
+baseline matcher is two-stage: local per-resource predicates vectorized
+over all instances (prune), then an exact embedding of the request's
+per-node tree into the instance's containment subtree, with slots packed
+as virtual bundles in the Flux sense (verify). On the full demand-side
+workload of Section 5.3 — 32,078 request templates against 1,847 instance
+types, 59.2 million pairs — the prefilter eliminates 73.1% of pairs and
+the exact stage overturns zero survivors, because cloud instance trees are
+one level deep and local predicates decide everything; that flatness of
+the supply side is itself a finding, and the exact stage earns its keep
+only when supply graphs gain depth (racks, zones, on-prem topologies).
+
+The production engine goes one step further, and the step is the whole
+compile-first thesis in miniature. Every predicate and every grading rule
+reads only a few fields from each side. Two instance types that agree on
+those fields are *indistinguishable*: no request can ever tell them
+apart, so they can only differ in price — and every dispatch policy
+breaks ties by price, so the cheapest one can answer for the whole group.
+The same holds on the demand side: two requests with the same floors and
+signature get identical verdicts everywhere. So the matching relation
+collapses, exactly and provably, onto a quotient: equivalence classes of
+machines times equivalence classes of requests. matchbox computes on the
+quotient and fans answers back out to the members. The fleet of 1,847
+instance types collapses to 546 classes; the 32,078 request shapes
+collapse to 20,456 keys. Work stops scaling with the size of either side
+and scales with the number of *genuinely different* cases instead. A
+welcome side effect: growing the fleet by adding regions and zones
+duplicates machine types, which adds class members, not classes — so
+dispatch latency stays flat while the graph multiplies. Correctness is
+not taken on faith: a `-verify` mode re-runs the naive per-pair engine
+and requires exact agreement, and the registered matchers (quotient,
+two-stage, exhaustive) are raced against each other on every benchmark.
 
 ### 4.6 Where the agents are
 
@@ -561,6 +578,21 @@ exact match exists at all.](figures/relaxation_bars.png)
   shapes), unlike in container images, where the binary pins it for you.
   That asymmetry is the point of joining the two datasets: scripts
   under-specify exactly the things binaries hard-code.
+
+**How fast the compiled path is.** All of the numbers above come out of
+the quotient engine of Section 4.5, and its speed is itself a result,
+because speed is the architecture's promise. Scoring and pricing all
+32,078 request shapes against the full fleet takes 372 ms; the
+constraint-dropping sweep (six scenarios per request) takes 864 ms; both
+outputs are verified identical to the one-pair-at-a-time engine, which
+takes 5.9 and 5.6 seconds. The number that matters for dispatch: a
+request the system has *never seen* gets its complete priced frontier —
+graded against all 546 machine classes, curve built, three policies
+chosen — in about **60 microseconds on one core**. That is roughly
+16,000 brand-new dispatch decisions per second per core, before any
+caching, on a fleet spanning two clouds. The agent that produced the
+facts needs a minute per image; the lookup that spends them needs
+microseconds. That gap is the paper's argument in one measurement.
 
 ### 5.4 Planned experiments
 

@@ -199,6 +199,34 @@ survey conclusions are inside MATCHING.md.
 - Commits: HER SIGN-OFF ONLY (`git commit -s`, Signed-off-by: vsoch).
   No Claude attribution lines in commits. (User request, 2026-11-27.)
 
+## Quotient engine (matchbox, DONE 2026-11-27)
+
+- User: "too slow, do something spectacular in graph traversal/theory."
+  Answer: compute the match relation on its QUOTIENT. Verdict-equivalence
+  is a congruence: instances agreeing on (arch, EFA, multiset of
+  core/mem/gpu children) are indistinguishable to every request, differ
+  only in price, and every policy tie-breaks through price -> cheapest
+  member is the class exemplar (graph.Classes). Demand side likewise:
+  (floors + sig + multinode) = grading key (score.GradeKey). Work drops
+  O(T x I) -> O(keys x classes) + fan-out.
+- Measured (all VERIFIED identical to naive with -verify): 1,847
+  instances -> 546 classes; 32,078 templates -> 20,456 keys. frontier
+  5.9s -> 372ms (15.8x, parallel over keys + cached encode); relax 5.6s
+  -> 864ms; match (bench) 996ms -> 455ms quotient matcher (output is
+  15.9M indices, fan-out bound). NEW-REQUEST LATENCY ~60us single-thread
+  for a full priced frontier = the paper's microseconds claim, measured.
+- Key scaling point: adding regions/zones duplicates instance types ->
+  adds class MEMBERS not classes; dispatch latency flat as graph grows.
+- Pieces: graph/classes.go (Class, Classes, ClassOf), score/compiled.go
+  (GradeKey, Compiled{Collapse,CollapseNew,Stats}, GradeStats naive for
+  verify), match/quotient.go ("quotient" in Builders, raced by bench +
+  TestAllMatchersAgree), shapes Floors() memoized. frontier/relax
+  rewritten on Compiled, -verify flag on both.
+- CAUTION for future graders: class key + grade key must cover every
+  field a Grader reads. A new Grader reading more fields must extend
+  classKey/GradeKey or the quotient stops being exact (documented in
+  code).
+
 ## Relaxation study (cost of specificity, DONE 2026-11-27)
 
 - matchbox `relax` subcommand (commit aa35ffc): Template.Relax(dim) for
