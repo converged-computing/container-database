@@ -1,4 +1,6 @@
-# Manifests as Predictions: Graded Compatibility for Dispatching Scientific Containers Across Clouds
+# What Science Asks For: Job Shapes, Containers and Compiled Matching Across HPC and Cloud
+
+*Working title, changed 2026-11-30 from "Manifests as Predictions: Graded Compatibility for Dispatching Scientific Containers Across Clouds".*
 
 **Authors:** Vanessa Sochat (LLNL), [TBD]
 
@@ -9,38 +11,35 @@ numbers are measured and current as of November 2026. Claim verification
 
 ## Abstract
 
-Containers promise that an application runs anywhere. For most CPU-only
-scientific software this is close to true. The moment a binary links a GPU
-runtime, an MPI library, or a network fabric, the promise ends: the image now
-depends on hardware and host software outside of it, and none of that
-dependency is visible in registry metadata. We built a database of binary-level
-manifests for 12,868 pre-built HPC and scientific container images, extracted
-by a language model agent that inspects each image with standard tools. We
-treat each manifest as a set of predictions: claims about which hardware the
-image can land on and how well it will run there, which can be confirmed or
-refuted — cheaply by independent re-inspection of the binaries, and at full
-strength by launches. Verifying 5,975 claims across a stratified sample of
-GPU-linked images refutes 1.9%, and nearly all of those trace to rolling
-tags rebuilt after extraction or to one systematic linkage confusion, not to
-invented facts. Scoring these predictions against a topology of 1,847 cloud
-instance types we have access to on AWS and Google Cloud, we find that the
-scientific container ecosystem is accumulating placement debt: a median
-CPU-only image can land on 74% of the fleet (the rest is ARM), a median
-CUDA-linked image on 50% of GPU-bearing types, 23% of CUDA images carry no
-code for the GPUs clouds now buy, and ROCm images have effectively nowhere to
-run on either cloud. We describe a dispatch architecture that compiles
-manifests and instance catalogs into a small matrix of graded compatibility
-verdicts, so that choosing where to run a container becomes a constant-time
-lookup followed by a policy choice on a cost and urgency curve. Joining a
-second dataset of 784K public HPC jobscripts prices that curve from the
-demand side: the median request costs $0.54 per performance-adjusted
-node-hour to satisfy, pinning a GPU model raises the price 8× over asking
-for cores, and for one in six model-pinned requests no strictly native
-instance exists on either cloud. Agents appear
-throughout the system as assistants that manufacture and maintain facts, and
-never on the dispatch path, where they are orders of magnitude too slow. We
-release the database, the site, and the scoring tools as a standing instrument
-others can extend with their own registries and clusters.
+*Draft for the ISC submission, rewritten 2026-11-30 around three datasets.
+The previous container-only abstract is in git history. Items marked [TBD]
+wait on experiments that are not finished.*
+
+Scheduling research rarely knows what people actually ask for. We release
+three open datasets that say so, and use them to study how scientific
+workloads can be matched to hardware across HPC and cloud. The first is
+784,203 batch jobscripts from 48.6K public repositories and six
+schedulers. The second is 189,665 Kubernetes workloads from 8.9K
+repositories. The third is a database of binary-level manifests for 12,868
+scientific container images, extracted by a language model agent and
+checked by re-inspection (1.9% of 5,975 GPU claims refuted). We write
+every request in one form, a Flux jobspec, and find that the two
+communities ask for the same things in different amounts: 236 shared
+shapes hold 91% of batch requests and 97% of Kubernetes requests, yet 54%
+of Kubernetes workloads request nothing and 30% ask for less than one
+core. Joining all three against 1,847 instance types on two clouds, the
+shape of a request almost never prevents placement; the container does.
+Only 7.7% of jobscripts name an application with a pre-built container,
+and of those 84% can be dispatched today. Because demand is this
+concentrated, matching can be compiled: grouping requests and machines
+that no predicate can tell apart turns ecosystem-scale matching into a
+lookup, answering a new request with a full priced frontier in 60
+microseconds, 40× faster per request than a columnar database and 150×
+faster than subgraph isomorphism. We extend the idea from flat instance
+types to deep hardware topologies and compare against the Fluxion graph
+scheduler [TBD], and measure where a language model agent helps (turning
+a request in words into a shape) and where it must stay out of the way
+[TBD]. All datasets, tools and benchmarks are public.
 
 ## 1. Introduction
 
@@ -644,7 +643,84 @@ Section 4.5 stated with measurements: traversal and general solvers
 belong *after* compilation, on the small residual problems, not in front
 of every request.
 
-### 5.4 Planned experiments
+### 5.4 HPC and Kubernetes: the same shapes, in different amounts
+
+Our third dataset is the cloud-native side of demand: 189,665 workloads
+from 142,215 Kubernetes manifest files in 8,896 public repositories,
+covering 25 kinds of workload, from plain Deployments and Jobs to MPIJob,
+PyTorchJob, RayCluster, JobSet and the Flux MiniCluster. We collected them
+with the same harvester as the jobscripts and wrote every workload in the
+same form: a request tree, where a pod plays the part a node or a PBS
+chunk plays in a batch script. That lets us put a Slurm script and a
+Deployment side by side and ask whether the two communities want the same
+things.
+
+The first difference is whether they ask at all. **54% of Kubernetes
+workloads request no resources**, against 8% of jobscripts. A batch
+scheduler makes you say what you need; Kubernetes lets you say nothing and
+take what is left. The second difference is size. **30% of Kubernetes
+workloads ask for less than one core**, something a batch script cannot
+even write down. Half of the Kubernetes workloads that ask for anything
+want one pod with at most one core; only 11% of jobscripts are that small.
+Jobscripts spread across 3 to 64 cores and ask for a GPU much more often
+(38% against 13%). The kinds built for training and MPI look like HPC
+again: 72% of PyTorchJobs and 58% of MPIJobs ask for GPUs.
+
+Now the similarity. Compare the two at the level of totals (how many
+groups, cores and GPUs), leave out the task count that Kubernetes rarely
+states, and round a part-core up to one core. Then **236 shapes appear in
+both datasets, and they hold 91% of the jobscripts and 97% of the
+Kubernetes workloads that ask for anything**. Almost nothing either
+community asks for is foreign to the other. What differs is how often:
+only 31% of the two distributions line up one to one (Jensen-Shannon
+divergence 0.48 bits, where 0 is identical and 1 is no overlap). Both are
+concentrated: 26 shapes cover 80% of jobscripts and 11 cover 80% of
+Kubernetes workloads.
+
+This is the result the matching design rests on. One small set of request
+templates serves both worlds; only the weights change with the source.
+
+### 5.5 The triple join: can today's demand be dispatched?
+
+The three datasets meet in one question. Take a real jobscript. Does it
+name an application we hold a pre-built container for? If so, is there a
+cloud machine that fits both the shape the script asks for and the
+hardware the container needs? We join by name (a program or module in the
+script against a container's name or its application binaries) and then
+by machine (the instance types matchbox says fit the shape, crossed with
+the instance types the container's manifest allows). Names are messy, so
+we give two bounds: a strict one that only trusts programs started through
+a launcher such as `srun` and loaded modules, and a loose one that also
+reads other commands in the script.
+
+- **Most scripts do not name a packaged application.** Under the strict
+  bound, 49% name nothing we can identify, and 26% run their own code on a
+  general runtime such as Python. Only **7.7% name an application in the
+  database** (13.8% under the loose bound). 5.5% already call a container
+  runtime themselves.
+- **The applications we are missing are the licensed ones.** 18% of
+  scripts name something specific that is not in the database, and the
+  list is led by Amber, VASP and Gurobi: software nobody is allowed to
+  publish an image of.
+- **When the container exists, the chain mostly holds.** Of the 60,711
+  scripts that name a database application, **84% can be dispatched
+  today**: a machine exists that fits the shape and runs the container.
+- **When it breaks, the container breaks it, not the shape.** For 10% the
+  script asks for a GPU but the only containers that fit are CPU builds,
+  so the job would run and leave the GPU idle. For 5% no machine on either
+  cloud can run the container at all. The shape is the problem for 0.1%.
+
+Put together, between 6.5% (strict) and 12.2% (loose) of all public
+jobscripts could be sent to a cloud today with no person in the loop. The
+shape is almost never what stops a job. What stops it is that there is no
+container, or the container was built for other hardware.
+
+The Kubernetes side tells the same story from the other direction.
+Kubernetes workloads name an image in 92% of cases, but **only 0.27% name
+an image we hold a manifest for**. The scientific registries and the
+images people run on Kubernetes are almost separate worlds.
+
+### 5.6 Planned experiments
 
 - **[E1] Selected-tier recall.** The claim verification of Section 5.2 audits
   precision; recall (did the agent find all the application binaries?)
