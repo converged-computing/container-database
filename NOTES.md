@@ -296,3 +296,56 @@ M2 headlines" above is STALE)
   environment; THIS FILE is the substitute. Read it at session start.
 - The devcontainer shares the user's docker daemon and repo checkout;
   background verification runs write to `results/`.
+
+## Workspace merge and K8s corpus (2026-11-30)
+
+- This repo now sits inside `google-cloud-topology/` (the cloud-topology
+  checkout with captured hwloc topologies, `ingest-agent/`, `fluxion/`,
+  LadybugDB graph, `experiments/qmanager`). The manifest harvester is at
+  `../harvester/`.
+- **Deadlines restated by user: abstract ~2026-12-14, full paper end of
+  December.** One paper, all three datasets, a novel graph algorithm, and
+  an agentic part.
+- K8s harvest finished: 189,665 workload shapes, 142,215 files, 8,896
+  repos. `../harvester/experiments/shapes/extract.py` patched (toleration
+  key that is an unrendered template) and the shape tables rebuilt.
+- M3 first numbers: `../experiments/common-shapes/` (compare.py, README,
+  results). Resourced shapes, by count: as written 224 shared neutral
+  motifs, overlap 14%, JS 0.80; tasks dropped and sub-core rounded to one
+  core: 236 shared motifs holding 91% of jobscripts and 97% of K8s
+  workloads, overlap 31%, JS 0.48. No request at all: 54% K8s, 8% HPC.
+  Not yet in paper.md.
+
+## Decisions and results (2026-11-30, later)
+
+- **User decisions:** page limit 10, IEEE LaTeX. The novel algorithm must
+  beat Fluxion and the best graph databases/algorithms. Agentic part = the
+  small template-filling experiment; the larger agent-as-scheduler plan
+  (`../experiments/PLAN.md`) is out of this paper.
+- **Algorithm direction (agreed):** extend the quotient from flat instance
+  types to deep trees using the captured hwloc topologies in `../google`
+  and `../aws` (identical subtrees stored once in `../google/graphdb`),
+  race against Fluxion with `../experiments/qmanager`. NOT STARTED.
+- **Agent experiment:** words or raw script -> fill a shape template;
+  score against the parser's shape; time against matchbox. NOT STARTED.
+- **M4 triple join DONE (first pass):** `experiments/matching/triple_join.py`
+  -> `results/matching-m4-summary.json`. matchbox `match -out` now writes
+  matched instances per template (`experiments/matching/data/matches.json`).
+  Strict bound (launcher programs + modules): 7.7% of scripts name a
+  database application, 26% own code on a runtime, 18% name something not
+  in the database (Amber, VASP, Gurobi), 49% name nothing. Of the 60,711
+  that name a database app: 84% dispatchable, 10% container cannot use the
+  GPU asked for, 5% no machine fits the container, 0.1% shape. Loose bound
+  (plus the noisy commands column): 13.8% named, 88% of those
+  dispatchable. K8s: 0.27% of workloads name an image path in the
+  database. Known weakness: name join has false positives on generic
+  tokens (`profile`, `basic`, `bio`, `arrow`, `last`); the K8s by-name
+  number (17.7%) is not trustworthy and is not in the paper.
+- **paper.md:** new working title and abstract (three datasets; two [TBD]
+  items for the algorithm and agent results), new §5.4 (HPC vs K8s shapes)
+  and §5.5 (triple join), planned experiments now §5.6. Intro,
+  contributions and §3 still describe the container-only framing and need
+  the same rewrite. Draft is ~7,900 words; must be cut for 10 pages.
+- **LaTeX:** `paper/template.tex` (IEEEtran conference) and
+  `paper/build.py`, which rebuilds `paper/paper.tex` and the PDF from
+  paper.md. paper.md stays the source of text.
