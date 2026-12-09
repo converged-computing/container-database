@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "miniFE",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/miniFE.x",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04) via mpicxx/mpicc wrappers",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/minife/openmp/src/Makefile",
+            "/opt/minife/openmp/src/make_targets",
+            "inspect_elf /usr/local/bin/miniFE.x",
+            "inspect_elf /usr/local/lib/libmpi.so.40.30.2",
+            "inspect_elf /usr/local/lib/openmpi/mca_mtl_ofi.so",
+            "inspect_elf /usr/local/lib/libfabric.so.1.24.0"
+          ],
+          "flags": [
+            "-O3",
+            "-fopenmp",
+            "-DHAVE_MPI",
+            "-DMINIFE_CSR_MATRIX",
+            "-DMINIFE_SCALAR=double",
+            "-DMINIFE_LOCAL_ORDINAL=int",
+            "-DMINIFE_GLOBAL_ORDINAL=int",
+            "-DMINIFE_REPORT_RUSAGE"
+          ]
+        },
+        "rpath": [
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-minife@sha256:4ea2e54e28affca816737cdf1efaa3d51cbdabfd9ef68e6dc17ed47a6f6cc0b1",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-minife:libfabric-cpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

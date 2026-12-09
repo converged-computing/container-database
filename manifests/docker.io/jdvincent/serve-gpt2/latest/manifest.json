@@ -1,0 +1,126 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorFlow 2.13.0 (secondary Python 3.8 stack from base image, no serving app deps)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_cc.so.2",
+          "libtensorflow_framework.so.2",
+          "libbfloat16.so.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (TensorFlow official pip wheel, tensorflow/build container)",
+          "compiler": "clang (Ubuntu clang version 16.0.0) with GCC 9.3.1 components",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.8/dist-packages/tensorflow-2.13.0.dist-info present (TF 2.13.0)",
+            "Bazel _solib_local RUNPATH entries identical to the py3.10 build",
+            "/pythons.txt lists python3.8/-venv/-distutils/-dev => python3.8 installed by base-image setup.python.sh",
+            "Lacks keras_nlp / keras_core / tensorflow_text / fastapi / uvicorn / boto3, so it cannot run /main.py",
+            "scan_strings: sm_80 fatbin, same clang 16.0.0 + GCC 9.3.1 toolchain stamp"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/",
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so_Ucclib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../tsl/python/lib/core"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "serve-gpt2 (FastAPI/keras-nlp GPT-2 inference on TensorFlow 2.13.0, Python 3.10)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_cc.so.2",
+          "libtensorflow_framework.so.2",
+          "libbfloat16.so.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (TensorFlow official pip wheel, tensorflow/build container)",
+          "compiler": "clang (Ubuntu clang version 16.0.0) with GCC 9.3.1 components",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/dist-packages/tensorflow-2.13.0.dist-info/METADATA: Version 2.13.0, 'Classifier: Environment :: GPU :: NVIDIA CUDA :: 11.8'",
+            "Bazel _solib_local RUNPATH entries in _pywrap_tensorflow_internal.so",
+            "/setup.cuda.sh, /setup.python.sh, /gpu.packages.txt, /NGC-DL-CONTAINER-LICENSE at image root (TF build/NGC base)",
+            "app entrypoint /main.py: keras_nlp + keras_core with KERAS_BACKEND=tensorflow, FastAPI, boto3 model fetch",
+            "/usr/local/bin/uvicorn shebang '#!/usr/bin/python3.10' => this stack serves the app"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/",
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so_Ucclib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../tsl/python/lib/core"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "jdvincent/serve-gpt2@sha256:d412599acf7a5e97777a519dd9129c69b388c16860bee0fc21e25a4207f00719",
+      "pulled_by_us": false,
+      "reference": "docker.io/jdvincent/serve-gpt2:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,148 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (NVIDIA NGC build, backing the Nachet detector trainer)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libcurand.so.10",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libdl.so.2",
+          "librt.so.1",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__=2.9.0a0+145a3a7bda.nv25.10, cuda=13.0, hip=None",
+            "/opt/pytorch/NVREADME.md + /opt/pytorch/pytorch source tree (NGC layout)",
+            "inspect_elf NEEDED shows libcudart.so.13, libcudnn.so.9, libnccl.so.2, libmpi.so.40",
+            "scan_strings found -gencode and sm_75..sm_120 fatbin targets"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ONNX Runtime GPU (onnxruntime-gpu 1.30.0, detector ONNX export/validation path)",
+        "arch": "amd64",
+        "binary": "/opt/nachet-detector/.venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublasLt.so.13",
+          "libcublas.so.13",
+          "libcurand.so.10",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED shows libcudart.so.13 + libcuda.so.1 (driver) -> requires NVIDIA GPU",
+            "dist-info onnxruntime_gpu-1.30.0.dist-info",
+            "pyproject.toml pins onnxruntime-gpu==1.30.0 on linux"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/ai-cfia/nachet-detector-trainer@sha256:5ba362ff124a06d9917e76320bcf6f76d3cda7fae2d917e9b82e5cf0eaa584a2",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/ai-cfia/nachet-detector-trainer:main",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

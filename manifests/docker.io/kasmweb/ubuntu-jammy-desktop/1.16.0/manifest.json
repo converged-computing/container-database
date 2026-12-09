@@ -1,0 +1,193 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "VirtualGL (OpenCL-enabled interposer variant)",
+        "arch": "amd64",
+        "binary": "/usr/lib/libvglfaker-opencl.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libGL.so.1",
+          "libEGL.so.1",
+          "libOpenCL.so.1",
+          "libXv.so.1",
+          "libX11.so.6",
+          "libXext.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "dpkg (upstream VirtualGL .deb, prebuilt binary)",
+          "compiler": "GCC 4.4.7 20120313 (Red Hat 4.4.7-23)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/virtualgl.list lists /usr/lib/libvglfaker-opencl.so",
+            "inspect_elf: distinct NEEDED vs base faker - adds libOpenCL.so.1",
+            "libOpenCL.so.1 present at /usr/lib/x86_64-linux-gnu/libOpenCL.so.1.0.0 (ICD loader)",
+            "same GCC 4.4.7 build stamp as base faker"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VirtualGL (GLX/EGL interposer runtime)",
+        "arch": "amd64",
+        "binary": "/usr/lib/libvglfaker.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libGL.so.1",
+          "libEGL.so.1",
+          "libXv.so.1",
+          "libX11.so.6",
+          "libXext.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "dpkg (upstream VirtualGL .deb, prebuilt binary)",
+          "compiler": "GCC 4.4.7 20120313 (Red Hat 4.4.7-23)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/virtualgl.list lists /usr/lib/libvglfaker.so and /usr/share/doc/virtualgl-3.0.80",
+            "scan_strings: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-23)' => built on RHEL6 toolchain, not Ubuntu jammy native",
+            "scan_strings: VGL_* env knobs and version string 3.0.80",
+            "no RPATH/RUNPATH; resolves GL/EGL from system loader path"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VirtualGL (nodl interposer variant)",
+        "arch": "amd64",
+        "binary": "/usr/lib/libvglfaker-nodl.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libXv.so.1",
+          "libX11.so.6",
+          "libXext.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "dpkg (upstream VirtualGL .deb, prebuilt binary)",
+          "compiler": "GCC 4.4.7 20120313 (Red Hat 4.4.7-23)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/virtualgl.list lists /usr/lib/libvglfaker-nodl.so",
+            "inspect_elf: no libGL/libEGL in NEEDED - distinct link line from base faker (GL loaded lazily via dlopen)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VirtualGL client/tools (vglclient, glxspheres64, glreadtest, tcbench, nettest)",
+        "arch": "amd64",
+        "binary": "/opt/VirtualGL/bin/vglclient",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libXv.so.1",
+          "libX11.so.6",
+          "libXext.so.6",
+          "libGL.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "dpkg (upstream VirtualGL .deb, prebuilt binary)",
+          "compiler": "GCC 4.4.7 20120313 (Red Hat 4.4.7-23)",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/virtualgl.list lists /opt/VirtualGL/bin/vglclient and the bundled GL benchmarks",
+            "inspect_elf vglclient: ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "companion benchmarks read: glxspheres64 -> libGL/libGLU/libX11; eglxspheres64 -> adds libEGL.so.1; glreadtest -> libGL/libGLU",
+            "GCC 4.4.7 Red Hat build stamp"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "kasmweb/ubuntu-jammy-desktop@sha256:58b0710b320b99ab7e352342d7ec3a25b09740c523b75d794c5f7476910da580",
+      "pulled_by_us": false,
+      "reference": "docker.io/kasmweb/ubuntu-jammy-desktop:1.16.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

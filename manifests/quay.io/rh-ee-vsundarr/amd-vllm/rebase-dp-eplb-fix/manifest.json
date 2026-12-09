@@ -1,0 +1,202 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_rocm_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake/setuptools (python wheel)",
+          "compiler": "ROCm clang (hipcc), amdgcn-amd-amdhsa",
+          "compiler_version": "",
+          "evidence": "_rocm_C/_C/_moe_C.abi3.so NEEDED libamdhip64.so.7 + .hip_fatbin; RUNPATH /opt/rocm-7.1.1/lib; dist-info version tag rocm711; /app/versions.txt",
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-7.1.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MORI (vLLM expert-parallel all-to-all / EPLB comms)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/mori/libmori_pybinds.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5",
+            "librocm_smi64.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmori_io.so",
+          "libmori_application.so",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libibverbs.so.1",
+          "libmlx5.so.1",
+          "librocm_smi64.so.1",
+          "libamdhip64.so.7",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libMIOpen.so.1",
+          "librocblas.so.5",
+          "libhipblaslt.so.1",
+          "libpci.so.3",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (build dir /app/mori/build leaked in RUNPATH)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED list; RUNPATH /app/mori/build/src/application on libmori_io.so; /app/versions.txt MORI_BRANCH/MORI_REPO",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../torch/lib",
+          "/opt/rocm-7.1.1/lib",
+          "/usr/lib/x86_64-linux-gnu/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AITER (AMD AI Tensor Engine kernels for vLLM)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/aiter/jit/module_pa.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libc10_hip.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libtorch_python.so",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "AITER JIT/prebuilt (aiter/jit/build/*), hipcc",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "~53 prebuilt module_*.so each NEEDED libamdhip64.so.7 with .hip_fatbin; dist-info aiter-0.1.7.post5.dev1+g6af8b6874; /app/versions.txt AITER_BRANCH 6af8b687",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlashAttention (ROCm/HIP build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libamdhip64.so.7",
+          "libc10_hip.so",
+          "libtorch_hip.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools + hipify/hipcc",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "despite '_cuda' filename, NEEDED has libamdhip64.so.7 and NO libcudart; .hip_fatbin present -> HIP build, not CUDA",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/rh-ee-vsundarr/amd-vllm@sha256:062861fb2c84950fe0bca0987b7587601d758997f72f0a6af9000a67a7415932",
+      "pulled_by_us": false,
+      "reference": "quay.io/rh-ee-vsundarr/amd-vllm:rebase-dp-eplb-fix",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

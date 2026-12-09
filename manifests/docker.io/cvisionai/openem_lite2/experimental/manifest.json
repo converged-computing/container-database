@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Horovod 0.19.5 distributed TensorFlow op library (CUDA + NCCL + Open MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.6/dist-packages/horovod/tensorflow/mpi_lib.cpython-36m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.11.0",
+          "libnccl.so.2",
+          "libmpi.so.40",
+          "libtensorflow_framework.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libmvec.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools (source build in container, /opt/tensorflow/horovod-source)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED/RUNPATH, /opt/tensorflow/horovod-source, /usr/local/bin/horovodrun, HOROVOD_* env strings incl. NCCL/MPI/Gloo controllers",
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenEM (openem2) on NVIDIA TensorFlow 2.2.0+nv (CUDA core runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.6/dist-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnccl.so.2",
+          "libtensorflow_framework.so.2",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (NVIDIA NGC nvbuild.sh/bazel_build.sh)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "/opt/tensorflow/nvbuild.sh, /opt/tensorflow/nvbuildopts, /opt/tensorflow/bazel_build.sh, bazel _solib_local RUNPATHs, .nv_fatbin section, openem2-0.1.0.dist-info/METADATA",
+          "flags": "-c opt --config=cuda --cxxopt=-D_GLIBCXX_USE_CXX11_ABI=0; CC_OPT_FLAGS=-march=sandybridge -mtune=broadwell -Wno-sign-compare"
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/_U@local_Uconfig_Unccl_S_S_Cnccl___Uexternal_Slocal_Uconfig_Unccl",
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Clibtensorflow_Uframework_Uimport_Ulib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorFlow Addons 0.10.0 custom CUDA ops (separate bazel build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.6/dist-packages/tensorflow_addons/custom_ops/image/_image_ops.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel (tf-addons, patched for CUDA 11)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "/opt/tensorflow/addons_cuda11.patch, /opt/tensorflow/tf-addons source tree, bazel _solib_local RUNPATH, .nv_fatbin section present (CUDA kernels), no explicit libcudart NEEDED (CUDA symbols resolved via libtensorflow_framework/host TF process)",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../_solib_local/_U@local_Uconfig_Utf_S_S_Clibtensorflow_Uframework___Uexternal_Slocal_Uconfig_Utf"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "cvisionai/openem_lite2@sha256:0a6b648e1dcf91954f05f0c1a71f16caac2d7d6d9b1138db0e6c81c49864e896",
+      "pulled_by_us": false,
+      "reference": "docker.io/cvisionai/openem_lite2:experimental",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,220 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (NVIDIA NGC build)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.8/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcudart.so.11.0",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libcusparse.so.11",
+          "libcurand.so.10",
+          "libcusolver.so.11",
+          "libcudnn.so.8",
+          "libnccl.so.2",
+          "libnvToolsExt.so.1",
+          "libmpi.so.40",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libmkl_intel_lp64.so",
+          "libcufft.so.10",
+          "libcublas.so.11",
+          "libstdc++.so.6"
+        ],
+        "provenance": {
+          "build_system": "make/setup.py (NGC PyTorch container)",
+          "compiler": "GCC 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch/pytorch/Makefile",
+            "/opt/conda/lib/python3.8/site-packages/torch/version.py: cuda='11.2', hip=None",
+            "/opt/pytorch/NVREADME.md",
+            "inspect_elf NEEDED libcudart.so.11.0 + libmpi.so.40",
+            "/usr/local/mpi/lib/openmpi/mca_pml_ucx.so NEEDED libucp.so.0"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cuda/lib64",
+          "/usr/local/mpi/lib",
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Detectron2 custom ops (CPU-only build)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.8/site-packages/detectron2/_C.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setup.py (torch cpp_extension)",
+          "compiler": "GCC 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart.so.11.0 in NEEDED, links only libtorch_cpu/libtorch_python",
+            "inspect_elf: device_code empty (no .nv_fatbin / .nvFatBinSegment)",
+            "scan_strings: 'cuda'/'CUDA' present only as text (e.g. not-compiled-with-GPU messages), no sm_* targets"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TorchVision ops (CUDA build)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.8/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6"
+        ],
+        "provenance": {
+          "build_system": "setup.py (torch cpp_extension), source at /opt/pytorch/vision",
+          "compiler": "GCC 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libcudart.so.11.0, libtorch_cuda.so",
+            "inspect_elf device_code .nv_fatbin present",
+            "scan_strings: sm_86, compute_86"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA Apex mixed-precision kernels (amp_C, CUDA build)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.8/site-packages/amp_C.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6"
+        ],
+        "provenance": {
+          "build_system": "setup.py (torch cpp_extension), source at /opt/pytorch/apex",
+          "compiler": "GCC 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libcudart.so.11.0, libtorch_cuda.so",
+            "inspect_elf device_code .nv_fatbin present",
+            "/opt/pytorch/apex source tree"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "cvisionai/openem_pytorch@sha256:fdde4c184884fcd4eae8a72dcb80a48c1a4c569bfad9e7af523806f27c49c91a",
+      "pulled_by_us": false,
+      "reference": "docker.io/cvisionai/openem_pytorch:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

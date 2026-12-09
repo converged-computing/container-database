@@ -1,0 +1,241 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "QUICK",
+        "arch": "amd64",
+        "binary": "/src/install/bin/quick.MPI",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libquick_mpi.so",
+          "libgfortran.so.5",
+          "libc.so.6",
+          "libmpi_mpifh.so.40",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "liblapack-quick.so",
+          "libblas-quick.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "GNU gcc/gfortran 11",
+          "compiler_version": "",
+          "evidence": [
+            "/src/build/CMakeCache.txt: MPI:BOOL=TRUE",
+            "MPI_CXX_LIB_NAMES=mpi_cxx;mpi",
+            "MPI_Fortran_COMPILER:FILEPATH=/usr/bin/mpif90",
+            "libquick_mpi.so NEEDED libmpi.so.40",
+            "resolved to /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.2",
+            "device_code empty on binary and libquick_mpi.so"
+          ],
+          "flags": [
+            "-O3",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [
+          "/src/install//lib",
+          "/usr/lib/x86_64-linux-gnu/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "QUICK",
+        "arch": "amd64",
+        "binary": "/src/install/bin/quick.cuda.MPI",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libquick_mpi_cuda.so",
+          "libgfortran.so.5",
+          "libc.so.6",
+          "libmpi_mpifh.so.40",
+          "libmpi_cxx.so.40",
+          "libmpi.so.40",
+          "libcublas.so.11",
+          "libcusolver.so.11",
+          "liblapack-quick.so",
+          "libblas-quick.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "GNU gcc/gfortran 11 host + nvcc (CUDA 11.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/src/build/CMakeCache.txt: CUDA:BOOL=TRUE and MPI:BOOL=TRUE",
+            "CUDA_VERSION:STRING=11.7",
+            "CUDA_USE_STATIC_CUDA_RUNTIME:BOOL=ON",
+            "libquick_mpi_cuda.so NEEDED libmpi.so.40 + libcublas.so.11 + libcusolver.so.11",
+            "libquick_mpi_cuda.so device_code: .nv_fatbin/.nvFatBinSegment/__nv_relfatbin",
+            "RUNPATH includes both openmpi/lib and /usr/local/cuda/lib64"
+          ],
+          "flags": [
+            "-O3",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [
+          "/src/install//lib",
+          "/usr/lib/x86_64-linux-gnu/openmpi/lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "QUICK",
+        "arch": "amd64",
+        "binary": "/src/install/bin/quick",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libquick.so",
+          "libgfortran.so.5",
+          "libc.so.6",
+          "liblapack-quick.so",
+          "libblas-quick.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "GNU gcc/gfortran 11",
+          "compiler_version": "",
+          "evidence": [
+            "/src/build/CMakeCache.txt: CMAKE_BUILD_TYPE:STRING=RELEASE",
+            "CMAKE_Fortran_FLAGS_RELEASE=-O3 -DNDEBUG",
+            "CMAKE_Fortran_COMPILER_AR=/usr/bin/gcc-ar-11",
+            "CMAKE_INSTALL_PREFIX:PATH=/src/install",
+            "inspect_elf: no libmpi, no CUDA libs, device_code empty"
+          ],
+          "flags": [
+            "-O3",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [
+          "/src/install//lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "QUICK",
+        "arch": "amd64",
+        "binary": "/src/install/bin/quick.cuda",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libquick_cuda.so",
+          "libgfortran.so.5",
+          "libc.so.6",
+          "libcublas.so.11",
+          "libcusolver.so.11",
+          "liblapack-quick.so",
+          "libblas-quick.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "GNU gcc/gfortran 11 host + nvcc (CUDA 11.7)",
+          "compiler_version": "",
+          "evidence": [
+            "/src/build/CMakeCache.txt: CUDA:BOOL=TRUE",
+            "CUDA_VERSION:STRING=11.7",
+            "CUDA_NVCC_EXECUTABLE:FILEPATH=/usr/local/cuda/bin/nvcc",
+            "CUDA_USE_STATIC_CUDA_RUNTIME:BOOL=ON",
+            "libquick_cuda.so NEEDED libcublas.so.11, libcusolver.so.11",
+            "libquick_cuda.so device_code: .nv_fatbin/.nvFatBinSegment/__nv_relfatbin"
+          ],
+          "flags": [
+            "-O3",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [
+          "/src/install//lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "kkricksdsu/quick@sha256:dc85fe9bad089561362b80a2855a34953dca503d989171e44626c16545fe820c",
+      "pulled_by_us": false,
+      "reference": "docker.io/kkricksdsu/quick:mpi-cuda-11.7.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

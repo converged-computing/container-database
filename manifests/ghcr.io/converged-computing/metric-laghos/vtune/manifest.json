@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Laghos (MFEM Lagrangian high-order hydrodynamics miniapp)",
+        "arch": "amd64",
+        "binary": "/opt/laghos/laghos",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU Make (Laghos makefile driven by MFEM config.mk)",
+          "compiler": "mpiCC wrapper over GCC",
+          "compiler_version": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "/opt/laghos/makefile (CXX/flags taken from MFEM config.mk)",
+            "/opt/mfem/config/config.mk: MFEM_VERSION_STRING=4.7.1, MFEM_USE_MPI=YES, MFEM_USE_CUDA=NO, MFEM_STATIC=YES, MFEM_CXX=mpiCC, MFEM_CXXFLAGS=-O3 -std=c++11",
+            "inspect_elf /opt/laghos/laghos: NEEDED libmpi.so.40, RUNPATH /usr/local/lib, device_code=[]",
+            "scan_strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)'",
+            "source trees /opt/laghos/serial and /opt/laghos/amr contain sources only, no compiled binaries"
+          ],
+          "flags": [
+            "-O3",
+            "-std=c++11"
+          ]
+        },
+        "rpath": [
+          "/usr/local/lib (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-laghos@sha256:f6aea97e50eb37390a593086bd26b6073a0d90e43204f3de7d6a7c91c4626b4f",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-laghos:vtune",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

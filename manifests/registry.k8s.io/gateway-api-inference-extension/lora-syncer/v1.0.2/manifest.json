@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "lora-syncer (GW API Inference Extension dynamic-lora-reconciler sidecar, v1.0.2)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.10 (runs /dynamic-lora-reconciler/sidecar.py via /opt/venv)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libcrypt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Dockerfile over official python:3.10 (Debian 10 buster) base + pip venv at /opt/venv",
+          "compiler": "GCC (Debian 8.3.0-6)",
+          "compiler_version": "",
+          "evidence": [
+            "/etc/os-release: Debian GNU/Linux 10 (buster)",
+            "/opt/venv/pyvenv.cfg: version = 3.10.12, home = /usr/local/bin",
+            "scan_strings python3.10: 'GCC: (Debian 8.3.0-6)'",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,nccl}* over / returned []",
+            "inspect_elf on all site-packages .so: device_code []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "registry.k8s.io/gateway-api-inference-extension/lora-syncer@sha256:b3a84b55d7ff57020ef5ec9ea62e1fc1420236a6ae754da3543afe4820cde7b3",
+      "pulled_by_us": false,
+      "reference": "registry.k8s.io/gateway-api-inference-extension/lora-syncer:v1.0.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

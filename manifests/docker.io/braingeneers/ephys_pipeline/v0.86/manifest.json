@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Kilosort2 (MATLAB-compiled standalone, braingeneers ephys_pipeline)",
+        "arch": "amd64",
+        "binary": "/project/matlab/kilosort_compiled",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmwlaunchermain.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "MATLAB Compiler (mcc) standalone deployment",
+          "compiler": "MW GCC 6.3.0-GLIBC2.12-gold (MathWorks-bundled GCC)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libmwlaunchermain.so only -> thin MATLAB Compiler launcher stub; real code is in the embedded CTF payload (51.8 MB executable)",
+            "scan_strings on binary: 'mcc', 'MATLAB Runtime', '9.7', 'glnxa64', 'GCC: (MW GCC 6.3.0-GLIBC2.12-gold)'",
+            "run_kilosort_compiled.sh is the stock mcc-generated wrapper; takes <deployedMCRroot> and sets LD_LIBRARY_PATH to {runtime,bin,sys/os,extern/bin}/glnxa64",
+            "MCR present at /usr/local/MATLAB/MATLAB_Runtime/v97 (= MATLAB R2019b); kilosort2_params.py pins runtime_folder=/usr/local/MATLAB/MATLAB_Runtime/v97",
+            "GPU evidence 1 (embedded device code in CTF, not visible as a fatbin section): scan_strings found Kilosort2 CUDA MEX names mexGPUall, mexGetSpikes, mexMPnu8, mexThSpkPC, mexWtW2, mexSVDsmall2, mexClust, mexDistances2, mexFilterPCs, plus 'cuda', 'CUDA', 'mexa64', 'ptx', 'sm_'",
+            "GPU evidence 2 (runtime linkage): /usr/local/MATLAB/MATLAB_Runtime/v97/bin/glnxa64/libmwgpu.so NEEDED libcudart.so.10.1, libcublas.so.10, libcufft.so.10, libmwmagma.so; MCR ships libcudart.so.10.1(.105) and libmwgpu{,runtime,compiler,shim,sparse,mexbinder,deviceinfo,mpi}.so",
+            "GPU is MANDATORY not optional: kilosort2_simplified.py sets ops_dict['GPU'] = float(1) when writing ops.mat",
+            "CUDA version split: MCR GPU stack is CUDA 10.1, but image also provides /usr/local/cuda-11.0 (libcudart.so.11.0.221) and a forward-compat driver /usr/local/cuda-11.0/compat/libcuda.so.450.248.02 + libnvidia-ptxjitcompiler.so.450.248.02 -> needs an NVIDIA GPU + driver, compat libs allow running on hosts with driver older than CUDA 11 requirement",
+            "No libcuda.so.1 in the app's NEEDED list: CUDA driver is dlopen'd by the MCR at runtime, so an NVIDIA device/driver must be injected into the container",
+            "Interconnect: no libfabric/libefa/libibverbs and no MPI (libmpi/libmpich/libopenmpi) in any linkage -> single-node only; libmwgpumpi.so is MCR-internal and unused",
+            "Orchestration: /project/src/run.sh -> python kilosort2_simplified.py -> subprocess bash run_kilosort_compiled.sh; parallelism is CPU process-level (n_jobs_bin=64, total_memory=2G) + AWS S3 staging",
+            "Python layer is pure-CPU: spikeinterface/MEArec/pynwb/h5py/scipy; no torch or cupy found under /usr -> no second (CPU-only or Python-GPU) build of the sorter",
+            "Only two ELF objects under /project: the launcher and /project/src/libcompression.so (HDF5 filter plugin, NEEDED libc only) -> single application build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../sys/os/glnxa64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "braingeneers/ephys_pipeline@sha256:7bb066076d85423879c8eedc07237d9f306d4eb5d6608d4b487494e854a0e8a6",
+      "pulled_by_us": false,
+      "reference": "docker.io/braingeneers/ephys_pipeline:v0.86",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

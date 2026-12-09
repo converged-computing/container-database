@@ -1,0 +1,246 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "docling-serve 1.36.0 \u2014 torchvision 0.26.0+cu128 CUDA ops extension",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.12/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream torchvision CI build, GitHub Actions + conda toolchain)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir torchvision-0.26.0+cu128.dist-info -> CUDA 12.8 wheel matching torch 2.11.0+cu128",
+            "leaked CI RPATH /__w/_temp/conda_environment_23408988289/lib (GitHub Actions runner workspace, conda build env) - distinct build host from the torch wheel",
+            "NEEDED libcudart.so.12 + libtorch_cuda.so read from ELF dynamic section",
+            "embedded fatbin arch targets from strings: sm_35..sm_90 plus sm_100, sm_120 (wider arch list than libtorch_cuda.so)",
+            "second native lib torchvision/image.so and bundled torchvision.libs/ present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_23408988289/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "docling-serve 1.36.0 \u2014 PyTorch 2.11.0+cu128 CUDA inference backend",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream PyTorch manylinux_2_28_x86_64 cp312 wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.11.0+cu128', cuda='12.8', hip=None, rocm=None, git_version=70d99e998b4955e0049d13a98d77ae1b14db1f45",
+            "dist-info dir torch-2.11.0+cu128.dist-info; WHEEL Tag: cp312-cp312-manylinux_2_28_x86_64, Generator: setuptools (81.0.0)",
+            "CUDA runtime shipped in-wheel: site-packages/nvidia/{cuda_runtime,cublas,cudnn,cufft,curand,cusolver,cusparse,cusparselt,nccl,nvshmem,nvjitlink,nvtx,cufile,cuda_cupti} resolved via $ORIGIN/../../nvidia/* RPATH",
+            "pinned CUDA component wheels: nvidia_cuda_runtime_cu12-12.8.90, nvidia_cublas_cu12-12.8.4.1, nvidia_cudnn_cu12-9.19.0.56, nvidia_nccl_cu12-2.28.9, nvidia_nvshmem_cu12-3.4.5",
+            "embedded fatbin SASS/PTX targets from strings: sm_75 sm_80 sm_86 sm_90 sm_100 sm_120 + compute_75/80/86/90/100/120",
+            "no libmpi/libfabric anywhere in image (find returned none) -> single-node; NCCL only for intra-node multi-GPU",
+            "venv /opt/app-root (pyvenv.cfg, python 3.12.14 from /usr/bin/python3.12); app entrypoint /opt/app-root/bin/docling-serve -> docling_serve.__main__"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "docling-serve 1.36.0 \u2014 docling-parse 7.22.1 native PDF parser (CPU)",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.12/site-packages/docling_parse/pdf_parsers.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libresolv.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (docling-parse C++ pybind11 extension, cp312 manylinux x86_64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "docling_parse-7.22.1.dist-info present in venv site-packages",
+            "single native extension pdf_parsers.cpython-312-x86_64-linux-gnu.so",
+            "ELF NEEDED read from dynamic section: libstdc++/libz/libresolv only - no CUDA, HIP, MPI or libfabric linkage",
+            "no RPATH/RUNPATH, no .nv_fatbin section -> pure host CPU code",
+            "pairs with docling 2.x / docling_slim-2.132.0 and docling_ibm_models-4.0.3 layout-model pipeline"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "docling-serve 1.36.0 \u2014 ONNX Runtime 1.30.0 CPU-only inference engine (RapidOCR/EasyOCR path)",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (Microsoft onnxruntime release wheel, CPU package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info name is 'onnxruntime' 1.30.0, NOT 'onnxruntime-gpu' -> CPU package",
+            "ELF NEEDED list contains no libcudart/libcublas/libcudnn/libamdhip64 - read from dynamic section",
+            "no .nv_fatbin / .nvFatBinSegment sections -> no embedded device code",
+            "capi/ contains only libonnxruntime.so.1.30.0 and libonnxruntime_providers_shared.so; no libonnxruntime_providers_cuda.so / _tensorrt.so present",
+            "strings 'CUDAExecutionProvider'/'TensorrtExecutionProvider' exist only as provider-name enums, with no backing provider library -> CPU execution only",
+            "RUNPATH $ORIGIN for sibling libonnxruntime.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "centos",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/docling-project/docling-serve-cu128@sha256:68f9c77470225a154622b7a05c2660a22ab74ac12ccf3efee1a92588d0213b41",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/docling-project/docling-serve-cu128:v1.36.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

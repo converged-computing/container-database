@@ -1,0 +1,201 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "torchvision (image ops/model backbones used by imagenet.py --arch=resnet18)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libtorchvision.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libpng16.so.16",
+          "libjpeg.so.8",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/cmake C++ extension (NGC build, source at /opt/pytorch/vision)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "source tree /opt/pytorch/vision present",
+            "RUNPATH points at torch/lib => built against the in-image libtorch 2.2.0a0",
+            "links libcudart.so.12 and carries its own .nv_fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib/python3.10/dist-packages/torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (elastic ImageNet example, torch.distributed.run entrypoint /workspace/examples/imagenet.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.8",
+          "libdl.so.2",
+          "librt.so.1",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake/make (NGC PyTorch container build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch/pytorch/Makefile (detect_provenance: build_system=make)",
+            "torch/version.py: __version__='2.2.0a0+81ea7a4', cuda='12.3', hip=None, debug=False",
+            "/opt/pytorch/NVREADME.md confirms NVIDIA NGC PyTorch image with full source in /opt/pytorch",
+            "CUDA toolkit /usr/local/cuda-12.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Torch-TensorRT (optional inference compiler, bundled)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch_tensorrt/lib/libtorchtrt.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libcudnn.so.8"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin.so.8",
+          "libnvinfer.so.8",
+          "libcudart.so.12",
+          "libcudnn.so.8",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libtorch_global_deps.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Bazel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH contains Bazel _solib_k8/ and libtorchtrt.so.runfiles/Torch-TensorRT markers",
+            "source tree /opt/pytorch/torch_tensorrt present",
+            "links TensorRT 8 (libnvinfer.so.8, libnvinfer_plugin.so.8) + /opt/tensorrt"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U@tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+          "$ORIGIN/libtorchtrt.so.runfiles/Torch-TensorRT/_solib_k8/_U@tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+          "$ORIGIN/../../_solib_k8/_U@cuda_S_S_Ccudart___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U@cudnn_S_S_Ccudnn_Ulib___Ulib_Sx86_U64-linux-gnu",
+          "$ORIGIN/../../_solib_k8/_U@libtorch_S_S_Ctorch___Ulib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "kubeflow/pytorch-elastic-example-imagenet@sha256:dc71ac6f2eb0f8ffccac9d0accdfdba6c9903fed493689726393abc1fb7f956c",
+      "pulled_by_us": false,
+      "reference": "docker.io/kubeflow/pytorch-elastic-example-imagenet:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

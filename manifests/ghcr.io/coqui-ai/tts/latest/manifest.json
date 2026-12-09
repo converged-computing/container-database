@@ -1,0 +1,166 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "coqui-tts (TTS 0.22.0) - monotonic_align native extension",
+        "arch": "amd64",
+        "binary": "/root/TTS/tts/utils/monotonic_align/core.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make + setuptools/Cython (editable in-place install)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/root/Makefile detected by detect_provenance",
+            "/root/TTS.egg-info/PKG-INFO: Name: TTS, Version: 0.22.0, License MPL-2.0",
+            "/usr/local/bin/tts is an EASY-INSTALL-ENTRY-SCRIPT for 'TTS' console_scripts -> editable install rooted at /root/TTS",
+            "duplicate build tree /root/build/lib.linux-x86_64-3.10/TTS and /root/build/temp.linux-x86_64-3.10/TTS",
+            "strings in .so contain 'cython' and 'GCC' -> Cython-generated C compiled by GCC"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchaudio 2.1.1+cu118 (audio I/O + CUDA ops for coqui-tts)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torchaudio/lib/libtorchaudio.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libcudart.so.11.0",
+          "libnvToolsExt.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI manylinux wheel (pip), not built in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir torchaudio-2.1.1+cu118.dist-info matches torch 2.1.1+cu118",
+            "links libtorch_cuda.so/libc10_cuda.so and carries .nv_fatbin -> CUDA-enabled build",
+            "unversioned libcudart.so.11.0 NEEDED with empty RPATH/RUNPATH -> resolved via torch/lib already loaded in process",
+            "sibling backend plugins present: libtorchaudio_sox.so, libtorchaudio_ffmpeg4/5/6.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.1.1+cu118 (CUDA backend powering coqui-tts)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcublaslt.so.11",
+            "libcudart-d0da41ae.so.11.0",
+            "libcudnn.so.8"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart-d0da41ae.so.11.0",
+          "libnvToolsExt-847d78f2.so.1",
+          "libcudnn.so.8",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libcublas.so.11",
+          "libcublasLt.so.11",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI manylinux wheel (pip), not built in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.1.1+cu118', cuda='11.8', hip=None, debug=False, git_version=4c55dc50355d5e923642c59ad2a23d6ad54711e7",
+            "dist-info dir torch-2.1.1+cu118.dist-info",
+            "RUNPATH $ORIGIN with hash-mangled vendored deps (libcudart-d0da41ae.so.11.0, libnvToolsExt-847d78f2.so.1, libgomp-a34b3233.so.1) = auditwheel-repaired wheel",
+            "CUDA userspace bundled in torch/lib: libcublas.so.11, libcublasLt.so.11, libcudnn*.so.8, libnvrtc-672ee683.so.11.2, libnvrtc-builtins.so.11.8",
+            "/usr/local/cuda-11.8 toolkit present in image",
+            "no libnccl, libmpi, libfabric or libefa anywhere under /usr -> no multi-node/multi-GPU collectives"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/coqui-ai/tts@sha256:bdbe05ed859448c620b698e18b8c8aced8fa82329e9ef22de60430d44963df19",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/coqui-ai/tts:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

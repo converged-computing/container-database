@@ -1,0 +1,411 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorRT-LLM executorWorker (MPI multi-GPU/multi-node worker executable)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/bin/executorWorker",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin_tensorrt_llm.so",
+          "libtensorrt_llm.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (same NVIDIA Jenkins CI build as libtensorrt_llm.so)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "PIE executable with interpreter /lib64/ld-linux-x86-64.so.2",
+            "NEEDED libmpi.so.40 -> OpenMPI 4.1.x ABI, resolved from /opt/hpcx/ompi/lib (libmpi.so.40.30.8)",
+            "identical Jenkins build-tree RUNPATH entries as the core library"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/plugins",
+          "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm",
+          "/usr/local/cuda-13.1/targets/x86_64-linux/lib",
+          "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention",
+          "/usr/local/tensorrt/lib",
+          "/opt/hpcx/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT-LLM (core C++/CUDA runtime, libtensorrt_llm.so)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libnvinfer.so.10",
+          "libdecoder_attention_0.so",
+          "libdecoder_attention_1.so",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libcuda.so.1",
+          "libnuma.so.1",
+          "libtorch_python.so",
+          "libpython3.12.so.1.0",
+          "libpg_utils.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (internal NVIDIA Jenkins CI); detect_provenance found no cache/log files in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH leaks build tree: /home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/... (CMake cpp/build layout)",
+            "RUNPATH /usr/local/cuda-13.1/targets/x86_64-linux/lib -> CUDA 13.1 toolkit",
+            "RUNPATH /opt/hpcx/ompi/lib -> Mellanox HPC-X OpenMPI",
+            "RUNPATH /usr/local/tensorrt/lib -> TensorRT 10 (libnvinfer.so.10)",
+            "embedded fatbin SASS/PTX strings: sm_80, sm_86, sm_89, sm_90, sm_120"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../..",
+          "/usr/local/cuda-13.1/targets/x86_64-linux/lib",
+          "/usr/local/tensorrt/lib",
+          "/opt/hpcx/ompi/lib",
+          "/usr/local/lib/python3.12/dist-packages/torch/lib",
+          "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention",
+          "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm/runtime/utils"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT-LLM TensorRT plugin library (libnvinfer_plugin_tensorrt_llm.so)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libnvinfer_plugin_tensorrt_llm.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.13",
+          "libtensorrt_llm.so",
+          "libnvinfer.so.10",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (NVIDIA Jenkins CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libnvinfer.so.10 -> TensorRT 10.x plugin ABI; RUNPATH /usr/local/tensorrt/lib",
+            "no libtorch / libpython linkage: pure TensorRT-engine plugin variant",
+            "Jenkins build-tree RUNPATH .../llm/cpp/build/tensorrt_llm",
+            "CUDA 13.1 runpath, NCCL for tensor-parallel plugins"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cuda-13.1/targets/x86_64-linux/lib",
+          "/usr/local/tensorrt/lib",
+          "/opt/hpcx/ompi/lib",
+          "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT-LLM PyTorch-backend op library (libth_common.so)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libth_common.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libc10_cuda.so",
+          "libpython3.12.so.1.0",
+          "libtensorrt_llm.so",
+          "libpg_utils.so",
+          "libcublasLt.so.13",
+          "libmpi.so.40",
+          "libcuda.so.1",
+          "libnccl.so.2",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (NVIDIA Jenkins CI), PyTorch custom-op extension",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /usr/local/lib/python3.12/dist-packages/torch/lib (links libtorch_cuda/libc10_cuda)",
+            "RUNPATH $ORIGIN/../../nvidia/nccl/lib -> pip NCCL",
+            "Jenkins build-tree RUNPATH /home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm",
+            "CUDA 13.1 toolkit runpath; no libnvinfer dependency (PyTorch path, not TRT-engine path)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "/usr/local/lib/python3.12/dist-packages/torch/lib",
+          "/usr/local/cuda-13.1/targets/x86_64-linux/lib",
+          "/opt/hpcx/ompi/lib",
+          "/usr/local/tensorrt/lib",
+          "/home/jenkins/agent/workspace/LLM/helpers/Build-x86_64/llm/cpp/build/tensorrt_llm"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (non-MPI variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.13",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Makefile (nccl-tests upstream)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'nccl-tests'",
+            "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) -> gcc 13.3 on Ubuntu 24.04",
+            "fatbin covers sm_50..sm_120 (incl. sm_90, sm_100, sm_103, sm_110, sm_120)",
+            "no libmpi NEEDED: single-process/threaded variant",
+            "full family present: all_gather/all_reduce/alltoall/broadcast/gather/reduce/reduce_scatter/sendrecv/hypercube _perf"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (MPI variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.13",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Makefile (nccl-tests upstream, MPI=1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "same binary family as all_reduce_perf but additionally NEEDED libmpi.so.40 -> OpenMPI 4 ABI (HPC-X /opt/hpcx/ompi/lib/libmpi.so.40.30.8)",
+            "gcc 13.3.0 Ubuntu 24.04 toolchain",
+            "CUDA 13 dynamic runtime (libcudart.so.13) + embedded fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT-LLM KV-cache transfer backend: UCX wrapper (disaggregated serving)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/tensorrt_llm/libs/libtensorrt_llm_ucx_wrapper.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libucs.so.0",
+          "libc10.so",
+          "libzmq.so.5",
+          "libpg_utils.so",
+          "libucp.so.0",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (NVIDIA Jenkins CI), optional UCX cache-transmission module",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libucp.so.0 + libucs.so.0 -> UCX transport (RDMA/InfiniBand capable), RUNPATH $ORIGIN/ucx/ with bundled UCX in libs/ucx",
+            "sibling NIXL wrapper /...libtensorrt_llm_nixl_wrapper.so NEEDED libnixl.so, libcudart.so.13",
+            "image also ships /opt/amazon/aws-ofi-nccl/lib/libnccl-net-ofi.so NEEDED libfabric.so.1 -> EFA/libfabric path for NCCL",
+            "OpenMPI from /opt/hpcx/ompi (HPC-X) used by the core runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/ucx/"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/tensorrt-llm/release@sha256:488e24fa8bdc26c5c34ec0cd05ca7363e4d16d4b5093e186f8c5d47eb6a36020",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc8",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

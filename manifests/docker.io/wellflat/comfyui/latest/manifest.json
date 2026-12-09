@@ -1,0 +1,144 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "torchvision 0.21.0+cu124 C extension (ComfyUI image ops)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel, upstream GitHub Actions conda build env",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: torchvision-0.21.0+cu124.dist-info",
+            "leftover CI RPATH /__w/_temp/conda_environment_13022746230/lib indicates GitHub Actions runner conda build, not a local rebuild",
+            "links dynamically against libcudart.so.12 and libtorch_cuda.so",
+            "carries its own .nv_fatbin device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_13022746230/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ComfyUI (PyTorch 2.6.0+cu124 runtime)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.34.2), upstream PyTorch CI",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.6.0+cu124', cuda='12.4', hip=None, xpu=None",
+            "dist-info: torch-2.6.0+cu124.dist-info, Tag cp311-cp311-linux_x86_64, Root-Is-Purelib: false",
+            "git_version 2236df1770800ffea5697b11b0bb0d910b2e59e1",
+            "CUDA fatbin targets: sm_50,60,70,75,80,86,90 + compute_50..90 PTX",
+            "bundled CUDA runtime in site-packages/nvidia (libcudart.so.12 present), resolved via $ORIGIN RPATH",
+            "app code: /workspace/ComfyUI (main.py, cuda_malloc.py); requirements.txt lists torch/torchvision/torchaudio",
+            "no MPI or libfabric/libefa linkage; NCCL 2 linked for intra-node multi-GPU",
+            "CPU math backend: mkl string in libtorch_cpu.so, OpenMP via bundled libgomp-a34b3233.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "wellflat/comfyui@sha256:c675748899e939f74be583fa0373d949cf1b6d51653f3c0264c5695330616ff4",
+      "pulled_by_us": false,
+      "reference": "docker.io/wellflat/comfyui:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

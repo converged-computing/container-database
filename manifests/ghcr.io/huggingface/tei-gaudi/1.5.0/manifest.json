@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TEI python embedding backend \u2014 Habana Gaudi (HPU) PyTorch plugin",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/habana_frameworks/torch/lib/libhabana_pytorch_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhabana_pytorch_backend.so",
+          "libz.so.1",
+          "libpython3.10.so.1.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libhl_logger.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt Habana wheel (habana_torch_plugin 1.17.1.40 / SynapseAI 1.17.1)",
+          "compiler": "GCC",
+          "compiler_version": "Ubuntu 11.4.0-1ubuntu1~22.04",
+          "evidence": [
+            "find: habana_frameworks/torch/{_hpu_C.so,_core_C.so,distributed/_hccl_C.so,lib/libhabana_pytorch_plugin.so}",
+            "inspect_elf libhabana_pytorch_plugin.so -> libtorch_cpu.so + libhabana_pytorch_backend.so + libhl_logger.so, RUNPATH $ORIGIN",
+            "/usr/lib/habanalabs/libSynapse.so -> libhcl.so, libhl-thunk.so, libscal.so, libSynapseMme.so (Gaudi device runtime, dlopened)",
+            "torch/lib has no libtorch_cuda.so -> no CUDA path",
+            "models/__init__.py selects torch.device('hpu') when habana_frameworks.torch.core imports and torch.hpu.is_available()",
+            "dist-info: habana_torch_plugin-1.17.1.40, optimum_habana-1.13.1; text-embeddings-server requires optimum-habana==1.13.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "text-embeddings-inference (TEI) router 1.5.0 \u2014 Gaudi/python backend",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/text-embeddings-router",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust workspace, release profile)",
+          "compiler": "rustc",
+          "compiler_version": "1.80.x (rustc commit 82e1608dfa6e0b5569232559e3d385fea5a93112)",
+          "evidence": [
+            "scan_strings /usr/local/bin/text-embeddings-router -> rustc/82e1608dfa6e0b5569232559e3d385fea5a93112, cargo/registry, release, /usr/src/, python-backend",
+            "inspect_elf: NEEDED only libssl/libcrypto/libgcc_s/libm/libc; no libcudart, no libamdhip64, no libfabric, no libmpi",
+            "/usr/src/backends/Cargo.toml declares optional python/candle/ort/cuda features",
+            "Compute delegated to gRPC python server: /usr/local/bin/python-text-embeddings-server -> text_embeddings_server.cli"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/huggingface/tei-gaudi@sha256:b9f934f224d8c2ede357098bb31cd3a917760c863952be530e034ad967716ce6",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/huggingface/tei-gaudi:1.5.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Quicksilver (QS Monte Carlo transport proxy app)",
+        "arch": "amd64",
+        "binary": "/opt/quicksilver/src/qs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (hand-edited src/Makefile, CUDA stanza active)",
+          "compiler": "nvcc (/usr/local/cuda, CUDA 12.4) with host compiler /usr/local/pancakes/bin/mpicxx (GCC 11.4.0 Ubuntu 22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/quicksilver/src/Makefile CUDA stanza + recorded nvcc link line",
+            "inspect_elf NEEDED libcudart.so.12 + .nv_fatbin device code",
+            "strings: sm_60, sm_70, 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)'",
+            "source tree with .o files present (built in place from /opt/quicksilver git checkout)"
+          ],
+          "flags": [
+            "-DHAVE_CUDA",
+            "-DHAVE_MPI",
+            "-DHAVE_ASYNC_MPI",
+            "-std=c++11",
+            "-x cu -dc",
+            "-Xptxas -v",
+            "-gencode=arch=compute_70,code=sm_70,compute_70",
+            "-L/usr/local/cuda/lib64 -lcuda -lcudart",
+            "OPTFLAGS=-g -G -lineinfo -O0 (debug device code)"
+          ]
+        },
+        "rpath": [
+          "/usr/local/pancakes/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-quicksilver-gpu@sha256:87f8c9fe94f7fce4c2eb3e713588f7531b1f9fabc6768e98180fa0185679d70e",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-quicksilver-gpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

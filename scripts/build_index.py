@@ -40,17 +40,23 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--manifests", default="manifests")
     p.add_argument("--status-dir", default="status")
-    p.add_argument("--candidates", default="catalog/candidates.jsonl")
+    p.add_argument("--candidates", nargs="+",
+                   default=["catalog/candidates.jsonl", "catalog/k8s-candidates.jsonl"],
+                   help="candidate files; a missing one is skipped")
     p.add_argument("--out", default="db")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
-    candidates = load_candidates(args.candidates)
+    candidates = {}
+    for path in args.candidates:
+        candidates.update(load_candidates(path))
     status = load_status(args.status_dir)
 
     images, artifacts = [], []
     for ref, cand in sorted(candidates.items()):
         st = status.get(ref, {})
+        if not st and cand.get("source", "").startswith("k8s/"):
+            continue  # ranked Kubernetes candidates that were never run are not part of the database
         if not st and cand.get("error"):
             st = {"status": "excluded", "reason": cand["error"]}
         images.append({"ref": ref, "source": cand.get("source", ""),

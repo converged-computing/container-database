@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "llmfit",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/llmfit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust workspace: llmfit-core + llmfit-tui)",
+          "compiler": "rustc",
+          "compiler_version": "1.95.0 (59807616e1fa2540724bfbac14d7976d7e4a3860)",
+          "evidence": [
+            "inspect_elf NEEDED = libgcc_s, libm, libc, ld-linux only; no RPATH/RUNPATH",
+            "inspect_elf device_code = [] (no .nv_fatbin / no HIP fatbin)",
+            "strings: /rustc/59807616e... + '1.95.0 (59807616e'",
+            "strings: /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/...",
+            "strings: llmfit_core..hardware..GpuInfo, nvidia-smi, rocm-smi",
+            "strings: GCC: (Debian 12.2.0-14+deb12u1)",
+            "find over /usr and /opt: only one application ELF (/usr/local/bin/llmfit); /opt empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/alexsjones/llmfit@sha256:579cf3ff12ea5ef106e1d3b0b7481f0407378611b3ae91d5c636104f86649b36",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/alexsjones/llmfit:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

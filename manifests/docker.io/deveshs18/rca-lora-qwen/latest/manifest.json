@@ -1,0 +1,283 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM (OpenAI-compatible LLM serving engine; serves Qwen2.5-7B-Instruct + LoRA adapter)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake wheel (binary wheel, installed with uv/pip)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/dist-packages/vllm-0.7.3.dist-info/WHEEL: Generator: setuptools (75.8.0), Root-Is-Purelib: false, Tag: cp38-abi3-linux_x86_64",
+            "vllm/_version.py: __version__ = '0.7.3' (setuptools_scm generated)",
+            "METADATA pins torch==2.5.1, xformers==0.0.28.post3, ray[adag]==2.40.0",
+            "entry point /usr/local/bin/vllm -> vllm.entrypoints.cli.main (#!/usr/bin/python3)",
+            "uv wheel cache at /root/.cache/uv/archive-v0/hZed6q335cdlgTN08so6o/vllm",
+            "base OS /etc/os-release: Ubuntu 22.04.3 LTS; /usr/local/cuda -> cuda-12.1 toolkit present",
+            "image payload /adapters/adapter_config.json: peft_type LORA, base_model Qwen/Qwen2.5-7B-Instruct, r=16, alpha=32"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (CUDA runtime backing vLLM)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-294d6944.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyTorch manylinux wheel (pip/uv install)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__ = '2.5.1+cu124', cuda = '12.4', hip = None, git_version = a8d6afb511a69687bbb2b7e88a3cf67917e1697e",
+            "torch-2.5.1.dist-info/METADATA pins nvidia-cublas-cu12==12.4.5.8, nvidia-cudnn-cu12==9.1.0.70, nvidia-nccl-cu12==2.21.5, triton==3.1.0",
+            "RPATH $ORIGIN/../../nvidia/*/lib resolves to the bundled nvidia-*-cu12 pip wheels in dist-packages/nvidia",
+            "scan_strings on libtorch_cuda.so matched sm_70, sm_80, sm_90, compute_90 => fatbin covers Volta/Ampere/Hopper with PTX for 90",
+            "uv cache copy at /root/.cache/uv/archive-v0/anHHBzI1zuwfKBaxQ3Jri/torch"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlashInfer attention kernels (Hopper sm90 build, vLLM backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/flashinfer/flashinfer_kernels_sm90.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt wheel (flashinfer_python)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir name encodes the build: flashinfer_python-0.2.1.post1+cu124torch2.5.dist-info => built for CUDA 12.4 / torch 2.5",
+            "two sibling modules shipped: flashinfer_kernels.abi3.so (generic) and flashinfer_kernels_sm90.abi3.so (Hopper-specific)",
+            "uv cache copy at /root/.cache/uv/archive-v0/wgq6AbvNNldcaUsbGFD70/flashinfer (bundles cutlass headers for JIT)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes quantization kernels (CPU-only variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/bitsandbytes/libbitsandbytes_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt wheel (bitsandbytes 0.45.2), CPU fallback library from the same wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "SONAME libbitsandbytes_cpu.so; NEEDED contains no CUDA/HIP library at all",
+            "inspect_elf reports device_code: [] (no .nv_fatbin, no fatbin segment)",
+            "sibling CUDA libraries in the same directory do link libcudart.so.12 and carry fatbins, so the split is deliberate"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes quantization kernels (CUDA 12.4 variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/bitsandbytes/libbitsandbytes_cuda124.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcusparse.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt wheel (bitsandbytes 0.45.2), CMake/nvcc per-CUDA-version fat libraries",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "bitsandbytes-0.45.2.dist-info present in /usr/local/lib/python3.12/dist-packages",
+            "wheel ships one library per CUDA minor: libbitsandbytes_cuda117/118/120/121/122/123/124/125/126.so plus libbitsandbytes_cpu.so",
+            "RUNPATH /usr/local/cuda/lib64 => resolves against the image CUDA toolkit (/usr/local/cuda -> cuda-12.1)",
+            "device_code sections include __nv_relfatbin (relocatable device code / separate compilation)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "deveshs18/rca-lora-qwen@sha256:d6b030f055c27d909a6d9eb35f0f79c4ddeef8118aace26286b3a35dc0c00f8f",
+      "pulled_by_us": false,
+      "reference": "docker.io/deveshs18/rca-lora-qwen:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

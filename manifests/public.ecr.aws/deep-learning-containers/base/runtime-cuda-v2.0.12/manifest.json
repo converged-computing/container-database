@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CPython interpreter (3.13.12) \u2014 no HPC application present in image",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.13.so.1.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/spack/build logs; autoconf-style source build)",
+          "compiler": "gcc",
+          "compiler_version": "11.5.0 20240719 (Red Hat 11.5.0-5)",
+          "evidence": [
+            "ELF NEEDED read via inspect_elf: libpython3.13.so.1.0, libm.so.6, libc.so.6 \u2014 no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings on /usr/local/bin/python3.13 and libpython3.13.so.1.0: 'GCC: (GNU) 11.5.0 20240719 (Red Hat 11.5.0-5)', version '3.13.12'",
+            "detect_provenance on /usr/local and /usr/local/cuda-13.0 returned no build-system metadata",
+            "find for lib{fabric,mpi,nccl,open-pal,efa}* over / returned zero results -> no MPI/EFA/NCCL stack",
+            "no ELF binaries at all under /opt (only nvidia_entrypoint.sh)",
+            "CUDA 13.0 runtime libs present under /usr/local/cuda-13.0/targets/x86_64-linux/lib (libcudart.so.13.0.96, cuBLAS 13.1.0.3, cuFFT, cuSOLVER, cuSPARSE, cuRAND, NPP, nvJitLink, NVRTC) plus forward-compat driver /usr/local/cuda-13.0/compat/libcuda.so.580.159.04, but nothing in the image links them"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "amzn",
+      "os_version_id": "2023"
+    },
+    "reproduce": {
+      "digest": "public.ecr.aws/deep-learning-containers/base@sha256:f2af853a01828205ee9f0401c48e5a380aca9e935a9838ca7b8eb53a9a63fda7",
+      "pulled_by_us": false,
+      "reference": "public.ecr.aws/deep-learning-containers/base:runtime-cuda-v2.0.12",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

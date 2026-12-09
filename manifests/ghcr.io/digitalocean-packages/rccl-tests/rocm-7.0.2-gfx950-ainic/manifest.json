@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rccl-tests",
+        "arch": "amd64",
+        "binary": "/root/rccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librccl.so.1",
+          "libamdhip64.so.7",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "/opt/rocm/bin/amdclang++ (clang version 20.0.0, ROCm 7.0.2)",
+          "compiler_version": "",
+          "evidence": [
+            "/root/rccl-tests/build/CMakeCache.txt",
+            "/root/rccl-tests/build/Makefile",
+            "/root/build-ainic-plugin.sh",
+            "inspect_elf of all_reduce_perf, librccl.so.1, librccl-anp.so, libmpi.so.40"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/ompi/lib",
+          "/root/rccl-install/lib",
+          "/opt/rocm/lib",
+          "/opt/ompi/lib",
+          "/opt/rocm-7.0.2/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/digitalocean-packages/rccl-tests@sha256:8223c7ef7526d30c06c83bed1dd9108e0ef5b664b587ce13d8a3eab9298d6e94",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/digitalocean-packages/rccl-tests:rocm-7.0.2-gfx950-ainic",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

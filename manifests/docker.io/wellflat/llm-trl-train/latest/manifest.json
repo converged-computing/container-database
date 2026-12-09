@@ -1,0 +1,230 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch 2.8.0+cu128 (stray host-built developer venv copied into image)",
+        "arch": "amd64",
+        "binary": "/app/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel installed on the DEVELOPER HOST by uv 0.7.13, then pulled in accidentally by 'COPY . .' in the Dockerfile final stage",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/.venv/pyvenv.cfg: home = /home/gpuadmin/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/bin, uv = 0.7.13, prompt = llm-sft -- interpreter path does not exist inside the image",
+            "/app/Dockerfile declares only /opt/venv (COPY --from=builder /opt/venv /opt/venv); .venv is not excluded by the build context",
+            "torch/version.py identical: 2.8.0+cu128, cuda 12.8, same git hash a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+            "libtorch_cuda.so size 1015364433 and full NEEDED/RPATH set byte-identical to the /opt/venv copy",
+            "second bundled NCCL found here: /app/.venv/.../nvidia/nccl/lib/libnccl.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.8.0+cu128 (TRL/transformers/PEFT LLM SFT trainer, /app/train.py)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel (binary redistribution), installed with uv pip into /opt/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: builder stage FROM nvidia/cuda:12.6.0-devel-ubuntu22.04, 'python3 -m venv /opt/venv', 'pip install uv', 'uv export --no-dev -o requirements.txt', 'uv pip install -r requirements.txt'; final stage FROM nvidia/cuda:12.6.0-base-ubuntu22.04 with COPY --from=builder /opt/venv /opt/venv and ENV PATH=/opt/venv/bin:$PATH",
+            "/app/Dockerfile ENTRYPOINT [\"python\",\"train.py\"]",
+            "/opt/venv/pyvenv.cfg: command = /usr/bin/python3 -m venv /opt/venv, version 3.12.11",
+            "torch/version.py: __version__='2.8.0+cu128', cuda='12.8', hip=None, git a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+            "dist-info present: torch-2.8.0, nvidia_cuda_runtime_cu12-12.8.90, nvidia_cublas_cu12-12.8.4.1, nvidia_cudnn_cu12-9.10.2.21, nvidia_nccl_cu12-2.27.3, triton-3.4.0",
+            "strings in libtorch_cuda.so: 'release 12.8', gencode/arch=compute, sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes 0.46.1 CUDA 12.8 quantization kernels (Blackwell-only fatbin)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/bitsandbytes/libbitsandbytes_cuda128.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcusparse.so.12",
+          "libnvJitLink.so.12",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel (bitsandbytes-0.46.1.dist-info), multi-CUDA fat wheel installed by uv pip into /opt/venv alongside torch",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "wheel ships one .so per CUDA minor: libbitsandbytes_cpu.so, _cuda118/120/121/122/123/124/125/126/128/129.so - runtime dispatch in bitsandbytes/cextension.py picks by detected CUDA version",
+            "inspect_elf libbitsandbytes_cuda128.so: DT_RUNPATH=/usr/local/cuda-12.8/targets/x86_64-linux/lib (path absent in image; resolves instead via already-loaded torch-bundled CUDA libs / LD_LIBRARY_PATH)",
+            "strings: 'release 12.8', sm_100, sm_120 only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-12.8/targets/x86_64-linux/lib (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "wellflat/llm-trl-train@sha256:7876f9c5fafe49b13a9ab01f137551b5de46caba36f4cb655f106c86817a34af",
+      "pulled_by_us": false,
+      "reference": "docker.io/wellflat/llm-trl-train:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

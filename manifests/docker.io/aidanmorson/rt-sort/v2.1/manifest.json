@@ -1,0 +1,176 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "RT-Sort (Torch-TensorRT 1.2.0 inference accelerator)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/rt-sort-minimal/lib/python3.8/site-packages/torch_tensorrt/lib/libtorchtrt.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcudart.so.11.0",
+            "libcudnn.so.8"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin.so.8",
+          "libnvinfer.so.8",
+          "libcudart.so.11.0",
+          "libcudnn.so.8",
+          "libcublas.so.11",
+          "libtorch.so",
+          "libtorch_cuda.so",
+          "libtorch_cpu.so",
+          "libtorch_global_deps.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Bazel (upstream pytorch/TensorRT release wheel), installed via pip",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: pip install torch-tensorrt==1.2.0 --find-links https://github.com/pytorch/TensorRT/releases/expanded_assets/v1.2.0",
+            "RUNPATH contains Bazel _solib_k8/_U@tensorrt... external-repo layout => Bazel-built",
+            "/opt/conda/envs/rt-sort-minimal/lib/python3.8/site-packages/torch_tensorrt-1.2.0.dist-info",
+            "NEEDED libnvinfer.so.8 + libnvinfer_plugin.so.8 resolved by apt-installed /usr/lib/x86_64-linux-gnu/libnvinfer.so.8.6.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U@tensorrt_S_S_Cnvinferplugin___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U@tensorrt_S_S_Cnvinfer_Ulib___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U@cuda_S_S_Ccudart___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U@cudnn_S_S_Ccudnn_Ulib___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U@cuda_S_S_Ccublas___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U@cuda_S_S_Ccublas___Ulib64_Sstubs",
+          "$ORIGIN/../../_solib_k8/_U@libtorch_Upre_Ucxx11_Uabi_S_S_Ctorch___Ulib",
+          "$ORIGIN/../../_solib_k8/_U@libtorch_Upre_Ucxx11_Uabi_S_S_Cc10_Ucuda___Ulib",
+          "$ORIGIN/../../_solib_k8/_U@libtorch_Upre_Ucxx11_Uabi_S_S_Cc10___Ulib",
+          "lib/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RT-Sort HDF5 compression filter plugin (libcompression)",
+        "arch": "amd64",
+        "binary": "/app/libcompression.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt shared object vendored in the app repo (no build files; copied in Dockerfile)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: COPY libcompression.so /opt/conda/envs/rt-sort-minimal/lib/hdf5/plugin/libcompression.so",
+            "/app/Dockerfile: ENV HDF5_PLUGIN_PATH=/opt/conda/envs/rt-sort-minimal/lib/hdf5/plugin",
+            "inspect_elf: NEEDED only libc.so.6, no .nv_fatbin => pure CPU"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "RT-Sort (PyTorch CUDA compute engine, torch 1.12.1+cu113)",
+        "arch": "amd64",
+        "binary": "/opt/conda/envs/rt-sort-minimal/lib/python3.8/site-packages/torch/lib/libtorch_cuda_cu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcudart-a7b20f20.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart-a7b20f20.so.11.0",
+          "libtorch_cuda_cpp.so",
+          "libpthread.so.0",
+          "libc10_cuda.so",
+          "libnvToolsExt-24de1d56.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libdl.so.2",
+          "libcublas.so.11",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel into conda env (miniconda, env 'rt-sort-minimal')",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: FROM nvidia/cuda:11.3.1-cudnn8-runtime-ubuntu20.04",
+            "/app/mini.yaml: torch==1.12.1+cu113, torchvision==0.13.1+cu113, torchaudio==0.12.1 via --extra-index-url https://download.pytorch.org/whl/cu113",
+            "/opt/conda/envs/rt-sort-minimal/conda-meta",
+            "inspect_elf NEEDED: libcudart-*.so.11.0, libcublas.so.11 => CUDA 11 build",
+            "scan_strings: sm_70 cubin + compute_86 PTX in .nv_fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "aidanmorson/rt-sort@sha256:797baedaa89b80e66c99d96e0fd1b92278933edab964e50703e2dfb3948deb04",
+      "pulled_by_us": false,
+      "reference": "docker.io/aidanmorson/rt-sort:v2.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

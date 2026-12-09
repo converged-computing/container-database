@@ -1,0 +1,229 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (transformers quantization stack)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream download.pytorch.org cu126 build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.6.0+cu126', cuda='12.6', hip=None",
+            "dist-info dir torch-2.6.0+cu126.dist-info",
+            "NEEDED libcudart.so.12/libcublas/libcudnn.so.9/libnccl.so.2 read from ELF",
+            "pip-bundled CUDA libs under dist-packages/nvidia/* resolved via $ORIGIN RPATH",
+            ".nv_fatbin present; sm_50..sm_90 gencode strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes (CUDA 12.6 quantization kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/bitsandbytes/libbitsandbytes_cuda126.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcusparse.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir bitsandbytes-0.45.3.dist-info",
+            "NEEDED libcudart.so.12 + libcublasLt.so.12 read from ELF",
+            "RUNPATH /usr/local/cuda/lib64 (system toolkit, /usr/local/cuda-12.6 present)",
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) string",
+            "fatbin sections .nv_fatbin/__nv_relfatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes (CPU fallback build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/bitsandbytes/libbitsandbytes_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir bitsandbytes-0.45.3.dist-info",
+            "ELF NEEDED has no libcudart/libcublas - pure libc/libstdc++",
+            "no .nv_fatbin / device code sections present",
+            "only 32 KB vs ~25 MB for the CUDA variants"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ONNX Runtime (CPU-only build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/onnxruntime/capi/libonnxruntime.so.1.21.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (onnxruntime, not onnxruntime-gpu)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir onnxruntime-1.21.0.dist-info (CPU package name)",
+            "libonnxruntime.so.1.21.0 NEEDED contains no libcudart/libcublas/libcudnn",
+            "onnxruntime_pybind11_state ELF likewise CUDA-free, RUNPATH $ORIGIN",
+            "no libonnxruntime_providers_cuda.so in capi/ (only providers_shared)",
+            "no device code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "damonyudocker/transformers_quantization_gpu@sha256:0238e2b6009a9191f992acc8d8a86aa916cb6f3b44c595d5996c9ef8600d07c4",
+      "pulled_by_us": false,
+      "reference": "docker.io/damonyudocker/transformers_quantization_gpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

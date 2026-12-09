@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "radiance r4d HIP helper module (standalone HIP extension, no torch linkage)",
+        "arch": "amd64",
+        "binary": "/opt/vllm/lib/python3.12/site-packages/r4d.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "separately compiled HIP shared object dropped into the venv site-packages (not a wheel; no dist-info)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED list; scan_strings gfx targets",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm 0.27.1 (ROCm/HIP build, launcher /opt/vllm/bin/vllm)",
+        "arch": "amd64",
+        "binary": "/opt/vllm/lib/python3.12/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "librocrand.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools wheel into venv (/opt/vllm, python 3.12.3)",
+          "compiler": "AMD clang (ROCm hipcc) version 23.0.0; host objects GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED on vllm/_C.abi3.so, _rocm_C.abi3.so, _C_stable_libtorch.abi3.so, _moe_C_stable_libtorch.abi3.so all HIP; vllm-0.27.1.dist-info/METADATA; torch-2.11.0+rocm7.14.dist-info",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "stilldeadcode/vllm-radiance@sha256:45694209177a55a1ab3ba6702fe6e978b1b66a6e66ae3fc066f8d579f7bc4c25",
+      "pulled_by_us": false,
+      "reference": "docker.io/stilldeadcode/vllm-radiance:0.9.3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

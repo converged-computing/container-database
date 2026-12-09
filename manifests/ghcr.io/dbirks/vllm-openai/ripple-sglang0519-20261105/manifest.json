@@ -1,0 +1,212 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sglang (0.5.19) \u2014 sgl_kernel SM90/Hopper fast-math kernel path",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm90/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "second compilation of the same sglang_kernel 0.4.6.post1 wheel (separate sm90 'fast math' build shipped alongside sm100 build)",
+          "compiler": "GCC 13.3.1 (Red Hat) / annobin gcc 8.5.0 manylinux toolchain",
+          "compiler_version": "",
+          "evidence": "inspect_elf + scan_strings on sm90/common_ops.abi3.so; sgl_kernel/load_utils.py _load_architecture_specific_ops()",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sglang (0.5.19) + Ripple-65B plugin \u2014 sgl_kernel generic/SM100 kernel path",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm100/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core 1.0.3 wheel (sglang_kernel 0.4.6.post1), pip-installed into /opt/sglang venv",
+          "compiler": "GCC 13.3.1 20240611 (Red Hat 13.3.1-2) host, annobin gcc 8.5.0 (RHEL/manylinux toolchain)",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED/device_code; scan_strings sm_* + GCC; dist-info WHEEL/INSTALLER; torch/version.py",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlashInfer 0.6.18+cu130 AOT jit-cache (SM120 NVFP4 GEMM module used by Ripple)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/flashinfer_jit_cache/jit_cache/fp4_gemm_cutlass_sm120/fp4_gemm_cutlass_sm120.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools wheel flashinfer_jit_cache 0.6.18+cu130, tag cp39-abi3-manylinux_2_28_x86_64; companion flashinfer_cubin 0.6.18 (git 69ff11fc4954396d98326656dc85debd2223f637)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf on fp4_gemm_cutlass_sm120.so; find of jit_cache modules; dist-info WHEEL; flashinfer_cubin/_build_meta.py",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sglang DeepEP expert-parallel backend (multi-GPU/multi-node collectives)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/deep_ep/_C.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.13",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libcuda.so.1",
+          "libnvshmem_host.so.3",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "sgl_deep_ep 0.1.2 wheel built in manylinux container (RUNPATH references /opt/python/cp312-cp312/... nvshmem & nccl wheel dirs)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED/RUNPATH/device_code; find libnccl* -> /usr/lib/x86_64-linux-gnu/libnccl.so.2.28.3 and site-packages/nvidia/nccl/lib",
+          "flags": []
+        },
+        "rpath": [
+          "/opt/python/cp312-cp312/lib/python3.12/site-packages/nvidia/nvshmem/lib",
+          "/opt/python/cp312-cp312/lib/python3.12/site-packages/nvidia/nccl/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/dbirks/vllm-openai@sha256:91895aee0afc5ded9d5064ca5a8f5660f92b915a4427bd41d5ec6e708653b3d3",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/dbirks/vllm-openai:ripple-sglang0519-20261105",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

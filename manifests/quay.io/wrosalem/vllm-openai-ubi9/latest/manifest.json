@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.11/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 75.8.0 + CMake/nvcc (abi3 wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED on _C.abi3.so shows libcudart.so.12 + libcuda.so.1",
+            ".nv_fatbin/.nvFatBinSegment present in all 4 vllm extensions",
+            "find for libamdhip64* and lib{mpi,fabric,efa}*.so* returned empty",
+            "only one set of *_C.abi3.so exists in the image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.4"
+    },
+    "reproduce": {
+      "digest": "quay.io/wrosalem/vllm-openai-ubi9@sha256:1dd5ff0b85a2323092ede0e6a475a6b3ee1f21481e0575d27e00bd94e222e016",
+      "pulled_by_us": false,
+      "reference": "quay.io/wrosalem/vllm-openai-ubi9:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

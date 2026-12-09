@@ -1,0 +1,160 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM on AWS Neuron (optimum-neuron 0.4.1 platform plugin + torch-neuronx)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch_neuronx/lib/libtorchneuron.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libnrt.so.1",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (AWS Neuron SDK, Bazel-built native libs)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: torch_neuronx-2.8.0.2.10.13553+1e4dd6ca, torch_xla-2.8.1, torch-2.8.0+cpu, optimum_neuron-0.4.1",
+            "inspect_elf libtorchneuron.so NEEDED libnrt.so.1 with RUNPATH /opt/aws/neuron/lib/ (AWS Neuron runtime)",
+            "/opt/aws/neuron/lib/libnrt.so.2.28.23.0 (soname libnrt.so.1) present; collectives libnccom.so.2.28.27",
+            "/usr/local/lib/python3.10/dist-packages/libneuronxla/libneuronpjrt.so NEEDED libnrt.so.1, RUNPATH includes Bazel _solib_k8 paths + /opt/aws/neuron/lib/ => Bazel build",
+            "scan_strings libtorchneuron.so: GCC (GNU) 14.2.1, Ubuntu 7.5.0 objects, torch 2.8.0",
+            "optimum/neuron/vllm/platform.py: OptimumNeuronPlatform device_name='neuron', device_type='cpu', device_control_env_var='NEURON_RT_VISIBLE_CORES', worker_cls=optimum.neuron.vllm.worker.OptimumNeuronWorker",
+            "entrypoint /usr/local/bin/vllm -> vllm.entrypoints.cli.main"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/aws/neuron/lib/",
+          "$ORIGIN/../../torch/lib/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM 0.10.2 (upstream CUDA wheel C-extensions)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools wheel (PyPI binary wheel, CMake+nvcc upstream)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/dist-packages/vllm-0.10.2.dist-info/WHEEL: Tag cp38-abi3-linux_x86_64, Generator setuptools (79.0.1), Root-Is-Purelib: false",
+            "METADATA: vllm 0.10.2, Requires torch==2.8.0",
+            "inspect_elf _C.abi3.so NEEDED libcudart.so.12 + libcuda.so.1 + libtorch_cuda.so + libc10_cuda.so",
+            "device_code sections .nv_fatbin/.nvFatBinSegment present",
+            "scan_strings: sm_90, sm_100, sm_120, cuda_12, cxx11"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AWS Neuron SDK tools (neuron-bench / neuron-ls / neuron-monitor / neuron-profile)",
+        "arch": "amd64",
+        "binary": "/opt/aws/neuron/bin/neuron-bench",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnrt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "AWS Neuron SDK distro packages (aws-neuronx-tools), prebuilt ET_EXEC",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2, NEEDED libnrt.so.1, RUNPATH /opt/aws/neuron/lib",
+            "/opt/aws/neuron/{bin,lib,include,share/man} layout typical of aws-neuronx-tools/runtime debs",
+            "libnrt.so.2.28.23.0, libnccom.so.2.28.27"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/aws/neuron/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/huggingface/optimum-neuron-vllm@sha256:4b95a93a435ff69ca101e9436e8c4589e9ee824b1e0b06a85d75e7d54969c1d8",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/huggingface/optimum-neuron-vllm:0.4.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

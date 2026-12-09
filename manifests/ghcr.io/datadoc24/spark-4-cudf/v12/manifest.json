@@ -1,0 +1,97 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Apache Spark 4.2.0 + RAPIDS Accelerator (spark-rapids / cuDF) \u2014 GPU SQL engine",
+        "arch": "amd64",
+        "binary": "/opt/spark/jars/rapids-4-spark_2.13-26.08.1.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudf.so (bundled inside jar at amd64/Linux/libcudf.so)",
+          "libnvmljni.so (bundled inside jar at amd64/Linux/libnvmljni.so)",
+          "libjucx_amd64.so (bundled inside jar, UCX shuffle JNI)"
+        ],
+        "provenance": {
+          "build_system": "maven (prebuilt NVIDIA release jar)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings on jar matched native entry names: amd64/Linux/libcudf.so, amd64/Linux/libnvmljni.so, libjucx_amd64.so, nvcomp",
+            "CUDA 12.9 runtime + compat driver present at /usr/local/cuda-12.9",
+            "getGpusResources.sh present under /opt/sparkRapidsPlugin"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NDS / TPC-DS data generator (dsdgen, NVIDIA spark-rapids-benchmarks) \u2014 CPU-only",
+        "arch": "amd64",
+        "binary": "/opt/spark-benchmarks/nds/tpcds-gen/target/tools/dsdgen",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gcc",
+          "compiler_version": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+          "evidence": [
+            "/opt/spark-benchmarks/nds/tpcds-gen/Makefile: 'cd target/tools; make clean; make LINUX_CFLAGS=\"-g -Wall -fcommon\"'",
+            "inspect_elf: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libm.so.6 + libc.so.6 only",
+            "scan_strings: GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0; GLIBC_2.2..2.34"
+          ],
+          "flags": [
+            "-g",
+            "-Wall",
+            "-fcommon"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/datadoc24/spark-4-cudf@sha256:6ffe0f6dbeaa4ed213cce03a1e802fd45f2562403703065895f768d9b690a2e6",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/datadoc24/spark-4-cudf:v12",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

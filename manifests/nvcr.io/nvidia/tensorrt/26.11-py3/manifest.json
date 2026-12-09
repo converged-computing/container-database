@@ -1,0 +1,217 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorRT trtexec",
+        "arch": "amd64",
+        "binary": "/opt/tensorrt/bin/trtexec",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvonnxparser.so.11",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (TensorRT OSS build script /opt/tensorrt/install_opensource.sh)",
+          "compiler": "gcc (Red Hat) + LLD linker",
+          "compiler_version": "GCC 8.5.0 20210514 (Red Hat 8.5.0-28) and GCC 13.3.1 20240611 (Red Hat 13.3.1-2); Linker: LLD 21.1.8",
+          "evidence": [
+            "inspect_elf: NEEDED libnvonnxparser.so.11, no libcudart -> CUDA runtime statically linked",
+            "inspect_elf: device_code .nv_fatbin/.nvFatBinSegment present -> GPU-capable",
+            "scan_strings: GCC: (GNU) 8.5.0 / 13.3.1 Red Hat, Linker: LLD 21.1.8, compute_120",
+            "/opt/tensorrt/install_opensource.sh: cmake OSS build producing trtexec",
+            "NGC container nvcr.io/nvidia/tensorrt:26.11-py3, CUDA 13.5 at /usr/local/cuda-13.5",
+            "same binary hardlinked/aliased at /usr/bin/trtexec and /workspace/tensorrt/bin/trtexec"
+          ],
+          "flags": [
+            "device code embedded, PTX compute_120"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT tensorrt_player",
+        "arch": "amd64",
+        "binary": "/opt/tensorrt/bin/tensorrt_player",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin.so.11",
+          "libnvinfer.so.11",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NGC TensorRT package (prebuilt, no build tree)",
+          "compiler": "unknown (stripped of comment strings)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libnvinfer.so.11 + libnvinfer_plugin.so.11, no libcudart -> cudart static inside TRT libs",
+            "inspect_elf: no device_code sections in the executable itself; GPU kernels live in /usr/lib/x86_64-linux-gnu/libnvinfer.so.11.5.0 which carries .nv_fatbin",
+            "detect_provenance /opt/tensorrt: no build system markers (binary distribution)",
+            "TensorRT 11.5.0 soname, CUDA 13.5 toolkit in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.13",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nccl-tests Makefile (MPI=1, nvcc -O3)",
+          "compiler": "gcc (Ubuntu 24.04)",
+          "compiler_version": "GCC 13.3.0-6ubuntu2~24.04.1",
+          "evidence": [
+            "inspect_elf: NEEDED libmpi.so.40 -> Open MPI ABI; resolved to /opt/hpcx/ompi5/lib/libmpi.so.40.40.7 (HPC-X Open MPI 5, /usr/local/mpi -> /opt/hpcx/ompi5)",
+            "inspect_elf libmpi: NEEDED libucs/libucm/libopen-pal/libpmix -> UCX transport (InfiniBand/RoCE)",
+            "inspect_elf: NEEDED libcudart.so.13 + libnccl.so.2, device_code .nv_fatbin -> CUDA GPU required",
+            "scan_strings: 'nccl-tests', -O3, GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1), SM list sm_35..sm_121 + PTX compute_120",
+            "interconnect plugins available but not directly linked: /opt/amazon/ofi-nccl/lib/libnccl-net-ofi.so (NEEDED libfabric.so.1, EFA installer 1.50.0), /opt/hpcx/nccl_rdma_sharp_plugin, /opt/gcp/nccl-plugins"
+          ],
+          "flags": [
+            "-O3",
+            "fatbin SM 7.0-12.1 incl. sm_90/sm_100/sm_120, PTX compute_120"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (non-MPI build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.13",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nccl-tests Makefile (nvcc -O3)",
+          "compiler": "gcc (Ubuntu 24.04)",
+          "compiler_version": "GCC 13.3.0-6ubuntu2~24.04.1",
+          "evidence": [
+            "inspect_elf: NEEDED libcudart.so.13 + libnccl.so.2, NO libmpi -> single-process/non-MPI variant",
+            "inspect_elf: RUNPATH $ORIGIN, $ORIGIN/verifiable",
+            "inspect_elf: device_code .nv_fatbin present",
+            "scan_strings (sibling MPI binary, same build): 'nccl-tests', -O3, GCC Ubuntu 13.3.0",
+            "NCCL 2.32.6 (libnccl.so.2.32.6), CUDA 13.5",
+            "sibling peer-to-peer binaries: all_gather_perf, alltoall_perf, broadcast_perf, reduce_perf, sendrecv_perf, ..."
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/tensorrt@sha256:115a1b4a7c77fb72c019e57518601a047192b50d683bafb7cd16b38258d81039",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/tensorrt:26.11-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

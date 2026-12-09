@@ -1,0 +1,243 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pytorch",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libdl.so.2",
+          "librt.so.1",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake/setup.py (source tree at /opt/pytorch/pytorch, version.txt 2.6.0a0)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__=2.6.0a0+ecf3bae40a.nv25.01, cuda=12.8, hip=None",
+            "inspect_elf NEEDED on libtorch_cuda.so and libtorch_cpu.so",
+            "scan_strings sm_75..sm_120, nvcc, -gencode, 'release 12.8'",
+            "/opt/hpcx/ompi/lib/libmpi.so.40.30.7 RUNPATH /build-result/hpcx-v2.21-gcc-inbox-ubuntu24.04-cuda12-x86_64/ompi/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libmpi.so.40 (absent in non-MPI twin)",
+            "scan_strings: 'nccl-tests', 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)', '-O3'",
+            "inspect_elf /opt/amazon/aws-ofi-nccl/lib/libnccl-net-aws-ofi.so -> libfabric.so.1, libhwloc.so.15"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has libnccl/libcudart but no libmpi.so.40",
+            "scan_strings: 'nccl-tests', 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)', '-O3'"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torch-tensorrt",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch_tensorrt/lib/libtorchtrt.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin.so.10",
+          "libnvinfer.so.10",
+          "libcudart.so.12",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libtorch_global_deps.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Bazel (RUNPATH contains _solib_k8/ and .runfiles/_main repo_rules~ mangling)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED and Bazel-style RUNPATH entries",
+            "find: libtorchtrt.so, libtorchtrt_runtime.so, libtorchtrt_plugins.so under torch_tensorrt/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinfer_Ulib___Ulib_Sx86_U64-linux-gnu",
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~cuda_S_S_Ccudart___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Ctorch___Ulib",
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Cc10_Ucuda___Ulib",
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Cc10___Ulib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "veeranool/bcm-roce-pytorch@sha256:a62d4e24044658ce7b5f50eabb17687ffd33ba99bb3b533c0ffc1ed5999f884f",
+      "pulled_by_us": false,
+      "reference": "docker.io/veeranool/bcm-roce-pytorch:25.01-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

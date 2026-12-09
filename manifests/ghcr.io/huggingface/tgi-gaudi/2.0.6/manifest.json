@@ -1,0 +1,181 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "text-generation-inference (launcher, v2.0.4)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/text-generation-launcher",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust, release profile)",
+          "compiler": "rustc",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'rustc version', 'cargo', '/cargo/registry'",
+            "PIE ET_DYN, interp /lib64/ld-linux-x86-64.so.2",
+            "no GPU/MPI libraries in NEEDED - pure CPU process orchestrator",
+            "string 'hpu' present (device flag passthrough to python server)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "text-generation-inference (router/webserver, v2.0.4)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/text-generation-router",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust, release profile)",
+          "compiler": "rustc",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'rustc', 'cargo', '/usr/local/cargo/registry/src/index.crates.io-.../axum-0.6.20'",
+            "source paths /usr/src/router/src/{server,infer,validation,health}.rs -> built in-image from TGI repo",
+            "CARGO_PKG version string 2.0.4",
+            "NEEDED has only OpenSSL 3 + libc: no CUDA/HIP/MPI/libfabric linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "text-generation-inference (benchmark tool, v2.0.4)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/text-generation-benchmark",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust, release profile)",
+          "compiler": "rustc",
+          "compiler_version": "",
+          "evidence": [
+            "same cargo/rustc string signature as router/launcher",
+            "CPU-only NEEDED set; gRPC client to the python server"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "text-generation-server model backend (PyTorch + Habana Gaudi / SynapseAI 1.18.0-524)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/habana_frameworks/torch/lib/libhabana_pytorch2_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhabana_pytorch_backend.so",
+          "libz.so.1",
+          "libpython3.10.so.1.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libhl_logger.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel (habana_torch_plugin 1.18.0.524) over torch C++ extension",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED shows libtorch_cpu/libc10 only - torch/lib has NO libtorch_cuda.so",
+            "find for libcudart* and libamdhip64* across / returned empty -> no CUDA and no ROCm build in image",
+            "RUNPATH $ORIGIN",
+            "dist-info: habana_torch_plugin-1.18.0.524, habana_pyhlml, habana_media_loader",
+            "entrypoint /usr/local/bin/text-generation-server -> text_generation_server.cli (dist-info 2.0.4)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/huggingface/tgi-gaudi@sha256:e71a1c625f2689136ad279498793ebb46d65481db7b3d7ec6f3bf5dc7fd4e28c",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/huggingface/tgi-gaudi:2.0.6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

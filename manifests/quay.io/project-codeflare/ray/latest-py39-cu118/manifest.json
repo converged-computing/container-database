@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Ray (ray-core 2.7.1, raylet/gcs_server)",
+        "arch": "amd64",
+        "binary": "/home/ray/anaconda3/lib/python3.9/site-packages/ray/core/src/ray/raylet/raylet",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (manylinux wheel, pip-installed into /home/ray/anaconda3)",
+          "compiler": "gcc/g++ 10.2.1 20210130 (Red Hat 10.2.1-11) with GNU gold 1.16 linker; some objects gcc 4.8.5 (RHEL/CentOS7 devtoolset base)",
+          "compiler_version": "",
+          "evidence": [
+            "ray-2.7.1.dist-info/METADATA: Name: ray, Version: 2.7.1, Home-page github.com/ray-project/ray",
+            "strings in raylet/gcs_server: 'bazel', 'bazel-out', 'ray-project', 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)', 'gold 1.16'",
+            "inspect_elf raylet: NEEDED only libstdc++/libgcc/libc/libm/librt/libpthread - all Ray third-party deps (gRPC, protobuf, boost, absl) statically linked by Bazel; empty RPATH/RUNPATH",
+            "inspect_elf gcs_server and ray/_raylet.so: identical minimal NEEDED set, no device_code -> same build",
+            "no cuda/nccl/libfabric strings matched in gcs_server"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/project-codeflare/ray@sha256:72b9972b4c9fd39bfd8a1450d8227890fbda75425859a710f3514f17412ae20f",
+      "pulled_by_us": false,
+      "reference": "quay.io/project-codeflare/ray:latest-py39-cu118",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

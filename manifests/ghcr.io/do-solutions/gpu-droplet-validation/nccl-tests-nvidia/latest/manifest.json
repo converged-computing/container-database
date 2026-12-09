@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hpcx-nccl-spectrum-x-plugin-ncclnet_plugin_perf",
+        "arch": "amd64",
+        "binary": "/opt/hpcx/nccl_spectrum-x_plugin/bin/ncclnet_plugin_perf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt (NVIDIA HPC-X v2.26 distribution)",
+          "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0 per /opt/hpcx/VERSION",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/hpcx/VERSION"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../ompi4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc 13.1 (-ccbin g++), GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/nccl-tests/Makefile",
+            "/opt/nccl-tests/src/Makefile",
+            "/opt/nccl-tests/src/common.mk",
+            "/opt/hpcx/VERSION",
+            "nvcc 'release 13.1' string in build/all_reduce.o"
+          ],
+          "flags": [
+            "MPI=1 (-DMPI_SUPPORT)",
+            "-std=c++17",
+            "-O3 -g"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/do-solutions/gpu-droplet-validation/nccl-tests-nvidia@sha256:25a043b3ac4e07dd18d1e4c11085cf9aaa1464e9deee8464b532e10bad8c5b9f",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/do-solutions/gpu-droplet-validation/nccl-tests-nvidia:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,59 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "influxdb (influxd server, v1.2.4)",
+        "arch": "amd64",
+        "binary": "/usr/bin/influxd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go1.7.4) via distro package install",
+          "compiler": "gc (Go) with cgo/gcc",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED only libpthread.so.0 + libc.so.6, no RPATH/RUNPATH",
+            "scan_strings: 'go1.7.4', 'influxdb/influxdb', 'gcc'/'GCC' present",
+            "scan_strings: version string '1.2.4'",
+            "detect_provenance /usr/bin: no CMake/Spack/autotools evidence (prebuilt .deb-style layout: /usr/lib/influxdb/scripts/influxdb.service, man pages)",
+            "no libcudart/libamdhip64/libmpi/libfabric strings or NEEDED entries -> CPU-only, no GPU, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.24",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "influxdb@sha256:20459db7820d8cc435b555b32f58973340bd9b47ee8392cbac89c755ab4eb442",
+      "pulled_by_us": false,
+      "reference": "docker.io/library/influxdb:1.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

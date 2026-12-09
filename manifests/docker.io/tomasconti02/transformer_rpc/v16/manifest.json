@@ -1,0 +1,164 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Ray 2.10.0 distributed runtime (raylet + gcs_server + _raylet.so) - CPU build",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/ray/core/src/ray/raylet/raylet",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Bazel (official Ray manylinux wheel, ray-2.10.0.dist-info)",
+          "compiler": "GCC 10.2.1 (Red Hat 10.2.1-11, manylinux devtoolset) + GCC 4.8.5 objects",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: 'bazel' and 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)'",
+            "inspect_elf raylet and gcs_server: only libc/libstdc++/pthread/rt - no libcudart, no libamdhip64 -> CPU-only",
+            "inspect_elf /usr/local/lib/python3.9/site-packages/ray/_raylet.so: same CPU-only linkage",
+            "no device_code sections",
+            "find lib{mpi,fabric,efa,ucp,nccl}*: none in image -> no MPI/OFI interconnect, Ray uses gRPC/TCP"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton perf_analyzer (tritonclient 2.51.0 benchmark/inference client)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perf_analyzer",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libb64.so.0d",
+          "libcudart.so.12",
+          "libz.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (tritonclient 2.51.0, prebuilt binary shipped in wheel)",
+          "compiler": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED includes libcudart.so.12 -> dynamically linked CUDA 12 runtime",
+            "scan_strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)' and version string '2.51.0' matching tritonclient-2.51.0.dist-info",
+            "sibling tritonclient/utils/shared_memory/libcshm.so has RUNPATH /usr/local/cuda-12.6/targets/x86_64-linux/lib -> CUDA 12.6 toolkit build host",
+            "no device_code / fatbin section present: CUDA used only for CUDA-IPC shared-memory tensors, no embedded kernels",
+            "find libcudart*: NO libcudart.so.12 present anywhere in image -> unresolved at runtime unless a CUDA 12 runtime is injected/mounted",
+            "base image /etc/os-release: Debian 13 trixie (wheel built elsewhere on Ubuntu 22.04)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "KServe ImageTransformer service (/app/transformer.py) - native compute core: OpenCV 4.8.1 headless + NumPy/OpenBLAS",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/cv2/cv2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpng16-7379b3c3.so.16.40.0",
+          "libavcodec-402e4b05.so.59.37.100",
+          "libavformat-0e2a2001.so.59.27.100",
+          "libavutil-ac9b7a1d.so.57.28.100",
+          "libswscale-e41a6754.so.6.7.100",
+          "libz.so.1",
+          "libopenblas-r0-f650aae0.3.3.so",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel opencv-python-headless 4.8.1.78 (manylinux, CMake); entrypoint app is interpreted Python (kserve 0.13.1 ModelServer) under /usr/local/bin/python3.9",
+          "compiler": "GCC 10.2.1 (Red Hat 10.2.1-11, manylinux devtoolset)",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /app/transformer.py: KServe Model/ModelServer image transformer, forwards to Triton v2 HTTP endpoint 127.0.0.1:<predictor_port>, Kafka/CloudEvents broker fan-out - pure Python, no compiled app binary",
+            "inspect_elf: RPATH $ORIGIN/../opencv_python_headless.libs, vendored OpenBLAS; no libcudart/libamdhip64 -> CPU-only",
+            "scan_strings: 'OpenCV 4.8.1', '-O3', 'AVX', 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)'",
+            "no device_code / fatbin sections",
+            "find lib{mpi,fabric,efa,ucp,nccl}*: none -> no MPI or high-speed fabric; scaling is HTTP/gRPC only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../opencv_python_headless.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "tomasconti02/transformer_rpc@sha256:f438f3415ce4e884a785d63c9b4777a5ba9dc270b35731cae8b1a5c1f76fea07",
+      "pulled_by_us": false,
+      "reference": "docker.io/tomasconti02/transformer_rpc:v16",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,238 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NVIDIA Isaac Sim 6.0.0-dev2 (Omniverse Kit host)",
+        "arch": "amd64",
+        "binary": "/isaac-sim/kit/kit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcarb.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Omniverse Kit internal CI (packman/premake)",
+          "compiler": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/isaac-sim/VERSION = 6.0.0-rc.22+release.33481.407f3ea1.gl",
+            "scan_strings kit: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)'",
+            "RPATH leakage in sibling libs: /builds/omniverse/kit/kit/_build/target-deps/python/lib",
+            "isaac-sim.sh execs kit/kit apps/isaacsim.exp.full.kit",
+            "launcher variants (.newton/.fabric/.streaming/.xr.vr) reuse the SAME kit binary with different .kit configs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Isaac Sim - NVIDIA Warp GPU kernel runtime (omni.warp.core 1.12.0)",
+        "arch": "amd64",
+        "binary": "/isaac-sim/extscache/omni.warp.core-1.12.0+lx64/warp/bin/warp.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Warp upstream build, shipped as prebuilt extscache package (omni.warp.core-1.12.0+lx64)",
+          "compiler": "nvcc + clang/LLVM JIT (warp-clang.so present for runtime codegen)",
+          "compiler_version": "",
+          "evidence": [
+            "sibling objects warp.cu.o / warp.cpp.o in warp/native/",
+            "warp/bin/warp-clang.so = JIT backend",
+            "ELF has .nv_fatbin + .nvFatBinSegment but NO libcudart NEEDED -> static CUDA runtime, libcuda.so.1 via dlopen"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Isaac Sim - PhysX GPU tensors plugin (omni.physx.tensors 110.0.7)",
+        "arch": "amd64",
+        "binary": "/isaac-sim/extscache/omni.physx.tensors-110.0.7+110.0.0.lx64.r.cp312.u7f4/bin/libomni.physx.tensors.plugin.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libusd_gf.so",
+          "libusd_sdf.so",
+          "libusd_tf.so",
+          "libusd_usd.so",
+          "libusd_usdGeom.so",
+          "libusd_vt.so",
+          "libusd_usdUtils.so",
+          "libusd_usdPhysics.so",
+          "libusd_python.so",
+          "libpython3.12.so.1.0",
+          "libphysxSchema.so",
+          "libphysicsSchemaTools.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "PhysX/Omniverse Physics CI, prebuilt extscache package (110.0.7+110.0.0.lx64.r.cp312)",
+          "compiler": "GCC 11.4.0 (Ubuntu 22.04) + nvcc; embedded clang 14.0.0 and GCC 6.3.1 device-side strings",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: sm_90, 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0', 'clang version 14.0.0'",
+            ".nv_fatbin present with no libcudart NEEDED -> statically linked CUDA runtime",
+            "bound to CPython 3.12 (libpython3.12.so.1.0) and OpenUSD"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Isaac Sim - bundled PyTorch CUDA stack (omni.isaac.ml_archive)",
+        "arch": "amd64",
+        "binary": "/isaac-sim/exts/omni.isaac.ml_archive/pip_prebundle/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyTorch manylinux pip wheel, vendored into pip_prebundle",
+          "compiler": "GCC (manylinux) + nvcc, CUDA 12",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libcudart.so.12 / libcublas.so.12 / libcudnn.so.9 -> dynamic CUDA 12 linkage",
+            "NEEDED libnccl.so.2 and libtorch_nvshmem.so -> multi-GPU collectives",
+            "NEEDED libcufile.so.0 -> GPUDirect Storage",
+            "$ORIGIN/../../nvidia/* RPATHs = self-contained pip CUDA wheels (nvidia/cuda_runtime/lib/libcudart.so.12 present)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/isaac-sim@sha256:c3e7bef5b2bfdb9972807c34195206078372bf8c6cff79716be130a3fe3e9ce9",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/isaac-sim:6.0.0-dev2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

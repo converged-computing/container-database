@@ -1,0 +1,129 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "opni-inference-service - torchvision 0.7.0 CUDA ops extension",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.10.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.10.2",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (separate upstream torchvision cu102 build)",
+          "compiler": "GCC 7.3.1 + nvcc CUDA 10.2",
+          "compiler_version": "",
+          "evidence": [
+            "torchvision-0.7.0.dist-info present; requirements.txt pins torchvision==0.7.0",
+            "_C.so NEEDED libcudart.so.10.2 + libtorch_cuda.so + libc10_cuda.so -> CUDA build",
+            "_C.so has .nv_fatbin/.nvFatBinSegment device code; strings show sm_50 and compute_75 (fatbin spans Maxwell..Turing, PTX compute_75)",
+            "compiler strings: 'GCC: (GNU) 7.3.1' and 'GCC: (GNU) 4.8.5'",
+            "no RPATH/RUNPATH on _C.so: resolves torch libs only after torch (RUNPATH $ORIGIN) is loaded"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "opni-inference-service (NuLog log-anomaly inference, PyTorch 1.6.0+cu102 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart-80664282.so.10.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart-80664282.so.10.2",
+          "libc10_cuda.so",
+          "librt.so.1",
+          "libnvToolsExt-3965bdd0.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.34.2), upstream PyTorch manylinux build",
+          "compiler": "GCC 7.3.1 (devtoolset) + nvcc CUDA 10.2",
+          "compiler_version": "",
+          "evidence": [
+            "/app/requirements.txt pins torch==1.6.0, torchvision==0.7.0",
+            "torch-1.6.0.dist-info/WHEEL: Tag cp37-cp37m-linux_x86_64, Root-Is-Purelib: false",
+            "torch/version.py: __version__='1.6.0', cuda='10.2', hip=None, git_version=b31f58de6fa8bbda5353b3c77d9be4914399724d",
+            "libtorch_cuda.so NEEDED bundled libcudart-80664282.so.10.2 (CUDA 10.2) + libnvToolsExt, RUNPATH $ORIGIN",
+            "libtorch_cuda.so carries .nv_fatbin/.nvFatBinSegment/__nv_relfatbin embedded device code (sm_6x string present)",
+            "libnvrtc-08c4863f.so.10.2 and libcaffe2_nvrtc.so bundled for runtime JIT",
+            "no libmpi/libfabric/libefa/libnccl/libucp anywhere in image (find returned none) -> single-node, no MPI or high-speed fabric",
+            "cuDNN/cuBLAS not in NEEDED: statically linked into the wheel; only the NVIDIA driver (libcuda.so.1) is required at runtime",
+            "app entrypoint /app/start-nulog-inference.py + /app/control-plane-model.zip (TorchScript/model archive)",
+            "Python 3.7 interpreter at /usr/local/bin/python3.7 (ET_DYN, interp /lib64/ld-linux-x86-64.so.2)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "buster",
+      "os_id": "debian",
+      "os_version_id": "10"
+    },
+    "reproduce": {
+      "digest": "rancher/opni-inference-service@sha256:56b5fb0d7271fe1b608eea4ce43142d69baeebaf13e79996374864ecbecda70f",
+      "pulled_by_us": false,
+      "reference": "docker.io/rancher/opni-inference-service:v0.1.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

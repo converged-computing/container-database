@@ -1,0 +1,168 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bitsandbytes quantization kernels (CUDA 12.4 build, QLoRA/8-bit optimizers)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/bitsandbytes/libbitsandbytes_cuda124.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcusparse.so.12",
+          "libcublasLt.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 72.1.0), manylinux_2_24_x86_64",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH on libbitsandbytes_cuda124.so",
+            "dist-info WHEEL file",
+            "directory listing of bitsandbytes/ showing all CUDA variants"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch LLM fine-tuning (llmft /app/train.py \u2014 TRL/PEFT LoRA SFT)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-f80c68d1.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (anaconda.org pytorch channel binary package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/conda-meta/pytorch-2.4.0-py3.11_cuda12.1_cudnn9.1.0_0.json",
+            "/opt/conda/lib/python3.11/site-packages/torch/version.py",
+            "inspect_elf NEEDED on libtorch_cuda.so + libtorch_cpu.so",
+            "/app/train.py (torchrun --nproc_per_node entrypoint)",
+            "/app/requirements.txt"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes quantization kernels (CPU-only fallback build)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/bitsandbytes/libbitsandbytes_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 72.1.0), manylinux_2_24_x86_64",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf on libbitsandbytes_cpu.so: no libcudart, empty device_code",
+            "dist-info WHEEL file"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "elochang/llmft@sha256:740d7ac90fae9e89cc62580e0623f0ed76c2aeae6eb75671d6226a2b3db670ab",
+      "pulled_by_us": false,
+      "reference": "docker.io/elochang/llmft:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

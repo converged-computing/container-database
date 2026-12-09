@@ -1,0 +1,120 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OPEA Whisper ASR service (whisper_server.py) \u2014 Gaudi/HPU backend (PyTorch 2.6.0+hpu via habana_frameworks)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/habana_frameworks/torch/lib/libhabana_pytorch2_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhabana_pytorch_backend.so",
+          "libz.so.1",
+          "libpython3.10.so.1.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libhl_logger.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt Intel Habana/Gaudi SynapseAI stack)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/dist-packages/torch/version.py: __version__='2.6.0+hpu_1.20.1-97.gitec84ea4', cuda=None, hip=None",
+            "habana_torch_plugin-1.20.1.97.dist-info/METADATA: 'PyTorch bridge interfaces ... on Habana Gaudi'",
+            "no libtorch_cuda.so / libcudart / libamdhip64 anywhere in torch/lib -> no CUDA or ROCm",
+            "libSynapse.so NEEDED libhcl, libhl-thunk, libscal, libSynapseMme; strings contain gaudi2, gaudi3, /dev/accel",
+            "libhccl_ofi_wrapper.so NEEDED libfabric.so.1 (scale-out collectives over OFI)",
+            "/opt/habanalabs/libfabric-1.22.0/lib/libfabric.so.1 NEEDED libefa.so.1, libibverbs.so.1, librdmacm.so.1",
+            "/opt/amazon/efa_installed_packages: EFA installer 1.34.0, libfabric1-aws 1.22.0, openmpi40-aws 4.1.6, openmpi50-aws 5.0.3, libpmix-aws 4.2.8",
+            "whisper_server.py --device hpu -> whisper_model.py calls adapt_transformers_to_gaudi() and HPU graph warmup"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OPEA Whisper ASR service (whisper_server.py) \u2014 CPU backend (default --device cpu, libtorch_cpu/oneDNN+MKL+OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (Habana fork of PyTorch, CPU core)",
+          "compiler": "GCC 11.4.0 (Ubuntu 22.04 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "libtorch_cpu.so NEEDED list has no libcudart/libamdhip64/libhabana* -> pure CPU execution path",
+            "strings in libtorch_cpu.so include 'oneDNN' and 'mkl'; RUNPATH /lib/intel64 is the MKL search path",
+            "torch/lib contains only libc10, libtorch, libtorch_cpu, libtorch_python, libshm, libtorch_global_deps (no libtorch_cuda/libtorch_hip)",
+            "whisper_server.py argparse default: --device cpu",
+            "whisper_model.py __main__ example runs device='cpu'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "opea/whisper-gaudi@sha256:9a2712bfb21b8ee0a286de4f863a96d653f922504682c116edcb9e4f560c1324",
+      "pulled_by_us": false,
+      "reference": "docker.io/opea/whisper-gaudi:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

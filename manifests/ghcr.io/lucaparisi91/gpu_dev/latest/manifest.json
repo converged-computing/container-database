@@ -1,0 +1,337 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OSU Micro-Benchmarks (MPI, CUDA build)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.3/comm_libs/13.1/hpcx/hpcx-2.25.1/ompi/tests/osu-micro-benchmarks-cuda/osu_latency",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (OSU OMB --enable-cuda, prebuilt in NVIDIA HPC-X)",
+          "compiler": "gcc",
+          "compiler_version": "8.2.1 20180905 (Red Hat 8.2.1-3)",
+          "evidence": [
+            "inspect_elf NEEDED libcudart.so.13 + libcuda.so.1 (dynamic CUDA runtime)",
+            "scan_strings: 'GCC: (GNU) 8.2.1 ...', '-O2', 'CUDA'",
+            "path component osu-micro-benchmarks-cuda"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OSU Micro-Benchmarks (MPI, CPU build)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.3/comm_libs/13.1/hpcx/hpcx-2.25.1/ompi/tests/osu-micro-benchmarks/osu_latency",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (OSU OMB, prebuilt in NVIDIA HPC-X)",
+          "compiler": "gcc",
+          "compiler_version": "8.2.1 20180905 (Red Hat 8.2.1-3)",
+          "evidence": [
+            "scan_strings: 'GCC: (GNU) 8.2.1 20180905 (Red Hat 8.2.1-3)', '-O2', 'OSU MPI'",
+            "inspect_elf NEEDED libmpi.so.40, RUNPATH $ORIGIN/../../lib",
+            "/opt/setup.sh + /usr/local/bin/entrypoint.sh show NVIDIA HPC SDK base image"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OSU Micro-Benchmarks (MPI, CUDA 12 build, HPC-X 2.25.1)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.3/comm_libs/12.9/hpcx/hpcx-2.25.1/ompi/tests/osu-micro-benchmarks-cuda/osu_latency",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (OSU OMB --enable-cuda, prebuilt in NVIDIA HPC-X)",
+          "compiler": "gcc (Red Hat 8.x toolchain, HPC-X redist)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libcudart.so.12 vs libcudart.so.13 in the 13.1 tree => separate CUDA-12 build",
+            "RUNPATH $ORIGIN/../../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OSU Micro-Benchmarks (MPI, CPU build, HPC-X 2.20)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.3/comm_libs/12.9/hpcx/hpcx-2.20/ompi/tests/osu-micro-benchmarks/osu_latency",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (OSU OMB, prebuilt in NVIDIA HPC-X 2.20)",
+          "compiler": "gcc (inbox RHEL8 build per RUNPATH tag 'hpcx-v2.20-gcc-inbox-redhat8-cuda12-x86_64')",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf RUNPATH /build-result/hpcx-v2.20-gcc-inbox-redhat8-cuda12-x86_64/ompi/lib (absolute build-host path => distinct build from the 2.25.1 trees)",
+            "NEEDED libmpi.so.40, no CUDA libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/build-result/hpcx-v2.20-gcc-inbox-redhat8-cuda12-x86_64/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OSU Micro-Benchmarks (MPI, CUDA build, HPC-X 2.20)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.3/comm_libs/12.9/hpcx/hpcx-2.20/ompi/tests/osu-micro-benchmarks-cuda/osu_latency",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (OSU OMB --enable-cuda, prebuilt in NVIDIA HPC-X 2.20)",
+          "compiler": "gcc (inbox RHEL8)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libcudart.so.12 + libcuda.so.1",
+            "RUNPATH /build-result/hpcx-v2.20-gcc-inbox-redhat8-cuda12-x86_64/ompi/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/build-result/hpcx-v2.20-gcc-inbox-redhat8-cuda12-x86_64/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVSHMEM perftest (device pt-to-pt, CUDA)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.3/comm_libs/13.1/nvshmem/bin/perftest/device/pt-to-pt/shmem_put_bw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libnvshmem_host.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nvcc/make (NVSHMEM redist in HPC SDK)",
+          "compiler": "nvcc + gcc 8.5.0 20210514 (Red Hat 8.5.0-21) host compiler",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin => embedded GPU kernels",
+            "scan_strings sm_75/sm_80/sm_89/sm_90/sm_100/compute_120",
+            "NEEDED libcudart.so.13, libcuda.so.1, libnvshmem_host.so.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Intel MPI Benchmarks (IMB-MPI1, CPU)",
+        "arch": "amd64",
+        "binary": "/opt/nvidia/hpc_sdk/Linux_x86_64/26.3/comm_libs/13.1/hpcx/hpcx-2.25.1/ompi/tests/imb/IMB-MPI1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (IMB shipped prebuilt in HPC-X ompi/tests/imb)",
+          "compiler": "gcc (HPC-X redist toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "list_dir shows IMB-EXT/IMB-IO/IMB-MPI1/IMB-NBC/IMB-RMA ELF executables",
+            "inspect_elf NEEDED only libmpi.so.40 + libc => pure MPI/CPU, no GPU linkage",
+            "RUNPATH $ORIGIN/../../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/lucaparisi91/gpu_dev@sha256:4aa392341a91a75a4f1d54a1cf61bdad72fe0ec8ee4b913ad66361da24a25d13",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/lucaparisi91/gpu_dev:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

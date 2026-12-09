@@ -1,0 +1,128 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.11/site-packages/vllm/_C.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_python.so",
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/bdist_wheel (setuptools+CMake/nvcc), pre-built wheel installed by pip",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "vllm-0.4.2.dist-info/WHEEL: Generator bdist_wheel 0.43.0, Tag cp311-cp311-linux_x86_64, Root-Is-Purelib: false",
+            "vllm-0.4.2.dist-info/INSTALLER: pip",
+            "RUNPATH contains /opt/hostedtoolcache/Python/3.11.9/x64/... => built in GitHub Actions CI, not in-image",
+            "RUNPATH /usr/local/cuda-12.1/lib64 matches /usr/local/cuda-12.1 in image",
+            "strings: sm_90 fatbin device code",
+            "sibling extensions _moe_C and _punica_C share identical linkage/runpath => same build",
+            "GPU stack: torch/lib/libtorch_cuda.so NEEDS libcudart.so.12, libcublas.so.12, libcudnn.so.8, libnccl.so.2",
+            "vllm_nccl_cu12-2.18.1.0.4.0 and vllm_flash_attn-2.5.8.post1 wheels present",
+            "no libmpi/libfabric/libefa anywhere in linkage => single-node NCCL/Ray scale-out, no MPI or EFA fabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/torch/lib",
+          "/usr/local/cuda-12.1/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm-flash-attn",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.11/site-packages/vllm_flash_attn_2_cuda.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip-installed pre-built CUDA wheel (vllm_flash_attn 2.5.8.post1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "vllm_flash_attn-2.5.8.post1.dist-info present in site-packages",
+            "RUNPATH /opt/hostedtoolcache/Python/3.11.9/x64/lib => GitHub Actions CI build, distinct from vllm core extension runpath",
+            "dynamically links libcudart.so.12 + libtorch_cuda.so and carries .nv_fatbin device code",
+            "separate attention backend wheel shipped alongside vllm 0.4.2; also flash_attn and xformers/_C_flashattention.so present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/hostedtoolcache/Python/3.11.9/x64/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.4"
+    },
+    "reproduce": {
+      "digest": "quay.io/rh-aiservices-bu/vllm-openai-ubi9@sha256:b0c98c3c891845df6314ec1a3ddf7055e71d252595d017be96473fbf849904e3",
+      "pulled_by_us": false,
+      "reference": "quay.io/rh-aiservices-bu/vllm-openai-ubi9:0.4.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

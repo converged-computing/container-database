@@ -1,0 +1,192 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "comfy-kitchen 0.2.33 (CUDA backend kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/comfy_kitchen/backends/cuda/_C.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 84.0.0), Tag cp310-cp310-manylinux_2_27/2_28_x86_64",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has no libcudart/libcublas - CUDA runtime linked statically",
+            "device_code sections .nvFatBinSegment/.nv_fatbin present => embedded CUDA device code",
+            "RUNPATH /usr/local/cuda-13.0/lib64",
+            "scan_strings: 'release 13.0', sm_75..sm_120"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-13.0/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (ComfyUI 0.35.0 compute backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (PyPI/pytorch cu128 wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.11.0+cu128', cuda='12.8', hip=None",
+            "inspect_elf NEEDED includes libcudart.so.12 + libcublas/libcudnn/libnccl",
+            "scan_strings found -gencode and sm_75..sm_120 fatbin targets",
+            "/usr/local/cuda-12.8 present in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "comfy-kitchen 0.2.33 (HIP/ROCm backend kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/comfy_kitchen/backends/hip/_C.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 84.0.0), Tag cp310-cp310-manylinux_2_27/2_28_x86_64",
+          "compiler": "clang (hipcc; 'clang version' + 'amdgcn' strings)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libamdhip64.so.7 => dynamic HIP runtime required",
+            "RUNPATH /opt/rocm/lib",
+            "device_code .hipFatBinSegment/.hip_fatbin present",
+            "scan_strings gfx1030-gfx1036, gfx1100-gfx1103, gfx1150-gfx1153, gfx1200-gfx1201",
+            "list_dir /opt/rocm returned EMPTY and find libamdhip64.so* image-wide returned NO matches"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/dbirks/comfyui-h3@sha256:3dc642449eda148c71f60bb72e7e9504affacb7d095ed9cfcaf13f0f6c680668",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/dbirks/comfyui-h3:v0.35.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

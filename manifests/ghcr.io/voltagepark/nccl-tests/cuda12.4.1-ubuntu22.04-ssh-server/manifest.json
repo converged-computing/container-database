@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (all_reduce_perf and 9 sibling collective benchmarks)",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04.3)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/nccl-tests/Makefile",
+            "/opt/nccl-tests/.git/logs/HEAD",
+            "inspect_elf NEEDED/device_code on /opt/nccl-tests/build/all_reduce_perf",
+            "/opt/hpcx/VERSION",
+            "scan_strings sm_* / GCC version / cuda-12.4 in binary"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/voltagepark/nccl-tests@sha256:fc557d45981c89d6e23cd07847ee2fd5500e617ac4ee8d77b727f2375bba6915",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/voltagepark/nccl-tests:cuda12.4.1-ubuntu22.04-ssh-server",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,188 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HTCondor (OSG worker-node / glidein pilot daemons)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/condor_startd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcondor_utils_23_0_24.so",
+          "librt.so.1",
+          "libclassad.so.23.0.24",
+          "libpcre2-8.so.0",
+          "libdl.so.2",
+          "libcrypto.so.1.1",
+          "libuuid.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "rpm/yum package (prebuilt upstream binary)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "strings in /usr/lib64/libcondor_utils_23_0_24.so: '$CondorVersion: 23.0.24 2025-04-21 BuildID: 803595 PackageID: 23.0.24-1', '$CondorPlatform: x86_64_AlmaLinux8'",
+            "/etc/yum.repos.d/osg.repo -> OSG 23-main el8",
+            "/etc/os-release -> Rocky Linux 8.8",
+            "no MPI/libfabric/libefa libraries found anywhere under /usr"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HTCondor GPU discovery/monitoring helper (CUDA-aware, runtime dlopen)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/condor/condor_gpu_discovery",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "rpm/yum package (prebuilt upstream binary, HTCondor 23.0.24 el8)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart/libcuda/libnvidia-ml in NEEDED, links libdl.so.2",
+            "scan_strings matched 'libcudart', 'libcuda', 'libnvidia-ml' -> loaded dynamically at runtime",
+            "image ships /usr/local/cuda-11.3 and /usr/local/cuda-12.1 runtimes (libcudart.so.11.3.109, libcudart.so.12.1.55) plus /usr/local/cuda-12.1/compat/libcuda.so.530.30.02 forward-compat driver",
+            "no .nv_fatbin/device code sections present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Apptainer (container runtime for OSG payload jobs)",
+        "arch": "amd64",
+        "binary": "/usr/bin/apptainer.org",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsubid.so.3",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libresolv.so.2",
+          "libseccomp.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "rpm/yum package (Go-compiled binary, ~47 MB mostly-static)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libseccomp.so.2 + libsubid.so.3, no RPATH/RUNPATH",
+            "/usr/bin/run-singularity and /usr/bin/singularity.org wrappers present",
+            "OSG repos in /etc/yum.repos.d (osg.repo, 23-main el8)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "XRootD client (grid data transfer)",
+        "arch": "amd64",
+        "binary": "/usr/bin/xrdcp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libXrdCl.so.3",
+          "libXrdAppUtils.so.2",
+          "libXrdUtils.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "rpm/yum package (prebuilt)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, links libXrdCl.so.3 / libXrdUtils.so.3, no RPATH",
+            "companion grid data tools present: gfal2 (/usr/bin/gfal-copy, gfal2_version), /usr/bin/stashcp (static Go, no interpreter) for OSDF/Pelican"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "",
+      "os_id": "rocky",
+      "os_version_id": "8.8"
+    },
+    "reproduce": {
+      "digest": "sfiligoi/prp-osg-pool@sha256:a36aca50d5f1d7e05760dde2255ab409cf35bea31f0d14ffd7b64d94e8e12150",
+      "pulled_by_us": false,
+      "reference": "docker.io/sfiligoi/prp-osg-pool:wn-d2202",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

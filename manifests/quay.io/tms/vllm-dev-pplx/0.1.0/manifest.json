@@ -1,0 +1,189 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch 2.7.1 CUDA runtime (inference engine base for vLLM dev image)",
+        "arch": "amd64",
+        "binary": "/app/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream pip wheel (torch-2.7.1.dist-info), not built in image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RPATH",
+            "scan_strings sm_* list",
+            "/app/venv/lib/python3.12/site-packages/torch-2.7.1.dist-info"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NIXL 0.2.1 (NVIDIA Inference Xfer Library) - python bindings + UCX/GDS plugins",
+        "arch": "amd64",
+        "binary": "/app/venv/lib/python3.12/site-packages/nixl/_bindings.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl.so",
+          "libserdes.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson + ninja via meson-python (pip install .)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/app/venv/lib/python3.12/site-packages/nixl-0.2.1.dist-info/METADATA",
+            "/opt/nixl/meson.build",
+            "inspect_elf on libnixl.so, libucx_utils.so, libplugin_UCX.so, libuct_ib.so.0.0.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../.nixl.mesonpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pplx-kernels (Perplexity MoE all-to-all kernels)",
+        "arch": "amd64",
+        "binary": "/app/venv/lib/python3.12/site-packages/pplx_kernels/libpplx_kernels.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libtorch.so",
+          "libtorch_cuda.so",
+          "libtorch_cpu.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake 4.0.2 + ninja (scikit-build style wheel, pplx_kernels-0.0.1-cp39-abi3-linux_x86_64.whl)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/pplx/build-cmake/CMakeCache.txt",
+            "/app/pplx/build-cmake/build.ninja",
+            "inspect_elf NEEDED/RUNPATH",
+            "scan_strings sm_90a + NVSHMEM v3.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda-12.8/targets/x86_64-linux/lib",
+          "/app/venv/lib/python3.12/site-packages/torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/tms/vllm-dev-pplx@sha256:20cc7cfc8636149d600b522c75d708115a3ed3f481f594a94912a509405c6e4d",
+      "pulled_by_us": false,
+      "reference": "quay.io/tms/vllm-dev-pplx:0.1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NekRS (NekRS 23.0.0, includes Nek5000 backend)",
+        "arch": "amd64",
+        "binary": "/usr/bin/nekrs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1 (via libocca.so)"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnekrs.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libocca.so (via libnekrs.so)",
+          "libcuda.so.1 (via libocca.so)",
+          "libnekrs-hypre.so",
+          "libnekrs-hypre-device.so",
+          "libgomp.so.1",
+          "libgfortran.so.5"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "/usr/local/pancakes/bin/mpic++ wrapping /usr/bin/g++ (GCC Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/nekrs/build/CMakeCache.txt",
+            "/opt/nekrs/build/Makefile",
+            "/opt/nekrs/build/install_manifest.txt",
+            "inspect_elf on /usr/bin/nekrs, /usr/lib/libnekrs.so, /usr/lib/libocca.so, /usr/local/pancakes/lib/libmpi.so.40, mca_btl_ofi.so, mca_btl_smcuda.so"
+          ],
+          "flags": "NEKRS_COMPILER_FLAGS=-O2 -g -march=native -mtune=native -ftree-vectorize"
+        },
+        "rpath": [
+          "/usr/lib",
+          "/usr/occa/lib",
+          "/usr/local/pancakes/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-nek5000@sha256:ef9d91a039dc41e2dd19c7dec3cfb8e7e00db24cc0d7d7c8aec23179f398e9c9",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-nek5000:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

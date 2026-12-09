@@ -1,0 +1,183 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hwloc lstopo (node topology probe)",
+        "arch": "amd64",
+        "binary": "/usr/bin/lstopo",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhwloc.so.15",
+          "libm.so.6",
+          "libtinfo.so.6",
+          "libcairo.so.2",
+          "libX11.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (apt/dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status contains 'Package: hwloc'",
+            "cairo/X11 graphics variant present alongside /usr/bin/lstopo-no-graphics",
+            "no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sysbench (CPU/threads/mutex/fileio benchmark)",
+        "arch": "amd64",
+        "binary": "/usr/bin/sysbench",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmysqlclient.so.21",
+          "libpq.so.5",
+          "libluajit-5.1.so.2",
+          "libaio.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (apt/dpkg)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status contains 'Package: sysbench'",
+            "no RPATH/RUNPATH, links only distro libs in /usr/lib/x86_64-linux-gnu",
+            "version string 'sysbench 1' + LuaJIT embedded"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Flux (flux-core 0.61.2 / flux-sched 0.33.1) broker",
+        "arch": "amd64",
+        "binary": "/usr/libexec/flux/cmd/flux-broker",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libflux-core.so.2",
+          "libflux-optparse.so.1",
+          "libzmq.so.5",
+          "libuuid.so.1",
+          "libjansson.so.4",
+          "libsystemd.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make) from source tarball",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/flux-core-0.61.2.tar.gz + /opt/flux-core-0.61.2 with config.log/configure/Makefile",
+            "/opt/flux-sched-0.33.1 present",
+            "detect_provenance: build_system=autotools",
+            "front-end /usr/bin/flux links libflux-core.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMPI 4.1.2 runtime (mpirun/orterun)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mpirun",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libopen-pal.so.40",
+            "libopen-rte.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopen-rte.so.40",
+          "libopen-pal.so.40",
+          "libevent_core-2.1.so.7",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make) from source tarball",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/openmpi-4.1.2.tar.gz and unpacked /opt/openmpi-4.1.2 with config.log, config.status, Makefile",
+            "installed to /usr/local (libmpi.so.40.30.2 = OpenMPI 4.1.2)",
+            "detect_provenance: build_system=autotools",
+            "ompi_info strings show 4.1.2 / gcc"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-single-node@sha256:37b614ae7d8149e46b4b1b33e3ce8fc678527c89043a7ddeb41b5c2a2be12ce9",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-single-node:cpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

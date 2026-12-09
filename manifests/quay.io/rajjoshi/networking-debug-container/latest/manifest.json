@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perftest (OFED RDMA performance tests: ib_{send,write,read,atomic}_{bw,lat}, raw_ethernet_*)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ib_write_bw",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": true,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmlx5.so.1",
+          "libefa.so.1",
+          "libamdhip64.so.6",
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libpci.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure/make, --use_rocm GPU-direct variant)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "evidence": [
+            "ELF DT_RUNPATH=/opt/rocm/lib64:/opt/rocm/lib and DT_NEEDED libamdhip64.so.6 -> ROCm/HIP GPU-direct build",
+            "strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1)'",
+            "debug paths: src/write_bw.c, src/perftest_resources.c, /tmp/perftest, rocm_memory.h, cuda_memory.h, host_memory.h",
+            "symbols: init_rocm, rocm_memory_allocate_buffer, use_rocm, hipMalloc/hipSetDevice/hipGetDevicePropertiesR0600",
+            "CUDA support present but dynamically opened: load_cuda_function, cuda_handle, dlopen, p_cuGetProcAddress, p_cuMemAlloc* (libcuda NOT in DT_NEEDED)",
+            "verbs providers: libmlx5 (Mellanox/InfiniBand+RoCE) and libefa (AWS EFA); efadv.h and mlx5dv.h in debug includes",
+            "no MPI linkage, no nccl/rccl/osu benchmarks found image-wide",
+            "/opt/rocm-6.3.0 provides libamdhip64.so.6 (resolvable); /usr/local/cuda-12.8 toolkit also present for the dlopen path"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib64",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/rajjoshi/networking-debug-container@sha256:3ebcf50eebdf40d9aee98009bc9a1b8091c397a2b7b8f9f7210bdf799f13a19d",
+      "pulled_by_us": false,
+      "reference": "quay.io/rajjoshi/networking-debug-container:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,144 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch 2.5.1+cu124 (CUDA compute backend under vLLM)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-294d6944.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI manylinux wheel (pytorch cu124 build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.5.1+cu124', cuda='12.4', hip=None, git_version=a8d6afb511a69687bbb2b7e88a3cf67917e1697e",
+            "scan_strings on libtorch_cuda.so -> embedded SASS/PTX targets sm_50, sm_60, sm_70, sm_75, sm_80, sm_86, sm_90 and compute_50..compute_90",
+            "RPATH $ORIGIN/../../nvidia/* => self-contained CUDA 12.4 libs from nvidia_* pip wheels (cublas 12.4.5.8, cudnn 9.1.0.70, nccl 2.21.5, nvjitlink/nvtx/cupti 12.4.127)",
+            "hip=None and no libamdhip64 anywhere => NVIDIA-only, not ROCm"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (LLM inference/serving engine) 0.7.3 \u2014 rca-lora-deepseek",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake+ninja via setuptools (pip wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/vllm-workspace/requirements-build.txt lists cmake>=3.26, ninja, setuptools-scm, torch==2.5.1",
+            "vllm-0.7.3.dist-info/METADATA: vllm 0.7.3, requires torch==2.5.1, xformers==0.0.28.post3",
+            "/vllm-workspace + /NGC-DL-CONTAINER-LICENSE + /opt/nvidia/nvidia_entrypoint.sh => derived from official vllm/vllm-openai:v0.7.3 on NGC CUDA base",
+            "dynamic linkage read from ELF: libcudart.so.12 + libcuda.so.1 (CUDA 12 driver API)",
+            "no RPATH/RUNPATH on the extension; resolves torch libs via the loaded torch package"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "deveshs18/rca-lora-deepseek@sha256:36a5a31a349d23f0c1ebc8cdc15cc72dea6e8dddf1e090fb4870607ad11a4da1",
+      "pulled_by_us": false,
+      "reference": "docker.io/deveshs18/rca-lora-deepseek:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

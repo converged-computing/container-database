@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CUDA vectorAdd (CUDA Samples)",
+        "arch": "amd64",
+        "binary": "/tmp/vectorAdd",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt binary, no build metadata in image)",
+          "compiler": "nvcc + GCC (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0 host compiler; additional GCC 5.3.1 (Red Hat) note from static CUDA runtime objects",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /tmp/vectorAdd: NEEDED has no libcudart.so / libcuda.so; device_code=[.nvFatBinSegment,.nv_fatbin]",
+            "scan_strings: sm_86, compute_86, 'GCC: (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0', 'GCC: (GNU) 5.3.1 20160406 (Red Hat 5.3.1-6)'",
+            "image tree: /usr/local/cuda-11.2 with targets/x86_64-linux/lib/libcudart.so.11.2.146 and compat/libcuda.so.460.32.03",
+            "detect_provenance /tmp: no build system metadata (build_system=unknown)",
+            "/tmp/sample is the same file as /tmp/vectorAdd (identical inspect result) - not a distinct variant"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "nvidia/samples@sha256:ea7e32c1552485cc0093d66a55883d1624a963c6cfaff21db4bd57b50ab27eae",
+      "pulled_by_us": false,
+      "reference": "docker.io/nvidia/samples:vectoradd-cuda11.2.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

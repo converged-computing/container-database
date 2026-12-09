@@ -1,0 +1,137 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTAG \u2014 TAG Java game-engine backend (JPype/JVM, CPU-only)",
+        "arch": "amd64",
+        "binary": "/usr/lib64/jvm/java-21-openjdk-21/lib/server/libjvm.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (OpenJDK 21 from base image ghcr.io/moio/tag:latest) + pip-installed JPype bridge",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/PyTAG/Dockerfile: FROM ghcr.io/moio/tag:latest, then 'mv /jars/* /PyTAG/pytag/jars'",
+            "/PyTAG/setup.py: install_requires=[gymnasium, Jpype1, numpy, gdown]; package_data jars/*.jar",
+            "jpype1-1.5.1.dist-info + /usr/local/lib64/python3.11/site-packages/_jpype.cpython-311-x86_64-linux-gnu.so (needed: libstdc++/libm/libgcc_s/libc, no GPU libs, no device code)",
+            "Java game engine delivered as bytecode JARs: /PyTAG/pytag/jars/ModernBoardGame.jar plus Spark 3.3.1/Scala 2.13 stack",
+            "/usr/local/lib64/python3.11/site-packages/org.jpype.jar (JPype JVM-side bridge)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTAG (Tabletop Games RL framework) \u2014 PyTorch CUDA training stack",
+        "arch": "amd64",
+        "binary": "/usr/local/lib64/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-294d6944.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "docker + pip wheel (binary distribution, not built in image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/PyTAG/Dockerfile: FROM ghcr.io/moio/tag:latest; zypper in python311 python311-pip; pip3.11 install -r ./pytag/requirements.txt; pip3.11 install -e .[examples]",
+            "ENTRYPOINT [\"python3.11\", \"/PyTAG/examples/ppo-lstm.py\"]",
+            "torch/version.py: __version__='2.5.1+cu124', cuda='12.4', hip=None, debug=False, git_version=a8d6afb511a69687bbb2b7e88a3cf67917e1697e",
+            "torch-2.5.1.dist-info/WHEEL: Generator bdist_wheel 0.34.2, Tag cp311-cp311-linux_x86_64, Root-Is-Purelib: false",
+            "CUDA runtime shipped as pip wheels: nvidia_cuda_runtime_cu12 12.4.127, cublas 12.4.5.8, cudnn 9.1.0.70, nccl 2.21.5 in /usr/local/lib/python3.11/site-packages/nvidia",
+            "triton 3.1.0 with bundled ptxas at triton/backends/nvidia/bin/ptxas (runtime JIT codegen)",
+            "no libcuda.so present in image -> host NVIDIA driver must be injected"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.38",
+      "os_codename": "",
+      "os_id": "sles",
+      "os_version_id": "15.6"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/moio/pytag@sha256:468ec76d0bbc1f100ef25050515dd6ab1334e9534c75afdd202a3c6354bef8d6",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/moio/pytag:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

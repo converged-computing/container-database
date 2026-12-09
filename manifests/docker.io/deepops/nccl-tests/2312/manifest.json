@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests Makefile, MPI=1)",
+          "compiler": "gcc/nvcc",
+          "compiler_version": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "ELF linkage read via inspect_elf",
+            ".nv_fatbin present",
+            "strings: 'nccl-tests', '-O3'"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (standalone, no MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests Makefile)",
+          "compiler": "gcc/nvcc",
+          "compiler_version": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "ELF DT_NEEDED on libcudart.so.12 + libnccl.so.2",
+            ".nv_fatbin/.nvFatBinSegment present",
+            "strings: 'nccl-tests', '-O3', 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)'",
+            "no libmpi in NEEDED -> single-process/multi-GPU variant"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "deepops/nccl-tests@sha256:17fd5ec587edd4eca0e1a945d51cc977396b85752673b6eea1aef71e0ed28c12",
+      "pulled_by_us": false,
+      "reference": "docker.io/deepops/nccl-tests:2312",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,121 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nccl-tests Makefile with MPI=1 (NGC container build)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04) + nvcc CUDA 12.5",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED adds libmpi.so.40 alongside libcudart.so.12 + libnccl.so.2",
+            "inspect_elf: device_code .nv_fatbin/.nvFatBinSegment present",
+            "inspect_elf(libmpi.so.40): soname libmpi.so.40, RUNPATH /build-result/hpcx-v2.19-gcc-inbox-ubuntu22.04-cuda12-x86_64/ompi/lib",
+            "read_text(/opt/hpcx/VERSION): HPC-X v2.19, ucx 1.17.0, hcoll 4.8.3227, sharp 3.7.0, OFED inbox, CUDA V12.4.99",
+            "scan_strings: 'nccl-tests', GCC Ubuntu 11.4.0, sm_35..sm_90, compute_90, -O3"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nccl-tests Makefile (NGC container build, no CMake/Spack metadata)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04) + nvcc CUDA 12.5",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED has libcudart.so.12 + libnccl.so.2, no libmpi",
+            "inspect_elf: device_code .nv_fatbin/.nvFatBinSegment present",
+            "scan_strings: 'nccl-tests', 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)', sm_35..sm_90, compute_90, -O3",
+            "RUNPATH $ORIGIN/verifiable resolves /usr/local/bin/verifiable/libverifiable.so.0",
+            "detect_provenance(/usr/local/bin): build_system unknown - no build logs retained"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/ahmabboud/gpu_cluster_testing@sha256:5b8028781049bc3a7391a5e7c0a7044ae0877fc539b48e48199b2e4a078c5af3",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/ahmabboud/gpu_cluster_testing:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

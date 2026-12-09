@@ -1,0 +1,193 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "whisper-asr-webservice (faster-whisper engine, CTranslate2 backend)",
+        "arch": "amd64",
+        "binary": "/app/.venv/lib/python3.12/site-packages/ctranslate2.libs/libctranslate2-5cf58fc0.so.4.9.1",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp-e985bcbb.so.1.0.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt manylinux PyPI wheel (auditwheel-mangled sonames) installed by uv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ctranslate2-4.9.1.dist-info + faster_whisper-1.2.1.dist-info in /app/.venv",
+            "auditwheel hash-suffixed libs: libctranslate2-5cf58fc0.so.4.9.1, libgomp-e985bcbb.so.1.0.0 in ctranslate2.libs",
+            "_ext.cpython-312-x86_64-linux-gnu.so RPATH $ORIGIN/../ctranslate2.libs -> libctranslate2-5cf58fc0.so.4.9.1",
+            "no libcudart in NEEDED, but .nv_fatbin/.nvFatBinSegment present -> CUDA statically linked runtime, GPU-capable",
+            "strings show cublas / cudaRuntimeGetVersion / sm_86 (cuBLAS+cuDNN are dlopen'ed, not NEEDED)",
+            "/app/Dockerfile.gpu: uv sync --locked --group cuda on nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "whisper-asr-webservice (openai-whisper / WhisperX engine, PyTorch CUDA backend)",
+        "arch": "amd64",
+        "binary": "/app/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream wheel installed by uv (no local compile)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile.gpu: FROM nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04; RUN uv sync --locked --no-default-groups --group cuda",
+            "dist-info: torch-2.8.0+cu128.dist-info, torchaudio-2.8.0+cu128, torchvision-0.23.0+cu128",
+            "pyproject.toml [tool.uv.index] pytorch-cuda url=https://download.pytorch.org/whl/cu128 (explicit, group=cuda, x86_64)",
+            "torch/version.py: __version__='2.8.0+cu128', cuda='12.8', hip=None, git_version=a1cb3cc05d46d198467bebbb6e8fba50a325d4e7"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "whisper-asr-webservice (ONNX Runtime VAD/diarization backend, CPU-only)",
+        "arch": "amd64",
+        "binary": "/app/.venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt PyPI wheel (onnxruntime, CPU distribution) installed by uv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "onnxruntime-1.32.0.dist-info present; package name is 'onnxruntime', not 'onnxruntime-gpu'",
+            "capi dir contains only libonnxruntime.so.1.32.0 + libonnxruntime_providers_shared.so - no libonnxruntime_providers_cuda.so / _tensorrt.so",
+            "pybind11_state NEEDED has no libcudart/libcudnn; no .nv_fatbin section -> no device code",
+            "used by whisperx/pyannote VAD+segmentation models"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "onerahmet/openai-whisper-asr-webservice@sha256:6b9c9a0977b9558a17935cbc25a37606dc6035b1e9172b99be06e57b0125a616",
+      "pulled_by_us": false,
+      "reference": "docker.io/onerahmet/openai-whisper-asr-webservice:latest-gpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

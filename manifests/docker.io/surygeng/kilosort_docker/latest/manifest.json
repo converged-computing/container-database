@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Kilosort2 (MATLAB Compiler standalone, spike sorting)",
+        "arch": "amd64",
+        "binary": "/project/matlab/kilosort_compiled",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmwlaunchermain.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "MATLAB Compiler (mcc) deployed standalone application",
+          "compiler": "GCC (toolchain string present in binary); MATLAB mcc packaging",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, NEEDED libmwlaunchermain.so, RPATH $ORIGIN:$ORIGIN/../../sys/os/glnxa64 -> MATLAB deployed-app launcher stub",
+            "scan_strings on binary: 'Kilosort', 'kilosort', 'v97', '9.7', 'mexa64', 'cuda', 'CUDA', 'gpu'",
+            "scan_strings on binary: embedded Kilosort2 GPU mex kernel names mexMPnu8, mexGetSpikes, mexSVDsmall2, mexWtW2, mexThSpkPC, mexFilterPCs, mexClustering, mexDistances, mexGPU -> CUDA mex payload inside CTF archive",
+            "inspect_elf /usr/local/MATLAB/MATLAB_Runtime/v97/bin/glnxa64/libmwgpu.so: NEEDED libcudart.so.10.1, libcublas.so.10, libcufft.so.10 -> MCR GPU stack is CUDA 10.1, bundled in image",
+            "find: libcudart.so.10.1 bundled in MCR bin/glnxa64; CUDA 11.0 toolkit also present at /usr/local/cuda-11.0",
+            "find: libcuda.so.1 only under /usr/local/cuda-11.0/compat (driver 450.248.02 forward-compat); real driver must be injected by host/nvidia-container-runtime",
+            "No MPI (no libmpi/libmpich/libopen-pal) and no interconnect libs (no libfabric/libefa) in linkage -> single-node, shared-memory only",
+            "Driver: /project/src/run.sh -> python kilosort2_maxwell.py; /project/src/kilosort2_maxwell.py references KILOSORT2_PATH and /project/matlab (SpikeInterface KilosortSorter wrapper at /usr/local/lib/python3.8/dist-packages/spikeinterface/sorters/kilosort2)",
+            "No cupy package installed -> the bundled pykilosort/kilosort3 SpikeInterface wrappers are not usable; this is the only runnable build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../sys/os/glnxa64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "surygeng/kilosort_docker@sha256:38b31e84e62bbd800566b72c791c82374c56226d61b3c553ee9c602d00d6069c",
+      "pulled_by_us": false,
+      "reference": "docker.io/surygeng/kilosort_docker:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

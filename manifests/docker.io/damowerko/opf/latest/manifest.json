@@ -1,0 +1,190 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "opf - PyTorch Geometric CUDA operator extensions (pyg-lib/torch-scatter/sparse/cluster)",
+        "arch": "amd64",
+        "binary": "/home/default/venv/lib/python3.11/site-packages/libpyg.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libc10_cuda.so",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.12",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt wheel from data.pyg.org (+pt25cu124 local version tags), installed by poetry",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "pyg_lib-0.4.0+pt25cu124.dist-info, torch_scatter-2.1.2+pt25cu124, torch_sparse-0.6.18+pt25cu124, torch_cluster-1.6.3+pt25cu124, torch_spline_conv-1.2.2+pt25cu124",
+            "DT_RUNPATH /usr/local/cuda-12.4/lib64 and /opt/hostedtoolcache/Python/3.11.10/x64/... => built on a GitHub-hosted CI runner, not in this image",
+            "strings: 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2)', sm_50 / compute_90 fatbin gencode",
+            "companion CUDA ext /home/default/venv/.../torch_scatter/_segment_coo_cuda.so links libcudart.so.12 + has .nv_fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/opt/hostedtoolcache/Python/3.11.10/x64/lib/python3.11/site-packages/torch/lib",
+          "/usr/local/cuda-12.4/lib64",
+          "/opt/hostedtoolcache/Python/3.11.10/x64/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "opf - PyTorch Geometric CPU-only operator extensions (CPU fallback build)",
+        "arch": "amd64",
+        "binary": "/home/default/venv/lib/python3.11/site-packages/torch_scatter/_scatter_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "same data.pyg.org wheels; CPU variant of each operator shipped alongside the CUDA variant",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch_scatter ships _scatter_cpu.so/_segment_coo_cpu.so/_segment_csr_cpu.so (no libcudart, no .nv_fatbin) next to the *_cuda.so objects",
+            "libtorch_cpu.so itself carries no device code (device_code: [])",
+            "torch_scatter/__init__.py dispatches to the _cpu objects when CUDA is unavailable"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "opf (GNN optimal power flow, PyTorch 2.5.1+cu124 engine)",
+        "arch": "amd64",
+        "binary": "/home/default/venv/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-294d6944.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/poetry wheel install into venv (/home/default/venv)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "opf-0.1.0.dist-info + opf.pth -> /home/default/opf/src (editable/root install via 'poetry install --only-root' in /home/default/opf/Dockerfile)",
+            "torch-2.5.1.dist-info; bundled NVIDIA wheels nvidia_cuda_runtime_cu12-12.4.127, nvidia_cublas_cu12-12.4.5.8, nvidia_cudnn_cu12-9.1.0.70, nvidia_nccl_cu12-2.21.5",
+            "pyproject.toml poetry source 'pyg' url https://data.pyg.org/whl/torch-2.5.0+cu124.html",
+            "base image docker.io/damowerko/torchcps:latest (Dockerfile FROM)",
+            "image also ships CUDA 12.4 toolkit at /usr/local/cuda-12.4 and Nsight Systems/Compute"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "damowerko/opf@sha256:e677445717e75e58cf8de4cfcb10cd40337ed35e8808e1c3ba1fe62584207af0",
+      "pulled_by_us": false,
+      "reference": "docker.io/damowerko/opf:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

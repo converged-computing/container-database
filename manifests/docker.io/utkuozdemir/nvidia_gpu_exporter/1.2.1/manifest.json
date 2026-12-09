@@ -1,0 +1,58 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nvidia_gpu_exporter",
+        "arch": "amd64",
+        "binary": "/usr/bin/nvidia_gpu_exporter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build (Go toolchain)",
+          "compiler": "gc",
+          "compiler_version": "go1.22.4",
+          "evidence": [
+            "inspect_elf: type=ET_EXEC, interpreter empty, needed=[], rpath=[], device_code=[]",
+            "scan_strings: go1.22.4, GOARCH, GOAMD64, buildmode, CGO_ENABLED, -ldflags, goversion, vcs.revision",
+            "scan_strings: module path github.com/utkuozdemir/nvidia_gpu_exporter; prometheus client libs vendored",
+            "scan_strings: 'nvidia-smi' present but no libnvidia-ml/libcudart string or linkage -> GPU data obtained by invoking nvidia-smi subprocess",
+            "detect_provenance(/usr/bin): no CMake/Spack/autotools metadata (distro image, binary copied in)",
+            "find / for lib{cudart,amdhip64,nvidia-ml,fabric,mpi}*: no matches -> no GPU runtime, no MPI, no libfabric in image",
+            "find / for *nvidia* ELF: single binary, only one build variant present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "utkuozdemir/nvidia_gpu_exporter@sha256:50e9be96ce3f67a75d7fd3834f2372d295c3dfcf044a36c9235e19ea7f008e58",
+      "pulled_by_us": false,
+      "reference": "docker.io/utkuozdemir/nvidia_gpu_exporter:1.2.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

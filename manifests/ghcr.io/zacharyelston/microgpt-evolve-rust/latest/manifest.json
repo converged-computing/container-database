@@ -1,0 +1,169 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "microgpt-evolve-rust (evolve_genesis_config, GPU build)",
+        "arch": "amd64",
+        "binary": "/app/evolve_genesis_config_gpu",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cargo/rustc",
+          "compiler": "rustc",
+          "compiler_version": "1.96.0",
+          "evidence": [
+            "strings: cudarc-0.12.1, cuInit, dlopen, nvcuda (cudarc dynamic-loading candidate list)",
+            "ELF has no libcudart/libcuda in NEEDED and no .nv_fatbin/device_code section",
+            "kernels loaded at runtime (cuModuleLoadData / PTX path in sibling binary)",
+            "no MPI symbols"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "microgpt-evolve-rust (evolve_gpu_matrix, CUDA matrix kernel build)",
+        "arch": "amd64",
+        "binary": "/app/evolve_gpu_matrix",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cargo/rustc",
+          "compiler": "rustc",
+          "compiler_version": "1.96.0",
+          "evidence": [
+            "strings: cudarc-0.12.1, cuInit, cuLaunchKernel, cuModuleLoadData, cuMemAlloc, 'PTX', nvcuda",
+            "ELF NEEDED lacks libcudart/libcuda; device_code section empty",
+            "cargo registry paths; rustc version 1.96.0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "microgpt-evolve-rust (evolve_genesis_config, CPU build)",
+        "arch": "amd64",
+        "binary": "/app/evolve_genesis_config_cpu",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "cargo/rustc",
+          "compiler": "rustc",
+          "compiler_version": "1.96.0",
+          "evidence": [
+            "strings: 'rustc version 1.96.0'",
+            "cargo registry paths /.cargo/registry/src/index.crates.io-*",
+            "rayon crate strings (src/registry.rs, src/deque.rs, src/latch.rs) => CPU thread-pool parallelism",
+            "src/evolution_config.rs",
+            "no cuInit/cudarc strings",
+            "ELF NEEDED: libc, libm, libgcc_s only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "microgpt-evolve-rust (gpu_detect, GPU probe utility)",
+        "arch": "amd64",
+        "binary": "/app/gpu_detect",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo/rustc",
+          "compiler": "rustc",
+          "compiler_version": "1.96.0",
+          "evidence": [
+            "strings: cuInit, cuDeviceGet, cudarc-0.12.1, rustc version 1.96.0",
+            "no CUDA libs in NEEDED, no embedded device code",
+            "no AMD/ROCm strings (libamdhip64/rocm absent) => NVIDIA-only probe"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/zacharyelston/microgpt-evolve-rust@sha256:375f0a55cd3369af666aad62f2dd1b6dac28a39638efd12042d027cf3788af65",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/zacharyelston/microgpt-evolve-rust:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

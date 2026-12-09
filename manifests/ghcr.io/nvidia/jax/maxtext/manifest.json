@@ -1,0 +1,167 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "JAX CUDA 13 PJRT plugin (XLA GPU backend)",
+        "arch": "amd64",
+        "binary": "/opt/jaxlibs/jax_cuda13_pjrt/jax_plugins/xla_cuda13/xla_cuda_plugin.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Embedded .nv_fatbin + .nvFatBinSegment prove compiled CUDA device code despite no libcudart in NEEDED (static CUDA runtime)",
+            "RPATH points at pip NVIDIA wheel layout: nvidia/cu13/lib, nvidia/cudnn/lib, nvidia/nccl/lib, tensorrt",
+            "strings: '--xla_gpu' flags, 'bazel', 'clang version'",
+            "CUDA 13.5 toolkit at /usr/local/cuda-13.5; companion cuda_plugin_extension.so shares the nvidia/cu13 RPATH",
+            "/opt/manifest.d/manifest.yaml jax/xla main-branch commits"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cu13/lib",
+          "$ORIGIN/../nvidia/cu13/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../nvidia/cudnn/lib",
+          "$ORIGIN/../../tensorrt",
+          "$ORIGIN/../tensorrt",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../nvidia/nccl/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA Transformer Engine (JAX bindings)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/transformer_engine/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.13",
+          "libcudart.so.13",
+          "libnccl.so.2",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake + nvcc",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED explicitly lists libcudart.so.13, libcublas.so.13, libcublasLt.so.13, libcudnn.so.9, libnccl.so.2 - dynamic CUDA linkage, read not guessed",
+            "Embedded .nv_fatbin device code; strings show nvcc and SASS targets sm_80, sm_86, sm_89, sm_90/sm_90a, sm_100/sm_100a, sm_120",
+            "/opt/manifest.d/manifest.yaml: transformer-engine github.com/NVIDIA/TransformerEngine commit 02954047d2eba9eb7135aedf245d8d0356c4faac (mode: git-clone)",
+            "Python frontend transformer_engine_jax.cpython-312-x86_64-linux-gnu.so links libnccl.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "jaxlib (JAX core / CPU backend)",
+        "arch": "amd64",
+        "binary": "/opt/jaxlibs/jaxlib/jaxlib/_jax.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjax_common.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RPATH contains bazel _solib_x86_64 and .so.runfiles/_main layout",
+            "clang used for XLA/jaxlib per embedded 'clang version' strings",
+            "/opt/manifest.d/manifest.yaml: jax git main commit 8930193ec8fdc9239e44080890d4f1accb84eef7, xla commit da89299491df59f30f29bfc475c59177e1865d5e (mode: git-clone)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_x86_64/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/lib_jax_1_shared_object.so.runfiles/_main/_solib_x86_64/_U_S_Sjaxlib_Cjax_Ucommon_Uimport___Ujaxlib",
+          "$ORIGIN/"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/nvidia/jax@sha256:635c2cadf0c4413c0ee4659bb3250a5cb4376875e9f55dc8fd634f60f13921bc",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/nvidia/jax:maxtext",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

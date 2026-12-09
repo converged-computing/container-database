@@ -1,0 +1,124 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "fairseq-transformer (NVIDIA DeepLearningExamples translation) - fairseq.data.batch_C CPU extension",
+        "arch": "amd64",
+        "binary": "/workspace/translation/fairseq/data/batch_C.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools + torch.utils.cpp_extension CppExtension (pip install -e .)",
+          "compiler": "gcc/g++ 9.3.0 (Ubuntu 20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/translation/setup.py batch_utils = CppExtension(...)",
+            "ELF has no .nv_fatbin and no CUDA NEEDED entries",
+            "links only libtorch_cpu/libtorch/libtorch_python"
+          ],
+          "flags": [
+            "-O2 (cxx)"
+          ]
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fairseq-transformer (NVIDIA DeepLearningExamples translation) - strided_batched_gemm CUDA extension",
+        "arch": "amd64",
+        "binary": "/workspace/translation/strided_batched_gemm.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools + torch.utils.cpp_extension CUDAExtension (pip install -e .)",
+          "compiler": "gcc/g++ 9.3.0 (Ubuntu 9.3.0-17ubuntu1~20.04) + nvcc CUDA 11.3",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/translation/setup.py gencode flags",
+            "/workspace/translation/Dockerfile FROM nvcr.io/nvidia/pytorch:21.05-py3",
+            "ELF .nv_fatbin + libcudart.so.11.0 NEEDED",
+            "cutlass submodule cloned at ed2ed4d6"
+          ],
+          "flags": [
+            "-O2 (cxx)",
+            "-O3 (nvcc)",
+            "-I./cutlass/",
+            "-U__CUDA_NO_HALF_OPERATORS__",
+            "-U__CUDA_NO_HALF_CONVERSIONS__"
+          ]
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "centaurusinfra/test2_transformer@sha256:bdc216b11a877159d7998bb6c5242729b661e67855c20e83ddf5eedf1c9b8eb6",
+      "pulled_by_us": false,
+      "reference": "docker.io/centaurusinfra/test2_transformer:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

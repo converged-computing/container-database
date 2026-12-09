@@ -1,0 +1,396 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "BioNeMo Framework 1.2 (bionemo 0.2.0.dev0) \u2014 PyTorch CUDA core engine",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcurand.so.10",
+          "libcufft.so.11",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libnvToolsExt.so.1",
+          "libcudnn.so.8",
+          "libmpi.so.40",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NGC container build (Dockerfile FROM nvcr.io/nvidia/nemo:23.06)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/bionemo/setup/Dockerfile: ARG BASE_IMAGE=nvcr.io/nvidia/nemo:23.06",
+            "/opt/hpcx/VERSION: HPCX v2.15, ompi gitclone, ucx 1.15.0, ucc 1.2.1, hcoll 4.8.3221, sharp 3.3.0, CUDA V12.1.66, gcc 11.2.0, ubuntu22.04, ofed inbox",
+            "RUNPATH points at /opt/hpcx/{ompi,ucx,ucc}/lib -> HPC-X Open MPI (libmpi.so.40) + UCX + UCC",
+            "CUDA toolkit /usr/local/cuda-12.1",
+            "fatbin targets sm_52,60,61,70,75,80,86,90 (PTX compute_52..90)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cuda/lib64",
+          "/opt/hpcx/ucx/lib",
+          "/opt/hpcx/ucc/lib/cmake/ucc/../../../lib",
+          "/opt/hpcx/ompi/lib",
+          "/usr/local/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BioNeMo Framework 1.2 \u2014 Transformer Engine (FP8 transformer kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.8"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcudart.so.12",
+          "libnvrtc.so.12",
+          "libnvToolsExt.so.1",
+          "libcudnn.so.8",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt in NGC NeMo 23.06 base image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile base nvcr.io/nvidia/nemo:23.06",
+            "fatbin targets sm_70, sm_80, sm_89, sm_90 (FP8 requires sm_89/sm_90)",
+            "links libnvrtc.so.12 for runtime JIT",
+            "no MPI/NCCL linkage - single-device kernel library"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BioNeMo Framework 1.2 \u2014 NVIDIA Apex fused optimizer/norm kernels",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/fused_layer_norm_cuda.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/torch CUDAExtension, prebuilt in NGC NeMo 23.06 base (/opt/pytorch/apex source tree present)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "GCC: (Ubuntu 11.3.0-1ubuntu1~22.04.1)",
+            "fatbin sm_90 / compute_90",
+            "sibling extensions: fused_adam_cuda, distributed_adam_cuda, amp_C, apex_C, fast_layer_norm, syncbn, mlp_cuda, scaled_*_softmax_cuda, fused_weight_gradient_mlp_cuda",
+            "/opt/pytorch/apex present in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BioNeMo Framework 1.2 \u2014 FlashAttention CUDA extension",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/flash_attn_cuda.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/torch CUDAExtension, prebuilt in NGC NeMo 23.06 base",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "links libtorch_cuda.so + libcudart.so.12",
+            "embedded .nv_fatbin device code",
+            "no RUNPATH - resolved via torch package loading order"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BioNeMo Framework 1.2 \u2014 NeMo Megatron dataset helpers (CPU-only, rebuilt in image)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/nemo/collections/nlp/data/language_modeling/megatron/helpers.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "GNU make (pybind11) invoked during image build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/bionemo/setup/Dockerfile: RUN NEMO_PATH=$(python -c 'import nemo; print(nemo.__path__[0])') && cd ${NEMO_PATH}/collections/nlp/data/language_modeling/megatron && make",
+            "/workspace/bionemo/setup/recompile_megatron_helper.sh provided to re-run `make` on the target cluster",
+            "no CUDA libraries in NEEDED and no .nv_fatbin -> pure CPU build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BioNeMo Framework 1.2 \u2014 DGL 1.1.3 (graph library, separate CMake build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/dgl-1.1.3-py3.10-linux-x86_64.egg/dgl/libdgl.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcusparse.so.12",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake + Ninja, CMAKE_BUILD_TYPE=Release (setup/Dockerfile.dgl_builder, multi-stage COPY --from=...bionemo:dgl_builder_v1.1.3)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/bionemo/setup/Dockerfile.dgl_builder: git clone --branch v1.1.3 dmlc/dgl; cmake -GNinja -DCMAKE_BUILD_TYPE=Release -DUSE_CUDA=ON -DCUDA_ARCH_BIN=\"60 70 80 90\" -DCUDA_ARCH_PTX=\"90\" -DUSE_FP16=ON -DBUILD_TORCH=ON -DUSE_NCCL=ON -DUSE_SYSTEM_NCCL=ON -DBUILD_WITH_SHARED_NCCL=ON -DUSE_AVX=ON",
+            "Dockerfile: COPY --from=gitlab-master.nvidia.com:5005/clara-discovery/bionemo:dgl_builder_v1.1.3 /dgl ./dgl; python setup.py install",
+            "NEEDED has no libcudart -> CUDA runtime statically linked; GPU capability proven only by embedded .nv_fatbin",
+            "companion libdgl_sparse_pytorch_2.1.0a0.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BioNeMo Framework 1.2 \u2014 torch-cluster (CUDA variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch_cluster/_knn_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip install from setup/requirements.txt (torch CUDAExtension)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)",
+            "fatbin sm_90",
+            "package ships paired _*_cuda.so / _*_cpu.so dispatch libraries: knn, radius, fps, grid, graclus, nearest, rw, sampler"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BioNeMo Framework 1.2 \u2014 torch-cluster (CPU variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch_cluster/_knn_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip install from setup/requirements.txt (torch CppExtension)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "no libcudart in NEEDED and no .nv_fatbin -> genuine CPU-only build",
+            "links only libtorch_cpu.so/libc10.so",
+            "co-installed alongside _knn_cuda.so as the CPU fallback path"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/clara/bionemo-framework@sha256:c4e77124757a6614c8bedb21f2afb6c1a2a71a0b35675277940f90b4844022e0",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/clara/bionemo-framework:1.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

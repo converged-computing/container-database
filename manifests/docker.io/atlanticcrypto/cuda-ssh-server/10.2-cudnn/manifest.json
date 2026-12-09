@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CUDA Toolkit 10.2.89 (devel: nvcc + cuDNN 7.6.5 + NCCL 2.7.3) \u2014 build toolchain/libraries, not an application",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-10.2/bin/nvcc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA vendor binary distribution (nvidia/cuda devel base image layer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/cuda-10.2/version.txt -> 'CUDA Version 10.2.89'",
+            "/usr/local/cuda-10.2/bin: nvcc, ptxas, cuda-gdb, nvprof, cuobjdump, fatbinary (full devel toolkit)",
+            "libs: targets/x86_64-linux/lib/libcudart.so.10.2.89, libnccl.so.2.7.3, libcusolver/libcufft/libcublas-family; /usr/lib/x86_64-linux-gnu/libcudnn.so.7.6.5",
+            "inspect_elf libcudnn.so.7.6.5 -> device_code ['.nvFatBinSegment', '.nv_fatbin'] (real GPU fatbin in vendor libs)",
+            "stubs/libcuda.so present; driver libcuda.so.1 expected from host (nvidia container runtime)",
+            "detect_provenance /usr/local/cuda-10.2 -> no source build system (vendor prebuilt)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "openssh-server (sshd) \u2014 image entrypoint, no HPC application present",
+        "arch": "amd64",
+        "binary": "/usr/sbin/sshd",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libwrap.so.0",
+          "libaudit.so.1",
+          "libpam.so.0",
+          "libselinux.so.1",
+          "libsystemd.so.0",
+          "libcrypto.so.1.0.0",
+          "libutil.so.1",
+          "libz.so.1",
+          "libcrypt.so.1",
+          "libgssapi_krb5.so.2",
+          "libkrb5.so.3",
+          "libcom_err.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (Ubuntu/Debian apt)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /usr/sbin/sshd -> 'OpenSSH_7.6p1', 'Ubuntu' (Ubuntu 18.04 openssh-server package)",
+            "detect_provenance /usr/sbin -> no build-system artifacts (no CMakeCache/spack/log): pre-built package, not compiled in image",
+            "no RPATH/RUNPATH, dynamic ET_DYN PIE against system libs only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "atlanticcrypto/cuda-ssh-server@sha256:cca627cb419c09b78356b189853e03a486bdbb143f501b4a2ba8005e732d5b95",
+      "pulled_by_us": false,
+      "reference": "docker.io/atlanticcrypto/cuda-ssh-server:10.2-cudnn",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

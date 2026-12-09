@@ -1,0 +1,188 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MLPerf BERT (language model) - APEX fmhalib fused MHA extension",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.8/site-packages/fmhalib.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "python setuptools + torch.utils.cpp_extension CUDAExtension (NVIDIA APEX contrib.fmha)",
+          "compiler": "gcc/g++ 9.4.0 (Ubuntu 20.04) + nvcc CUDA 11.6",
+          "compiler_version": "",
+          "evidence": [
+            "source tree present at /opt/pytorch/apex with /opt/pytorch/apex_cudnn_frontend.patch applied in NGC base image",
+            "/workspace/bert/fmha.py and mha.py import the fmhalib module (used by run_pretraining.py)",
+            "inspect_elf: links libcudart.so.11.0 + libtorch_cuda.so and carries .nv_fatbin device code",
+            "compiler string: GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf BERT (language model) - mhalib CUDA extension",
+        "arch": "amd64",
+        "binary": "/workspace/bert/mhalib.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "python setuptools + torch.utils.cpp_extension CUDAExtension (nvcc)",
+          "compiler": "gcc/g++ 9.4.0 (Ubuntu 20.04) + nvcc CUDA 11.6",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/bert/Dockerfile: FROM nvcr.io/nvidia/pytorch:22.04-py3; RUN cd /workspace/bert/mhalib && python setup.py build && cp build/lib*/mhalib* ../",
+            "/workspace/bert/mhalib/setup.py: CUDAExtension sources=['mha_funcs.cu'], nvcc flags -O3 -U__CUDA_NO_HALF_OPERATORS__ --expt-relaxed-constexpr -ftemplate-depth=1024 -gencode arch=compute_70,code=sm_70 -gencode arch=compute_80,code=sm_80 -gencode arch=compute_80,code=compute_80",
+            "build artifacts present: /workspace/bert/mhalib/build/temp.linux-x86_64-3.8/mha_funcs.o",
+            "scan_strings device arch found in binary: sm_80 / compute_80 only (sm_70 not present)",
+            "compiler string: GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 1.12.0a0 CUDA runtime framework (libtorch_cuda) - MLPerf BERT backend",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.8/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcudart.so.11.0",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.11.0",
+          "libcusparse.so.11",
+          "libcurand.so.10",
+          "libnccl.so.2",
+          "libnvToolsExt.so.1",
+          "libmpi.so.40",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libcufft.so.10",
+          "libcublas.so.11",
+          "libcudnn.so.8",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake/setuptools (NVIDIA NGC PyTorch build)",
+          "compiler": "gcc 9.4.0 (Ubuntu 20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/lib/python3.8/site-packages/torch/version.py: __version__='1.12.0a0+bd13bc6', cuda='11.6', hip=None, debug=False",
+            "inspect_elf NEEDED: libcudart.so.11.0, libcublas.so.11, libcudnn.so.8, libcufft.so.10, libcusparse.so.11, libcurand.so.10, libnccl.so.2, libnvToolsExt.so.1, libmpi.so.40",
+            "RUNPATH: $ORIGIN:/usr/local/cuda/lib64:/opt/hpcx/ompi/lib:/opt/conda/lib -> MPI resolved from HPC-X OpenMPI",
+            "libtorch_cpu.so also NEEDED libmpi.so.40 + MKL (libmkl_intel_lp64/gnu_thread/core) + libgomp + libcupti.so.11.6",
+            "/opt/hpcx/ompi/lib/libmpi.so.40.30.2 RUNPATH: /build-result/hpcx-v2.10-gcc-inbox-ubuntu20.04-cuda11-gdrcopy2-nccl2.11-x86_64/ompi/lib",
+            "scan_strings sm_52..sm_86 present in libtorch_cuda.so",
+            "no libfabric/libefa anywhere in image (find returned empty) -> no EFA/OFI path",
+            "/workspace/bert/run_and_time.sh uses SLURM_LOCALID / OMPI_COMM_WORLD_LOCAL_RANK and bind.sh --ib=single (IB-aware multi-node launch)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cuda/lib64",
+          "/opt/hpcx/ompi/lib",
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "t9kpublic/mlperf-language-model@sha256:dd08d5202f828db667ec7c722bf020ea6588fcf3a5ae446afe8fe59867a17620",
+      "pulled_by_us": false,
+      "reference": "docker.io/t9kpublic/mlperf-language-model:v2.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

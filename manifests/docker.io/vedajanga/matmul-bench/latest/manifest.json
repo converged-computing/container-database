@@ -1,0 +1,98 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "matmul_benchmark (PyTorch matrix-multiply FLOPs benchmark)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-294d6944.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.34.2), prebuilt upstream PyTorch binary installed into /opt/conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/lib/python3.11/site-packages/torch/version.py: __version__='2.5.1+cu124', cuda='12.4', hip=None, git_version=a8d6afb511a69687bbb2b7e88a3cf67917e1697e",
+            "/opt/conda/lib/python3.11/site-packages/torch-2.5.1+cu124.dist-info/WHEEL: Generator bdist_wheel 0.34.2, Tag cp311-cp311-linux_x86_64, Root-Is-Purelib false",
+            "libtorch_cuda.so NEEDED includes libcudart.so.12, libcublas.so.12, libcublasLt.so.12, libcudnn.so.9, libnccl.so.2 (dynamic CUDA runtime)",
+            "RPATH $ORIGIN/../../nvidia/* resolves to pip nvidia-* wheels; libcudart.so.12 found only at site-packages/nvidia/cuda_runtime/lib",
+            "embedded fatbin SASS/PTX: sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90 + compute_50..compute_90 PTX",
+            "no libmpi* and no libfabric* anywhere in image -> single-node, no MPI/interconnect",
+            "application driver: /app/matmul_benchmark.py (torch.cuda path, NxN matmul, 2*N^3*iters FLOPs) and /app/power_monitor.py (pynvml NVML power sampling)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "vedajanga/matmul-bench@sha256:5a74c68630b9fcd9a4ff1e216b7164c624e8e5f65a5859b33edca395df238244",
+      "pulled_by_us": false,
+      "reference": "docker.io/vedajanga/matmul-bench:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

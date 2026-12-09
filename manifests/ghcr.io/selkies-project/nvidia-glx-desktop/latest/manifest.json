@@ -1,0 +1,159 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GStreamer (Ubuntu distro-packaged system stack)",
+        "arch": "amd64",
+        "binary": "/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstnvcodec.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstcodecs-1.0.so.0",
+          "libgstcodecparsers-1.0.so.0",
+          "libgstcuda-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libgstreamer-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libglib-2.0.so.0",
+          "libgstvideo-1.0.so.0",
+          "libgstpbutils-1.0.so.0",
+          "libgstgl-1.0.so.0",
+          "libgmodule-2.0.so.0",
+          "libgio-2.0.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian/Ubuntu package (dpkg), gst-plugins-bad",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has libgstcuda-1.0.so.0, no libcudart/libcuda",
+            "scan_strings matched libcuda, libnvidia-encode, and version 1.24.2",
+            "gst-env references /usr/lib/x86_64-linux-gnu/gstreamer-1.0 as GST_PLUGIN_SYSTEM_PATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gst-webrtc-signalling-server (selkies WebRTC signalling, gst-plugins-rs)",
+        "arch": "amd64",
+        "binary": "/opt/gstreamer/bin/gst-webrtc-signalling-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust), release profile, mostly statically linked",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED only libssl/libcrypto/libgcc_s/libm/libc",
+            "scan_strings matched gst-plugins-rs, cargo/registry, release",
+            "device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "selkies-gstreamer (NVIDIA GLX desktop WebRTC streaming) \u2014 custom GStreamer 1.24.6 stack",
+        "arch": "amd64",
+        "binary": "/opt/gstreamer/lib/x86_64-linux-gnu/gstreamer-1.0/libgstnvcodec.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstbase-1.0.so.0",
+          "libgstreamer-1.0.so.0",
+          "libgstvideo-1.0.so.0",
+          "libgstpbutils-1.0.so.0",
+          "libgstgl-1.0.so.0",
+          "libgstcodecs-1.0.so.0",
+          "libgstcodecparsers-1.0.so.0",
+          "libgstcuda-1.0.so.0",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libgmodule-2.0.so.0",
+          "libgio-2.0.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson/ninja (GStreamer monorepo, source build)",
+          "compiler": "gcc",
+          "compiler_version": "13.2.0 (Ubuntu 13.2.0-23ubuntu4)",
+          "evidence": [
+            "inspect_elf NEEDED list has libgstcuda-1.0.so.0 but no libcudart/libcuda",
+            "scan_strings matched libcuda, libnvcuvid, libnvidia-encode, nvenc, nvdec",
+            "GCC: (Ubuntu 13.2.0-23ubuntu4) 13.2.0 in .comment",
+            "version strings 1.24.6 in libgstreamer-1.0.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/selkies-project/nvidia-glx-desktop@sha256:db1f2e3fa8f47c7b6b2c1040e59dbddf2c67d5f6751ce0a4fb3acd64339209ce",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/selkies-project/nvidia-glx-desktop:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

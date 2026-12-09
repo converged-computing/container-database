@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NeRF (torchsearchsorted CUDA extension)",
+        "arch": "amd64",
+        "binary": "/root/.local/lib/python3.7/site-packages/torchsearchsorted/cuda.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools + PyTorch CUDAExtension (build from source)",
+          "compiler": "gcc 9.4.0 (Ubuntu 20.04) + nvcc",
+          "compiler_version": "",
+          "evidence": [
+            "torchsearchsorted-1.1-py3.7.egg-info present (pip install from source tree, not a wheel)",
+            "SOURCES.txt lists src/cuda/searchsorted_cuda_kernel.cu and src/cuda/searchsorted_cuda_wrapper.cpp",
+            "installed-files.txt lists both cpu and cuda .so as separately built extension modules",
+            "host compiler string: GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NeRF (torchsearchsorted CPU extension)",
+        "arch": "amd64",
+        "binary": "/root/.local/lib/python3.7/site-packages/torchsearchsorted/cpu.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools + PyTorch CppExtension (build from source)",
+          "compiler": "gcc 9.4.0 (Ubuntu 20.04)",
+          "compiler_version": "",
+          "evidence": [
+            "torchsearchsorted-1.1-py3.7.egg-info present (source install)",
+            "SOURCES.txt lists src/cpu/searchsorted_cpu_wrapper.cpp",
+            "no libcudart in NEEDED and no .nv_fatbin section -> pure CPU build",
+            "host compiler string: GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "victortao/nerf@sha256:08688a385fdcb8426479f679c8eb911d00ca62c96f578d6018cae82d2cb7b4ea",
+      "pulled_by_us": false,
+      "reference": "docker.io/victortao/nerf:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

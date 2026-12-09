@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "xgboost",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/xgboost/lib/libxgboost.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libgomp-24e2ab19.so.1.0.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (hatchling 1.27.0), prebuilt binary wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.9/site-packages/xgboost-2.1.4.dist-info/WHEEL: Generator: hatchling 1.27.0, Tag: py3-none-manylinux_2_28_x86_64",
+            "VERSION file: 2.1.4",
+            "inspect_elf NEEDED has no libcudart/libamdhip64; find / for libcudart* returned no results -> CUDA runtime statically linked",
+            "ELF sections .nv_fatbin + .nvFatBinSegment present -> embedded CUDA device code",
+            "strings: 'release 12.8' (CUDA 12.8 toolkit), 'cudart', 'USE_CUDA', 'nccl'",
+            "strings sm_50, sm_60, sm_70, sm_80, sm_90, sm_100, sm_120 -> multi-arch fatbin",
+            "no libmpi/libfabric/libefa in linkage -> no MPI or high-speed interconnect; parallelism via OpenMP (libgomp, vendored as libgomp-24e2ab19.so.1.0.0) and optional NCCL/Dask/Spark collectives"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../xgboost.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "mcoboarr/xgboost@sha256:5be096943d7bc0b8d9334bbcaceb412d311d6f1a1faa0566fda945f5d411ff27",
+      "pulled_by_us": false,
+      "reference": "docker.io/mcoboarr/xgboost:tag84",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

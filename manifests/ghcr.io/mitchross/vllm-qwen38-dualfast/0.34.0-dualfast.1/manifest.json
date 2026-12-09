@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm-rs (Rust fast-path engine shipped in same vLLM wheel)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/vllm-rs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Cargo/rustc release build (static Rust binary, PIE)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "strings: 'rustc version 1.95.0', 'cargo', '/root/.cargo', 'release'",
+            "string '0.34.0' matches vLLM wheel version; identical 64321616-byte file also at /usr/local/lib/python3.12/dist-packages/vllm/vllm-rs (shipped by the vllm 0.34.0 wheel)",
+            "no libcuda*/libcudart*/cublas/nccl strings; only generic 'cuda'/'Cuda' enum text and 'dlopen'",
+            "'avx512' string => CPU SIMD dispatch"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM 0.34.0 (CUDA 13 engine, club3090 \"dualfast\" patches)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C_stable_libtorch.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 80.10.2 + CMake/ninja (vLLM source build), wheel installed with uv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/dist-packages/vllm-0.34.0.dist-info/direct_url.json -> file:///vllm-workspace/dist/vllm-0.34.0-cp38-abi3-linux_x86_64.whl (built in-image, not PyPI)",
+            "WHEEL: Generator: setuptools (80.10.2), Tag cp38-abi3-linux_x86_64",
+            "uv_cache.json + INSTALLER present => uv pip install",
+            "vllm/_version.py: __version__='0.34.0', commit_id='g62d4bc3c7'",
+            "/etc/club3090/SOURCE_REF=4b109c02074cba8403c281f58a136a77f1c316b0 with patch dirs (humming-w4a8, effort-budget, flashinfer-decode-pin, pr48375, qwen38-reasoning-effort-template); /opt/dualfast/smoke.py asserts these patches are present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/mitchross/vllm-qwen38-dualfast@sha256:b5714110412a507c3475c2bdb3f0e8be4f073b8c411974c649ac50573e2586fd",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/mitchross/vllm-qwen38-dualfast:0.34.0-dualfast.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

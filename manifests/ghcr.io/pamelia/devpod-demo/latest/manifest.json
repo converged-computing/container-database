@@ -1,0 +1,364 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch 2.8.0 (CUDA)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake source build (locally built wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.8.0', cuda='12.9', hip=None, git_version='Unknown'",
+            "torch-2.8.0.dist-info/direct_url.json: file:///usr/src/app/torch-2.8.0-cp312-cp312-linux_x86_64.whl (built in-image, not a PyPI manylinux wheel)",
+            "WHEEL Tag: cp312-cp312-linux_x86_64, Generator: setuptools (79.0.1)",
+            "RUNPATH /usr/local/cuda/lib64 -> links system CUDA 12.9 toolkit, not bundled nvidia/* pip wheels",
+            "embedded fatbin device code for sm_100 and sm_120 (Blackwell)",
+            "NCCL linked statically: symbols ncclCommInitRank/ProcessGroupNCCL present with no libnccl NEEDED; system libnccl.so.2.27.7 also in image",
+            "cuDNN 9.12.0 present at /usr/lib/x86_64-linux-gnu/libcudnn.so.9.12.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.8.0 CPU core (AOCL BLIS/libFLAME)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libgcc_s.so.1",
+          "libblis.so.4",
+          "libflame.so",
+          "libm.so.6",
+          "libomp.so.5",
+          "libcupti.so.12",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake source build (same wheel as libtorch_cuda.so)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libblis.so.4 + libflame.so => BLAS/LAPACK provided by AMD AOCL 4.2.0, present at /opt/aocl/4.2.0/aocc/lib_LP64 (libblis.so.4.2.0, libflame.so); not MKL and not OpenBLAS",
+            "/opt/aocl/amd-libs.cfg sets AOCL_ROOT=/opt/aocl/4.2.0/aocc and LD_LIBRARY_PATH to its lib dir",
+            "NEEDED libomp.so.5 (LLVM OpenMP) rather than libgomp.so.1 -> clang/AOCC-style toolchain for the CPU core",
+            "NEEDED libcudart.so.12 + libcupti.so.12 => this CPU library itself is CUDA/profiler-aware; not a standalone CPU-only variant",
+            "-O3/-O2 in embedded CXX_FLAGS record"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlashAttention 2.7.4.post1 (CUDA extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools CUDA extension built from source against the in-image PyTorch",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: flash_attn-2.7.4.post1.dist-info",
+            "links libtorch_cuda.so/libc10_cuda.so/libcudart.so.12 from the local torch build",
+            "embedded fatbin targets sm_100 and sm_120",
+            "no RPATH/RUNPATH -> resolves torch libs via the loading process"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlashAttention 3.0.0b1 / Hopper (CUDA extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/flash_attn_3_cuda.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools CUDA extension built from source (flash_attn_3 / hopper package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: flash_attn_3-3.0.0b1.dist-info; packages flash_attn_3/ and hopper/ present",
+            "links the local libtorch_cuda.so + libcudart.so.12",
+            "embedded fatbin arch strings include sm_80, sm_90, sm_100, sm_120",
+            "separate 1.8 GB binary distinct from flash_attn_2_cuda -> second independent build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA Transformer Engine 2.4.0+3cd6870",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/transformer_engine/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcudart.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake/setuptools source build (locally built wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "direct_url.json: file:///usr/src/app/transformer_engine-2.4.0%2B3cd6870-cp312-cp312-linux_x86_64.whl -> built in-image from git commit 3cd6870",
+            "WHEEL tag cp312-cp312-linux_x86_64 (not manylinux)",
+            "NEEDED libcublas/libcublasLt/libcudnn.so.9 -> FP8 GEMM path via cuBLASLt + cuDNN 9.12.0",
+            "embedded fatbin targets sm_80, sm_89, sm_90, sm_100, sm_120",
+            "torch glue: transformer_engine_torch.cpython-312-x86_64-linux-gnu.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchaudio 2.8.0 (CUDA ops)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torchaudio/lib/libtorchaudio.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libcudart.so.12",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake extension built against the in-image PyTorch 2.8.0",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info torchaudio-2.8.0.dist-info",
+            "NEEDED libtorch_cuda.so + libcudart.so.12 with .nv_fatbin device code",
+            "NEEDED libgomp.so.1 (GCC OpenMP) unlike libtorch_cpu.so which uses libomp.so.5 -> built by a different/GCC toolchain pass",
+            "libtorchaudio_sox.so present alongside"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision 0.23.0 (CUDA ops)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools CUDA extension built against the in-image PyTorch 2.8.0",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info torchvision-0.23.0.dist-info (version-matched to torch 2.8.0)",
+            "NEEDED libtorch_cuda.so + libcudart.so.12 and embedded .nv_fatbin -> CUDA-enabled vision ops"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/pamelia/devpod-demo@sha256:45c2a63d2a61ee76ed6da8259faa067e02b9c9cbb6ce282cde8711c4a7de8d01",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/pamelia/devpod-demo:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

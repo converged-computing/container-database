@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorFlow (tf-mnist MNIST-with-summaries trainer, /app/main.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/dist-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.9.0",
+            "libcudart.so.9.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so",
+          "libcublas.so.9.0",
+          "libcusolver.so.9.0",
+          "libcudart.so.9.0",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (upstream TensorFlow build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python2.7/dist-packages/tensorflow_gpu-1.10.0.dist-info/METADATA: Name: tensorflow-gpu, Version: 1.10.0, Author: Google Inc.",
+            "RPATH entries contain bazel artifacts '_solib_local/...' and '@local_Uconfig_Ucuda' / '../local_config_cuda/cuda/lib64' => bazel + configured CUDA toolchain",
+            "NEEDED libcudart.so.9.0 / libcublas.so.9.0 / libcusolver.so.9.0 (CUDA 9.0 shared runtime)",
+            "ELF sections .nv_fatbin + .nvFatBinSegment present => embedded GPU device code",
+            "strings: compute_70 (PTX/JIT for Volta); /usr/local/cuda-9.0 toolkit present in image",
+            "libtensorflow_framework.so NEEDED: libcuda.so.1, libcudnn.so.7, libcufft.so.9.0, libcurand.so.9.0; /usr/lib/x86_64-linux-gnu/libcudnn.so.7.1.4 present",
+            "no MPI (no libmpi*), no libfabric/libefa, no horovod package => single-node only",
+            "only one tensorflow dist-info present (tensorflow_gpu) => no separate CPU build in image",
+            "application code: /app/main.py (TF MNIST with summaries tutorial), Python 2.7"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so___Utensorflow",
+          "$ORIGIN/../../_solib_local/_U@local_Uconfig_Ucuda_S_Scuda_Ccublas___Uexternal_Slocal_Uconfig_Ucuda_Scuda_Scuda_Slib",
+          "$ORIGIN/../../_solib_local/_U@local_Uconfig_Ucuda_S_Scuda_Ccusolver___Uexternal_Slocal_Uconfig_Ucuda_Scuda_Scuda_Slib",
+          "$ORIGIN/../../_solib_local/_U@local_Uconfig_Ucuda_S_Scuda_Ccudart___Uexternal_Slocal_Uconfig_Ucuda_Scuda_Scuda_Slib",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "../local_config_cuda/cuda/lib64",
+          "../local_config_cuda/cuda/extras/CUPTI/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "dwentzel/tf-mnist@sha256:fc5a565e24e08a6ff7cb2dfdadc5bd550a22d878ea83603c1498a09d568f7bb4",
+      "pulled_by_us": false,
+      "reference": "docker.io/dwentzel/tf-mnist:gpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

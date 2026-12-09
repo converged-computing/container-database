@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CUDA vectorAdd sample",
+        "arch": "amd64",
+        "binary": "/cuda-samples/vectorAdd",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (no build metadata; NGC prebuilt cuda-sample image)",
+          "compiler": "nvcc + GCC (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0; host-lib objects from GCC 6.3.1 (Red Hat)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /cuda-samples/vectorAdd",
+            "scan_strings: sm_86, compute_86, GCC 9.4.0, __cudaRegisterFatBinary",
+            "/usr/local/cuda-11.7/targets/x86_64-linux/lib/libcudart.so.11.7.99 present but unlinked",
+            "/usr/local/cuda-11.7/compat/libcuda.so.515.65.01 (CUDA forward-compat driver)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/k8s/cuda-sample@sha256:79fa5da2e71ce9169d41b0a67f8575b8f713fd1fb3e6de306774fcfede3a4fe6",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda11.7.1-ubuntu20.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mistral.rs",
+        "arch": "amd64",
+        "binary": "/opt/mistralrs/mistralrs",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libcuda.so.1",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (Rust) release build, with nvcc-compiled CUDA kernels",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "strings: cargo, rustc, 'release'",
+            "rustc commit hash path rustc/48a229ceaefd4985c50990b14116b6d856af0985",
+            "cargo/registry/src/index.crates.io-1949cf8c6b5b557f",
+            "crate names: mistralrs-core, cudarc, flash-attn",
+            "version string 0.9.4 matches image tag",
+            "nvcc string + .nv_fatbin device code with sm_89 only",
+            "CUDA toolkit /usr/local/cuda-12.8 (image tag cuda128)",
+            "NVIDIA base image artifacts in /opt/nvidia (nvidia_entrypoint.sh)",
+            "detect_provenance found no CMake/Spack/autotools metadata"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/ericlbuehler/mistral.rs@sha256:bf04f9ba077d4ea0f9933e0fb378cf155084b91b6bd5ee8dd5b1cddbac72f40a",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/ericlbuehler/mistral.rs:cuda128-sm89-0.9.4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

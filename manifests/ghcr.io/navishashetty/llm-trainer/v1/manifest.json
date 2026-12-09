@@ -1,0 +1,218 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bitsandbytes 0.48.1 CUDA 12.8 quantization kernels (4-bit QLoRA / paged_adamw_8bit path)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.10/site-packages/bitsandbytes/libbitsandbytes_cuda128.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcusparse.so.12",
+          "libnvJitLink.so.12",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt multi-CUDA fat package, nvcc-compiled)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/lib/python3.10/site-packages/bitsandbytes-0.48.1.dist-info",
+            "package ships per-CUDA kernels: libbitsandbytes_cuda118/120/121/122/123/124/125/126/128/129/130.so plus _cpu.so and _xpu.so; cuda128 is the match for torch 2.8.0+cu128",
+            "RUNPATH points at /usr/local/cuda-12.8/targets/x86_64-linux/lib which does NOT exist in image; resolution relies on torch's bundled nvidia wheels / LD_LIBRARY_PATH",
+            "train.py uses load_in_4bit=True + optim='paged_adamw_8bit' => this CUDA kernel lib is on the critical path",
+            "fatbin arch strings observed: sm_100, sm_120 (+PTX compute_120) \u2014 newest-GPU oriented; older GPUs (e.g. the T4/sm_75 mentioned in train.py) would need a lower-CUDA variant such as libbitsandbytes_cuda126.so",
+            "libbitsandbytes_cpu.so present with NO device code (needs only libstdc++/libm/libgcc/libc) as CPU fallback"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-12.8/targets/x86_64-linux/lib (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch-llm-trainer (TinyLlama QLoRA fine-tune, /app/train.py) \u2014 PyTorch 2.8.0+cu128 CUDA build",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux_2_28_x86_64, cp310) installed into /opt/conda base env",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/lib/python3.10/site-packages/torch-2.8.0.dist-info (WHEEL: Generator setuptools 79.0.1, Tag cp310-cp310-manylinux_2_28_x86_64)",
+            "torch/version.py: __version__='2.8.0+cu128', cuda='12.8', hip=None, git a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+            "pip NVIDIA CUDA 12.8 wheel stack present: nvidia_cuda_runtime_cu12-12.8.90, nvidia_cublas_cu12-12.8.4.1, nvidia_cudnn_cu12-9.10.2.21, nvidia_nccl_cu12-2.27.3, nvidia_cusparselt_cu12-0.7.1",
+            "RPATH $ORIGIN/../../nvidia/*/lib resolves to bundled wheels (libcudart.so.12 found at site-packages/nvidia/cuda_runtime/lib)",
+            "app layer: /app/train.py + /app/requirements.txt (torch, transformers, peft, accelerate, bitsandbytes, datasets, scipy); transformers 4.57.1, peft 0.17.1, accelerate 1.10.1, datasets 4.2.0, triton 3.4.0",
+            "no MPI/libfabric/UCX anywhere in image (find lib{mpi,fabric,efa,ucp}*.so* => empty) => single-node; NCCL only for intra-node multi-GPU",
+            "embedded fatbin targets: sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120 (+PTX compute_70..compute_120)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.1.0 cu121 (second, inactive build in conda package cache)",
+        "arch": "amd64",
+        "binary": "/opt/conda/pkgs/pytorch-2.1.0-py3.10_cuda12.1_cudnn8.9.2_0/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.8"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcurand.so.10",
+          "libcufft.so.11",
+          "libnvToolsExt.so.1",
+          "libcudnn.so.8",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda package (pytorch channel) build string py3.10_cuda12.1_cudnn8.9.2_0, left in /opt/conda/pkgs cache",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "path /opt/conda/pkgs/pytorch-2.1.0-py3.10_cuda12.1_cudnn8.9.2_0 encodes version/CUDA/cuDNN",
+            "distinct linkage from the active build: libcudnn.so.8 + libnvToolsExt.so.1 and NO libnccl/libcufile/libcusparseLt",
+            "conda-style RPATH [$ORIGIN, $ORIGIN/../../../..] (no bundled nvidia wheel paths)",
+            "companion cached pkgs: cuda-cudart-12.1.105 (/opt/conda/pkgs/cuda-cudart-12.1.105-0/lib/libcudart.so.12.1.105), torchaudio-2.1.0-py310_cu121; conda cudart 12.1 also staged at /opt/conda/lib",
+            "NOT the importable torch: /opt/conda/lib/python3.10/site-packages/torch was overwritten by the pip 2.8.0+cu128 wheel (version.py reports 2.8.0+cu128); /opt/conda/envs is empty, so this cache copy is dormant/space-only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/navishashetty/llm-trainer@sha256:cf3ab12e6e66d40a9571b4b0ea68006734b7d2f22128b445647dce349afcfa4e",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/navishashetty/llm-trainer:v1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

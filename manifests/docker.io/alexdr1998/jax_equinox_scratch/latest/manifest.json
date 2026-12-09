@@ -1,0 +1,182 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "JAX / jaxlib (CPU core, with Equinox/Diffrax/Optax stack)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.13/site-packages/jaxlib/libjax_common.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "bazel-built manylinux wheel (pip)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/venv/lib/python3.13/site-packages/jaxlib-0.10.1.dist-info/WHEEL: Tag: cp313-cp313-manylinux_2_27_x86_64, Generator: setuptools (82.0.1), Root-Is-Purelib: false",
+            "inspect_elf: no CUDA/HIP libraries in NEEDED, empty RPATH/RUNPATH, no .nv_fatbin section -> CPU-only XLA core",
+            "/opt/venv/pyvenv.cfg: venv created by /usr/bin/python3.13 -m venv /opt/venv (system Python 3.13.13, Debian/Ubuntu base)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorFlow (CUDA-enabled wheel, co-installed with Keras 3)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.13/site-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "librt.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "Bazel-built manylinux wheel (pip)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/venv/lib/python3.13/site-packages/tensorflow-2.21.0.dist-info/WHEEL: Tag: cp313-cp313-manylinux_2_27_x86_64, Generator: setuptools (78.1.1), Root-Is-Purelib: false",
+            "inspect_elf libtensorflow_cc.so.2: .nvFatBinSegment + .nv_fatbin -> embedded CUDA device code; CUDA runtime dlopened (not in NEEDED)",
+            "RUNPATH contains $ORIGIN/../../nvidia/cusolver/lib (repeated) -> binds to the same pip CUDA 12 redistributables used by JAX",
+            "RUNPATH _solib_x86_64/... and *.runfiles/org_tensorflow paths are Bazel build artifacts (confirms Bazel)",
+            "Python-level extension _pywrap_tensorflow_internal.so links libtensorflow_cc.so.2/libtensorflow_framework.so.2, no direct CUDA NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_x86_64/_U_S_Stensorflow_Spython_Ctensorflow_Uframework_Uimport___Utensorflow_Spython",
+          "$ORIGIN/libtensorflow_cc.so.2.runfiles/org_tensorflow/_solib_x86_64/_U_S_Stensorflow_Spython_Ctensorflow_Uframework_Uimport___Utensorflow_Spython",
+          "$ORIGIN/",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../nvidia/cusolver/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "JAX CUDA 12 GPU backend (jax-cuda12-pjrt / jax-cuda12-plugin)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.13/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "bazel-built manylinux wheel (pip), CUDA 12 variant",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: .nvFatBinSegment + .nv_fatbin embedded device code -> CUDA kernels compiled in; CUDA runtime is statically linked/dlopened so no libcudart in NEEDED",
+            "RPATH $ORIGIN/../../nvidia/{cuda_runtime,cublas,cudnn,cufft,cusparse,cupti,nccl,nvshmem}/lib -> resolves to pip-installed CUDA 12 redistributables in the venv",
+            "scan_strings sm_* targets: sm_50,52,53,60,61,62,70,72,75,80,86,87,88,89,90,100,101,103,110,120,121 (PTX/SASS multi-arch fatbin)",
+            "/opt/venv/lib/python3.13/site-packages/jax_cuda12_pjrt-0.10.1.dist-info/WHEEL: Tag py3-none-manylinux_2_27_x86_64",
+            "jax_cuda12_plugin kernel libs also carry fatbins, e.g. _solver.so device_code=[.nvFatBinSegment,.nv_fatbin] with cusolver/cublas/cusparse RPATHs",
+            "Bundled CUDA stack: libcudart.so.12 (nvidia-cuda-runtime-cu12 12.9.79), cuDNN 9.23.0.39, cuBLAS 12.9.2.10, NCCL 2.30.4 (libnccl.so.2), nvshmem 3.6.5"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../nvidia/cusparse/lib",
+          "$ORIGIN/../../tensorrt",
+          "$ORIGIN/../tensorrt",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../nvidia/nccl/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "alexdr1998/jax_equinox_scratch@sha256:6600ed04f463af4eec88446257d1aeaaa031ebee3410e5b36753713d38e49fd9",
+      "pulled_by_us": false,
+      "reference": "docker.io/alexdr1998/jax_equinox_scratch:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

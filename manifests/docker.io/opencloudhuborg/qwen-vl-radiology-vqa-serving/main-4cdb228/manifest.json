@@ -1,0 +1,240 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bitsandbytes 0.48.2 4-bit quantization kernels (CUDA 12.8 build, used when SERVE_QUANTIZED=true)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/bitsandbytes/libbitsandbytes_cuda128.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcusparse.so.12",
+          "libnvJitLink.so.12",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt CUDA kernel library shipped inside bitsandbytes-0.48.2 wheel (fat wheel with one .so per CUDA minor: cuda118..cuda130, plus cpu and xpu)",
+          "compiler": "GCC: (GNU) 11.2.1 20220127 (Red Hat 11.2.1-9) and GCC 8.5.0 (Red Hat) strings -> nvcc host compiler on RHEL/manylinux builder",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libbitsandbytes_cuda128.so",
+            "scan_strings sm_/compute_/GCC",
+            "list_dir bitsandbytes",
+            "pyproject dep bitsandbytes>=0.48.0",
+            "serve.py docstring SERVE_QUANTIZED=true enables 4-bit quantization"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-12.8/targets/x86_64-linux/lib (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "qwen-vl-radiology-vqa-serving (Ray Serve + PyTorch CUDA)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel (PyPI, manylinux_2_28_x86_64, cp312) installed by uv 0.9.13 into /opt/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtorch_cuda.so NEEDED/RPATH/device_code",
+            "read_text torch/version.py",
+            "read_text torch-2.9.1.dist-info/WHEEL",
+            "read_text /workspace/project/pyproject.toml",
+            "read_text serve.py",
+            "find libfabric* -> empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes 0.48.2 CPU fallback kernels",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/bitsandbytes/libbitsandbytes_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt .so inside bitsandbytes-0.48.2 wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libbitsandbytes_cpu.so: no CUDA NEEDED, no .nv_fatbin section"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision 0.24.1 CUDA ops (image preprocessing for Qwen2.5-VL)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "PyPI wheel torchvision 0.24.1, CI-built (stale RPATH /__w/_temp/conda_environment_19247755181/lib is a GitHub-Actions conda build dir)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf torchvision/_C.so NEEDED/RPATH/device_code",
+            "pyproject dep torchvision>=0.24.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_19247755181/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "opencloudhuborg/qwen-vl-radiology-vqa-serving@sha256:ba95737af3795ecd29f64eadb312c6e8445427975ba91bfdfb5c90b97e358d0d",
+      "pulled_by_us": false,
+      "reference": "docker.io/opencloudhuborg/qwen-vl-radiology-vqa-serving:main-4cdb228",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

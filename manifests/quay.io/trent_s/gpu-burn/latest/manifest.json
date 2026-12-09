@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gpu-burn",
+        "arch": "amd64",
+        "binary": "/app/gpu_burn",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcublas.so.12",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (hand-rolled Makefile/nvcc, no build metadata retained)",
+          "compiler": "GCC",
+          "compiler_version": "11.5.0 20240719 (Red Hat 11.5.0-5)",
+          "evidence": [
+            "inspect_elf /app/gpu_burn: NEEDED libcuda.so.1, libcublas.so.12, libcudart.so.12; RPATH /usr/local/cuda/lib64:/usr/local/cuda/lib",
+            "scan_strings /app/gpu_burn: 'GCC: (GNU) 11.5.0 20240719 (Red Hat 11.5.0-5)', 'compare.ptx'",
+            "scan_strings /app/compare.ptx: .target sm_50",
+            "list_dir /usr/local: cuda, cuda-12, cuda-12.9",
+            "find / for *burn*: single ELF -> /app/gpu_burn"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64",
+          "/usr/local/cuda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.6"
+    },
+    "reproduce": {
+      "digest": "quay.io/trent_s/gpu-burn@sha256:a8a53e401480f18eff8dcfbb05f1f291e3428494bf2cf57c0d6b084b7c77f73d",
+      "pulled_by_us": false,
+      "reference": "quay.io/trent_s/gpu-burn:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

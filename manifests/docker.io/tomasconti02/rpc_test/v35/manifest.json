@@ -1,0 +1,159 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "opencv-python-headless (image preprocessing for /app/transformer.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/cv2/cv2.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenblasp-r0-59ffcd50.3.15.so",
+          "libavif-43e630fc.so.16.4.2",
+          "libpng16-529cb57a.so.16.58.0",
+          "libz.so.1",
+          "libavcodec-c4204469.so.62.28.101",
+          "libavformat-4762a711.so.62.12.101",
+          "libavutil-befbbc48.so.60.26.101",
+          "libswscale-fe215b0b.so.9.5.101",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake/scikit-build (manylinux pip wheel, auditwheel-vendored)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RPATH $ORIGIN/../opencv_python_headless.libs with hash-mangled vendored sonames (libavcodec-c4204469, libpng16-529cb57a) = auditwheel repair",
+            "/app/transformer.py imports cv2 for imdecode/cvtColor/resize"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../opencv_python_headless.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tensorflow (KServe transformer inference runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (manylinux pip wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.9/site-packages/tensorflow-2.20.0.dist-info/METADATA: Environment :: GPU :: NVIDIA CUDA :: 12 / 12.2; 'and-cuda' extra lists nvidia-*-cu12 wheels",
+            "bazel _solib_local/$ORIGIN runfiles RUNPATH entries",
+            "RUNPATH of libtensorflow_framework.so.2 points to ../nvidia/{cuda_runtime,cublas,cudnn,cufft,cusolver,cusparse,cuda_cupti}/lib and ../tensorrt",
+            "strings in libtensorflow_framework.so.2: 'CUDA 11.2', 'compute_5', 'sm_50', 'sm_80', 'bazel', 'avx'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Spython_Ctensorflow_Uframework_Uimport___Utensorflow_Spython",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../nvidia/nvshmem/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kserve-transformer service (/app/transformer.py, CPython host)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.9",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.9.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (python:3.9 base image, /usr/local prefix)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/python3.9 RUNPATH $ORIGIN/../lib -> /usr/local/lib/libpython3.9.so.1.0",
+            "/app/transformer.py: KServe Model/ModelServer, FastAPI/uvicorn, grpc.aio client to TF-Serving at 127.0.0.1:9000",
+            "/usr/local/lib/python3.9/site-packages/tensorflow_serving_api-2.19.1.dist-info"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "tomasconti02/rpc_test@sha256:b29c219b81b5af6ea1d47244e005503094b9dde67d69fbe742a6b371427d8663",
+      "pulled_by_us": false,
+      "reference": "docker.io/tomasconti02/rpc_test:v35",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

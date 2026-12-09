@@ -1,0 +1,412 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "axolotl (PyTorch CUDA core runtime)",
+        "arch": "amd64",
+        "binary": "/workspace/axolotl-venv/lib/python3.14/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libnvrtc.so.13",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "uv pip install of upstream PyPI wheel (scikit-build-core generator)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch-2.14.1+cu130.dist-info/WHEEL: Generator: scikit-build-core 1.1.0, Tag: cp314-cp314-manylinux_2_28_x86_64",
+            "torch/version.py: __version__='2.14.1+cu130', cuda='13.0', hip=None, rocm=None, git_version=5c4886908584029761b579af026dcfb627c84070",
+            "/workspace/axolotl/docker/Dockerfile-uv-base: FROM nvidia/cuda:13.0.3-cudnn-devel-ubuntu24.04, PYTORCH_VERSION=2.14.1, TORCH_BACKEND=cu130, PYTHON_VERSION=3.14, TORCH_CUDA_ARCH_LIST='9.0 10.0 10.3 12.0+PTX'",
+            "venv at /workspace/axolotl-venv (uv venv --relocatable)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cu13/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision (CUDA 13 extension)",
+        "arch": "amd64",
+        "binary": "/workspace/axolotl-venv/lib/python3.14/site-packages/torchvision/_C_stable.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.13",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel built in conda env on CI runner, installed via uv pip",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir torchvision-0.29.1+cu130.dist-info",
+            "leftover CI RPATH /__w/_temp/conda_environment_36502101335/lib (GitHub Actions runner path)",
+            "Dockerfile-uv-base installs torchvision alongside torch with UV_TORCH_BACKEND=cu130"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_36502101335/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchao (CUTLASS sm90a kernels)",
+        "arch": "amd64",
+        "binary": "/workspace/axolotl-venv/lib/python3.14/site-packages/torchao/_C_cutlass_90a.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libcudart.so.13",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel (abi3), installed via uv pip as axolotl 'optimizers'/quantization dependency",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torchao-0.18.0.dist-info present",
+            "filename encodes CUDA target arch: _C_cutlass_90a (sm_90a / Hopper-only CUTLASS kernels)",
+            "sibling _C_mxfp8.cpython-310 ext also links libcudart.so.13"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "xformers (CUDA 12 extension - toolkit-major mismatch with torch cu130)",
+        "arch": "amd64",
+        "binary": "/workspace/axolotl-venv/lib/python3.14/site-packages/xformers/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel, installed via uv pip (axolotl extra)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "xformers-0.0.35.dist-info present",
+            "scan_strings: nvcc arch table shows sm_70..sm_90 with compute_90, GCC: (GNU) 13.3.1 20240611 (Red Hat 13.3.1-2) manylinux toolchain",
+            "no RPATH/RUNPATH set"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes (CUDA 13.0 backend)",
+        "arch": "amd64",
+        "binary": "/workspace/axolotl-venv/lib/python3.14/site-packages/bitsandbytes/libbitsandbytes_cuda130.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream multi-backend PyPI wheel (ships one prebuilt lib per toolkit); CMake/nvcc built on RHEL toolchain",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /usr/local/cuda-13.0/targets/x86_64-linux/lib (matches image's CUDA 13.0 install)",
+            "scan_strings device targets: sm_75, sm_86, sm_89, sm_90, sm_100, sm_120 + compute_120 PTX",
+            "scan_strings: GCC: (GNU) 11.2.1 20220127 (Red Hat 11.2.1-9)",
+            "sibling libs for cuda118/121/124/126/128/130/132 in same dir"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-13.0/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes (ROCm/HIP backend)",
+        "arch": "amd64",
+        "binary": "/workspace/axolotl-venv/lib/python3.14/site-packages/bitsandbytes/libbitsandbytes_rocm72.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".hipFatBinSegment (static)",
+            ".hip_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhipblas.so.3",
+          "libhipblaslt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream multi-backend PyPI wheel, HIP/ROCm 7.2 build shipped inside the same wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /opt/rocm/lib:/opt/rocm-7.2.4/lib",
+            "HIP fatbin sections .hip_fatbin/.hipFatBinSegment present",
+            "siblings rocm64/rocm70/rocm71/rocm714/rocm715/rocm72 plus xpu2025/xpu2026 in same dir",
+            "torch/version.py hip=None, rocm=None"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib",
+          "/opt/rocm-7.2.4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes (CPU-only backend)",
+        "arch": "amd64",
+        "binary": "/workspace/axolotl-venv/lib/python3.14/site-packages/bitsandbytes/libbitsandbytes_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream multi-backend PyPI wheel, CPU fallback library",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "no CUDA/HIP libraries in NEEDED; only libgomp (OpenMP)",
+            "no fatbin/device-code sections present",
+            "no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DeepSpeed prebuilt kernels (dskernels)",
+        "arch": "amd64",
+        "binary": "/workspace/axolotl-venv/lib/python3.14/site-packages/dskernels/libdeepspeedft.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream deepspeed-kernels wheel (nvcc, statically linked CUDA runtime); DeepSpeed's own C++/CUDA ops are JIT-compiled at runtime (ninja + nvcc present in image, no prebuilt .so under deepspeed/)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "find under site-packages/deepspeed returned zero ELF objects -> JIT op builder path",
+            "dskernels/libdeepspeedft.so and libblockedflash.so carry .nv_fatbin but NEEDED has no libcudart -> CUDA runtime linked statically",
+            "Dockerfile-uv installs BASE_EXTRAS including 'deepspeed' only for non-arm64",
+            "build toolchain available: ninja 1.13.2 wheel, /usr/local/cuda-13.0 devel base image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "axolotlai/axolotl@sha256:6807384f591bae9aaeb184cbfbf1d7d3e4f751e6f5c5a6f6a3b8a911d9dafe99",
+      "pulled_by_us": false,
+      "reference": "docker.io/axolotlai/axolotl:main-latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

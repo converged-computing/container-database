@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gpu-burn",
+        "arch": "amd64",
+        "binary": "/app/gpu_burn",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcuda.so.1",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcublas.so.11",
+          "libcudart.so.11.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (hand-rolled Makefile/nvcc; no build metadata retained in image)",
+          "compiler": "GCC",
+          "compiler_version": "8.5.0 20210514 (Red Hat 8.5.0-18)",
+          "evidence": [
+            "inspect_elf /app/gpu_burn: NEEDED libcuda.so.1, libcublas.so.11, libcudart.so.11.0; RPATH /usr/local/cuda/lib64:/usr/local/cuda/lib",
+            "scan_strings /app/gpu_burn: 'GCC: (GNU) 8.5.0 20210514 (Red Hat 8.5.0-18)', 'compare.fatbin', 'gpu-burn'",
+            "scan_strings /app/compare.fatbin: sm_90",
+            "/etc/os-release: RHEL 8.8",
+            "detect_provenance /app: no build system metadata (no CMakeCache, no spack spec)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64",
+          "/usr/local/cuda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "8.8"
+    },
+    "reproduce": {
+      "digest": "oguzpastirmaci/gpu-burn@sha256:2855fa9e9012654488290421826517b04ce612f295adbec26da30c45c7289370",
+      "pulled_by_us": false,
+      "reference": "docker.io/oguzpastirmaci/gpu-burn:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

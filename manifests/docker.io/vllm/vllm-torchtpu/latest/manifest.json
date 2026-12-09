@@ -1,0 +1,114 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vLLM 0.33.0+empty core (VLLM_TARGET_DEVICE=empty, CPU-only PyTorch host build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/_C.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_python.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI/download.pytorch.org CPU wheels installed with uv; vLLM built with VLLM_TARGET_DEVICE=empty (no C++/CUDA kernel extension compiled)",
+          "compiler": "gcc/g++ (Dockerfile ENV CC=gcc, CXX=g++) on python:3.12-slim-bookworm (glibc, interpreter /lib64/ld-linux-x86-64.so.2)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info 'vllm-0.33.0+empty.dist-info' - '+empty' local version = VLLM_TARGET_DEVICE=empty",
+            "no ELF at all under site-packages/vllm (searched *.so*) - no vllm/_C.abi3.so, no vllm_flash_attn kernels",
+            "dist-info 'torch-2.13.0+cpu' and 'torchvision-0.28.0+cpu'",
+            "torch/lib contains only libtorch_cpu.so, libc10.so, libtorch_python.so, libgomp.so.1 - no libtorch_cuda.so/libcudart/libamdhip64",
+            "libtorch_cpu.so NEEDED: libc10.so, librt, libgcc_s, libdl, libpthread, libm, libgomp.so.1, libstdc++, libc (OpenMP threading, no GPU runtime)",
+            "Dockerfile ENV VLLM_TARGET_DEVICE=empty and UV_TORCH_BACKEND=cpu"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm-torchtpu (vLLM TPU backend, torch_tpu/PJRT)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch_tpu/_internal/device/_device_ops_backend_2_13_0.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxla_base.so",
+          "libpywrap_2_13_0_common.so",
+          "libstdc++.so.6",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgcc_s.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel (RBE), k8-opt config; wheel assembled by pywrap -> single libxla_base.so",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH contains bazel artifacts: '$ORIGIN/../../../../../../k8-opt-ST-9c7bdfd35621/bin/_solib_x86_64/...' and '*.so.runfiles/_main/_solib_x86_64/...' on libxla_base.so and all torch_tpu glue modules",
+            "torch_tpu-0.2.0.dist-info/METADATA: 'bazel build --config=wheel_common //ci/wheel:torch_tpu_wheel', '-c opt' default, pywrap single libxla_base.so",
+            "libxla_base.so NEEDED libc10.so/libtorch_cpu.so/libtorch_python.so (links CPU PyTorch only)",
+            "runpath token 'pip+torch_Utpu_Upypi_U2_U15_U0_U314_Utorch' shows prebuilt torch wheel linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../csrc/common",
+          "$ORIGIN/../../csrc/common/glue_2_13_0",
+          "$ORIGIN/",
+          "$ORIGIN/../../torch/lib",
+          "$ORIGIN/../../../torch/lib",
+          "$ORIGIN/../../../../torch/lib",
+          "$ORIGIN/../../../../../../_solib_x86_64/...bazel _solib runfiles paths (truncated)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "vllm/vllm-torchtpu@sha256:95e38744cf05e337a47901518a70fc3308639a11f0c9a87066f0840ebb00f020",
+      "pulled_by_us": false,
+      "reference": "docker.io/vllm/vllm-torchtpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

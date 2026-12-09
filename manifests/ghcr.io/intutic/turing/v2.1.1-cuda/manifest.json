@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "turing-engine (LLM inference server) \u2014 CUDA compute backend (PyTorch cu128)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyTorch manylinux wheel (torch 2.11.0+cu128)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir torch-2.11.0+cu128.dist-info",
+            "inspect_elf NEEDED libcudart.so.12 + libcublas/libcudnn/libnccl",
+            "inspect_elf device_code: .nv_fatbin, .nvFatBinSegment",
+            "scan_strings sm_75/sm_80/sm_86/sm_90/sm_100/sm_120",
+            "loaded via torch/_C.cpython-311-x86_64-linux-gnu.so -> libtorch_python.so",
+            "turing/kernels/dispatch.py selects CUDA+Triton path when torch.cuda.is_available()"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "turing-engine (LLM inference server) \u2014 native CPU extension",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/turing/turing_csrc.cpython-311-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools 84.2.1 wheel (pybind11 C++ extension)",
+          "compiler": "GCC (Debian 14.2.0-19) 14.2.0",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info/WHEEL: Generator: setuptools (84.2.1), Root-Is-Purelib: false",
+            "dist-info/direct_url.json local /wheels/ path",
+            "entry_points.txt: turing = turing.cli:main -> /usr/local/bin/turing",
+            ".comment string 'GCC: (Debian 14.2.0-19) 14.2.0'",
+            "strings: pybind11, AVX2; no 'cuda'/'nvcc' toolchain markers",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libtorch",
+            "no .nv_fatbin section"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/intutic/turing@sha256:5ee95f8e40247de9f8adb9d987881ee26486eb86149cbaddc9e2dbc3f52f772c",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/intutic/turing:v2.1.1-cuda",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

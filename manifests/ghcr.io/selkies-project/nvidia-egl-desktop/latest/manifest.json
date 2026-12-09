@@ -1,0 +1,194 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GStreamer 1.24.2 (distro-packaged system stack)",
+        "arch": "amd64",
+        "binary": "/usr/lib/x86_64-linux-gnu/gstreamer-1.0/libgstnvcodec.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstcodecs-1.0.so.0",
+          "libgstcodecparsers-1.0.so.0",
+          "libgstcuda-1.0.so.0",
+          "libgstbase-1.0.so.0",
+          "libgstreamer-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libglib-2.0.so.0",
+          "libgstvideo-1.0.so.0",
+          "libgstpbutils-1.0.so.0",
+          "libgstgl-1.0.so.0",
+          "libgmodule-2.0.so.0",
+          "libgio-2.0.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian/Ubuntu dpkg (gstreamer1.0-plugins-bad, Ubuntu 24.04 noble)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/lib/x86_64-linux-gnu/libgstcuda-1.0.so.0.2402.0 vs /opt build's .0.2406.0 - two independent GStreamer trees in one image",
+            "no /usr/bin/gst-launch-1.0: system tree provides plugins/libs only",
+            "gst-env puts /usr/lib/x86_64-linux-gnu/gstreamer-1.0 on GST_PLUGIN_SYSTEM_PATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "selkies-gstreamer (custom GStreamer 1.24.6 WebRTC stack)",
+        "arch": "amd64",
+        "binary": "/opt/gstreamer/bin/gst-launch-1.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgstreamer-1.0.so.0",
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "meson/ninja (GStreamer upstream monorepo), prefix /opt/gstreamer",
+          "compiler": "GCC (Ubuntu 13.2.0-23ubuntu4)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings on /opt/gstreamer/bin/gst-inspect-1.0 -> 'GCC: (Ubuntu 13.2.0-23ubuntu4)'",
+            "library sonames libgst*-1.0.so.0.2406.0 under /opt/gstreamer/lib/x86_64-linux-gnu",
+            "/opt/gstreamer/gst-env sets GSTREAMER_PATH, LD_LIBRARY_PATH, GST_PLUGIN_PATH to /opt/gstreamer",
+            "entrypoint /usr/local/bin/selkies-gstreamer -> python3 selkies_gstreamer.__main__ (/usr/local/lib/python3.12/dist-packages/selkies_gstreamer)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VirtualGL (32-bit interposer for i386 GL clients)",
+        "arch": "386",
+        "binary": "/usr/lib32/libvglfaker.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libGL.so.1",
+          "libEGL.so.1",
+          "libXv.so.1",
+          "libX11.so.6",
+          "libXext.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream VirtualGL 32-bit .deb (multiarch i386 companion of the amd64 build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf reports arch 386, interpreter-class loader ld-linux.so.2",
+            "separate i386 tree: /usr/lib/i386-linux-gnu/libvglfaker.so -> /usr/lib32/libvglfaker.so, plus -opencl and -nodl variants",
+            "/opt/VirtualGL/bin/glxspheres (32-bit) alongside glxspheres64"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "VirtualGL (64-bit GLX/EGL interposer + client)",
+        "arch": "amd64",
+        "binary": "/usr/lib/libvglfaker.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libGL.so.1",
+          "libEGL.so.1",
+          "libXv.so.1",
+          "libX11.so.6",
+          "libXext.so.6",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream VirtualGL .deb (CMake-built), installed to /opt/VirtualGL + /usr/lib",
+          "compiler": "GCC (GNU) 4.8.5 20150623 (Red Hat 4.8.5-44) - old-glibc build host for portability",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /opt/VirtualGL/bin/vglclient -> 'GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-44)'",
+            "layout /opt/VirtualGL/{bin,doc,include} with vglrun/vglserver_config shell wrappers = upstream VirtualGL package"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/selkies-project/nvidia-egl-desktop@sha256:7e9f85c6839a6156dcfd9b529a82b33c881949003346c92b938dba6aadcfb3cc",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/selkies-project/nvidia-egl-desktop:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

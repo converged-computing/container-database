@@ -1,0 +1,131 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ninfer",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ninfer-serve",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libhwloc.so.15",
+          "liburing.so.2",
+          "libavformat.so.60",
+          "libavcodec.so.60",
+          "libavutil.so.58",
+          "libswscale.so.7",
+          "libcurl.so.4",
+          "libcudart.so.13",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "unknown (no .comment/GCC or clang version strings recovered)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: DT_RUNPATH /usr/local/cuda-13.1/targets/x86_64-linux/lib",
+            "inspect_elf NEEDED: libcudart.so.13 + libcuda.so.1 (dynamic CUDA 13 runtime + driver stub)",
+            "device_code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present",
+            "scan_strings: sm_120 (Blackwell SM 12.0) in embedded fatbin",
+            "separate ELF from /usr/local/bin/ninfer (304MB vs 302MB, different NEEDED ordering) -> distinct link",
+            "detect_provenance returned no build-system evidence"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-13.1/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ninfer",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ninfer",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libhwloc.so.15",
+          "libcudart.so.13",
+          "liburing.so.2",
+          "libavformat.so.60",
+          "libavcodec.so.60",
+          "libavutil.so.58",
+          "libswscale.so.7",
+          "libcurl.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "unknown (no .comment/GCC or clang version strings recovered)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: DT_RUNPATH /usr/local/cuda-13.1/targets/x86_64-linux/lib",
+            "inspect_elf NEEDED: libcudart.so.13 + libcuda.so.1 (dynamic CUDA 13 runtime + driver stub)",
+            "device_code sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present",
+            "scan_strings: sm_120 (Blackwell SM 12.0) in embedded fatbin",
+            "CUDA 13.1 toolkit libs present at /usr/local/cuda-13.1 (libcudart.so.13.1.80)",
+            "/opt/nvidia/nvidia_entrypoint.sh present -> derived from an NVIDIA CUDA base image",
+            "detect_provenance on /usr/local and /usr/local/bin returned no build-system evidence (no CMakeCache, spack specs, or build logs shipped)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-13.1/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/dbirks/ninfer@sha256:6c4b2b6e66a5338f5bec95d95c031354cc9e07c3814d38db0235a4c06d3723d5",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/dbirks/ninfer:20261019",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

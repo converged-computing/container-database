@@ -1,0 +1,214 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorRT-LLM 0.11.1.dev20240721 \u2014 core inference engine library",
+        "arch": "amd64",
+        "binary": "/opt/nim/llm/.venv/lib/python3.10/site-packages/tensorrt_llm/libs/libtensorrt_llm.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libdl.so.2",
+          "libnvinfer.so.10",
+          "libdecoder_attention_extra.so",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libtensorrt_llm_nvrtc_wrapper.so",
+          "libcuda.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake C++ build packaged as wheel (tensorrt_llm-0.11.1.dev20240721.dist-info)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "version.py: __version__ = 0.11.1.dev20240721",
+            "RPATH leaks NVIDIA Jenkins CI path /home/jenkins/agent/workspace/LLM/release-0.11/L0_MergeRequest/tensorrt_llm/cpp/build/tensorrt_llm -> official release-0.11 CI build, not rebuilt in image",
+            "RPATH /opt/python/3.10.12/lib, /usr/local/tensorrt/targets/x86_64-linux-gnu/lib, /usr/lib64/openmpi3/lib",
+            "fatbin strings: sm_80, sm_86, sm_89, sm_90 (A100/A10-A40/L4-L40S/H100)",
+            "NEEDED libnvinfer.so.10 => TensorRT 10",
+            "NEEDED libmpi.so.40 => Open MPI 4.1.x ABI, satisfied by /opt/hpcx/ompi (HPC-X v2.19, ompi libmpi.so.40.30.6)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/python/3.10.12/lib",
+          "/usr/local/cuda/lib64",
+          "/usr/local/tensorrt/targets/x86_64-linux-gnu/lib",
+          "/home/jenkins/agent/workspace/LLM/release-0.11/L0_MergeRequest/tensorrt_llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention",
+          "/usr/lib64/openmpi3/lib",
+          "/home/jenkins/agent/workspace/LLM/release-0.11/L0_MergeRequest/tensorrt_llm/cpp/tensorrt_llm/kernels/decoderMaskedMultiheadAttention/decoderXQAImplJIT/nvrtcWrapper/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT-LLM 0.11.1.dev20240721 \u2014 executorWorker (MPI-launched multi-GPU worker executable)",
+        "arch": "amd64",
+        "binary": "/opt/nim/llm/.venv/lib/python3.10/site-packages/tensorrt_llm/bin/executorWorker",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin_tensorrt_llm.so.10",
+          "libtensorrt_llm.so",
+          "libdecoder_attention_extra.so",
+          "libtensorrt_llm_nvrtc_wrapper.so",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libnvinfer.so.10",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libcuda.so.1",
+          "libnvidia-ml.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake C++ (same NVIDIA Jenkins release-0.11 CI build as libtensorrt_llm.so)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC with interpreter /lib64/ld-linux-x86-64.so.2 \u2014 the only real executable of the TRT-LLM stack",
+            "identical Jenkins release-0.11 RPATH prefix as libtensorrt_llm.so => same build",
+            "no .nv_fatbin of its own; all device code lives in libtensorrt_llm.so / libnvinfer_plugin_tensorrt_llm.so.10 which it links",
+            "NEEDED libmpi.so.40 + libnccl.so.2 + libnvidia-ml.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/python/3.10.12/lib",
+          "/home/jenkins/agent/workspace/LLM/release-0.11/L0_MergeRequest/tensorrt_llm/cpp/build/tensorrt_llm/plugins",
+          "/home/jenkins/agent/workspace/LLM/release-0.11/L0_MergeRequest/tensorrt_llm/cpp/build/tensorrt_llm",
+          "/home/jenkins/agent/workspace/LLM/release-0.11/L0_MergeRequest/tensorrt_llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention",
+          "/home/jenkins/agent/workspace/LLM/release-0.11/L0_MergeRequest/tensorrt_llm/cpp/tensorrt_llm/kernels/decoderMaskedMultiheadAttention/decoderXQAImplJIT/nvrtcWrapper/x86_64-linux-gnu",
+          "/usr/local/cuda/lib64",
+          "/usr/local/tensorrt/targets/x86_64-linux-gnu/lib",
+          "/usr/lib64/openmpi3/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM (NIM LLM backend) 0.5.0.14 \u2014 CUDA extension",
+        "arch": "amd64",
+        "binary": "/opt/nim/llm/.venv/lib/python3.10/site-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake (python wheel, vllm-0.5.0.14.dist-info)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "vllm-0.5.0.14.dist-info present in /opt/nim/llm/.venv",
+            "RUNPATH /usr/local/lib/python3.10/dist-packages/torch/lib indicates built inside an NGC PyTorch container against system torch",
+            "RUNPATH /usr/local/cuda/lib64",
+            "torch/version.py: 2.3.0+cu121, cuda=12.1, hip=None",
+            "fatbin strings: sm_90",
+            "sibling extensions same build: _moe_C.abi3.so, _punica_C.abi3.so (also .nv_fatbin, libcudart.so.12)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/lib/python3.10/dist-packages/torch/lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nim/meta/llama-3.1-8b-instruct@sha256:5dbfefe3788551319db70a63607089d4bd1aab4d05940402ab75d6ea5e3d3467",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nim/meta/llama-3.1-8b-instruct:1.1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

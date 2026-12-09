@@ -1,0 +1,124 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pgbench (PostgreSQL benchmark driver)",
+        "arch": "amd64",
+        "binary": "/usr/lib/postgresql/19/bin/pgbench",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpq.so.5",
+          "libcrypto.so.3",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/make (same source tree as server)",
+          "compiler": "gcc (Debian)",
+          "compiler_version": "",
+          "evidence": [
+            "distinct linkage from server: links client libpq.so.5 instead of server deps (icu, liburing, libnuma, libsystemd)",
+            "same bin dir /usr/lib/postgresql/19/bin, same package build"
+          ],
+          "flags": [
+            "-O2",
+            "-D_FORTIFY_SOURCE=2",
+            "-fstack-protector-strong",
+            "-Wl,-z,relro",
+            "-Wl,-z,now"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "postgresql-server (postgres 19.0)",
+        "arch": "amd64",
+        "binary": "/usr/lib/postgresql/19/bin/postgres",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libzstd.so.1",
+          "liblz4.so.1",
+          "libxml2.so.2",
+          "libpam.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgssapi_krb5.so.2",
+          "libz.so.1",
+          "libm.so.6",
+          "libnuma.so.1",
+          "libldap.so.2",
+          "libicui18n.so.76",
+          "libicuuc.so.76",
+          "liburing.so.2",
+          "libsystemd.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf/make (configure --prefix=/usr)",
+          "compiler": "gcc (Debian)",
+          "compiler_version": "",
+          "evidence": [
+            "pg_config embedded CONFIGURE/VERSION strings: 'PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1)'",
+            "inspect_elf NEEDED list has no libcudart/libamdhip64/libmpi/libfabric",
+            "install prefix /usr/lib/postgresql/19/bin typical of Debian packaging",
+            "/opt empty, no source/build trees present"
+          ],
+          "flags": [
+            "-O2",
+            "-D_FORTIFY_SOURCE=2",
+            "-D_GNU_SOURCE",
+            "-fstack-protector-strong",
+            "-fstack-clash-protection",
+            "-fcf-protection",
+            "-fno-omit-frame-pointer",
+            "-Wl,-z,relro",
+            "-Wl,-z,now"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "postgres@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+      "pulled_by_us": false,
+      "reference": "docker.io/library/postgres:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

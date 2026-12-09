@@ -1,0 +1,192 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Triton Inference Server (nvidia-pytriton 0.5.10 embedded tritonserver)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/pytriton/tritonserver/bin/tritonserver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart-16e8815a.so.12.5.82"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart-16e8815a.so.12.5.82",
+          "libb64-98cb6333.so.0d",
+          "libz.so.1",
+          "libtritonserver-1160f33f.so",
+          "libssl-ea58b819.so.3",
+          "libcrypto-dee22087.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (NVIDIA nvidia_pytriton, auditwheel-repaired: mangled bundled sonames in site-packages/nvidia_pytriton.libs)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/requirements.txt: nvidia_pytriton==0.5.10",
+            "/app/Dockerfile: FROM python:3.11, pip install -r requirements.txt",
+            "RPATH $ORIGIN/../../../nvidia_pytriton.libs with hash-suffixed libs (auditwheel)",
+            "libtritonserver-1160f33f.so NEEDED libcudart-16e8815a.so.12.5.82, libdcgm-7f88035e.so.3.2.6, libnuma"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}/../lib",
+          "$ORIGIN/../../../nvidia_pytriton.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (libtorch) 2.4.1+cu121",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-f80c68d1.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream PyTorch bdist_wheel, cp311-cp311-linux_x86_64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/requirements.txt: torch==2.4.1",
+            "/app/Dockerfile: FROM python:3.11 + pip install -r requirements.txt",
+            "torch/version.py: __version__='2.4.1+cu121', cuda='12.1', hip=None, git_version=38b96d3399a695e704ed39b60dac733c3fbf20e2",
+            "torch-2.4.1.dist-info/WHEEL: Generator bdist_wheel 0.34.2, Tag cp311-cp311-linux_x86_64",
+            "METADATA pins nvidia-*-cu12 wheels (cudnn 9.1.0.70, nccl 2.20.5), bundled in site-packages/nvidia"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton perf_analyzer / perf_client (tritonclient)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perf_analyzer",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libb64.so.0d",
+          "libcudart.so.12",
+          "libz.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (tritonclient console script shipped by nvidia_pytriton dependency chain)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "installed into /usr/local/bin by pip (python:3.11 base, no /opt tree)",
+            "perf_client is a byte-identical duplicate (20065312 bytes) of perf_analyzer",
+            "no RPATH/RUNPATH: requires libcudart.so.12 and libb64.so.0d from the host/LD_LIBRARY_PATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/kyryl-opens-ml/app-fastapi@sha256:dcc301f2213eca2ae53ce8c8906d8cf46f691be311b516939d65ada8d30a8e84",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/kyryl-opens-ml/app-fastapi:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

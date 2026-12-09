@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "milvus",
+        "arch": "amd64",
+        "binary": "/milvus/bin/milvus",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmilvus_core.so",
+          "librdkafka.so.1",
+          "librocksdb.so.6",
+          "libjemalloc.so.2",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go (cgo) front-end + CMake/Conan C++ core (conan 1.x cache paths baked into RUNPATH)",
+          "compiler": "gcc/g++ 12.3.0 (Ubuntu 12.3.0-1ubuntu1~22.04) for C++ core; Go toolchain with cgo for the server binary",
+          "compiler_version": "",
+          "evidence": [
+            "/milvus/bin/milvus is ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, DT_RUNPATH=/workspace/source/internal/core/output/lib[64]",
+            "Go markers in binary strings: GOAMD64, GitCommit, BuildTags, cgo (hybrid Go+cgo build)",
+            "libknowhere.so / libmilvus_core.so / libmilvus-storage.so carry ~70 /root/.conan/data/<pkg>/<ver>/package/<hash>/lib RUNPATH entries (Conan-managed CMake build): arrow 17.0.0, grpc 1.50.1, boost 1.82.0, openssl 3.1.2, onetbb 2021.9.0, rocksdb 6.29.5, folly 2023.10.30.08, aws-sdk-cpp 1.9.234",
+            "comment strings 'GCC: (Ubuntu 12.3.0-1ubuntu1~22.04) 12.3.0' in libknowhere.so and libblob-chunk-manager.so",
+            "/milvus/configs/pgo/default.pgo present -> Go profile-guided optimization slot",
+            "no CUDA/HIP: find for libcudart*/libamdhip64*/libcuda*/libcublas* across / returned nothing; inspect_elf device_code empty for milvus, libmilvus_core.so, libknowhere.so, libmilvus-storage.so",
+            "no MPI/interconnect: no libmpi*, libfabric*, libefa* anywhere in image",
+            "only one milvus build present: find '*milvus*' (elf) over / -> /milvus/bin/milvus, libmilvus_core.so, libmilvus-storage.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/workspace/source/internal/core/output/lib",
+          "/workspace/source/internal/core/output/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "milvusdb/milvus@sha256:13bb2bff4b20598e860ee95ad1f42a167d20f50d9acc9718b09bf34792bb8f10",
+      "pulled_by_us": false,
+      "reference": "docker.io/milvusdb/milvus:v2.6.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}
