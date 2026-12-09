@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CPython interpreter (python3.11) \u2014 no HPC application present",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.11",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.11.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (CPython configure/Makefile; python3.11-config generated from python-config.in)",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "inspect_elf /usr/local/bin/python3.11: NEEDED=[libpython3.11.so.1.0, libc.so.6], RUNPATH=$ORIGIN/../lib, no device code",
+            "inspect_elf /usr/local/lib/libpython3.11.so.1.0: NEEDED=[libm.so.6, libc.so.6] only, no device code",
+            "scan_strings libpython3.11.so.1.0: 'GCC: (Debian 14.2.0-19)', version '3.11.18'; no cuda/hip/mpi library matches",
+            "read_text /usr/local/bin/python3.11-config: OPT='-DNDEBUG -g -fwrapv -O3 -Wall', LIBS=' -ldl -lm', PY_ENABLE_SHARED=1",
+            "find /usr: no libcudart/libamdhip64/libmpi/libmpich/libfabric/libefa/libnccl/librccl",
+            "find /usr: no lmp/gmx/nek/openfoam/mpirun/mpiexec/nvcc/hipcc binaries",
+            "/opt is empty; site-packages contains only pip, setuptools, wheel, packaging"
+          ],
+          "flags": [
+            "-DNDEBUG",
+            "-g",
+            "-fwrapv",
+            "-O3",
+            "-Wall",
+            "-Wsign-compare"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "pulled_by_us": false,
+      "reference": "docker.io/library/python:3.11-slim",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

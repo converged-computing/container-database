@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cuda-vector-add (CUDA SDK 8.0 sample \"vectorAdd\")",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-8.0/samples/0_Simple/vectorAdd/vectorAdd",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc 8.0 (CUDA 8.0.61) with g++ 5.4.0 host compiler",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/cuda-8.0/samples/0_Simple/vectorAdd/Makefile (NVIDIA CUDA sample makefile; NVCC := $(CUDA_PATH)/bin/nvcc -ccbin g++, CUDA_PATH=/usr/local/cuda-8.0)",
+            "object file /usr/local/cuda-8.0/samples/0_Simple/vectorAdd/vectorAdd.o left in place -> built in-image from source vectorAdd.cu",
+            "Makefile rule copies the binary to ../../bin/x86_64/linux/release -> /usr/local/cuda-8.0/samples/bin/x86_64/linux/release/vectorAdd is the same build (identical ELF linkage and device code)",
+            "/usr/local/cuda-8.0/version.txt: CUDA Version 8.0.61",
+            "host compiler strings: GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.4) 5.4.0 20160609 (Ubuntu 16.04 base)",
+            "device strings: sm_60 / compute_60 present; Makefile default SMS = 20 30 35 37 50 52 60 with PTX for highest arch (compute_60)",
+            "no libcudart.so in NEEDED -> nvcc default static CUDA runtime (-cudart static); 'cudart' string embedded"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "mirrorgooglecontainers/cuda-vector-add@sha256:0705cd690bc0abf54c0f0489d82bb846796586e9d087e9a93b5794576a456aea",
+      "pulled_by_us": false,
+      "reference": "docker.io/mirrorgooglecontainers/cuda-vector-add:v0.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

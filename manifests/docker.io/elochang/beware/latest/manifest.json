@@ -1,0 +1,139 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "BEWARE (MetaDrive / Panda3D driving-simulator component)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/panda3d/core.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libp3interrogatedb.so.1.10",
+          "libpanda.so.1.10",
+          "libpandaexpress.so.1.10",
+          "libp3dtool.so.1.10",
+          "libp3dtoolconfig.so.1.10",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "makepanda (upstream Panda3D wheel builder)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED contains only libpanda* + libstdc++/libc, no CUDA/HIP",
+            "device_code: [] (no .nv_fatbin)",
+            "find under dist-packages/metadrive returned zero ELF objects",
+            "panda3d-1.10.16.dist-info/WHEEL: Generator: makepanda, Root-Is-Purelib: false"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BEWARE (RL training/eval stack \u2014 PyTorch CUDA backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (setuptools 81.0.0), upstream PyTorch CI binary",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.11.0+cu130', cuda='13.0', hip=None, rocm=None",
+            "inspect_elf libtorch_cuda.so NEEDED libcudart.so.13 + libnccl.so.2 + libcudnn.so.9",
+            "device_code sections .nv_fatbin/.nvFatBinSegment present",
+            "scan_strings sm_75..sm_120",
+            "beware METADATA requires torch>=2.9.1, torchrl, tensordict, metadrive-simulator"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cu13/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "elochang/beware@sha256:7100f6315a4a53def9aa2d5b560485ec7521c67bcbd28283bec4d5649c372722",
+      "pulled_by_us": false,
+      "reference": "docker.io/elochang/beware:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

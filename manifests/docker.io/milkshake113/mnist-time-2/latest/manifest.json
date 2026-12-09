@@ -1,0 +1,126 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pytorch-mnist (Katib PyTorch MNIST trial; torch 1.11.0+cu102)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart-80664282.so.10.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart-80664282.so.10.2",
+          "libnvToolsExt-3965bdd0.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgomp-a34b3233.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (PyPI manylinux binary, upstream PyTorch CI build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch-mnist/Dockerfile: FROM python:3.9-slim; RUN pip install --no-cache-dir -r requirements.txt; ENTRYPOINT [\"python3\", \"/opt/pytorch-mnist/mnist.py\"]",
+            "/opt/pytorch-mnist/requirements.txt pins torch==1.11.0, torchvision==0.12.0, cloudml-hypertune==0.1.0.dev6",
+            "/usr/local/lib/python3.9/site-packages/torch/version.py: __version__='1.11.0+cu102', cuda='10.2', hip=None, git_version=bc2c6edaf163b1a1330e37a6e34caf8c553e4755",
+            "torch-1.11.0.dist-info/METADATA confirms wheel install (no local compile artifacts; detect_provenance found no CMake/Spack build tree)",
+            "CUDA runtime bundled in-wheel: torch/lib/libcudart-80664282.so.10.2, libnvrtc-08c4863f.so.10.2, libnvToolsExt-3965bdd0.so.1; RUNPATH=$ORIGIN",
+            "No libmpi*/libfabric*/libefa*/libnccl*/libcudnn* found anywhere under /usr (find returned empty) -> no host MPI or OFI interconnect stack; torch.distributed default backend in mnist.py is GLOO (TCP/shared-mem)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision 0.12.0+cu102 C++/CUDA extension (data pipeline for pytorch-mnist)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.10.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.10.2",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (PyPI manylinux binary, upstream torchvision CI build, auditwheel-repaired)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch-mnist/requirements.txt pins torchvision==0.12.0 (paired with torch 1.11.0+cu102)",
+            "mnist.py imports `from torchvision import datasets, transforms` (FashionMNIST loaders)",
+            "inspect_elf: _C.so NEEDED includes libcudart.so.10.2 + libtorch_cuda.so and carries .nv_fatbin -> CUDA-enabled extension",
+            "auditwheel-style vendored CUDA runtime present at /usr/local/lib/python3.9/site-packages/torchvision.libs/libcudart.d9bbffd7.so.10.2",
+            "No RPATH/RUNPATH on _C.so: resolves CUDA/torch symbols via libraries already loaded by `import torch`"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "milkshake113/mnist-time-2@sha256:7b211e50f88d8069bf9b78c53f9c23b9ed16a8aff04dc08b4a39911e224a14f8",
+      "pulled_by_us": false,
+      "reference": "docker.io/milkshake113/mnist-time-2:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

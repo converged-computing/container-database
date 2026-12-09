@@ -1,0 +1,197 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm (Neuron/neuronx backend)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/libneuronxla/libneuronpjrt.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnrt.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (PJRT plugin wheel libneuronxla 2.2.12677.0+470fa032); vllm itself installed as editable pure-python wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/lib/python3.11/site-packages/vllm_neuronx-0.9.0.dev0+neuron221.dist-info/direct_url.json -> {\"dir_info\":{\"editable\":true},\"url\":\"file:///opt/vllm\"}",
+            "WHEEL: Root-Is-Purelib: true, Tag: py3-none-any (no compiled vllm _C extension: find *.so under /opt/vllm/vllm returned [])",
+            "entry_points.txt: vllm = vllm.entrypoints.cli.main:main",
+            "strings in libneuronpjrt.so: 'bazel', 'neuronpjrt.'",
+            "Neuron runtime present: /opt/aws/neuron/lib/libnrt.so.2.28.23.0 (soname libnrt.so.1), DT_RUNPATH /opt/aws/neuron/lib",
+            "Neuron collectives: /opt/aws/neuron/lib/libnccom.so.2.28.27 + libnccom-net.so NEEDED libfabric.so.1, libhwloc.so.15",
+            "EFA installer 1.44.0, libfabric 2.3.1amzn (/opt/amazon/efa/lib/libfabric.so.1.29.1), libnccl-ofi 1.17.1",
+            "neuronx-cc 2.21.33363.0, neuronx_distributed_inference 0.6.10598, torch_neuronx 2.8.0.2.10.16998"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_A_Anrt_S_S_Clibnrt___Ulib",
+          "$ORIGIN/libneuronpjrt.so.runfiles/__main__/_solib_k8/_U_A_Anrt_S_S_Clibnrt___Ulib",
+          "/opt/aws/neuron/lib/",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torch-neuronx (PyTorch/XLA Neuron integration layer)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/torch_neuronx/lib/libtorchneuron.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libnrt.so.1",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel torch_neuronx-2.8.0.2.10.16998+e9bf8a50 (AWS Neuron SDK 2.26.1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: torch_neuronx-2.8.0.2.10.16998+e9bf8a50.dist-info",
+            "NEEDED libnrt.so.1 with DT_RUNPATH /opt/aws/neuron/lib/ -> Neuron device runtime",
+            "paired torch_xla 2.8.1 extension /opt/conda/lib/python3.11/site-packages/_XLAC.cpython-311-x86_64-linux-gnu.so (bazel runpaths, no CUDA NEEDED)",
+            "image tag sdk2.26.1 / py311"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/aws/neuron/lib/",
+          "$ORIGIN/../../torch/lib/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.8.0+cu128 (CUDA build, bundled runtime)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI manylinux wheel torch-2.8.0 (cu128), CMake/nvcc",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='2.8.0+cu128', cuda='12.8', hip=None, git_version=a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+            "libtorch_cuda.so device code sections .nv_fatbin/.nvFatBinSegment with sm_70,75,80,86,90,100,120 (+compute_* PTX)",
+            "bundled CUDA libs via pip: /opt/conda/lib/python3.11/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12, rpath $ORIGIN/../../nvidia/*/lib",
+            "libtorch_cpu.so also NEEDED libcudart.so.12 + libcupti.so.12"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "public.ecr.aws/neuron/pytorch-inference-vllm-neuronx@sha256:0a76a23437e1d02ed96caec23fe52c7da46df7c018098e4caf6f5e2041ae0b79",
+      "pulled_by_us": false,
+      "reference": "public.ecr.aws/neuron/pytorch-inference-vllm-neuronx:0.9.1-neuronx-py311-sdk2.26.1-ubuntu22.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "STREAM (Fortran)",
+        "arch": "amd64",
+        "binary": "/opt/stream/stream_f.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.5",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gfortran (via f77 driver) + gcc for mysecond.c",
+          "compiler_version": "11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "/opt/stream/Makefile: FF=f77 FFLAGS=-O2; links stream.o + mysecond.o",
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0 in .comment",
+            "symbols _gfortran_*@GFORTRAN_8 and mysecond_ confirm gfortran runtime + C timer object",
+            "inspect_elf NEEDED has no libgomp -> serial; no libmpi/libfabric",
+            "no -march=znver4 string found; generic x86-64 codegen",
+            "identical copy installed at /usr/local/bin/stream_f.exe"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STREAM (C)",
+        "arch": "amd64",
+        "binary": "/opt/stream/stream_c.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gcc",
+          "compiler_version": "11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "evidence": [
+            "/opt/stream/Makefile: CC=gcc CFLAGS=-O2, rule 'gcc -O2 stream.c -o stream_c.exe'",
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0 in .comment",
+            "inspect_elf NEEDED=[libc.so.6] only: no libgomp -> OpenMP pragmas in stream.c NOT enabled (serial build)",
+            "no libmpi/libfabric in NEEDED despite image tag 'libfabric'",
+            "no -march=znver4 string found; generic x86-64 codegen despite 'zen4' tag",
+            "identical copy installed at /usr/local/bin/stream_c.exe"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-stream@sha256:8863d349be63be5cd105c32638289a0c38d03a0047df51872da30e9b849dfc32",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-stream:libfabric-cpu-zen4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,380 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "whisper.cpp",
+        "arch": "amd64",
+        "binary": "/opt/unsloth-studio-app/whisper.cpp/build/bin/whisper-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libwhisper.so.1",
+          "libggml.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (prebuilt slim tarball by Unsloth CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/unsloth-studio-app/whisper.cpp/UNSLOTH_WHISPER_PREBUILT_INFO.json",
+            "inspect_elf whisper-server"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "llama.cpp",
+        "arch": "amd64",
+        "binary": "/opt/unsloth/llama.cpp/libggml-cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.1",
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcuda.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (prebuilt bundle by Unsloth CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/unsloth/llama.cpp/BUILD_INFO.txt",
+            "/opt/unsloth/llama.cpp/UNSLOTH_PREBUILT_INFO.json",
+            "inspect_elf libggml-cuda.so",
+            "inspect_elf llama-cli"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (unsloth fine-tuning stack)",
+        "arch": "amd64",
+        "binary": "/opt/unsloth-venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI/download.pytorch.org wheel installed into venv via uv (not built in image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/unsloth-venv/lib/python3.12/site-packages/torch/version.py",
+            "/opt/unsloth-venv/requirements.lock.txt",
+            "inspect_elf libtorch_cuda.so",
+            "inspect_elf xformers/_C.so",
+            "/opt/unsloth-venv/pyvenv.cfg"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "audio.cpp",
+        "arch": "amd64",
+        "binary": "/opt/unsloth-studio-app/audio.cpp/audiocpp_server",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcuda.so.1",
+          "libgomp.so.1",
+          "libcudart.so.12",
+          "libcufft.so.11",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (prebuilt bundle by Unsloth CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/unsloth-studio-app/audio.cpp/BUILD_INFO.txt",
+            "/opt/unsloth-studio-app/audio.cpp/UNSLOTH_AUDIO_CPP_PREBUILT_INFO.json",
+            "inspect_elf audiocpp_server"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cuda-12.8/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes (CUDA 12.8 variant)",
+        "arch": "amd64",
+        "binary": "/opt/unsloth-venv/lib/python3.12/site-packages/bitsandbytes/libbitsandbytes_cuda128.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI fat wheel (multi-backend), installed into /opt/unsloth-venv via uv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libbitsandbytes_cuda128.so",
+            "find libbitsandbytes* (16 backend libs: cuda118/121/124/126/128/130/132, rocm64/70/71/714/715/72, xpu2025/2026, cpu)",
+            "/opt/unsloth-venv/requirements.lock.txt"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-12.8/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vLLM",
+        "arch": "amd64",
+        "binary": "/opt/unsloth-venv/lib/python3.12/site-packages/vllm/_C_stable_libtorch.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI wheel (stable-libtorch ABI3 build) installed into /opt/unsloth-venv via uv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf vllm/_C_stable_libtorch.abi3.so",
+            "/opt/unsloth-venv/requirements.lock.txt",
+            "list_dir /usr/local (cuda-12.8 and cuda-13.0 both present)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bitsandbytes (ROCm/HIP 7.2 variant)",
+        "arch": "amd64",
+        "binary": "/opt/unsloth-venv/lib/python3.12/site-packages/bitsandbytes/libbitsandbytes_rocm72.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".hipFatBinSegment (static)",
+            ".hip_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhipblas.so.3",
+          "libhipblaslt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI fat wheel (multi-backend), HIP/ROCm 7.2 slice",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libbitsandbytes_rocm72.so",
+            "list_dir /opt (no rocm directory present)",
+            "/opt/unsloth-venv/lib/python3.12/site-packages/torch/version.py (hip=None, rocm=None)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm/lib",
+          "/opt/rocm-7.2.4/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "unsloth/unsloth@sha256:891222218e6d4987baa54de651cbcc35634c59f05d2587c7d3e24ac182e37e7c",
+      "pulled_by_us": false,
+      "reference": "docker.io/unsloth/unsloth:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

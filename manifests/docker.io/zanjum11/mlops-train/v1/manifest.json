@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "torchvision 0.28.0+cpu (native extension used by /app/src/dataset.py, model.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream torchvision CI, GitHub Actions + conda build env)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir /usr/local/lib/python3.11/site-packages/torchvision-0.28.0+cpu.dist-info",
+            "leftover builder RPATH /__w/_temp/conda_environment_28707544027/lib (GitHub Actions runner workspace path) proves prebuilt upstream wheel, not local compile",
+            "links only libtorch_cpu.so - no libtorchvision_cuda / libcudart"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_28707544027/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (torch 2.13.0+cpu) \u2014 /app/src/train.py training workload",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream PyTorch CI, setuptools/CMake)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir /usr/local/lib/python3.11/site-packages/torch-2.13.0+cpu.dist-info",
+            "WHEEL: Tag cp311-cp311-manylinux_2_28_x86_64, Generator setuptools (81.0.0), Root-Is-Purelib: false",
+            "torch/version.py: __version__='2.13.0+cpu', cuda=None, hip=None, rocm=None, xpu=None, debug=False, git_version=cf30153c4c131c8164ee7798e5022d810682e2cb",
+            "/app/train.txt pins torch==2.13.0, torchvision==0.28.0, PyYAML==6.0.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "zanjum11/mlops-train@sha256:19b524f9026c5f273e6fb82b7a25cec2a7e5d4c3f94fd03daa21a4a185a1cd20",
+      "pulled_by_us": false,
+      "reference": "docker.io/zanjum11/mlops-train:v1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,157 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "llama.cpp (llama multi-tool CLI)",
+        "arch": "amd64",
+        "binary": "/app/llama",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libllama-cli-impl.so",
+          "libllama-completion-impl.so",
+          "libllama-bench-impl.so",
+          "libllama-batched-bench-impl.so",
+          "libllama-fit-params-impl.so",
+          "libllama-quantize-impl.so",
+          "libllama-perplexity-impl.so",
+          "libllama-server-impl.so",
+          "libllama-common.so.0",
+          "libllama.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "gcc/g++ 14.2.0 (Ubuntu 14.2.0-4ubuntu2~24.04.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /app/llama",
+            "scan_strings LLAMA_BUILD_NUMBER/LLAMA_BUILD_TARGET, 'cmake', 'GCC: (Ubuntu 14.2.0-4ubuntu2~24.04.1)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "llama.cpp (llama-server)",
+        "arch": "amd64",
+        "binary": "/app/llama-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libllama-server-impl.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "gcc/g++ 14.2.0 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /app/llama-server",
+            "inspect_elf /app/libllama-server-impl.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "llama.cpp CUDA backend module (ggml-cuda)",
+        "arch": "amd64",
+        "binary": "/app/libggml-cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.0",
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcuda.so.1",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake + nvcc",
+          "compiler": "nvcc CUDA release 12.8 with gcc 14.2.0 host compiler",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /app/libggml-cuda.so",
+            "scan_strings: sm_120, 'release 12.8', 'GCC: (Ubuntu 14.2.0-4ubuntu2~24.04.1)'",
+            "find libcudart/libnccl/libcuda in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/dbirks/llama-cpp-flint@sha256:ffcb4edcb923b45a055a374b0090df040033611b987175b49ef8b2364a6598b2",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/dbirks/llama-cpp-flint:b11799-pr30928-1b44e307",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

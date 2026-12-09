@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorFlow (tf-nightly-gpu 2.2.0.dev20200403) \u2014 NMT transformer noise study (/project/train.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.6/dist-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (upstream TensorFlow wheel) installed via pip into Docker image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/project/docker/Dockerfile: FROM tensorflow/tensorflow:nightly-gpu-py3",
+            "/usr/local/lib/python3.6/dist-packages/tf_nightly_gpu-2.2.0.dev20200403.dist-info (GPU wheel)",
+            "/usr/local/lib/python3.6/dist-packages/tf_estimator_nightly-2.3.0.dev2020040301.dist-info",
+            "CUDA toolkit present at /usr/local/cuda-10.1 (libcudart.so.10.1, libcudart_static.a, cudnn/cublas/cusolver strings in binary)",
+            "ELF sections .nv_fatbin/.nvFatBinSegment/__nv_relfatbin with compute_70 device code; no libcudart in DT_NEEDED => static CUDA runtime",
+            "Python entrypoint /project/docker/execute.sh -> python3 train.py; /project/Makefile builds image",
+            "No libmpi/libfabric/libnccl anywhere in image => single-node, no MPI or high-speed interconnect dependency"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Clibtensorflow_Uframework_Uimport_Ulib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "looselycoupled/cmsc828b-noise-simple@sha256:37160f494f669b12962025626d4bedec93b30d4666a4c0f0c782e459c5544254",
+      "pulled_by_us": false,
+      "reference": "docker.io/looselycoupled/cmsc828b-noise-simple:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

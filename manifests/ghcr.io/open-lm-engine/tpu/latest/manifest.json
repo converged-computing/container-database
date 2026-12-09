@@ -1,0 +1,164 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "lm-engine (open-lm-engine LLM training) \u2014 TPU / torch-xla variant",
+        "arch": "amd64",
+        "binary": "/app/envs/.venv/lib/python3.12/site-packages/_XLAC.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libpython3.12.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel-built upstream wheel (torch_xla), installed by uv into /app/envs/.venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/envs/pyproject.toml: project 'lm-engine' 0.1.0, optional-dependencies tpu = [torch==2.8.0, torch-xla[pallas,tpu]==2.8.0]",
+            "lm_engine-0.1.0.dist-info/direct_url.json: {\"url\": \"file:///app/envs\", \"dir_info\": {\"editable\": true}} (editable install; package source mounted at runtime, _lm_engine.pth is empty)",
+            "lm_engine WHEEL: Generator hatchling 1.28.0, py3-none-any (pure Python)",
+            "uv.lock + uv_build.json/uv_cache.json in dist-info => uv-resolved environment",
+            "torch_xla/version.py: __version__ 2.8.0, __xla_gitrev__ d517649bdef6ab0519c30c704bde8779c8216502, __torch_gitrev__ ba56102387ef21a3b04b357e5b183d48f0afefc7",
+            "_XLAC.so RUNPATH contains bazel artifacts (_solib_k8/..., _XLAC.so.runfiles/__main__) => built with Bazel",
+            "TPU runtime present: /app/envs/.venv/lib/python3.12/site-packages/libtpu/libtpu.so (libtpu 0.0.17); strings show 'TPU v5', 'TPU v7', 'tpu_chip', 'vfio' (dlopened PJRT plugin, not in NEEDED)",
+            "jax 0.6.2 + jaxlib 0.6.2 present for Pallas TPU kernels; tpu_info 0.8.0 and /app/envs/.venv/bin/tpu-info CLI",
+            "interpreter: uv-managed CPython 3.12.12 (/root/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu) via /app/envs/.venv/bin/python3.12",
+            "no MPI (no libmpi*) and no libfabric/libefa anywhere in image => scale-out via TPU ICI/gRPC (PJRT), not MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/_solib_k8/_U_A_Atorch_S_S_Clibc10___Ubuild_Slib",
+          "$ORIGIN/_XLAC.so.runfiles/__main__/_solib_k8/_U_A_Atorch_S_S_Clibc10___Ubuild_Slib",
+          "$ORIGIN/_solib_k8/_U_A_Atorch_S_S_Clibtorch___Ubuild_Slib",
+          "$ORIGIN/_solib_k8/_U_A_Atorch_S_S_Clibtorch_Ucpu___Ubuild_Slib",
+          "$ORIGIN/_solib_k8/_U_A_Atorch_S_S_Clibtorch_Upython___Ubuild_Slib",
+          "$ORIGIN/torch_xla/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "lm-engine (open-lm-engine LLM training) \u2014 PyTorch CUDA runtime bundled in same venv",
+        "arch": "amd64",
+        "binary": "/app/envs/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI torch 2.8.0 CUDA 12.8 wheel (CMake/nvcc), installed by uv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch-2.8.0.dist-info in /app/envs/.venv/lib/python3.12/site-packages; libtorch_cuda.so present (1.0 GB) with .nv_fatbin/.nvFatBinSegment device code",
+            "fatbin targets from strings: sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120 (and matching compute_* PTX)",
+            "nvcc toolkit string 'release 12.8'; NEEDED libcudart.so.12 / libcublas.so.12 / libcudnn.so.9 / libnccl.so.2",
+            "bundled CUDA stack as wheels: nvidia_cuda_runtime_cu12 12.8.90, cublas 12.8.4.1, cudnn 9.10.2.21, nccl 2.27.3, cusparselt 0.7.1 under site-packages/nvidia (resolved via $ORIGIN/../../nvidia/* RPATH)",
+            "libtorch_cpu.so also NEEDED libcudart.so.12 + libcupti.so.12",
+            "triton 3.4.0 present for torch.compile GPU codegen",
+            "requires host NVIDIA driver (libcuda.so.1) and GPU device; only the TPU extra is pinned in pyproject.toml, so this CUDA stack comes from the default PyPI torch wheel",
+            "torch_xla's _XLAC.so has NO fatbin and _XLAC_cuda_functions.so links no CUDA libs => the XLA backend itself is TPU-only, this CUDA path is plain PyTorch eager/compile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/open-lm-engine/tpu@sha256:46a5dea40214bad7c45b74b6671ff574797831435b6b842d7172f013efc7f13c",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/open-lm-engine/tpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

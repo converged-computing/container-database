@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perftest (RDMA ib_* benchmarks, CUDA-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ib_write_bw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": true,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmlx5.so.1",
+          "libefa.so.1",
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libpci.so.3",
+          "libcuda.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (perftest configure --with-cuda), distro-style install into /usr/bin",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04",
+          "evidence": [
+            "inspect_elf /usr/bin/ib_write_bw NEEDED includes libcuda.so.1, libmlx5.so.1, libefa.so.1, libibverbs.so.1, librdmacm.so.1",
+            "strings: 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04)', 'GPUDirect', 'CUDA', '-O3'",
+            "/etc/os-release: Ubuntu 20.04.4 LTS",
+            "NGC-DL-CONTAINER-LICENSE at / => built FROM nvidia/cuda:11.6 base image",
+            "sibling binaries ib_read_bw/ib_write_lat/ib_atomic_bw/ib_send_bw/ib_send_lat share identical linkage (send/lat add libibumad.so.3) => single build"
+          ],
+          "flags": [
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "mellanox/cuda-perftest@sha256:67c868d344f6c987c22445811144516792f8d9416d7442b2a0bd62eb82281e8c",
+      "pulled_by_us": false,
+      "reference": "docker.io/mellanox/cuda-perftest:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

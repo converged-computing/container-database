@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "infiniband-diags (ibstat / perfquery / ibnetdiscover)",
+        "arch": "amd64",
+        "binary": "/usr/sbin/ibstat",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libibnetdisc.so.5",
+          "libibmad.so.5",
+          "libibumad.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro RPM (RHEL/UBI 9)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/root/rpms/infiniband-diags-54.0-1.el9.x86_64.rpm staged in image",
+            "strings in /usr/sbin/ibstat contain 'infiniband-diags' and '54.0'",
+            "no CMake/Spack/build logs found; detect_provenance on /usr/sbin => unknown (stripped vendor binaries)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "librdmacm-utils (rping / ucmatose / udaddy / rdma_client)",
+        "arch": "amd64",
+        "binary": "/usr/bin/rping",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro RPM (RHEL/UBI 9)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/root/rpms/librdmacm-utils-54.0-1.el9.x86_64.rpm and librdmacm/libibverbs 54.0 RPMs staged in image",
+            "/usr/lib64/libibverbs.so.1.14.54.0 present with built-in providers (string 'efa' found)",
+            "no compiler/build-system evidence in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.5"
+    },
+    "reproduce": {
+      "digest": "quay.io/jschless/gpu-tools@sha256:95898edc719286194375fc01506d15e9b226e263ba37d4bd5cadd0a9860e1206",
+      "pulled_by_us": false,
+      "reference": "quay.io/jschless/gpu-tools:0.0.6",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

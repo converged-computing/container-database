@@ -1,0 +1,82 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Agisoft Metashape (Python module, 2.2.0) \u2014 automate-metashape workflow",
+        "arch": "amd64",
+        "binary": "/opt/venv_metashape/lib/python3.12/site-packages/Metashape/Metashape.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libglib-2.0.so.0",
+          "libgobject-2.0.so.0",
+          "libcurl.so.4",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libopenblas.so.0",
+          "libgmp.so.10",
+          "libm.so.6",
+          "libGL.so.1",
+          "libGLU.so.1",
+          "libdl.so.2",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libtorch.so",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "vendor prebuilt wheel installed via pip into venv; image built by Dockerfile",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: FROM nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04",
+            "/app/Dockerfile: wget https://download.agisoft.com/Metashape-2.2.0-cp37.cp38.cp39.cp310.cp311-abi3-linux_x86_64.whl then /opt/venv_metashape/bin/pip install",
+            "dist-info/direct_url.json url=file:///opt/Metashape-2.2.0-...-abi3-linux_x86_64.whl sha256=0313ca2937c027db612fda460931f234d67b810337b9ff3efd3bd28a887129fc",
+            "pyvenv.cfg: python 3.12.3 venv from /usr/bin/python3.12",
+            "ENTRYPOINT python3 /app/python/metashape_workflow.py with CMD /data/config.yml",
+            "detect_provenance found no source build system (closed-source binary, no compiler/flag strings)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/open-forest-observatory/automate-metashape@sha256:d10434f0aa78dfc80456d43daa792fa4ad976e49a9f12d0f8aa5e27548edadc4",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/open-forest-observatory/automate-metashape:dy-error-exit-code",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

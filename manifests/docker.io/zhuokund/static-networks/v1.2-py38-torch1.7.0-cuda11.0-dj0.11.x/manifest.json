@@ -1,0 +1,162 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "torchvision 0.8.1+cu110 (CUDA C++ ops extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (torchvision-0.8.1+cu110.dist-info present)",
+          "compiler": "GCC 7.3.1 20180303 (Red Hat 7.3.1-5) / devtoolset, plus nvcc device code",
+          "compiler_version": "",
+          "evidence": [
+            "torchvision/version.py: __version__='0.8.1+cu110'",
+            "scan_strings /usr/local/lib/python3.8/dist-packages/torchvision/_C.so -> sm_50, compute_80, GCC 7.3.1",
+            "vendored libs in /usr/local/lib/python3.8/dist-packages/torchvision.libs (libcudart.1372cad0.so.11.0, libjpeg, libpng16, libz)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (torch 1.7.0+cu110, CUDA core runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart-3f3c6934.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart-3f3c6934.so.11.0",
+          "libc10_cuda.so",
+          "librt.so.1",
+          "libnvToolsExt-24de1d56.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.34.2, manylinux-style, Root-Is-Purelib: false, Tag cp38-cp38-linux_x86_64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.8/dist-packages/torch-1.7.0+cu110.dist-info/WHEEL",
+            "/usr/local/lib/python3.8/dist-packages/torch-1.7.0+cu110.dist-info/INSTALLER = pip",
+            "torch/version.py: __version__='1.7.0+cu110', cuda='11.0', hip=None, git_version=e85d494707b835c12165976b8442af54b9afcb26"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchaudio 0.7.0 (CPU-only C++ extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/torchaudio/_torchaudio.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (torchaudio-0.7.0.dist-info)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart/libc10_cuda/libtorch_cuda in NEEDED, no .nv_fatbin section",
+            "links only CPU libtorch (libtorch_cpu.so, libtorch_python.so)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "zhuokund/static-networks@sha256:e9bf1612f10ee19319e69915c83084c72cbf3557eaa05f553975e36341787eec",
+      "pulled_by_us": false,
+      "reference": "docker.io/zhuokund/static-networks:v1.2-py38-torch1.7.0-cuda11.0-dj0.11.x",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

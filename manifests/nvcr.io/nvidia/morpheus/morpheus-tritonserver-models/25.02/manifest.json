@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (CUDA + MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (Makefile-based upstream nccl-tests; HPC-X VERSION reports gcc 11.2.0, CUDA 12.5.82, ubuntu22.04)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (CUDA, no MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (Makefile-based upstream nccl-tests; no build log retained)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton Inference Server (NVIDIA Morpheus model server)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/bin/tritonserver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libb64.so.0d",
+          "libz.so.1",
+          "libtritonserver.so",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/spack manifest in image; stripped release install tree)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/morpheus/morpheus-tritonserver-models@sha256:4ba10ad0afc35d8c4893e41a06f42528f2ac5f01bc95b9c9b32113f8fe5c018d",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/morpheus/morpheus-tritonserver-models:25.02",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

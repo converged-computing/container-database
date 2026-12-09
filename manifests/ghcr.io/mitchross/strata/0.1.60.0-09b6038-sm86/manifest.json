@@ -1,0 +1,115 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "strata-engine (LLM inference engine, ggml/llama.cpp-based)",
+        "arch": "amd64",
+        "binary": "/opt/strata/components/engine/0.1.60-linux-x86_64-cuda-cuda13/strata",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcublas.so.13",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "docker build (source build in container)",
+          "compiler": "gcc/g++ 13.3.0 (Ubuntu 24.04) + nvcc CUDA 13.0",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/strata/components/engine/0.1.60-linux-x86_64-cuda-cuda13/BUILD.json: {\"version\":\"0.1.60\",\"source\":\"docker build\",\"archs\":\"86\",\"cuda\":\"13.0\",\"portable\":true,\"vision_archs\":\"86\"}",
+            "engine-component.json: id=strata-engine, backend=cuda, archs=[sm_86, compute_86], min_driver nvidia 580.65, build_id=docker-source-0.1.60-cuda13.0, variant=cuda13, entrypoint=strata",
+            "strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)', 'release 13.0' (nvcc CUDA 13.0), sm_86",
+            "SYSTEM-LIBS.txt lists only glibc/libstdc++ as external system deps (CUDA libs bundled in component dir)",
+            "terminal/COMMIT: 09b603886925994d0d4461857b01321ef3aa431c matches image tag 09b6038"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$RUNPATH:/usr/local/cuda-13.0/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "strata-vision (multimodal/vision engine, ggml mtmd/clip)",
+        "arch": "amd64",
+        "binary": "/opt/strata/components/engine/0.1.60-linux-x86_64-cuda-cuda13/strata-vision",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcublas.so.13",
+          "libcuda.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "docker build (source build in container)",
+          "compiler": "gcc/g++ 13.3.0 (Ubuntu 24.04) + nvcc CUDA 13.0",
+          "compiler_version": "",
+          "evidence": [
+            "BUILD.json: vision_archs=\"86\", cuda=\"13.0\", source=\"docker build\"",
+            "engine-component.json lists strata-vision as a component file (sha256 af69599b...), backend=cuda, archs=[sm_86, compute_86]",
+            "strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)', 'release 13.0', sm_86, ggml/mtmd/clip symbols",
+            "RUNPATH=$ORIGIN -> resolves bundled libcudart/libcublas in same directory"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/mitchross/strata@sha256:61f53f28f582cd3a8400e4afb1e045e639ed8ce25018ba222a718d6746e56860",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/mitchross/strata:0.1.60.0-09b6038-sm86",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

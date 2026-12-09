@@ -1,0 +1,230 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nmoe (RDEP MoE expert-parallel CUDA kernels)",
+        "arch": "amd64",
+        "binary": "/workspace/nmoe/nmoe/csrc/rdep.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "make (nmoe/csrc/Makefile)",
+          "compiler": "nvcc (CUDA 12.8) + g++",
+          "compiler_version": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04); CUDA release 12.x (toolkit 12.8 in image)",
+          "evidence": [
+            "/workspace/nmoe/nmoe/csrc/Makefile",
+            "/workspace/nmoe/docker/Dockerfile.base",
+            "/workspace/nmoe/docker/Dockerfile.train",
+            "ELF NEEDED/RUNPATH read via inspect_elf",
+            "strings: sm_100a, 'release 12.'"
+          ],
+          "flags": [
+            "-std=c++17",
+            "-O3",
+            "-gencode arch=compute_100a,code=sm_100a",
+            "-rdc=true",
+            "-DNMOE_ENABLE_PTX_E2M1=1",
+            "-lcublas -lcublasLt -lcudart -lcudadevrt"
+          ]
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nmoe (Muon orthogonalizer optimizer kernels)",
+        "arch": "amd64",
+        "binary": "/workspace/nmoe/nmoe/csrc/opt/muon.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "make (nmoe/csrc/Makefile target opt/muon$(EXT_SUFFIX))",
+          "compiler": "nvcc (CUDA 12.8) + g++",
+          "compiler_version": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "/workspace/nmoe/nmoe/csrc/Makefile",
+            "inspect_elf NEEDED/RUNPATH"
+          ],
+          "flags": [
+            "-std=c++17",
+            "-O3",
+            "-gencode arch=compute_100a,code=sm_100a",
+            "-rdc=true (muon_dlink.o device link)",
+            "-DBUILD_MUON",
+            "-lcublas -lcublasLt -lcudart -lcudadevrt"
+          ]
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nmoe (FlashMLA SM100 dense prefill backward, PyTorch extension)",
+        "arch": "amd64",
+        "binary": "/workspace/nmoe/nmoe/csrc/flashmla_sm100.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libc10_cuda.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "make (nmoe/csrc/Makefile target flashmla_sm100)",
+          "compiler": "nvcc (CUDA 12.8) + g++",
+          "compiler_version": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "/workspace/nmoe/nmoe/csrc/Makefile",
+            "/workspace/nmoe/docker/Dockerfile.base (FlashMLA pinned commit 1408756a, CUTLASS submodule)",
+            "inspect_elf NEEDED/RUNPATH",
+            "strings: sm_100a, cutlass"
+          ],
+          "flags": [
+            "-std=c++17",
+            "-O3",
+            "--use_fast_math",
+            "-lineinfo",
+            "-gencode arch=compute_100a,code=sm_100a",
+            "-DTORCH_EXTENSION_NAME=flashmla_sm100",
+            "-ltorch_cpu -ltorch_cuda -lc10 -lc10_cuda -ltorch_python -lcudart"
+          ]
+        },
+        "rpath": [
+          "/workspace/nmoe/.venv/lib/python3.12/site-packages/torch/lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nmoe (GPU telemetry module, NVML-only)",
+        "arch": "amd64",
+        "binary": "/workspace/nmoe/nmoe/csrc/gpu.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvidia-ml.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "make (nmoe/csrc/Makefile target gpu$(EXT_SUFFIX))",
+          "compiler": "g++ (host-only, no nvcc)",
+          "compiler_version": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "/workspace/nmoe/nmoe/csrc/Makefile ('GPU telemetry sources (standalone, no CUDA)')",
+            "inspect_elf: no .nv_fatbin, links libnvidia-ml.so.1"
+          ],
+          "flags": [
+            "-std=c++17",
+            "-O3",
+            "-fPIC",
+            "-shared",
+            "-lnvidia-ml"
+          ]
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "xjdr/nmoe_lab@sha256:25ec9e73bddb0026398dbefdc000e8767d56b4cbc0e36523c2e6a10db7c017c4",
+      "pulled_by_us": false,
+      "reference": "docker.io/xjdr/nmoe_lab:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

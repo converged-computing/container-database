@@ -1,0 +1,117 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm-nvfp4-ds-mla-ext",
+        "arch": "amd64",
+        "binary": "/opt/nvfp4-ds-mla/nvfp4_ds_mla_cache_ext.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libc10_cuda.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.13",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "ninja (torch.utils.cpp_extension JIT/out-of-tree)",
+          "compiler": "nvcc (CUDA 13.0) + c++ host compiler",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/nvfp4-ds-mla/build.ninja: nvcc = /usr/local/cuda/bin/nvcc",
+            "build.ninja cuda_cflags: -O3 --generate-code=arch=compute_120a,code=sm_120a -std=c++17 --expt-relaxed-constexpr -DTORCH_EXTENSION_NAME=nvfp4_ds_mla_cache_ext",
+            "build.ninja ldflags: -L.../torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart",
+            "source: /usr/local/lib/python3.12/dist-packages/csrc/nvfp4_ds_mla/concat_and_cache_nvfp4_ds_mla.cu",
+            "detect_provenance: build_system=ninja, .ninja_log/.ninja_deps present"
+          ],
+          "flags": [
+            "-O3",
+            "-std=c++17",
+            "-fPIC",
+            "--expt-relaxed-constexpr"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C_stable_libtorch.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/cmake wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/dist-packages/vllm-0.24.0.dist-info/WHEEL: Generator: setuptools (80.10.2), Root-Is-Purelib: false, Tag: cp38-abi3-linux_x86_64",
+            "detect_provenance on vllm package dir: build_system unknown (no in-tree build logs shipped)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/dbirks/vllm-moet-sm120@sha256:0dfdad59415ad6eb72dd1ae21d79be43f1d7af8b80619013346a10a9247e1d03",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/dbirks/vllm-moet-sm120:v024",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

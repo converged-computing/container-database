@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc (CUDA release 13.1) with gcc host compiler",
+          "compiler_version": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "/opt/nccl-tests/Makefile",
+            "/opt/nccl-tests/src/Makefile",
+            "/opt/nccl-tests/src/common.mk"
+          ],
+          "flags": [
+            "-O3 -g",
+            "-std=c++17"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/do-fde/gpu-droplet-validation/nccl-tests-nvidia@sha256:5ae88baddbc8af1ec323e9bc8fc935e6951a71569e1a0515e7c1c32bcdc54a7d",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/do-fde/gpu-droplet-validation/nccl-tests-nvidia:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

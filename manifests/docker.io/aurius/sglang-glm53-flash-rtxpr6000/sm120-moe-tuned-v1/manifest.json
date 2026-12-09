@@ -1,0 +1,211 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SGLang (GLM-5.3-Flash serving, sgl_kernel flash-attention ops)",
+        "arch": "amd64",
+        "binary": "/opt/glm-env/lib/python3.12/site-packages/sgl_kernel/flash_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (scikit-build-core 1.0.3), prebuilt binary wheel installed into venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info WHEEL/METADATA",
+            "direct_url.json {editable:true, file:///opt/sglang/python}",
+            "inspect_elf NEEDED/device_code",
+            "/opt/serve.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (sgl_kernel FlashMLA ops \u2014 SM90/SM100 device code only)",
+        "arch": "amd64",
+        "binary": "/opt/glm-env/lib/python3.12/site-packages/sgl_kernel/flashmla_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (scikit-build-core 1.0.3) \u2014 same sglang_kernel 0.4.6.post1 wheel, different nvcc arch set",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings",
+            "inspect_elf",
+            "/opt/sglang/sm120_fix.patch"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FlashInfer AOT kernel cache (flashinfer_jit_cache 0.6.17+cu130, standalone CUDA modules incl. sparse_mla_sm120)",
+        "arch": "amd64",
+        "binary": "/opt/glm-env/lib/python3.12/site-packages/flashinfer_jit_cache/jit_cache/sparse_mla_sm120/sparse_mla_sm120.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt pip wheel, ahead-of-time compiled kernel cache (tvm-ffi style, no libtorch linkage)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info flashinfer_jit_cache-0.6.17+cu130",
+            "inspect_elf NEEDED (cudart/cuda only, no libtorch)",
+            "jit_cache module names"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (sgl_kernel InfLLM-v2 ops \u2014 CPython 3.10 ABI, SM80/90/120)",
+        "arch": "amd64",
+        "binary": "/opt/glm-env/lib/python3.12/site-packages/sgl_kernel/infllm_ops.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libtorch_python.so",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "shipped inside the sglang_kernel 0.4.6.post1 wheel but built as a version-specific CPython 3.10 extension (not abi3)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "filename ABI tag cpython-310 vs pyvenv.cfg version 3.12.3",
+            "inspect_elf (links libtorch_python.so)",
+            "scan_strings"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "aurius/sglang-glm53-flash-rtxpr6000@sha256:6f7838f4d8b8b2b51153290b8fe77a4d69ea2c78ee80a025193fcb7998656637",
+      "pulled_by_us": false,
+      "reference": "docker.io/aurius/sglang-glm53-flash-rtxpr6000:sm120-moe-tuned-v1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

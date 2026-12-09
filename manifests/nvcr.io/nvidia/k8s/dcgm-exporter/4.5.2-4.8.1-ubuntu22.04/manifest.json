@@ -1,0 +1,194 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nv-hostengine (NVIDIA DCGM 4.5.2 host engine)",
+        "arch": "amd64",
+        "binary": "/usr/bin/nv-hostengine",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdcgm.so.4",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Prebuilt NVIDIA Debian packages (dpkg): datacenter-gpu-manager-4-core + datacenter-gpu-manager-4-proprietary, GCC-built C/C++",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, NEEDED includes libdcgm.so.4, RPATH $ORIGIN:$ORIGIN/../lib/x86_64-linux-gnu",
+            "/var/lib/dpkg/info/datacenter-gpu-manager-4-core.list and datacenter-gpu-manager-4-proprietary.list present",
+            "libdcgm.so.4.5.2 + libdcgmmodule{health,policy,profiling,diag,sysmon,nvswitch,introspect,config}.so.4.5.2 in /usr/lib/x86_64-linux-gnu",
+            "scan_strings on dcgmi: 'GCC: (GNU)', version '4.5.2'",
+            "no fatbin/embedded device code in nv-hostengine or libdcgm"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dcgm-exporter",
+        "arch": "amd64",
+        "binary": "/usr/bin/dcgm-exporter",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go1.24), cgo against DCGM bindings; shipped in NVIDIA dcgm-exporter container image 4.5.2-4.8.1-ubuntu22.04",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libc.so.6] only, no RPATH/RUNPATH, no fatbin/device code",
+            "scan_strings: 'go1.24', 'GOARCH', 'GOAMD64', 'CGO_ENABLED'",
+            "scan_strings: module paths github.com/NVIDIA/dcgm-exporter/cmd/dcgm-exporter and internal/pkg/{dcgmprovider,nvmlprovider,devicewatcher,...}; version string '4.8.1'",
+            "scan_strings: runtime dlopen targets 'libdcgm.so.4' (with '%s not found' message) and 'libnvidia-ml.so.1' -> GPU libs resolved at runtime, not at link time",
+            "entrypoint /usr/local/dcgm/dcgm-exporter-entrypoint.sh execs /usr/bin/dcgm-exporter; capability check done in internal/pkg/capabilities"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nvvs (DCGM validation suite)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/datacenter-gpu-manager-4/nvvs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libdcgm.so.4",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Prebuilt NVIDIA Debian package datacenter-gpu-manager-4 (GCC)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, NEEDED libdcgm.so.4, RPATH $ORIGIN:$ORIGIN/../lib/x86_64-linux-gnu:$ORIGIN/../../lib:$ORIGIN/../amd64",
+            "plugins dir contains only 'cudaless' variants (libEud.so.4.5.2, libpluginCommon.so.4.5.2) - no CUDA-linked plugin shipped",
+            "DcgmProfTesterKernels.ptx present (PTX source text, not an ELF fatbin)",
+            "no fatbin/device code section in nvvs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib/x86_64-linux-gnu",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dcgmi (NVIDIA DCGM 4.5.2 CLI)",
+        "arch": "amd64",
+        "binary": "/usr/bin/dcgmi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdcgm.so.4",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Prebuilt NVIDIA Debian package datacenter-gpu-manager-4-core (GCC)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, NEEDED libdcgm.so.4, RPATH $ORIGIN:$ORIGIN/../lib/x86_64-linux-gnu",
+            "scan_strings: 'GCC: (GNU)' and version token '4.5.2'",
+            "dpkg list /var/lib/dpkg/info/datacenter-gpu-manager-4-core.list",
+            "no device code / fatbin sections"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/k8s/dcgm-exporter@sha256:17e9d49093f2d86d90260eec3c07b18b3f78fc5eadef3c8ab26a24fa5a9c1b2c",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/k8s/dcgm-exporter:4.5.2-4.8.1-ubuntu22.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

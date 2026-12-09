@@ -1,0 +1,187 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TorchVision",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libtorchvision.so.1.0",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.12",
+          "libc10_cuda.so",
+          "libpng16.so.16",
+          "libjpeg.so.62",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.12",
+          "libstdc++.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake C++ extension (source tree /opt/pytorch/vision)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libcudart.so.12 + libtorch_cuda.so, .nv_fatbin present",
+            "soname libtorchvision.so.1",
+            "/opt/pytorch/vision source tree present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/lib/python3.12/dist-packages/torch/lib",
+          "/usr/local/lib/python3.12/dist-packages/torchvision/"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libmpi.so.40",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6"
+        ],
+        "provenance": {
+          "build_system": "make/setup.py (NGC source tree at /opt/pytorch/pytorch/Makefile)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtorch_cuda.so: libcudart.so.12, libnccl.so.2, libmpi.so.40, libucp/libucs/libucc",
+            "torch/version.py: __version__=2.8.0a0+5228986c39.nv25.06, cuda=12.9, hip=None",
+            "detect_provenance /opt/pytorch/pytorch -> Makefile",
+            "scan_strings: sm_75..sm_120 gencode targets"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Torch-TensorRT",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch_tensorrt/lib/libtorchtrt.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin.so.10",
+          "libnvinfer.so.10",
+          "libcudart.so.12",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libtorch_global_deps.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6"
+        ],
+        "provenance": {
+          "build_system": "Bazel (distinct from the PyTorch make/setup.py build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libnvinfer.so.10 + libcudart.so.12, no .nv_fatbin",
+            "Bazel runfiles paths in RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinferplugin___Ulib_Sx86_U64-linux-gnu",
+          "$ORIGIN/libtorchtrt.so.runfiles/_main/_solib_k8/_U_A_A_Umain~_Urepo_Urules~tensorrt_S_S_Cnvinfer_Ulib___Ulib_Sx86_U64-linux-gnu",
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~cuda_S_S_Ccudart___Ulib64",
+          "$ORIGIN/../../_solib_k8/_U_A_A_Umain~_Urepo_Urules~libtorch_S_S_Ctorch___Ulib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/jschless/ml-dev-env@sha256:d447bc686733e4af97161d0ec77dbfd8dbfd6da3b5e9c7c21cd948d5bda19cc2",
+      "pulled_by_us": false,
+      "reference": "quay.io/jschless/ml-dev-env:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

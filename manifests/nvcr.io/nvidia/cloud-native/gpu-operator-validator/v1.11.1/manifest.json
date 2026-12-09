@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nvidia-validator (GPU Operator validator control-plane tool)",
+        "arch": "amd64",
+        "binary": "/usr/bin/nvidia-validator",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (statically linked, cgo-minimal; 47MB single binary)",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.17.13 (go1.13. string also present)",
+          "evidence": [
+            "scan_strings: go1.17.13, gpu-operator",
+            "inspect_elf NEEDED only libpthread/libc, no CUDA/MPI/fabric libs",
+            "inspect_elf device_code: empty (no fatbin)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CUDA vectorAdd (CUDA sample, GPU validation workload)",
+        "arch": "amd64",
+        "binary": "/usr/bin/vectorAdd",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "nvcc (CUDA samples makefile), detect_provenance on /usr/bin inconclusive",
+          "compiler": "nvcc + GCC",
+          "compiler_version": "GCC 8.5.0 20210514 (Red Hat 8.5.0-4); also GCC 6.3.1 20170216 fragment from CUDA toolkit objects",
+          "evidence": [
+            "inspect_elf NEEDED has no libcudart/libcuda",
+            "inspect_elf device_code: .nvFatBinSegment, .nv_fatbin",
+            "scan_strings: sm_86, compute_86, cudart, vectorAdd"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.28",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "8.6"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/cloud-native/gpu-operator-validator@sha256:10d825ccbfcf87f8c74f841fa89ae345f2d381fb47a5b2b31f61b72ebbbb0915",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/cloud-native/gpu-operator-validator:v1.11.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

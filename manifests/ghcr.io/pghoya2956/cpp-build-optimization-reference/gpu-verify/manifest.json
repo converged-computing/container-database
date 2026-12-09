@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cbor",
+        "arch": "amd64",
+        "binary": "/app/cbor",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/spack metadata in image)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04); secondary GCC 6.3.1 20170216 (Red Hat) from CUDA-shipped static objects",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED has no libcudart/libamdhip64; device_code = .nvFatBinSegment, .nv_fatbin",
+            "scan_strings: libcudart_static, __cudaRegisterFatBinary, cudaLaunchKernel, cuda_runtime",
+            "scan_strings: sm_86",
+            "scan_strings: GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)",
+            "no MPI_Init / libfabric / libefa / nccl symbols -> single-node, no interconnect dependency",
+            "detect_provenance on /app and / returned no build-system metadata"
+          ],
+          "flags": [
+            "-O1"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/pghoya2956/cpp-build-optimization-reference@sha256:3d3067f8e491bc4384c412acdbb1ba81411cfefe24ad0155491d2f65ddce9be2",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/pghoya2956/cpp-build-optimization-reference:gpu-verify",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

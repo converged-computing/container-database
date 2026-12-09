@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rccl-tests",
+        "arch": "amd64",
+        "binary": "/opt/rccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libmpi.so.40",
+          "librccl.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (rccl-tests Makefile, hipify-based ROCm port of nccl-tests)",
+          "compiler": "hipcc / AMD clang",
+          "compiler_version": "clang version 22.0.0 (ROCm 7.2.4 LLVM at /opt/rocm-7.2.4/lib/llvm)",
+          "evidence": [
+            "/opt/rccl-tests/build/src/git_version.cpp: rcclTestsGitHash = \"develop_deprecated:40b1b17\"",
+            "build tree with hipify/ and *.o objects next to *_perf executables (classic rccl-tests Makefile layout)",
+            "DWARF paths reference /rccl-tests/src and /opt/rocm-7.2.4/lib/llvm/lib/clang/22/include",
+            "librccl.so.1 resolves to /opt/rocm-7.2.4/lib/librccl.so.1.0.70204 (RCCL from ROCm 7.2.4)",
+            "libmpi.so.40 resolves to /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6 = Open MPI 4.1.x distro package (libopen-rte/libopen-pal, ompi_mpi symbols, mca modules incl. btl_openib, pml_ucx, mtl_ofi)",
+            "RDMA/InfiniBand path available via rdma-core libibverbs.so.1.14.50.0 and UCX libucp.so.0; no RCCL net plugin (librccl-net/libnccl-net) present, so RCCL uses built-in IB verbs transport",
+            "sibling binaries all_gather/all_reduce/all_reduce_bias/alltoall/alltoallv/broadcast/gather/hypercube/reduce/reduce_scatter/scatter/sendrecv_perf have identical linkage and device code -> single build variant"
+          ],
+          "flags": [
+            "MPI=1 (libmpi.so.40 linked, MPI_Init symbol present)",
+            "--offload-arch=gfx942 (amdgcn-amd-amdhsa--gfx942 in .hip_fatbin)"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/azure/aks-rdma-infiniband/rccl-tests@sha256:c1c963274e542a356a672bbcf49a70db6c3164d67d52a3b64ad60d9581367a7a",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/azure/aks-rdma-infiniband/rccl-tests:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,156 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CuPy GPU logistic-regression classifier (/app/Classification_withGPU_CuPY.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/cupy/_core/core.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcuda.so.1",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcudart.so.11.0",
+          "libcublas.so.11",
+          "libcufft.so.10",
+          "libcurand.so.10",
+          "libcusparse.so.11",
+          "libnvrtc.so.11.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux, built under /opt/pyenv/versions/3.8.11)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: FROM nvidia/cuda:11.3.1-devel-ubuntu20.04; pip3 install -r requirements.txt",
+            "/app/requirements.txt lists cupy-cuda11x",
+            "dist-info dir cupy_cuda11x-12.3.0.dist-info",
+            "DT_NEEDED libcudart.so.11.0/libcublas.so.11/libnvrtc.so.11.2 read from ELF",
+            "DT_RPATH /opt/pyenv/versions/3.8.11/lib indicates upstream wheel build host",
+            "/usr/local/cuda-11.3 toolkit + /usr/local/cuda-11.3/compat/libcuda.so.1 present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/pyenv/versions/3.8.11/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Numba CUDA logistic-regression classifier (/app/Classification_withGPU_Numba.py) - container default CMD",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/numba/cuda/cudadrv/_extras.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile CMD runs Classification_withGPU_Numba.py",
+            "/app/Classification_withGPU_Numba.py uses 'from numba import cuda', @cuda.jit, cuda.to_device",
+            "numba-0.58.1.dist-info, llvmlite-0.41.1.dist-info",
+            "_extras.so DT_NEEDED only libpthread/libc - no link-time CUDA dependency",
+            "libcuda.so.1 loaded via ctypes dlopen at runtime: /usr/local/cuda-11.3/compat/libcuda.so.1 present",
+            "PTX JIT backend available: /usr/local/cuda-11.3/nvvm/lib64/libnvvm.so.4 + nvvm/libdevice",
+            "llvmlite/binding/libllvmlite.so links only libstdc++/libz (host JIT)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CPU-only scikit-learn logistic-regression classifier (/app/Classification_withoutGPU.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/sklearn/utils/_logistic_sigmoid.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp-a34b3233.so.1.0.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux, vendored libs in scikit_learn.libs / scipy.libs / numpy.libs)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Classification_withoutGPU.py uses sklearn.linear_model.LogisticRegression(n_jobs=...) only - no cuda/cupy import",
+            "scikit_learn-1.3.2.dist-info, numpy-1.24.4, scipy-1.10.1, pandas-2.0.3 dist-info present",
+            "DT_NEEDED libgomp-a34b3233.so.1.0.0 (vendored OpenMP) read from ELF",
+            "DT_RPATH $ORIGIN/../../scikit_learn.libs",
+            "no libcuda/libcudart/libamdhip64 in this build's linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../scikit_learn.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "rahulkrish28/numba_classgpu@sha256:9881e8bb95168b40b734ddce2f65fe700b50e6b950f0f72348e04fe9b977635d",
+      "pulled_by_us": false,
+      "reference": "docker.io/rahulkrish28/numba_classgpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

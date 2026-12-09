@@ -1,0 +1,158 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (ResNet-152 distributed training, torchrun/NCCL)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.8"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-f80c68d1.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.8",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/lib/python3.10/site-packages/torch/version.py: __version__='2.3.0', cuda='12.1', hip=None",
+            "conda pkg dir /opt/conda/pkgs/pytorch-2.3.0-py3.10_cuda12.1_cudnn8.9.2_0/ (hardlinked into env)",
+            "libtorch_cpu.so NEEDED libmkl_intel_lp64.so/libmkl_gnu_thread.so/libmkl_core.so -> Intel MKL BLAS (conda build)",
+            "cudnn 8 bundled in torch/lib (libcudnn.so.8 + cudnn_cnn/ops/adv)",
+            "no libnccl.so.2 in NEEDED and none in torch/lib, but internal NCCL symbols/env vars present (ncclCommInitRank, NCCL_BUFFSIZE, NCCL_WORK_FIFO_DEPTH) -> NCCL statically linked into libtorch_cuda.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (ResNet-152 distributed training, torchrun/NCCL)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcublaslt.so.11",
+            "libcudart.so.11.0",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.11.0",
+          "libcusparse.so.11",
+          "libcufft.so.10",
+          "libcusparseLt-f8b4a9fb.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.11",
+          "libcublasLt.so.11",
+          "libcudnn.so.8",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/dist-packages/torch/version.py: __version__='2.3.0+cu118', cuda='11.8', hip=None",
+            "RPATH points at pip nvidia/* wheel dirs (cublas, cudnn, nccl, nvtx) - classic manylinux wheel layout",
+            "NEEDED libnccl.so.2 resolved dynamically; /usr/local/lib/python3.10/dist-packages/nvidia/nccl/lib/libnccl.so.2 present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/pytorch-resnet-experiment@sha256:2c17e2bd1852a8ce17dd1753eed56878d508d1cdac341e7adc2916c25962ce41",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/pytorch-resnet-experiment:gpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

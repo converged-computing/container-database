@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AMGX (amgx_capi, single-process CUDA driver)",
+        "arch": "amd64",
+        "binary": "/opt/amgx/build/examples/amgx_capi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamgxsh.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake 3.23.1, CMAKE_BUILD_TYPE=Release (same build tree as MPI drivers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/amgx/build/CMakeCache.txt",
+            "ELF DT_NEEDED/DT_RUNPATH of amgx_capi and libamgxsh.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/pancakes/lib",
+          "/opt/amgx/build",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AMGX (amgx_mpi_capi, MPI+CUDA driver)",
+        "arch": "amd64",
+        "binary": "/opt/amgx/build/examples/amgx_mpi_capi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libamgxsh.so",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake 3.23.1 (Unix Makefiles), CMAKE_BUILD_TYPE=Release",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/amgx/build/CMakeCache.txt",
+            "/opt/amgx/build/Makefile",
+            "ELF DT_NEEDED/DT_RUNPATH of amgx_mpi_capi and libamgxsh.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/pancakes/lib",
+          "/opt/amgx/build",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-amgx@sha256:03bac94122872397ff63041bfe3ea71d78300e4b01720316955343623b50dd9c",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-amgx:flux-gpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,286 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PhysX 5.3.1 GPU runtime (SAPIEN GPU simulation backend)",
+        "arch": "amd64",
+        "binary": "/root/.sapien/physx/105.1-physx-5.3.1.patch0/libPhysXGpu_64.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt NVIDIA PhysX 5.3.1 binary, downloaded at image build time by sapien (physx.enable_gpu() step in Dockerfile)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED (no cudart)",
+            "scan_strings libcuda.so/cuInit/sm_*",
+            "Dockerfile RUN python -c 'physx.enable_gpu()'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ManiSkill3 / SAPIEN simulation engine (pysapien + libsapien)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.9/site-packages/sapien.libs/libsapien.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsvulkan2.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.41.2), manylinux2014_x86_64, cp39",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/rpath",
+            "scan_strings sm_*/compute_*/PhysX",
+            "sapien-3.0.0b1.dist-info/WHEEL",
+            "/workspace/ManiSkill/Dockerfile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../sapien.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fast_kinematics 0.2.2 (ManiSkill CUDA torch extension)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.9/site-packages/fast_kinematics.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libtorch_python.so",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "PyPI wheel built as a torch CUDA extension; stale absolute build rpaths leak the build host layout",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/rpath (/opt/_internal/cpython-3.10.13/.../torch/lib, /usr/local/cuda-12.4/targets/x86_64-linux/lib)",
+            "scan_strings sm_52/sm_61, GCC 10.2.1 Red Hat",
+            "mani_skill METADATA Requires-Dist: fast_kinematics==0.2.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/opt/_internal/cpython-3.10.13/lib/python3.10/site-packages/torch/lib",
+          "/usr/local/cuda-12.4/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 2.4.1+cu121 (RL training backend for ManiSkill experiments)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.9/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-f80c68d1.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "official PyPI manylinux wheel, installed via 'RUN pip install torch' in Dockerfile",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py __version__=2.4.1+cu121, cuda=12.1, hip=None",
+            "inspect_elf NEEDED/rpath",
+            "scan_strings sm_*/compute_*/-gencode",
+            "Dockerfile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SAPIEN simsense (CPU-only stereo depth sensor module)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.9/site-packages/sapien.libs/libsimsense-aecfe673.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bundled in sapien 3.0.0b1 manylinux wheel, auditwheel-mangled soname (-aecfe673)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED (no cudart) + device_code sections",
+            "loaded as a dependency of pysapien.cpython-39-x86_64-linux-gnu.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "dhbhatt/maniskill-experiments@sha256:1af19c117bb53b1e4a6dde8ca8e80195cbda1639bd5c8df90f3e99ba35f1cd45",
+      "pulled_by_us": false,
+      "reference": "docker.io/dhbhatt/maniskill-experiments:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,176 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "onnxruntime CUDA execution provider \u2014 wyoming-onnx-asr-gpu",
+        "arch": "amd64",
+        "binary": "/app/.venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublasLt.so.12",
+          "libcublas.so.12",
+          "libcurand.so.10",
+          "libcufft.so.11",
+          "libcudart.so.12",
+          "libcudnn.so.9",
+          "libdl.so.2",
+          "librt.so.1",
+          "libnvrtc.so.12",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "manylinux pip wheel (onnxruntime-gpu 1.22.0)",
+          "compiler": "GCC 12.2.1 (Red Hat devtoolset) host + nvcc CUDA 12.2",
+          "compiler_version": "",
+          "evidence": [
+            "build_and_package_info.py: cuda_version = '12.2'",
+            "inspect_elf NEEDED: libcudart.so.12, libcudnn.so.9, libcublas/libcublasLt.so.12, libcufft.so.11, libcurand.so.10, libnvrtc.so.12 => dynamic CUDA 12 runtime linkage",
+            "inspect_elf device_code: .nv_fatbin + .nvFatBinSegment present => embedded GPU kernels",
+            "scan_strings fatbin targets: sm_70, sm_75, sm_80, sm_86, sm_89, sm_90 (plus sm_30 PTX remnant)",
+            "CUDA deps bundled as pip wheels: /app/.venv/.../nvidia/{cuda_runtime,cudnn,cublas,cufft,curand,cuda_nvrtc,nvjitlink}/lib",
+            "verified present: nvidia/cuda_runtime/lib/libcudart.so.12, nvidia/cudnn/lib/libcudnn.so.9",
+            "no RPATH/RUNPATH on this plugin => resolved via LD_LIBRARY_PATH / preload of bundled nvidia wheel libs"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "onnxruntime TensorRT execution provider (shipped but non-loadable) \u2014 wyoming-onnx-asr-gpu",
+        "arch": "amd64",
+        "binary": "/app/.venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libdl.so.2",
+          "libnvinfer.so.10",
+          "libnvinfer_plugin.so.10",
+          "libnvonnxparser.so.10",
+          "libcudart.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "manylinux pip wheel (onnxruntime-gpu 1.22.0)",
+          "compiler": "GCC 12.2.1 (Red Hat devtoolset), CUDA 12.2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libnvinfer.so.10, libnvinfer_plugin.so.10, libnvonnxparser.so.10 => TensorRT 10 required",
+            "find / for 'libnvinfer.so*' returned NO results => TensorRT runtime is NOT present in the image",
+            "no .nv_fatbin section: this EP JIT-builds engines via TensorRT rather than shipping kernels",
+            "CUDA 12 deps (libcudart.so.12, libcudnn.so.9, libcublas.so.12) are satisfied by bundled nvidia wheels"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "onnxruntime (CPU execution provider core) \u2014 wyoming-onnx-asr",
+        "arch": "amd64",
+        "binary": "/app/.venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime.so.1.22.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "manylinux pip wheel (onnxruntime-gpu 1.22.0)",
+          "compiler": "GCC 12.2.1 20221121 (Red Hat 12.2.1-7)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info METADATA: Name onnxruntime-gpu, Version 1.22.0",
+            "build_and_package_info.py: package_name='onnxruntime-gpu', cuda_version='12.2'",
+            "strings: 'GCC: (GNU) 12.2.1 20221121 (Red Hat 12.2.1-7)' => manylinux/RHEL devtoolset build container",
+            "inspect_elf: no CUDA/HIP libs in NEEDED, no fatbin sections => pure CPU core",
+            "RUNPATH $ORIGIN for sibling provider plugins"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/tboby/wyoming-onnx-asr-gpu@sha256:9a68058c68cb4914d07dc1e5c204e510a0f09a0e20033f59317c65208583dc78",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/tboby/wyoming-onnx-asr-gpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,148 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "torchvision (CUDA ops extension used by safety-checker)",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.11/site-packages/torchvision/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream torchvision binary wheel, built in conda CI env)",
+          "compiler": "GCC 9.3.1 (Red Hat) / 4.8.5 manylinux",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/app-root/lib/python3.11/site-packages/torchvision-0.19.1+cu121.dist-info",
+            "stale CI RPATH /__w/_temp/conda_environment_10596667020/lib proves upstream GitHub-Actions conda build, not local compile",
+            "GCC: (GNU) 9.3.1 20200408 (Red Hat 9.3.1-2); GCC: (GNU) 4.8.5 (manylinux toolchain)",
+            "imported by safety_checker.py: torchvision.transforms.functional pil_to_tensor/to_pil_image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_10596667020/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch (safety-checker KServe inference service)",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-f80c68d1.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream PyTorch binary wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/app-root/lib/python3.11/site-packages/torch-2.4.1+cu121.dist-info",
+            "METADATA pins nvidia-cuda-runtime-cu12==12.1.105, nvidia-cudnn-cu12==9.1.0.70, nvidia-nccl-cu12==2.20.5",
+            "Containerfile: FROM quay.io/modh/odh-pytorch-notebook@sha256:aaf5efde...; pip install -r requirements.txt",
+            "requirements.txt: kserve==0.12.1, diffusers==0.32.2, transformers==4.49.0, accelerate>=0.26.0",
+            "ENTRYPOINT [\"python\", \"-m\", \"safety_checker\"]"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.4"
+    },
+    "reproduce": {
+      "digest": "quay.io/rh-aiservices-bu/safety-checker@sha256:550199759ff8db87a733e91dcaf4ff0c6d0ebc3fd4a184e1b20925a91a7fe1ab",
+      "pulled_by_us": false,
+      "reference": "quay.io/rh-aiservices-bu/safety-checker:custom-0.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

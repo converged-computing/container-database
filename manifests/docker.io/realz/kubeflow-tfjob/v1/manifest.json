@@ -1,0 +1,173 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Horovod 0.28.1+nv23.10 (TensorFlow op library, CUDA + Open MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/horovod/tensorflow/mpi_lib.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libdl.so.2",
+          "libtensorflow_framework.so.2",
+          "_pywrap_tensorflow_internal.so",
+          "libtensorflow_cc.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake extension build from source tree /opt/tensorflow/horovod-source",
+          "compiler": "GCC 11.2.1 (Red Hat 11.2.1-9) + GCC 8.5.0; nvcc device code",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.10/dist-packages/horovod-0.28.1+nv23.10.dist-info",
+            "/opt/tensorflow/horovod-source",
+            "inspect_elf NEEDED libmpi.so.40"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "/usr/local/mpi/lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorFlow 2.13.0+nv23.10 (NVIDIA NGC build)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_cc.so.2",
+          "libtensorflow_framework.so.2",
+          "libnccl.so.2",
+          "libbfloat16.so.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (NVIDIA nvbuild.sh/bazel_build.sh wrappers)",
+          "compiler": "GCC 11.2.1 20220127 (Red Hat 11.2.1-9) + GCC 8.5.0 (Red Hat 8.5.0-18), nvcc device code",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/tensorflow/nvbuildopts",
+            "/opt/tensorflow/nvarch.sh",
+            "/opt/tensorflow/nvbuild.sh",
+            "/usr/local/lib/python3.10/dist-packages/tensorflow-2.13.0+nv23.10.dist-info"
+          ],
+          "flags": [
+            "-c opt",
+            "--cxxopt=-D_GLIBCXX_USE_CXX11_ABI=1",
+            "--java_runtime_version=remotejdk_11",
+            "--linkopt=-fuse-ld=lld"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../tsl/python/lib/core"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aws-ofi-nccl plugin (libnccl-net, EFA transport for NCCL)",
+        "arch": "amd64",
+        "binary": "/opt/aws-ofi-nccl/install/lib/libnccl-net.so.0.0.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhwloc.so.15",
+          "libfabric.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure + make, in-tree build at /opt/aws-ofi-nccl, installed to /opt/aws-ofi-nccl/install)",
+          "compiler": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/aws-ofi-nccl/config.log",
+            "/opt/aws-ofi-nccl/configure",
+            "/opt/aws-ofi-nccl/Makefile",
+            "/opt/aws-ofi-nccl/config.h",
+            "/opt/aws-ofi-nccl/src/.libs/libnccl-net.so.0.0.0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "realz/kubeflow-tfjob@sha256:a2858349ba0290105e921371b1d04a017df77daf4ce64a2c5bcb82c86898c3b0",
+      "pulled_by_us": false,
+      "reference": "docker.io/realz/kubeflow-tfjob:v1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

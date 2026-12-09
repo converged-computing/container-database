@@ -1,0 +1,154 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Numba 0.58.1 CUDA-JIT \u2014 GPU classification workload /app/Classification_withGPU_Numba.py",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/numba/cuda/cudadrv/_extras.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt manylinux binary)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.8/dist-packages/numba-0.58.1.dist-info",
+            "/app/requirements.txt lists 'numba'",
+            "/app/Classification_withGPU_Numba.py and /app/numba_gpu.yaml present",
+            "numba/cuda/cudadrv/_extras.so NEEDED = libpthread, libc only -> no compile-time CUDA linkage",
+            "numba/np/ufunc/omppool.so NEEDED libgomp.so.1.0.0 -> OpenMP CPU parallel backend",
+            "libnvvm present for runtime PTX generation: /usr/local/cuda-11.3/nvvm/lib64/libnvvm.so.4"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CuPy (cupy-cuda11x 12.3.0) \u2014 GPU classification workload /app/Classification_withGPU_CuPY.py",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/cupy/_core/core.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcuda.so.1",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcudart.so.11.0",
+          "libcublas.so.11",
+          "libcufft.so.10",
+          "libcurand.so.10",
+          "libcusparse.so.11",
+          "libnvrtc.so.11.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt binary, Cython/nvcc upstream CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.8/dist-packages/cupy_cuda11x-12.3.0.dist-info/METADATA: 'This is a CuPy wheel (precompiled binary) package for CUDA 11.2 ~ 11.x'",
+            "/app/requirements.txt lists 'cupy-cuda11x'",
+            "/app/Dockerfile: FROM nvidia/cuda:11.3.1-devel-ubuntu20.04; pip3 install -r requirements.txt",
+            "RPATH /opt/pyenv/versions/3.8.11/lib = upstream CuPy wheel build environment, not this image",
+            "CUDA 11.3 toolkit present: /usr/local/cuda-11.3/targets/x86_64-linux/lib/libcudart.so.11.0 satisfies libcudart.so.11.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/pyenv/versions/3.8.11/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "scikit-learn/NumPy CPU classification workload /app/Classification_withoutGPU.py",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/sklearn/_loss/_loss.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp-a34b3233.so.1.0.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt manylinux binary)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.8/dist-packages/scikit_learn-1.3.2.dist-info",
+            "/app/requirements.txt lists pandas, numpy, scikit-learn",
+            "/app/Classification_withoutGPU.py present (explicit no-GPU variant)",
+            "vendored OpenMP: libgomp-a34b3233.so.1.0.0 via RPATH $ORIGIN/../../scikit_learn.libs",
+            "vendored BLAS: /usr/local/lib/python3.8/dist-packages/numpy.libs/libopenblas64_p-r0-15028c96.3.21.so + libgfortran/libquadmath"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../scikit_learn.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "rahulkrish28/cupy_classgpu@sha256:8c742100da2757f9fc98c463ac3809703d0aed6188fb00ebb5cf58eb898637db",
+      "pulled_by_us": false,
+      "reference": "docker.io/rahulkrish28/cupy_classgpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

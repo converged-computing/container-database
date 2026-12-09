@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "cuda-vector-add (CUDA 8.0 sample vectorAdd)",
+        "arch": "amd64",
+        "binary": "/usr/local/cuda-8.0/samples/0_Simple/vectorAdd/vectorAdd",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/cuda-8.0/samples/0_Simple/vectorAdd/Makefile (NVCC := /usr/local/cuda-8.0/bin/nvcc -ccbin g++; gencode arch=compute_XX,code=sm_XX)",
+            "source /usr/local/cuda-8.0/samples/0_Simple/vectorAdd/vectorAdd.cu and object vectorAdd.o present",
+            "strings: sm_60, compute_60, 'cudart'",
+            "GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.4) 5.4.0 20160609 (host compiler)",
+            "duplicate copy at /usr/local/cuda-8.0/samples/bin/x86_64/linux/release/vectorAdd is the Makefile 'cp' install of the same build (identical linkage/device code)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "k8s.gcr.io/cuda-vector-add@sha256:0705cd690bc0abf54c0f0489d82bb846796586e9d087e9a93b5794576a456aea",
+      "pulled_by_us": false,
+      "reference": "k8s.gcr.io/cuda-vector-add:v0.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

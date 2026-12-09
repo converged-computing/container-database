@@ -1,0 +1,497 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "inspect_elf NEEDED: libcudart.so.12, libnccl.so.2, libmpi.so.40",
+            "scan_strings: 'nccl-tests', 'sm_100', 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0'",
+            "/opt/amazon/efa_installed_packages: openmpi40-aws_4.1.7-1"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "osu-micro-benchmarks (MPI, CUDA-enabled)",
+        "arch": "amd64",
+        "binary": "/infraforge/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libmpi.so.40",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "inspect_elf NEEDED: libcudart.so.12 + libcuda.so.1 => --enable-cuda",
+            "RUNPATH /opt/amazon/openmpi/lib + /usr/local/cuda/lib64",
+            "scan_strings: 'configure', 'sm_52', 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/infraforge/lib",
+          "/usr/local/cuda/lib64",
+          "/usr/local/cuda/lib",
+          "/opt/amazon/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "osu-micro-benchmarks (XCCL/NCCL collectives)",
+        "arch": "amd64",
+        "binary": "/infraforge/libexec/osu-micro-benchmarks/xccl/collective/osu_xccl_allreduce",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libnccl.so.2",
+          "libmpi.so.40",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "inspect_elf NEEDED adds libnccl.so.2 => --enable-xccl/nccl variant",
+            "RUNPATH /infraforge/lib resolves bundled libnccl.so.2.28.9",
+            "scan_strings: 'sm_52', GCC 13.3.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/infraforge/lib",
+          "/usr/local/cuda/lib64",
+          "/usr/local/cuda/lib",
+          "/opt/amazon/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nvshmem-perftest",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/perftest/device/pt-to-pt/shmem_put_bw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libnvshmem_host.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "nvcc + gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libnvshmem_host.so.3 + libcudart.so.12",
+            "device_code includes __nv_relfatbin (relocatable device code / NVSHMEM device library)",
+            "scan_strings: sm_60,sm_75,sm_80,sm_86,sm_89,sm_90,sm_100; NVSHMEM_CUDA_PATH, NVSHMEM_DISABLE_MNNVL",
+            "/infraforge/lib/libnvshmem_host.so.3.4.5 => NVSHMEM 3.4.5",
+            "transports present: nvshmem_transport_libfabric/ibgda/ibrc; bootstraps mpi/pmi/pmix/uid"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "libfabric-fabtests",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/fi_rdm_pingpong",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libfabric.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools",
+          "compiler": "gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libfabric.so.1 only, no CUDA/NCCL => CPU-only fabric test",
+            "EFA-specific tests present: fi_efa_info_test, fi_efa_rdma_checker, fi_efa_multi_ep_mt",
+            "/opt/amazon/efa_installed_packages: libfabric1-aws_2.3.1amzn1.0 (EFA provider)",
+            "/infraforge/share/fabtests present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "perftest (RDMA verbs benchmarks)",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/ib_send_bw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": true,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libibumad.so.3",
+          "libm.so.6",
+          "libmlx5.so.1",
+          "libefa.so.1",
+          "libhns.so.1",
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libpci.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools",
+          "compiler": "gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libefa.so.1 (AWS EFA direct verbs), libmlx5.so.1, libibverbs.so.1, librdmacm.so.1",
+            "no CUDA libs and no fatbin => CPU/RDMA-only build (no --enable-cuda)",
+            "/opt/amazon/efa_installed_packages: rdma-core_59.amzn0-1, libibverbs1_59.amzn0-1"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aws-ofi-nccl plugin tests",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/nccl_message_transfer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhwloc.so.15",
+          "libfabric.so.1",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (libtool .la files present)",
+          "compiler": "gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libfabric.so.1 + libmpi.so.40 + libhwloc.so.15; NO libcudart and NO fatbin => host-side plugin harness, dlopens CUDA at runtime",
+            "RUNPATH /opt/amazon/openmpi/lib",
+            "/infraforge/lib/libnccl-net-ofi.so + .la => aws-ofi-nccl built in-tree",
+            "/infraforge/share/aws-ofi-nccl present",
+            "/opt/amazon/efa_installed_packages: libnccl-ofi_1.17.1-1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/amazon/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nvbandwidth",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/nvbandwidth",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvidia-ml.so.1",
+          "libcuda.so.1",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "gcc 13.3.0 (plus GCC 8.5.0 Red Hat objects from prebuilt Boost/static deps)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libcuda.so.1 + libnvidia-ml.so.1 (NVML) + libmpi.so.40",
+            "device_code .nv_fatbin present => embedded GPU kernels",
+            "scan_strings: 'nvbandwidth', 'sm_52', 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0', 'GCC: (GNU) 8.5.0 20210514 (Red Hat 8.5.0-20)'",
+            "RUNPATH /opt/amazon/openmpi/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/amazon/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gdrcopy",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/gdrcopy_copybw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libgdrapi.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libcuda.so.1 (driver API only) + libgdrapi.so.2",
+            "no fatbin/.nv_fatbin => uses CUDA driver API, no embedded device kernels",
+            "/infraforge/lib/libgdrapi.so.2.5 => gdrcopy 2.5",
+            "requires host gdrdrv kernel module at runtime"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "IOR / mdtest (parallel I/O benchmarks)",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/ior",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools",
+          "compiler": "gcc 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libmpi.so.40 only, no GPU libs and no fatbin => CPU-only MPI-IO build",
+            "RUNPATH /opt/amazon/openmpi/lib (plus stale relative 'check/lib64' from build tree)",
+            "companions /infraforge/bin/mdtest, md-workbench; /infraforge/lib/libaiori.a"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "check/lib64",
+          "/opt/amazon/openmpi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "sockperf",
+        "arch": "amd64",
+        "binary": "/infraforge/bin/sockperf",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools",
+          "compiler": "g++ 13.3.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libstdc++/libm/libgcc_s/libc only => no MPI, no GPU, no RDMA; plain TCP/UDP socket benchmark",
+            "no device_code sections"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "public.ecr.aws/w7t9b2j0/infraforge@sha256:35dd6e801f77f60da2002966cad4ba05fde1995866943ce1f5bef1e9e9650b77",
+      "pulled_by_us": false,
+      "reference": "public.ecr.aws/w7t9b2j0/infraforge:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

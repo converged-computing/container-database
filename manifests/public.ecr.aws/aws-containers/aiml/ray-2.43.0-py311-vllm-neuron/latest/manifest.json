@@ -1,0 +1,220 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "aws-neuronx-tools: neuron-bench",
+        "arch": "amd64",
+        "binary": "/opt/aws/neuron/bin/neuron-bench",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libnrt.so.1",
+          "libresolv.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go1.22.4) with cgo",
+          "compiler": "gcc (cgo parts)",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.2 9.4.0",
+          "evidence": [
+            "ELF DT_RUNPATH=/opt/aws/neuron/lib, NEEDED libnrt.so.1 (AWS Neuron runtime) -> Trainium/Inferentia accelerator",
+            "strings: go1.22.4; build paths /opt/workspace/KaenaTools/.../cmd/neuron-bench/main.go",
+            "strings: GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0 (Ubuntu 20.04 base)",
+            "libnrt.so strings: /dev/neuron, NEURON_RT_VISIBLE_CORES, neuron-driver -> needs aws-neuronx-dkms driver + /dev/neuron* on host",
+            "libnrt supports trn1/trn2 and inf1/inf2 device families",
+            "no libcudart/libamdhip64 anywhere in image -> not a CUDA/ROCm build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/aws/neuron/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aws-neuronx-tools: neuron-profile",
+        "arch": "amd64",
+        "binary": "/opt/aws/neuron/bin/neuron-profile",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libnrt.so.1",
+          "libresolv.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go1.22.4) with cgo",
+          "compiler": "gcc (cgo parts)",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.2 9.4.0",
+          "evidence": [
+            "ELF NEEDED libnrt.so.1 with RUNPATH /opt/aws/neuron/lib -> requires Neuron device access for on-device profiling",
+            "strings: go1.22.4, build path /opt/workspace/build/KaenaProfilerFormat/KaenaProfilerFormat-2.25",
+            "no CUDA/HIP libraries linked"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/aws/neuron/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aws-neuronx-tools: neuron-ls",
+        "arch": "amd64",
+        "binary": "/opt/aws/neuron/bin/neuron-ls",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go1.22.4) with cgo",
+          "compiler": "gcc (cgo parts)",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.2 9.4.0",
+          "evidence": [
+            "ELF has no libnrt/CUDA/HIP linkage and no RUNPATH -> pure host/driver sysfs query tool, runs anywhere amd64",
+            "strings: go1.22.4, KaenaTools build tree"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aws-neuronx-tools: neuron-monitor",
+        "arch": "amd64",
+        "binary": "/opt/aws/neuron/bin/neuron-monitor",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (go1.22.4) with cgo",
+          "compiler": "gcc (cgo parts)",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.2 9.4.0",
+          "evidence": [
+            "ELF has no libnrt/CUDA/HIP linkage, no RUNPATH -> telemetry daemon reading driver interfaces",
+            "strings: go1.22.4",
+            "companion python helpers present (prometheus/cloudwatch) but no python interpreter or site-packages in image"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aws-neuronx-collectives (libnccom + EFA/libfabric net plugin)",
+        "arch": "amd64",
+        "binary": "/opt/aws/neuron/lib/libnccom-net.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": true,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhwloc.so.15",
+          "libfabric.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (libtool .la file present: libnccom-net.la)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 9.4.0-1ubuntu1~20.04.2 9.4.0",
+          "evidence": [
+            "ELF NEEDED libfabric.so.1 -> OFI/libfabric interconnect path; strings include efa, FI_, ofi -> AWS EFA provider",
+            "libfabric.so.1 is NOT present in the image (find for libfabric* returned nothing) -> must be injected from host EFA installer (/opt/amazon/efa) for multi-node runs",
+            "libhwloc.so.15 resolved in-image at /usr/lib/x86_64-linux-gnu/libhwloc.so.15.5.2",
+            "companion /opt/aws/neuron/lib/libnccom.so.2.25.65 NEEDED libnrt.so.1 -> collectives ride on Neuron devices",
+            "dpkg aws-neuronx-collectives version 2.25.65.0; libnccom_static.a also shipped for static linking",
+            "bin/default-slurm-setup.sh installs aws-neuronx-dkms/collectives/runtime-lib/tools and optionally the EFA installer -> Slurm multi-node Neuron cluster usage",
+            "no MPI library in image (no libmpi*.so found); nccom-test is a script driver only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "public.ecr.aws/aws-containers/aiml/ray-2.43.0-py311-vllm-neuron@sha256:756ee8a4ccfbe048862383553fb7bc05433a2a58902209a43e527e3ca6956e51",
+      "pulled_by_us": false,
+      "reference": "public.ecr.aws/aws-containers/aiml/ray-2.43.0-py311-vllm-neuron:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

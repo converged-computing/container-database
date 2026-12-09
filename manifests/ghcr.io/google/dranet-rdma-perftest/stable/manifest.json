@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (all_reduce_perf and collective benchmarks)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests Makefile, MPI=1)",
+          "compiler": "gcc/g++ 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04) + nvcc",
+          "compiler_version": "",
+          "evidence": [
+            "strings: nccl-tests, NCCL, 12.9.41, 2.26.5-era libnccl soname",
+            "NEEDED libnccl.so.2 + libcudart.so.12 => GPU-required build",
+            "NEEDED libmpi.so.40 => multi-node MPI-enabled build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "perftest (RDMA ib_* / raw_ethernet_* microbenchmarks)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ib_write_bw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": true,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmlx5.so.1",
+          "libefa.so.1",
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libpci.so.3",
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure)",
+          "compiler": "gcc",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "strings: perftest, configure, CUDA, sm_52",
+            "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)",
+            "NEEDED includes libcuda.so.1 + libcudart.so.12 => --use_cuda GPUDirect build",
+            "sibling binaries ib_*/raw_ethernet_* share identical linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/google/dranet-rdma-perftest@sha256:355378a97b4d051612c8c8476d5bc7ff03945569961231b88391d5a058adc3e6",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/google/dranet-rdma-perftest:stable",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

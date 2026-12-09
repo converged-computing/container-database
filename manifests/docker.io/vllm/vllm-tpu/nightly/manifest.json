@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/workspace/vllm/vllm/fs_io_C.abi3.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools editable install (PEP 660), no-build-isolation",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/tpu_inference/docker/Dockerfile: RUN VLLM_TARGET_DEVICE=\"tpu\" pip install --no-build-isolation -e .",
+            "/usr/local/lib/python3.12/site-packages/vllm-0.34.0rc1.dev1180+g4a1620a09.tpu.dist-info/{WHEEL,direct_url.json}",
+            "only compiled vLLM extensions present are fs_io_C.abi3.so and spinloop.abi3.so; no vllm/_C.*.so CUDA kernel module exists",
+            "torch is 2.10.0+cpu / torchvision 0.25.0+cpu (installed from download.pytorch.org/whl/cpu); torch/lib contains libtorch_cpu.so but NO libtorch_cuda.so",
+            "no libcudart*/libamdhip64* anywhere in the image (find / returned empty)",
+            "device capability comes from PJRT plugin libtpu 0.0.48 (/usr/local/lib/python3.12/site-packages/libtpu/libtpu.so, sets TPU_LIBRARY_PATH on import) plus jax/jaxlib 0.11.2",
+            "KV-transfer interconnect = NIXL 0.3.0 with bundled UCX plugin (nixl.libs/libplugin_UCX-*.so, libucp/libuct/libucs); no libfabric/libefa and no MPI runtime linked"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tpu-inference (vLLM TPU backend runtime / libtpu PJRT plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/libtpu/libtpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt wheels (pip) + pip editable install of tpu_inference source",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/site-packages/__editable___tpu_inference_0_0_0_finder.py MAPPING -> /workspace/tpu_inference/tpu_inference",
+            "/workspace/tpu_inference/docker/Dockerfile: COPY . . ; pip install -e .",
+            "/workspace/vllm/requirements/tpu.txt pins nixl==0.3.0 and tpu-inference",
+            "tpu_inference itself ships NO compiled extensions (find *.so under /workspace/tpu_inference = empty) - pure Python on JAX",
+            "jaxlib/_jax.so built by Bazel (RUNPATH $ORIGIN/../_solib_x86_64/..., *.runfiles) - prebuilt upstream wheel, amd64",
+            "libtpu.so links only libc/libm/libpthread/libdl/librt - self-contained; TPU reached via kernel driver node, no GPU userspace library needed",
+            "/usr/local/bin/tpu-info and xprof present (TPU introspection/profiling tooling)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.36",
+      "os_codename": "bookworm",
+      "os_id": "debian",
+      "os_version_id": "12"
+    },
+    "reproduce": {
+      "digest": "vllm/vllm-tpu@sha256:cadd0bcdad4dca4f83aea55d97a7afb9c9ff0ccbf12c1a8e3dedbf90bde5dd49",
+      "pulled_by_us": false,
+      "reference": "docker.io/vllm/vllm-tpu:nightly",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

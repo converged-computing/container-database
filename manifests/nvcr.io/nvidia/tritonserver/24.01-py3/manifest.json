@@ -1,0 +1,475 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Triton PyTorch (LibTorch) backend",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/pytorch/libtriton_pytorch.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtritonserver.so",
+          "libtorch.so",
+          "libtorchvision.so",
+          "libtorchtrt_runtime.so",
+          "libcudart.so.12",
+          "libcupti.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (NGC container build)",
+          "compiler": "gcc 11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtriton_pytorch.so NEEDED libcudart.so.12, libcupti.so.12",
+            "inspect_elf libtorch_cuda.so NEEDED libnccl.so.2, libmpi.so.40, libucp.so.0, libucs.so.0, libucc.so.1, libcublas/libcudnn",
+            "scan_strings sm_52..sm_90",
+            "find libfabric* -> [] (no OFI/EFA)",
+            "/opt/hpcx/VERSION = HPC-X v2.16, UCX 1.15.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tritonserver (Triton Inference Server 2.42.0 core)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/bin/tritonserver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libb64.so.0d",
+          "libz.so.1",
+          "libtritonserver.so",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (NVIDIA NGC container build)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 11.4.0-1ubuntu1~22.04",
+          "evidence": [
+            "/opt/tritonserver/TRITON_VERSION = 2.42.0",
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) in .comment",
+            "inspect_elf NEEDED libcudart.so.12",
+            "RUNPATH ${ORIGIN}/../lib -> /opt/tritonserver/lib/libtritonserver.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton TensorRT backend",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/tensorrt/libtriton_tensorrt.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtritonserver.so",
+          "libnvinfer.so.8",
+          "libnvinfer_plugin.so.8",
+          "libcudart.so.12",
+          "libcupti.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (NGC container build)",
+          "compiler": "gcc",
+          "compiler_version": "Ubuntu 11.4.0-1ubuntu1~22.04",
+          "evidence": [
+            "inspect_elf NEEDED libnvinfer.so.8 + libcudart.so.12",
+            "device_code sections .nv_fatbin/.nvFatBinSegment",
+            "scan_strings: sm_53, GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton ONNX Runtime backend (1.16.3, CUDA+TensorRT+OpenVINO EPs)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/onnxruntime/libtriton_onnxruntime.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtritonserver.so",
+          "libonnxruntime.so.1.16.3",
+          "libcudart.so.12",
+          "libcupti.so.12",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (NGC container build)",
+          "compiler": "gcc 11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libonnxruntime.so.1.16.3 + libcudart.so.12",
+            "sibling libonnxruntime_providers_cuda.so NEEDED libcublasLt.so.12/libcublas.so.12/libcudnn.so.8/libcufft.so.11/libcudart.so.12 with .nv_fatbin",
+            "libonnxruntime_providers_tensorrt.so and libonnxruntime_providers_openvino.so also present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton FIL backend (RAPIDS cuML forest inference)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/fil/libtriton_fil.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuml++.so",
+          "libtritonserver.so",
+          "libgomp.so.1",
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (NGC container build)",
+          "compiler": "gcc 11.4.0 + nvcc",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libcuml++.so, libcudart.so.12, libgomp.so.1 (OpenMP)",
+            "device_code .nv_fatbin present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton TensorFlow backend",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/tensorflow/libtriton_tensorflow.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtritonserver.so",
+          "libtensorflow_cc.so.2",
+          "libtensorflow_framework.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel (TensorFlow) packaged into Triton via cmake",
+          "compiler": "gcc 11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code .nv_fatbin/.nvFatBinSegment present (GPU kernels embedded)",
+            "CUDA runtime reached indirectly through libtensorflow_cc.so.2 (no direct libcudart NEEDED)",
+            "libtensorflow_cc.so.2 is 1.25 GB monolithic build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton OpenVINO backend (CPU-only variant)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/openvino/libtriton_openvino.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtritonserver.so",
+          "libopenvino.so.2300",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (NGC container build) against OpenVINO 2023.0.0",
+          "compiler": "gcc 11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NO libcudart/libamdhip64 in NEEDED",
+            "inspect_elf: device_code [] (no .nv_fatbin)",
+            "libopenvino.so.2023.0.0 + libopenvino_intel_cpu_plugin.so + libtbb.so.12 in same dir",
+            "plugins.xml present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton Python backend stub",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/python/triton_python_backend_stub",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libpython3.10.so.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (NGC container build)",
+          "compiler": "gcc 11.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libcudart.so.12 + libpython3.10.so.1.0",
+            "no embedded device code (kernels come from user Python/CUDA libs)",
+            "no RUNPATH set"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (non-MPI / single-process variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests upstream Makefile)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libnccl.so.2 + libcudart.so.12, NO libmpi",
+            "device_code .nv_fatbin present",
+            "RUNPATH $ORIGIN/verifiable matches nccl-tests layout; /usr/local/bin/verifiable dir exists",
+            "siblings: all_gather_perf, alltoall_perf, broadcast_perf, reduce_scatter_perf, sendrecv_perf, hypercube_perf"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (MPI variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests upstream Makefile, MPI=1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED libmpi.so.40 -> /opt/hpcx/ompi/lib/libmpi.so.40.30.5 (Open MPI, HPC-X v2.16)",
+            "find libmpi.so* -> only /opt/hpcx/ompi (single MPI in image)",
+            "find libfabric* -> [] : no OFI/EFA provider, UCX-only transport",
+            "/opt/hpcx/VERSION: UCX 1.15.0, hcoll 4.8, SHARP 3.4.1, nccl_rdma_sharp_plugin 2.4",
+            "device_code .nv_fatbin present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/tritonserver@sha256:3380720761045fc16ba3bcb96cfa54034531fc302df54ecac6b2a4deeab07bbd",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/tritonserver:24.01-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

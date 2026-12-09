@@ -1,0 +1,226 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "text-generation-inference (router)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/text-generation-router",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo (cargo-chef, --release --workspace --exclude benchmark)",
+          "compiler": "rustc 1.77 (lukemathwalker/cargo-chef:latest-rust-1.77-bookworm)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/optimum-tpu/text-generation-inference/docker/Dockerfile",
+            "inspect_elf NEEDED: libssl.so.3/libcrypto.so.3 (OpenSSL 3, Ubuntu 22.04 base)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "text-generation-inference (launcher)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/text-generation-launcher",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cargo (cargo-chef, --release --workspace --exclude benchmark)",
+          "compiler": "rustc 1.77 (lukemathwalker/cargo-chef:latest-rust-1.77-bookworm)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/optimum-tpu/text-generation-inference/docker/Dockerfile",
+            "/opt/optimum-tpu/Makefile TGI_VERSION",
+            "cargo/registry string in binary",
+            "inspect_elf NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch (bundled CUDA-enabled wheel, dependency of torch_xla)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-f80c68d1.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.8",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyPI manylinux PyTorch wheel (default CUDA 12 variant), installed by pip as dependency of torch-xla[tpu]",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libcudart.so.12, libcublas.so.12, libcudnn.so.8, libnccl.so.2",
+            "inspect_elf device_code: .nv_fatbin, .nvFatBinSegment",
+            "scan_strings sm_50..sm_90",
+            "rpath $ORIGIN/../../nvidia/*/lib with /usr/local/lib/python3.10/dist-packages/nvidia present (cublas, cudnn, nccl, cupti, nvrtc...)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "optimum-tpu / TGI model server (TPU backend, torch_xla)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/_XLAC.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libpython3.10.so.1.0",
+          "libcrypt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Bazel (runpath _solib_k8/_U@torch_S_S_C... and _XLAC.so.runfiles are Bazel artifacts) packaged as pip wheel torch_xla 2.3.0",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf runpath: $ORIGIN/torch_xla/lib, $ORIGIN/_XLAC.so.runfiles/__main__/_solib_k8/...",
+            "/usr/local/lib/python3.10/dist-packages/torch_xla-2.3.0.dist-info",
+            "libtpu.so strings: TPU v2/v3/v4/v5/v6, TPU_SKIP_MDS_QUERY",
+            "Dockerfile: pip install -e /opt/optimum-tpu -f https://storage.googleapis.com/libtpu-releases/index.html"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/_solib_k8/_U@torch_S_S_Clibc10___Ubuild_Slib",
+          "$ORIGIN/_XLAC.so.runfiles/__main__/_solib_k8/_U@torch_S_S_Clibc10___Ubuild_Slib",
+          "$ORIGIN/_solib_k8/_U@torch_S_S_Clibtorch___Ubuild_Slib",
+          "$ORIGIN/_solib_k8/_U@torch_S_S_Clibtorch_Ucpu___Ubuild_Slib",
+          "$ORIGIN/_solib_k8/_U@torch_S_S_Clibtorch_Upython___Ubuild_Slib",
+          "$ORIGIN/torch_xla/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "huggingface/optimum-tpu@sha256:a14bc918b78f08a93a88333fa9eb64784937196f978304d28eb40c7fb9e7ee17",
+      "pulled_by_us": false,
+      "reference": "docker.io/huggingface/optimum-tpu:v0.1.1-tgi",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

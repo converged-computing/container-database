@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Ray (ray core: raylet / gcs_server)",
+        "arch": "amd64",
+        "binary": "/home/ray/anaconda3/lib/python3.12/site-packages/ray/core/src/ray/raylet/raylet",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (via setuptools wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ray-2.49.1.dist-info/WHEEL: Generator setuptools (80.9.0), Root-Is-Purelib: false, Tag cp312-cp312-linux_x86_64",
+            "direct_url.json: file:///home/ray/ray-2.49.1-cp312-cp312-manylinux2014_x86_64.whl (prebuilt wheel pip-installed)",
+            "ray/_version.py: version 2.49.1, commit c057f1ea836f3e93f110e895029caa32136fc156",
+            "strings(raylet) contain 'bazel'",
+            "strings(raylet) GCC: (GNU) 4.8.5 (Red Hat 4.8.5-44) and 10.2.1 (Red Hat 10.2.1-11) -> manylinux2014 devtoolset build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CuPy (cupy-cuda12x) - GPU array/compute runtime in Ray GPU image",
+        "arch": "amd64",
+        "binary": "/home/ray/anaconda3/lib/python3.12/site-packages/cupy/cuda/thrust.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/nvcc wheel (upstream cupy-cuda12x binary wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "site-packages/cupy_cuda12x-13.1.0.dist-info present",
+            "RPATH /opt/pyenv/versions/3.12.0/lib -> built in CuPy's pyenv-based manylinux wheel builder, not in this image",
+            "inspect_elf: .nv_fatbin + .nvFatBinSegment present in cupy/cuda/thrust.so and cupy/cuda/cub.so -> embedded CUDA device code",
+            "strings: sm_90 / compute_90 device targets",
+            "strings: 'libcudart', 'cudaMalloc', 'CUDA Runtime' present but libcudart NOT in NEEDED -> statically linked CUDA runtime",
+            "GCC: (GNU) 7.3.1 / 6.3.1 / 4.8.5 (Red Hat) -> manylinux devtoolset host compiler",
+            "CUDA toolkit also present in image at /usr/local/cuda-12.1 (libcudart.so.12.1.105)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/pyenv/versions/3.12.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/rh-ee-mmisiura/ray@sha256:4be69371d0234b0b8bfa030b67f2b2c673242a321a2dcdadea2b043cb50ca934",
+      "pulled_by_us": false,
+      "reference": "quay.io/rh-ee-mmisiura/ray:latest-py312-gpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

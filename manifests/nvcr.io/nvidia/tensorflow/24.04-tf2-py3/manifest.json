@@ -1,0 +1,139 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Horovod for TensorFlow (distributed training, MPI+NCCL)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/horovod/tensorflow/mpi_lib.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libdl.so.2",
+          "libtensorflow_framework.so.2",
+          "_pywrap_tensorflow_internal.so",
+          "libtensorflow_cc.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools extension build from /opt/tensorflow/horovod-source, linked against the in-image TF 2.15 libs",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf mpi_lib...so NEEDED libmpi.so.40 + libnccl.so.2, RUNPATH /usr/local/mpi/lib:/usr/local/cuda/lib64",
+            "inspect_elf /usr/local/mpi/lib/libmpi.so.40 resolves to /opt/hpcx/ompi (RUNPATH /build-result/hpcx-v2.18-...)",
+            "read_text /opt/hpcx/VERSION"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/mpi/lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorFlow (NVIDIA NGC build, tf2 / v2.15.0)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/tensorflow/libtensorflow_cc.so.2",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libnccl.so.2",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (NVIDIA /opt/tensorflow/nvbuild.sh + bazel_build.sh, target tensorflow/tools/pip_package:build_pip_package)",
+          "compiler": "GCC 11.2.1 (Red Hat 11.2.1-9) host C++ with LLD 16.0.6 linker; nvcc device compile (GCC 8.5.0 also present)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH of libtensorflow_cc.so.2 and _pywrap_tensorflow_internal.so",
+            "scan_strings: GCC 11.2.1 / Linker LLD 16.0.6, sm_90, 2.15.0",
+            "read_text /opt/tensorflow/nvbuildopts, nvarch.sh, bazel_build.sh"
+          ],
+          "flags": [
+            "-c opt",
+            "--cxxopt=-D_GLIBCXX_USE_CXX11_ABI=1",
+            "--java_runtime_version=remotejdk_11",
+            "--linkopt=-fuse-ld=lld",
+            "--linkopt=-Wl,--emit-relocs",
+            "--config=v2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../_solib_local/",
+          "$ORIGIN/libtensorflow_cc.so.2.15.0.runfiles/org_tensorflow/_solib_local/",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../tensorrt"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/tensorflow@sha256:10074da085425b4523a9e74670dc9d3a2df97d0f0039733165d734da38a17f88",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/tensorflow:24.04-tf2-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

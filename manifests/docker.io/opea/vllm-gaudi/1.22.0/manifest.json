@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/habana_frameworks/torch/lib/libhabana_pytorch2_plugin.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhabana_pytorch_backend.so",
+          "libz.so.1",
+          "libpython3.10.so.1.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libhl_logger.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools (egg install, VLLM_TARGET_DEVICE=hpu)",
+          "compiler": "GCC (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "read_text /usr/local/bin/vllm entry script",
+            "inspect_elf on habana plugin, libtorch_cpu.so, libSynapse.so, libhcl.so",
+            "read_text torch/version.py, habana_frameworks/torch/version.py",
+            "read_text /opt/amazon/efa_installed_packages",
+            "scan_strings libSynapse.so -> gaudi2/gaudi3, /dev/accel"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "opea/vllm-gaudi@sha256:108b4a908ccd184d38794d3b046eba5073bab688264d00c6d5c4f39eedca5265",
+      "pulled_by_us": false,
+      "reference": "docker.io/opea/vllm-gaudi:1.22.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

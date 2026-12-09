@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.11.0",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc (CUDA 11.7, /usr/local/cuda) with -ccbin g++",
+          "compiler_version": "GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1)",
+          "evidence": [
+            "/opt/nccl-tests/Makefile",
+            "/opt/nccl-tests/src/Makefile",
+            "inspect_elf of /opt/nccl-tests/build/all_reduce_perf and alltoall_perf",
+            "inspect_elf of /opt/hpcx/ompi/lib/libmpi.so.40.30.5",
+            "scan_strings: sm_80, compute_80, GCC 9.4.0, hpcx, ompi"
+          ],
+          "flags": [
+            "-O3",
+            "-g",
+            "-std=c++11",
+            "-DMPI_SUPPORT"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "oguzpastirmaci/nccl-tests@sha256:dbe380b6d2aea24dfb4fd52f43db0e4db4b71d8600a341f5c48eb83d495e0354",
+      "pulled_by_us": false,
+      "reference": "docker.io/oguzpastirmaci/nccl-tests:cuda-11.7.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

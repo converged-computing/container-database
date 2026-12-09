@@ -1,0 +1,428 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SGLang (sgl-kernel common_ops, SM100 precise-math variant)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm100/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core + CMake/ninja (sglang-kernel wheel)",
+          "compiler": "GCC 13.3.1 host / nvcc CUDA 13",
+          "compiler_version": "",
+          "evidence": [
+            "sgl_kernel/load_utils.py _load_architecture_specific_ops()",
+            "scan_strings shows sm_120a present",
+            "inspect_elf NEEDED/device_code"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (sgl-kernel common_ops, SM90 fast-math variant)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/sm90/common_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core + CMake/ninja (sglang-kernel wheel)",
+          "compiler": "GCC 13.3.1 host / nvcc CUDA 13 (GCC 8.5.0 also present in device-stub objects)",
+          "compiler_version": "",
+          "evidence": [
+            "sglang_kernel-0.4.9.dist-info/METADATA: Requires-Dist torch==2.14.1, Environment :: GPU :: NVIDIA CUDA",
+            "docker/muse_spark/muse-spark.Dockerfile: pip install --no-deps sglang-kernel==0.4.9",
+            "scan_strings sm_ targets",
+            "inspect_elf NEEDED/device_code"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (sgl-kernel flash_ops - FlashAttention AOT kernels)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/flash_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core + CMake/ninja (sglang-kernel wheel)",
+          "compiler": "nvcc CUDA 13 / GCC 13.3.1",
+          "compiler_version": "",
+          "evidence": [
+            "1.12 GB .so dominated by .nv_fatbin (AOT multi-arch FlashAttention instantiations)",
+            "inspect_elf: dynamically linked libcudart.so.13 + libcuda.so.1 + fatbin sections present"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (sgl-kernel flashmla_ops - FlashMLA kernels)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/sgl_kernel/flashmla_ops.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libnvrtc.so.13",
+          "libc10_cuda.so",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "scikit-build-core + CMake/ninja (sglang-kernel wheel)",
+          "compiler": "nvcc CUDA 13 / GCC 13.3.1",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings: sm_90a, sm_100f, sm_103a",
+            "inspect_elf NEEDED + fatbin sections"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (DeepGEMM - Muse Spark patched rebuild)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/deep_gemm/_C.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtvm_ffi.so",
+          "libcudart.so.13",
+          "libcublasLt.so.13",
+          "libcublas.so.13",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libc10.so",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "build_sgl_deep_gemm.sh (CMake) in-image from source, then pip install --no-deps --force-reinstall dist/sgl_deep_gemm-*.whl",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "docker/muse_spark/muse-spark.Dockerfile: git clone sgl-project/DeepGEMM, checkout cbe1727eacd9ad704795584ce1421dd1f5a8d67e, apply_deep_gemm_patches.sh, build_sgl_deep_gemm.sh with MAX_JOBS=16",
+            "dist-info: sgl_deep_gemm-0.2.1.post1+muse.cbe1727",
+            "inspect_elf: no fatbin sections -> DeepJIT runtime compilation (needs libnvrtc/nvcc at run time), host side links libcudart.so.13 + cuBLAS 13"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang (DeepEP expert-parallel backend)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/deep_ep/_C.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.13",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libcuda.so.1",
+          "libnvshmem_host.so.3",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream manylinux wheel (sgl-deep-ep)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Dockerfile: pip install sgl-deep-ep==0.1.2.post1",
+            "sgl_deep_ep-0.1.2.post1.dist-info present",
+            "RUNPATH points at the wheel-builder's /opt/python/cp312-cp312 site-packages (not relocated)",
+            "inspect_elf: libnvshmem_host.so.3 + libnccl.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/python/cp312-cp312/lib/python3.12/site-packages/nvidia/nvshmem/lib",
+          "/opt/python/cp312-cp312/lib/python3.12/site-packages/nvidia/nccl/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Mooncake Transfer Engine (SGLang KV-cache disaggregation, RDMA build)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/lib/python3.12/site-packages/mooncake/transfer_engine_bench",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libyaml-cpp-2ec4b324.so.0.7.0",
+          "libibverbs.so.1",
+          "libgflags-8aee0f6c.so.2.1.2",
+          "libnuma.so.1",
+          "libasio-d08c9e24.so",
+          "libglog-6ed04f2c.so.0.0.0",
+          "libpthread.so.0",
+          "libjsoncpp-4b349785.so.1.8.4",
+          "libetcd_wrapper-0b032a94.so",
+          "libcurl.so.4",
+          "libcuda.so.1",
+          "libcudart.so.13",
+          "libdl.so.2",
+          "librt.so.1",
+          "libmlx5.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "auditwheel-repaired manylinux wheel (mooncake-transfer-engine, CUDA 13 flavour)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RPATH $ORIGIN/../mooncake_transfer_engine_cuda13.libs (auditwheel mangled vendored deps)",
+            "inspect_elf: libibverbs.so.1 + libmlx5.so.1 -> native RDMA verbs over Mellanox/NVIDIA ConnectX",
+            "no libfabric / libefa -> NOT an AWS EFA build",
+            "libcuda.so.1 + libcudart.so.13 for GPUDirect registration; no fatbin sections (host-only code)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../mooncake_transfer_engine_cuda13.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SGLang Model Gateway / Router (Rust, CPU-only)",
+        "arch": "amd64",
+        "binary": "/opt/sglang/bin/sgl-model-gateway",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Cargo (Rust) - source tree /sgl-workspace/sglang-muse-spark/sgl-model-gateway and /rust, docker/sgl-router.Dockerfile",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED only libgcc_s.so.1, libm.so.6, libc.so.6 - no libcudart/libcuda/libamdhip64, no MPI, no libibverbs",
+            "no .nv_fatbin / .nvFatBinSegment sections",
+            "statically linked Rust deps (42 MB ET_DYN PIE)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "aurius/sglang-muse-spark-rtxpro6000@sha256:e069c8f50ed08105f3320be5389c98dc59f328c6fe80ae055fd161d7e29010ee",
+      "pulled_by_us": false,
+      "reference": "docker.io/aurius/sglang-muse-spark-rtxpro6000:10182026",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

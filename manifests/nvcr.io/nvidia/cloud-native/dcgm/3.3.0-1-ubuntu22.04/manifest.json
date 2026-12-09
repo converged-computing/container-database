@@ -1,0 +1,301 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NVIDIA DCGM (dcgmi CLI)",
+        "arch": "amd64",
+        "binary": "/usr/bin/dcgmi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdcgm.so.3",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) datacenter-gpu-manager 3.3.0-1, ubuntu22.04 base",
+          "compiler": "GCC (GNU)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: only libdcgm.so.3 beyond libc",
+            "scan_strings dcgmi: 3.3.0, x86_64-linux-gnu, GCC: (GNU)",
+            "dpkg info files for datacenter-gpu-manager"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA Validation Suite (nvvs diagnostic driver)",
+        "arch": "amd64",
+        "binary": "/usr/share/nvidia-validation-suite/nvvs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libdcgm.so.3",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) datacenter-gpu-manager 3.3.0-1",
+          "compiler": "GCC (GNU) 11.2.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcuda in NEEDED, no fatbin",
+            "plugin trees /usr/share/nvidia-validation-suite/plugins/{cuda10,cuda11,cuda12} dlopened at runtime",
+            "rpath includes $ORIGIN/../amd64 typical of NVVS layout"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../lib/x86_64-linux-gnu",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA DCGM (nv-hostengine daemon)",
+        "arch": "amd64",
+        "binary": "/usr/bin/nv-hostengine",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdcgm.so.3",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) datacenter-gpu-manager 3.3.0-1, ubuntu22.04 base",
+          "compiler": "GCC (GNU) 11.2.0 per .comment in sibling DCGM libs",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/info/datacenter-gpu-manager.list present",
+            "/var/lib/dpkg/info/datacenter-gpu-manager.postinst creates nvidia-dcgm service user",
+            "libdcgm.so.3.3.0 strings: 3.3.0, Release",
+            "detect_provenance on /usr/bin found no source build system -> binary distro package"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DCGM ProfTester (CUDA 10 variant)",
+        "arch": "amd64",
+        "binary": "/usr/bin/dcgmproftester10",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libcuda.so.1",
+          "libpthread.so.0",
+          "libdcgm_cublas_proxy10.so",
+          "libdcgm.so.3",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) datacenter-gpu-manager 3.3.0-1, built against CUDA 10 toolkit (legacy; toolkit not shipped)",
+          "compiler": "GCC (GNU); cuda10 plugin set shows mixed GCC 11.2.0 / GCC 6.3.1 (Red Hat) comment records",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libcuda.so.1 + libdcgm_cublas_proxy10.so",
+            "libdcgm_cublas_proxy10.so device_code: .nvFatBinSegment, .nv_fatbin",
+            "plugins/cuda10/libDiagnostic.so.3.3.0 -> libdcgm_cublas_proxy10.so",
+            "sm_30 string seen in plugin set (legacy SM target)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DCGM ProfTester (CUDA 12 variant)",
+        "arch": "amd64",
+        "binary": "/usr/bin/dcgmproftester12",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libcuda.so.1",
+          "libpthread.so.0",
+          "libdcgm_cublas_proxy12.so",
+          "libdcgm.so.3",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) datacenter-gpu-manager 3.3.0-1, CUDA 12 toolkit (/usr/local/cuda-12.2 in image)",
+          "compiler": "GCC (GNU)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libcuda.so.1 (CUDA driver API) + libdcgm_cublas_proxy12.so",
+            "libdcgm_cublas_proxy12.so device_code: .nvFatBinSegment, .nv_fatbin",
+            "/usr/local/cuda-12.2 present",
+            "plugins/cuda12/DcgmProfTesterKernels.ptx ships JIT kernels"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DCGM ProfTester (CUDA 11 variant)",
+        "arch": "amd64",
+        "binary": "/usr/bin/dcgmproftester11",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libcuda.so.1",
+          "libpthread.so.0",
+          "libdcgm_cublas_proxy11.so",
+          "libdcgm.so.3",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Debian package (dpkg) datacenter-gpu-manager 3.3.0-1, built against CUDA 11 toolkit (toolkit not shipped in image)",
+          "compiler": "GCC (GNU)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libcuda.so.1 + libdcgm_cublas_proxy11.so",
+            "libdcgm_cublas_proxy11.so device_code: .nvFatBinSegment, .nv_fatbin",
+            "parallel plugin tree /usr/share/nvidia-validation-suite/plugins/cuda11 with libDiagnostic.so -> libdcgm_cublas_proxy11.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/cloud-native/dcgm@sha256:94f174ff85df928345256cca838788d4fd5ccc608d0d601d596b155d19456c13",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/cloud-native/dcgm:3.3.0-1-ubuntu22.04",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

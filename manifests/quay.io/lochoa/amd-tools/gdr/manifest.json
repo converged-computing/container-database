@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perftest (ib_* / raw_ethernet_* RDMA benchmarks) \u2014 CPU-only distro build",
+        "arch": "amd64",
+        "binary": "/usr/bin/ib_write_bw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": true,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmlx5.so.1",
+          "libefa.so.1",
+          "libhns.so.1",
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libpci.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro RPM package (perftest, '.el9' release tag embedded; version string 25.10.0)",
+          "compiler": "gcc (RHEL 9 toolchain)",
+          "compiler_version": "",
+          "evidence": [],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "perftest (ib_* RDMA benchmarks) \u2014 ROCm/HIP GPUDirect build",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ib_write_bw",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": true,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libamdhip64.so.7",
+          "libhsa-runtime64.so.1",
+          "libm.so.6",
+          "libmlx5.so.1",
+          "libefa.so.1",
+          "libhns.so.1",
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libpci.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (configure; 'src/perftest' and 'configure' strings embedded)",
+          "compiler": "gcc",
+          "compiler_version": "11.5.0 20240719 (Red Hat 11.5.0-14/-15)",
+          "evidence": [],
+          "flags": [
+            "-O3",
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "/opt/rocm/lib64",
+          "/opt/rocm/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "centos",
+      "os_version_id": "9"
+    },
+    "reproduce": {
+      "digest": "quay.io/lochoa/amd-tools@sha256:f577c0b107ba0f57e6ba7f4af46039470195cb03c0221583db8fdd788558efd1",
+      "pulled_by_us": false,
+      "reference": "quay.io/lochoa/amd-tools:gdr",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

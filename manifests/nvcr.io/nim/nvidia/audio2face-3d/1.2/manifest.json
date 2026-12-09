@@ -1,0 +1,221 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Audio2Face-3D inference core (libaudio2face.so, TensorRT/CUDA)",
+        "arch": "amd64",
+        "binary": "/usr/lib/libaudio2face.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin.so.10",
+          "libcublas.so.12",
+          "libcudart.so.12",
+          "libnvinfer.so.10",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Omniverse/Conan-based toolchain (externals/conan-transition cache path embedded)",
+          "compiler": "clang 16.0.6 (NVIDIA Omniverse conan build) + GCC 11.4.0 objects",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libcudart.so.12, libcublas.so.12, libnvinfer.so.10, libnvinfer_plugin.so.10",
+            "device_code sections: .nv_fatbin, .nvFatBinSegment",
+            "scan_strings: 'clang version 16.0.6 (/builds/omniverse/externals/conan-transition/.../clang/16.0.6...)'",
+            "scan_strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0'",
+            "scan_strings sm targets: sm_35..sm_90, compute_90 (PTX fallback)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Audio2Face-3D NIM pipeline (a2f_pipeline.run)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/a2f_pipeline.run",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvdsgst_helper.so",
+          "libgstapp-1.0.so.0",
+          "libgstreamer-1.0.so.0",
+          "libgobject-2.0.so.0",
+          "libglib-2.0.so.0",
+          "liba2f_tools.so",
+          "libyaml-cpp.so.0.7",
+          "libcurl-gnutls.so.4",
+          "libfmt.so.8",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (prebuilt NIM artifact, no CMakeCache/spack present)",
+          "compiler": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings .comment: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)'",
+            "DT_RUNPATH /opt/nvidia/deepstream/deepstream-7.1/lib/",
+            "strings: deepstream-7.1, audio2face",
+            "glibc symbol versions up to GLIBC_2.34 => Ubuntu 22.04 base"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/nvidia/deepstream/deepstream-7.1/lib/ (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Riva ASR Triton backend (libriva_asr.so) - CUDA 11 Bazel build",
+        "arch": "amd64",
+        "binary": "/opt/riva/lib/libriva_asr.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtritonserver.so",
+          "libnvidia-ml.so.1",
+          "libcudart.so.11.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Bazel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "DT_RUNPATH contains Bazel _solib_local mangled paths: $ORIGIN/../../../_solib_local/_U@cuda_Ucudart_S_S_Ccuda_Ucudart___Ucuda_Ucudart_Slib64",
+            "NEEDED libcudart.so.11.0 and libnvidia-ml.so.1 (NVML, from cuda_nvml stubs)",
+            "companion CPU-only backends present: /opt/riva/backends/libtriton_riva_asr_decoder_cpu.so, libtriton_riva_asr_features.so, libtriton_riva_asr_vad.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../_solib_local/_U@libtriton_Userver_S_S_Clibtriton_Userver___Ulibtriton_Userver_Slib",
+          "$ORIGIN/../../../_solib_local/_U@cuda_Unvml_S_S_Ccuda_Unvml___Ucuda_Unvml_Slib64_Sstubs",
+          "$ORIGIN/../../../_solib_local/_U@cuda_Ucudart_S_S_Ccuda_Ucudart___Ucuda_Ucudart_Slib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton Inference Server 2.49.0 (model serving runtime)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/bin/tritonserver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libb64.so.0d",
+          "libz.so.1",
+          "libtritonserver.so",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA Triton release build (CMake-based upstream; no cache files shipped)",
+          "compiler": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/tritonserver/TRITON_VERSION = 2.49.0",
+            "inspect_elf NEEDED libcudart.so.12 (direct CUDA runtime linkage)",
+            "libtritonserver.so NEEDED: libcudart.so.12, libdcgm.so.3, libnuma.so.1",
+            "GPU backend /opt/tritonserver/backends/tensorrt/libtriton_tensorrt.so NEEDED libnvinfer.so.10 + libcudart.so.12 with .nv_fatbin device code",
+            "scan_strings .comment: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}/../lib (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nim/nvidia/audio2face-3d@sha256:04c8446727d4e2a51263919836f47bc42011457285c23049dc5daff6c1202e89",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nim/nvidia/audio2face-3d:1.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

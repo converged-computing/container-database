@@ -1,0 +1,455 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NVIDIA DCGM (nv-hostengine daemon)",
+        "arch": "amd64",
+        "binary": "/usr/bin/nv-hostengine",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdcgm.so.4",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg)",
+          "compiler": "GCC 14.3.0 / mold 2.40.4",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart/libcuda in NEEDED",
+            "libdcgm.so.4.7.0 strings contain libnvidia-ml.so.1 / libnvidia-ml.so (dlopen of NVML)",
+            "module libs loaded from /usr/libexec/datacenter-gpu-manager-4 via libdcgm RPATH $ORIGIN/../../libexec/datacenter-gpu-manager-4"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA DCGM (dcgmi client)",
+        "arch": "amd64",
+        "binary": "/usr/bin/dcgmi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdcgm.so.4",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg)",
+          "compiler": "GCC 14.3.0, linked with mold 2.40.4",
+          "compiler_version": "",
+          "evidence": [
+            "/var/lib/dpkg/status: Package: datacenter-gpu-manager-4-core, Version: 1:4.7.0-1",
+            "/var/lib/dpkg/info/datacenter-gpu-manager-4-core.list",
+            "strings /usr/bin/dcgmi: 'GCC: (GNU) 14.3.0', 'mold 2.40.4', version 4.7.0",
+            "/entrypoint.sh runs nv-hostengine -b 127.0.0.1 then dcgmi diag -r ... -j"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA DCGM diagnostic plugins (CUDA 11 variant)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/datacenter-gpu-manager-4/plugins/cuda11/libDiagnostic.so.4.7.0",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcublaslt.so.11",
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpluginCommon.so.4",
+          "libdcgm.so.4",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcuda.so.1",
+          "libcublas.so.11",
+          "libcublasLt.so.11",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg)",
+          "compiler": "GCC 14.3.0 / mold 2.40.4 (CUDA host objects also show GCC 8.5.0 Red Hat from NVIDIA toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "dpkg: datacenter-gpu-manager-4-cuda11, datacenter-gpu-manager-4-cuda11-cublas (1:4.7.0-1)",
+            "inspect_elf NEEDED: libcuda.so.1, libcublas.so.11, libcublasLt.so.11",
+            "peer binaries: BwChecker_11, libMemory/libMemtest/libPcie/libTargetedPower/libTargetedStress cuda11 set",
+            "/usr/bin/dcgmproftester11 NEEDED libcublas.so.11 + libcuda.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../cudaless",
+          "$ORIGIN/../../../../lib/x86_64-linux-gnu",
+          "$ORIGIN/../../../amd64",
+          "$ORIGIN/../../cuda11/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA DCGM diagnostics (nvvs validation-suite executor)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/datacenter-gpu-manager-4/nvvs",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libdcgm.so.4",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg)",
+          "compiler": "GCC 14.3.0 / mold 2.40.4",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: CPU-only NEEDED set",
+            "sibling dirs plugins/{cuda11,cuda12,cuda13,cudaless} hold the CUDA-version-specific test plugins it dlopens",
+            "/usr/libexec/datacenter-gpu-manager-4/plugins/cudaless/libpluginCommon.so.4.7.0 also CPU-only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib/x86_64-linux-gnu",
+          "$ORIGIN/../amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA DCGM diagnostic plugins (CUDA 13 variant)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/datacenter-gpu-manager-4/plugins/cuda13/libDiagnostic.so.4.7.0",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpluginCommon.so.4",
+          "libdcgm.so.4",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcuda.so.1",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg)",
+          "compiler": "GCC 14.3.0 / mold 2.40.4",
+          "compiler_version": "",
+          "evidence": [
+            "dpkg: datacenter-gpu-manager-4-cuda13, -cuda13-cublas, -cuda13-curand, -cuda13-cusparselt, -cuda13-nccl (1:4.7.0-1)",
+            "inspect_elf NEEDED: libcuda.so.1, libcublas.so.13, libcublasLt.so.13",
+            "cuda13 dir additionally ships libRist.so.4 (test not present in cuda11/12 sets) and BwChecker_13"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../cudaless",
+          "$ORIGIN/../../../../lib/x86_64-linux-gnu",
+          "$ORIGIN/../../../amd64",
+          "$ORIGIN/../../cuda13/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA DCGM diagnostic plugins (CUDA 12 variant)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/datacenter-gpu-manager-4/plugins/cuda12/libDiagnostic.so.4.7.0",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpluginCommon.so.4",
+          "libdcgm.so.4",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libcuda.so.1",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg)",
+          "compiler": "GCC 14.3.0 / mold 2.40.4",
+          "compiler_version": "",
+          "evidence": [
+            "dpkg: datacenter-gpu-manager-4-cuda12, -cuda12-cublas, -cuda12-curand, -cuda12-cusparselt, -cuda12-nccl (1:4.7.0-1)",
+            "inspect_elf NEEDED: libcuda.so.1, libcublas.so.12, libcublasLt.so.12",
+            "bundled /usr/libexec/datacenter-gpu-manager-4/cuda12/lib: libcublas.so.12.9.2.10, libcublasLt.so.12.9.2.10, libcurand.so.10.3.10.19, libcusparseLt.so.0.8.1.1, libnccl.so.2.30.7",
+            "peer plugin libNcclTests.so.4 (multi-GPU NCCL test) and libNVBandwidth.so.4 in same dir",
+            "/usr/local/cuda-12.8 provides cuda-compat-12-8 forward-compat driver libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../cudaless",
+          "$ORIGIN/../../../../lib/x86_64-linux-gnu",
+          "$ORIGIN/../../../amd64",
+          "$ORIGIN/../../cuda12/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nvbandwidth (bundled with DCGM, CUDA 12 build)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/datacenter-gpu-manager-4/plugins/cuda12/nvbandwidth",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvidia-ml.so.1",
+          "libcuda.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg), statically linked CUDA runtime",
+          "compiler": "host objects show GCC 9.4.0 (Ubuntu 20.04) and GCC 8.5.0 (Red Hat 8.5) - NVIDIA-side build, nvcc device code embedded",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code: .nv_fatbin + .nvFatBinSegment present (embedded GPU kernels)",
+            "NEEDED has libcuda.so.1 + libnvidia-ml.so.1 but no libcudart -> static CUDA runtime",
+            "scan_strings sm_100/sm_101/sm_103/sm_120/sm_121 fatbin targets",
+            "no RPATH/RUNPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nvbandwidth (bundled with DCGM, CUDA 13 build)",
+        "arch": "amd64",
+        "binary": "/usr/libexec/datacenter-gpu-manager-4/plugins/cuda13/nvbandwidth",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvidia-ml.so.1",
+          "libcuda.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg), statically linked CUDA runtime",
+          "compiler": "NVIDIA-provided build (nvcc + GCC host compiler); no libcudart in NEEDED",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code: .nv_fatbin + .nvFatBinSegment",
+            "scan_strings fatbin targets sm_75 through sm_121 (Turing -> Blackwell/Rubin-class)",
+            "distinct binary size (3350808) vs cuda12 copy (3686680) -> separate build"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "dcgmproftester (CUDA 12 build)",
+        "arch": "amd64",
+        "binary": "/usr/bin/dcgmproftester12",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdcgm.so.4",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcuda.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "distro package (dpkg)",
+          "compiler": "GCC 14.3.0 / mold 2.40.4",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: libcuda.so.1 + libcublas.so.12/libcublasLt.so.12",
+            "RPATH points at bundled $ORIGIN/../libexec/datacenter-gpu-manager-4/cuda12/lib",
+            "kernels not embedded: loaded at runtime from /usr/libexec/datacenter-gpu-manager-4/DcgmProfTesterKernels.ptx (package datacenter-gpu-manager-4-dcgmproftesterkernels)",
+            "sibling builds /usr/bin/dcgmproftester11 (cublas.so.11) and /usr/bin/dcgmproftester13 (cublas.so.13) are the CUDA 11/13 equivalents"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib/x86_64-linux-gnu",
+          "$ORIGIN/../libexec/datacenter-gpu-manager-4/cuda12/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/do-fde/gpu-droplet-validation/dcgm-diag@sha256:24d7d28522684ee4d1951702669876925a61ba8b942ca77897c4f4020b174db3",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/do-fde/gpu-droplet-validation/dcgm-diag:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,319 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ollama (ggml CPU backend)",
+        "arch": "amd64",
+        "binary": "/home/yyx/opt/ollama/lib/ollama/libggml-cpu-haswell.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake/ggml (prebuilt in official ollama release tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "no CUDA/HIP/Vulkan library in NEEDED - pure CPU",
+            "no .nv_fatbin section",
+            "sibling microarch dispatch set: sse42, x64, sandybridge, haswell, skylakex, icelake, alderlake"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama",
+        "arch": "amd64",
+        "binary": "/home/yyx/opt/ollama/bin/ollama",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libresolv.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "go (prebuilt official release tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "Go runtime strings: go1.24",
+            "CGO_ and GGML_CUDA strings present in driver binary",
+            "tarball layout bin/ollama + lib/ollama (official linux-amd64 release)",
+            "detect_provenance found no build system, CMakeCache, or spack spec in image",
+            "no RPATH/RUNPATH; backends dlopen'd at runtime from lib/ollama"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama (ggml CUDA 12 backend)",
+        "arch": "amd64",
+        "binary": "/home/yyx/opt/ollama/lib/ollama/cuda_v12/libggml-cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.0",
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcuda.so.1",
+          "libcublasLt.so.12",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake/ggml + nvcc (prebuilt in official ollama release tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libcudart.so.12 + libcublas.so.12 + libcublasLt.so.12 (dynamic CUDA runtime)",
+            "NEEDED libcuda.so.1 -> requires NVIDIA driver injection at runtime",
+            "device code sections .nv_fatbin/.nvFatBinSegment present",
+            "fatbin arch strings sm_50..sm_120",
+            "'release 12.8' nvcc version string",
+            "CUDA 12.8 runtime libs vendored alongside in cuda_v12/"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama (ggml CUDA 13 backend)",
+        "arch": "amd64",
+        "binary": "/home/yyx/opt/ollama/lib/ollama/cuda_v13/libggml-cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.0",
+          "libcudart.so.13",
+          "libcublas.so.13",
+          "libcuda.so.1",
+          "libcublasLt.so.13",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake/ggml + nvcc (prebuilt in official ollama release tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libcudart.so.13 + libcublas.so.13 + libcublasLt.so.13 (dynamic CUDA 13 runtime)",
+            "NEEDED libcuda.so.1 -> requires NVIDIA driver injection at runtime",
+            "device code sections .nv_fatbin/.nvFatBinSegment present",
+            "arch strings not extractable (compressed fatbin); CUDA 13 drops pre-Volta so sm_75+ expected",
+            "CUDA 13 runtime libs vendored alongside in cuda_v13/"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama (ggml Vulkan backend)",
+        "arch": "amd64",
+        "binary": "/home/yyx/opt/ollama/lib/ollama/vulkan/libggml-vulkan.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.0",
+          "libvulkan.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake/ggml + glslc (prebuilt in official ollama release tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libvulkan.so.1 (vendored loader 1.4.321 in same dir)",
+            "no libcudart/libamdhip64 in NEEDED",
+            "no .nv_fatbin - GPU kernels are SPIR-V shaders embedded as data, not CUDA fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama (MLX CUDA 13 backend)",
+        "arch": "amd64",
+        "binary": "/home/yyx/opt/ollama/lib/ollama/mlx_cuda_v13/libmlx.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublaslt.so.13",
+            "libcuda.so.1",
+            "libcudnn.so.9",
+            "libcudnn_adv.so.9",
+            "libcudnn_cnn.so.9",
+            "libcudnn_engines_precompiled.so.9",
+            "libcudnn_engines_runtime_compiled.so.9",
+            "libcudnn_graph.so.9",
+            "libcudnn_heuristic.so.9",
+            "libcudnn_ops.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libopenblas.so.0",
+          "libnccl.so.2",
+          "libcublasLt.so.13",
+          "libnvrtc.so.13",
+          "libcuda.so.1",
+          "libm.so.6",
+          "librt.so.1",
+          "libcudnn.so.9",
+          "libcudnn_graph.so.9",
+          "libcudnn_engines_runtime_compiled.so.9",
+          "libcudnn_ops.so.9",
+          "libcudnn_cnn.so.9",
+          "libcudnn_adv.so.9",
+          "libcudnn_engines_precompiled.so.9",
+          "libcudnn_heuristic.so.9",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake/MLX + nvcc (prebuilt in official ollama release tarball)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "SONAME libmlx.so; NEEDED libcuda.so.1 + libcublasLt.so.13 + libnvrtc.so.13",
+            "cuDNN 9 split libs in NEEDED (graph/ops/cnn/adv/heuristic/engines)",
+            "NEEDED libnccl.so.2 -> multi-GPU collectives capable (single-node, no MPI in image)",
+            "device code sections .nv_fatbin/.nvFatBinSegment present",
+            "NEEDED libnvrtc.so.13 -> runtime JIT of kernels, with libnvrtc-builtins vendored",
+            "libopenblas.so.0 + libgfortran.so.5 vendored for CPU BLAS fallback",
+            "include/cccl headers shipped for NVRTC JIT compilation"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "rasin/apps@sha256:936df0fda93057b5e6025932eb91312162d1f85de4076c183ff9af05b339034e",
+      "pulled_by_us": false,
+      "reference": "docker.io/rasin/apps:conda",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

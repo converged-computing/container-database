@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rccl-tests",
+        "arch": "amd64",
+        "binary": "/rccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libmpi.so.40",
+          "librccl.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (rccl-tests Makefile/hipcc), built in /src/rccl-tests",
+          "compiler": "AMD clang (hipcc) 22.0.0git roc-7.2.1",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libamdhip64.so.7, libhsa-runtime64.so.1, librccl.so.1, libmpi.so.40",
+            "sections .hip_fatbin/.hipFatBinSegment present",
+            "strings: 'AMD clang version 22.0.0git ... roc-7.2.1', 'rocm-7.2.1', hipv4-amdgcn-amd-amdhsa--gfx942 etc.",
+            "sendrecv_perf and all_reduce_bias_perf have identical linkage -> single build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/do-fde/gpu-droplet-validation/rccl-tests-amd@sha256:f4ba98250f533ee2f537c148a4923c8da127a09433b9037559db313836e04c8c",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/do-fde/gpu-droplet-validation/rccl-tests-amd:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

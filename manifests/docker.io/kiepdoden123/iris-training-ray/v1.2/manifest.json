@@ -1,0 +1,162 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Ray core / raylet (distributed scheduler, Ray 2.46.0)",
+        "arch": "amd64",
+        "binary": "/home/ray/anaconda3/lib/python3.9/site-packages/ray/core/src/ray/raylet/raylet",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Bazel (upstream Ray) packaged as pip wheel",
+          "compiler": "GCC 10.2.1 (manylinux2014 devtoolset)",
+          "compiler_version": "",
+          "evidence": [
+            "ray-2.46.0.dist-info/WHEEL: Generator setuptools (75.8.0), Tag cp39-cp39-linux_x86_64",
+            "/home/ray/.whl/ray-2.46.0-cp39-cp39-manylinux2014_x86_64.whl and ray_cpp-2.46.0 wheel retained in image",
+            "scan_strings raylet: 'bazel', 'GCC: (GNU) 10.2.1'",
+            "inspect_elf: no device_code sections, no libcudart/libamdhip64 -> CPU-only control plane",
+            "inspect_elf /ray/_raylet.so: same, no GPU linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "XGBoost (Ray Train XGBoostTrainer backend, /home/ray/xgboost_train.py)",
+        "arch": "amd64",
+        "binary": "/home/ray/anaconda3/lib/python3.9/site-packages/xgboost/lib/libxgboost.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)",
+            "__nv_relfatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp-a34b3233.so.1.0.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (hatchling 1.21.0; CMake/nvcc upstream build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "xgboost-2.0.3.dist-info/WHEEL: Generator: hatchling 1.21.0, Tag py3-none-manylinux_2_17_x86_64",
+            "inspect_elf: .nv_fatbin/.nvFatBinSegment/__nv_relfatbin present -> embedded CUDA device code",
+            "inspect_elf: NO libcudart NEEDED -> CUDA runtime statically linked",
+            "scan_strings fatbin targets: sm_30, sm_50, sm_60, sm_70, sm_80, sm_90",
+            "scan_strings: USE_CUDA, cudart, nccl symbols present",
+            "RPATH $ORIGIN/../../xgboost.libs with bundled libgomp (OpenMP CPU parallelism)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../xgboost.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CuPy (CUDA 12.x array library, available to Ray workers)",
+        "arch": "amd64",
+        "binary": "/home/ray/anaconda3/lib/python3.9/site-packages/cupy/cuda/thrust.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.43.0), upstream nvcc build",
+          "compiler": "GCC 7.3.1 / 6.3.1 / 4.8.5 fragments (CUDA toolkit build)",
+          "compiler_version": "",
+          "evidence": [
+            "cupy_cuda12x-13.1.0.dist-info/WHEEL: Generator bdist_wheel (0.43.0), Tag cp39-cp39-linux_x86_64",
+            "inspect_elf thrust.so: .nv_fatbin/.nvFatBinSegment present; scan_strings shows sm_90/compute_90",
+            "inspect_elf cupy_backends/cuda/api/runtime.so: only libdl/libc NEEDED -> CUDA driver+runtime resolved by dlopen at runtime",
+            "inspect_elf cupy_backends/cuda/libs/nccl.so: NEEDED libnccl.so.2",
+            "stale build-host RPATH /opt/pyenv/versions/3.9.0/lib (not present in image)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/pyenv/versions/3.9.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "kiepdoden123/iris-training-ray@sha256:ce56a7d3937a1cc180069cbc725eb8eafd6123845c5074238c424ce0f5574ed0",
+      "pulled_by_us": false,
+      "reference": "docker.io/kiepdoden123/iris-training-ray:v1.2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "imint-ladder-crop-distill (model env: PyTorch 2.10.0+cu126 / terratorch crop-distill training+inference)",
+        "arch": "amd64",
+        "binary": "/opt/venvs/model/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel install into venv (not source-built in image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/provenance/runtime.json schema imint-crop-distill-runtime-v1; base_image python:3.11-slim@sha256:d1e9ca7c...",
+            "/opt/provenance/model-pip-freeze.txt: torch @ https://download.pytorch.org/whl/cu126/torch-2.10.0%2Bcu126-cp311-cp311-manylinux_2_28_x86_64.whl, torchvision 0.25.0+cu126, triton 3.6.0",
+            "nvidia-* CUDA 12.6 wheels bundled: cublas 12.6.4.1, cudnn 9.10.2.21, nccl 2.27.5, nvshmem 3.4.5, cusparselt 0.7.1",
+            "RPATH $ORIGIN/../../nvidia/*/lib resolves CUDA libs from pip wheels inside the venv",
+            "app code: /opt/imintengine (git_sha 01452302077b552bb1cd3ce945d1e6ddc504f80a), /opt/clay (f14e698...), /opt/CROMA (59505a6...)",
+            "ML stack: terratorch 1.2.11, torchgeo 0.8.1, lightning 2.6.5, claymodel 1.5.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "imint-ladder-crop-distill (scoring env: numpy/scipy/sklearn CPU scorer)",
+        "arch": "amd64",
+        "binary": "/opt/venvs/scoring/lib/python3.11/site-packages/scipy.libs/libscipy_openblas-68440149.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libgfortran-040039e1-0352e75f.so.5.0.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel install into separate venv (not source-built in image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/provenance/runtime.json environments.scoring -> /opt/venvs/scoring/bin/python (CPython 3.11.16)",
+            "/opt/provenance/scoring-pip-freeze.txt: numpy 1.26.4, scipy 1.15.2, scikit-learn 1.5.1, pandas 2.2.2, pyarrow 17.0.0, joblib 1.6.0, cloudpickle 3.1.2 - no torch, no nvidia-* wheels",
+            "scipy ships bundled libscipy_openblas (vendored OpenBLAS + libgfortran) with RPATH $ORIGIN",
+            "sklearn/_loss ELF needs only libm/libc; no libcudart, libamdhip64, libmpi, libfabric",
+            "find for lib{mpi,fabric,efa,ibverbs,amdhip64}* over / returned empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/tobiasedman/imint-ladder-crop-distill@sha256:7f6e95ca4baf314925a1e01becfaed3918978e2383b7fe513358321ba1977e23",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/tobiasedman/imint-ladder-crop-distill:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

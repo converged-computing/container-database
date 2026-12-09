@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gpumonitor (System and GPU Monitor v0.1, monitor.py -> InfluxDB)",
+        "arch": "amd64",
+        "binary": "/usr/bin/python3.10 (entrypoint script /workspace/monitor.py)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libexpat.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/dist-packages (interpreted Python app; no compiled app code)",
+          "compiler": "none for app code; CPython 3.10 from Ubuntu 22.04 jammy packages",
+          "compiler_version": "",
+          "evidence": [
+            "/workspace/monitor.py (4982 B) shebang #!/usr/bin/python3, author header 'Gather System and GPU data and store in InfluxDB'",
+            "GPU data obtained by subprocess call to /usr/bin/nvidia-smi --query-gpu=utilization.gpu,temperature.gpu,power.draw,memory.used,memory.total (no CUDA API linkage)",
+            "nvidia-smi NOT present in image: find /usr -name nvidia-smi returned []; must be injected by NVIDIA container runtime",
+            "Python deps installed as wheels in /usr/local/lib/python3.10/dist-packages: psutil 7.0.0, influxdb 5.3.2, pandas 2.2.3, numpy 2.2.6, matplotlib 3.10.3",
+            "/usr/local/lib/python3.10/dist-packages/psutil/_psutil_linux.abi3.so -> NEEDED libpthread.so.0, libc.so.6; device_code []",
+            "CUDA toolkit present but unused by app: /usr/local/cuda-12.8/bin/nvcc, libcudart.so.12.8.90 (SONAME libcudart.so.12), stub libnvidia-ml.so",
+            "No MPI (no libmpi/libopen-pal), no libfabric/libefa, no libcudart/libamdhip64 in app linkage",
+            "Output artifacts written to /workspace/metrics (CSV + PNG), currently empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "wellflat/gpumonitor@sha256:b508ae404da43cb50263296f29694d42686b09415d20c3d87a99c79f0100b427",
+      "pulled_by_us": false,
+      "reference": "docker.io/wellflat/gpumonitor:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AMG (hypre-based algebraic multigrid proxy app)",
+        "arch": "amd64",
+        "binary": "/opt/AMG/test/amg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmpi.so.40",
+          "libgomp.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04) via mpicc wrapper",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/AMG/Makefile",
+            "/opt/AMG/Makefile.include",
+            "in-tree .o objects alongside binary (built from source in image)"
+          ],
+          "flags": [
+            "-O2",
+            "-fopenmp",
+            "-DTIMER_USE_MPI",
+            "-DHYPRE_USING_OPENMP",
+            "-DHYPRE_HOPSCOTCH",
+            "-DHYPRE_USING_PERSISTENT_COMM",
+            "-DHYPRE_BIGINT"
+          ]
+        },
+        "rpath": [
+          "/opt/hpcx-v2.19-gcc-mlnx_ofed-ubuntu22.04-cuda12-x86_64/hpcx-rebuild/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-amg@sha256:568f3b71cafe60537a44e04617d9bd6d5805501da210cf022e564ef3cfa8792d",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-amg:azure-hpc-gpu-ubuntu2204",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

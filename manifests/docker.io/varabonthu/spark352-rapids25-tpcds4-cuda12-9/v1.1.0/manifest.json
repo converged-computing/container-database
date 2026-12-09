@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TPC-DS kit data/query generator (dsdgen, dsqgen) - CPU-only",
+        "arch": "amd64",
+        "binary": "/opt/tpcds-kit/tools/dsdgen",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "in-container make build of the TPC-DS tools (gcc/Makefile; detect_provenance found no CMake/Spack metadata)",
+          "compiler": "GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "Source tree compiled in place: /opt/tpcds-kit/tools contains ~100 leftover .o objects (driver.o, scaling.o, w_store_sales.o, ...) alongside the linked executables dsdgen, dsqgen, mkheader, distcomp, checksum",
+            "/opt/tpcds-kit/.git present -> kit cloned from git then built",
+            "scan_strings dsdgen: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)' -> gcc 13.3 on Ubuntu 24.04 base",
+            "scan_strings dsdgen glibc versions: GLIBC_2.2.5/2.4/2.7/2.14/2.34 -> requires glibc >= 2.34",
+            "inspect_elf dsdgen: amd64 ET_DYN (PIE), interp /lib64/ld-linux-x86-64.so.2, NEEDED libm.so.6 + libc.so.6 only, no RPATH/RUNPATH, no fatbin/device code",
+            "identical linkage for /opt/tpcds-kit/tools/dsqgen and the installed copies /usr/local/bin/dsdgen and /usr/local/bin/dsqgen (re-inspected: same NEEDED libm/libc, no device code)",
+            "no CUDA, no MPI, no libfabric linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Apache Spark 3.5.2 + RAPIDS Accelerator for Apache Spark 25.12.0 (TPC-DS query runner, JVM/CUDA)",
+        "arch": "amd64",
+        "binary": "/usr/lib/jvm/java-17-openjdk-amd64/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libjli.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream binary distributions (no source build in image)",
+          "compiler": "OpenJDK 17 (java-17-openjdk-amd64) JVM runtime; Scala 2.12 jars",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/spark-3.5.2-bin-hadoop3/RELEASE: 'Spark 3.5.2 (git revision bb7846dd487) built for Hadoop 3.3.4; Build flags: -B -Pmesos -Pyarn -Pkubernetes -Psparkr -Pscala-2.12 -Phadoop-3 -Phive -Phive-thriftserver'",
+            "/opt/spark symlink target /opt/spark-3.5.2-bin-hadoop3",
+            "GPU plugin jar present: /opt/spark-3.5.2-bin-hadoop3/jars/rapids-4-spark_2.12-25.12.0.jar",
+            "scan_strings on plugin jar matched 'libcudf.so' and 'nvcomp' -> native GPU (libcudf) runtime is bundled INSIDE the jar and extracted at runtime; no libcudf.so exists on the filesystem (find '*cudf*' over / returned empty)",
+            "plugin jar carries Spark shim set incl. 'spark352' matching the installed Spark 3.5.2",
+            "Full CUDA 12.9 toolkit on image: /usr/local/cuda-12.9 with libcudart.so.12.9.37, libnvrtc.so.12.9.41, libcublas/libcusparse/libcufile (12.9)",
+            "GPU discovery hook /opt/sparkRapidsPlugin/getGpusResources.sh calls nvidia-smi and emits Spark gpu resource addresses",
+            "inspect_elf of java launcher: amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libz.so.1/libjli.so/libc.so.6, RPATH $ORIGIN:$ORIGIN/../lib, no fatbin",
+            "No MPI and no libfabric/libefa anywhere on image (find libmpi*/libfabric* empty) -> Spark netty/TCP shuffle only",
+            "/opt/spark-3.5.2-bin-hadoop3/conf/spark-defaults.conf sets only JDK17 --add-opens/--add-exports module flags"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "varabonthu/spark352-rapids25-tpcds4-cuda12-9@sha256:3c9f924abda83b5376ef58f419412faef396571a82ebfb2436a644a2538622f8",
+      "pulled_by_us": false,
+      "reference": "docker.io/varabonthu/spark352-rapids25-tpcds4-cuda12-9:v1.1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

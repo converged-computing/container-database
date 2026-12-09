@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "dbg-nvidia-smi (ChRIS fs plugin \"nvidia-smi-wrapper\", v1.0.10)",
+        "arch": "amd64",
+        "binary": "/opt/conda/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (Miniconda3 /opt/conda, conda-meta present) + pip-installed pure-Python plugin",
+          "compiler": "gcc (conda-forge gcc 10.3.0-16)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/conda-meta (detect_provenance -> conda)",
+            "strings in /opt/conda/bin/python3.10: 'GCC: (conda-forge gcc 10.3.0-16)', '-march=nocona'",
+            "/opt/conda/bin/nvidia-smi-wrapper is a #!/opt/conda/bin/python3.10 console script importing nvwrapper:main",
+            "/opt/conda/lib/python3.10/site-packages/nvwrapper.py (chris_plugin, min_gpu_limit=1, subprocess calls 'nvidia-smi')",
+            "/opt/conda/lib/python3.10/site-packages/dbg_nvidia_smi-1.0.10.dist-info/METADATA (Name: dbg-nvidia-smi, Version 1.0.10, FNNDSC, requires chris-plugin==0.0.17)",
+            "base image is nvidia/cuda 11.6: /usr/local/cuda-11.6/targets/x86_64-linux/lib/libcudart.so.11.6.55, libOpenCL.so.1, /usr/local/cuda-11.6/compat/libcuda.so.510.47.03 + libnvidia-ptxjitcompiler/libnvidia-nvvm",
+            "no nvidia-smi binary in the image (find '*smi*' kind=elf over / returned nothing) -> tool is injected by NVIDIA Container Toolkit at runtime",
+            "no CUDA/HIP-linked native extension modules: the only .so files in site-packages are pycosat, _cffi_backend, brotli, ruamel_yaml, conda_package_handling, cryptography _openssl/_rust"
+          ],
+          "flags": [
+            "-march=nocona",
+            "-march=x86-64",
+            "-O2/-O3 (generic x86-64 tuning, no AVX-512/arch-specific opts)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "fnndsc/dbg-nvidia-smi@sha256:5098e22dde4412eb9b4519750371f566a6c63860024a878e4cb085507b534ec5",
+      "pulled_by_us": false,
+      "reference": "docker.io/fnndsc/dbg-nvidia-smi:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

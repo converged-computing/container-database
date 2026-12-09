@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AutoDock-GPU analysis tool (adgpu_analysis, v1.5.3, CPU/host-only TOOLMODE build)",
+        "arch": "amd64",
+        "binary": "/home/AutoDock-GPU/bin/adgpu_analysis",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (Makefile.Cuda 'otool' target)",
+          "compiler": "g++",
+          "compiler_version": "GCC: (Ubuntu 7.5.0-3ubuntu1~18.04)",
+          "evidence": [
+            "/home/AutoDock-GPU/Makefile.Cuda otool rule",
+            "ELF has no libcudart and no .nv_fatbin"
+          ],
+          "flags": "-std=c++11 -O3 -DTOOLMODE (host sources only, no CUDA include/link)"
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AutoDock-GPU (autodock_gpu_64wi, v1.5.3, CUDA build, 64 work-items)",
+        "arch": "amd64",
+        "binary": "/home/AutoDock-GPU/bin/autodock_gpu_64wi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.11.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (Makefile.Cuda, targets 'kernels' + 'odock')",
+          "compiler": "g++ / nvcc",
+          "compiler_version": "GCC: (Ubuntu 7.5.0-3ubuntu1~18.04)",
+          "evidence": [
+            "/home/AutoDock-GPU/Makefile",
+            "/home/AutoDock-GPU/Makefile.Cuda",
+            "/home/AutoDock-GPU/kernels.o",
+            "/home/AutoDock-GPU/BASE_VERSION",
+            "ELF DT_RUNPATH=/usr/local/cuda/lib64"
+          ],
+          "flags": "CONFIG=RELEASE -> -O3, nvcc -use_fast_math -std=c++11, DEVICE=GPU, NUMWI=64 (-DN64WI)"
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "raijenki/autodock@sha256:e5613fa6b27966a37ed52ac59d26e47378c62a123229f2e7e9ff6a515a9223da",
+      "pulled_by_us": false,
+      "reference": "docker.io/raijenki/autodock:1.5.3-gpu2",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

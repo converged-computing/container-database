@@ -1,0 +1,268 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PyTorch (CUDA build, dependency runtime of TaskAnnotator)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcublaslt.so.11",
+            "libcudart.so.11.0",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.11.0",
+          "libcusparse.so.11",
+          "libcurand.so.10",
+          "libnvToolsExt.so.1",
+          "libcudnn.so.8",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libcufft.so.10",
+          "libcublas.so.11",
+          "libcublasLt.so.11",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream pip wheel from download.pytorch.org (not built in image)",
+          "compiler": "GCC 9.3.1 (per libc10_cuda.so .comment)",
+          "compiler_version": "",
+          "evidence": "torch/version.py: __version__='2.0.0+cu117', cuda='11.7', hip=None, git_version='c263bd43e8e8502d4726643bc6fd046f0130ac0e'; torch-2.0.0.dist-info present",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TaskAnnotator (concept) - ManiSkill MPM differentiable solver",
+        "arch": "amd64",
+        "binary": "/root/TaskAnnotator/mpm/libmaniskill_mpm.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "manual nvcc invocation in Dockerfile (RUN layer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "docker/Dockerfile: 'RUN nvcc -O3 -Xptxas -O3,-v -ccbin=g++ --compiler-options -fPIC -shared /root/TaskAnnotator/mpm/csrc/integrator.cu -o /root/TaskAnnotator/mpm/libmaniskill_mpm.so'; strings show 'integrator' and 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0'",
+          "flags": [
+            "-O3",
+            "-Xptxas -O3,-v",
+            "-fPIC",
+            "-shared"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "chamferdist (CUDA extension)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.10/site-packages/chamferdist/_C.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CUDAExtension (nvcc + g++), locally compiled against in-image torch",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "chamferdist-1.0.0.dist-info; strings 'sm_61', 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0'; RPATH /opt/conda/lib",
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch3D (CUDA extension)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.10/site-packages/pytorch3d/_C.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CUDAExtension (nvcc + g++), locally compiled against the in-image torch",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "pytorch3d-0.7.3.dist-info; strings 'sm_61' and 'GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0'; RPATH /opt/conda/lib indicates local build, not the py39_cu113 prebuilt wheel referenced in the Dockerfile",
+          "flags": []
+        },
+        "rpath": [
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SAPIEN robotics simulator (Vulkan renderer + PhysX, python binding)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.10/site-packages/sapien/core/pysapien.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsapien.so",
+          "libsimsense-5ece081d.so",
+          "libglfw-0cd31295.so.3.3",
+          "libpinocchio-ccf635d3.so.2.5.6",
+          "libboost_filesystem-1a4c92f0.so.1.69.0",
+          "libboost_serialization-d59e3d34.so.1.69.0",
+          "libboost_system-d843c643.so.1.69.0",
+          "liburdfdom_model-710f1156.so.1.0",
+          "libpthread.so.0",
+          "libassimp-02de023d.so.5.2.0",
+          "libz-4e3ca1c7.so.1.2.7",
+          "librt.so.1",
+          "libdl.so.2",
+          "libktx-9535d08f.so.4.0.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp-a34b3233.so.1.0.0",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream manylinux2014 wheel from storage1.ucsd.edu/wheels/sapien-dev (auditwheel-vendored, see sapien.libs/ hash-suffixed sonames)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "sapien-2.0.0.dev20230405.dist-info; Dockerfile 'RUN pip install https://storage1.ucsd.edu/wheels/sapien-dev/sapien-...-manylinux2014_x86_64.whl'; bundled sapien/vulkan_library/libvulkan.so.1.3.224",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../sapien.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "hzaskywalker/taskannotator@sha256:0e633de1d5cb0e6bf057b295da0b6d619115a459af0e1e44b0947f27158e5b8c",
+      "pulled_by_us": false,
+      "reference": "docker.io/hzaskywalker/taskannotator:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

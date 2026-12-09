@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "OSU Micro-Benchmarks 5.8 (MPI, CUDA-enabled)",
+        "arch": "amd64",
+        "binary": "/opt/osu-benchmark/build.openmpi/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libcuda.so.1",
+          "libmpi.so.40",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools + make (configure/config.log in /opt/osu-benchmark/build.openmpi)",
+          "compiler": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04) via mpicc wrapper",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/osu-benchmark/build.openmpi/config.log",
+            "/opt/osu-benchmark/Makefile (BENCH_VERSION 5.8)",
+            "ELF NEEDED/RUNPATH",
+            ".nv_fatbin section strings sm_52"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64",
+          "/usr/local/cuda/lib",
+          "/usr/local/pancakes/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-osu-gpu@sha256:9224d8f8a996af8c9426cba73de1f4a46290538a442e46b295378097a4bbd3c7",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-osu-gpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

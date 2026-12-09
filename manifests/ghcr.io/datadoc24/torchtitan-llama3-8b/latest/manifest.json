@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Transformer Engine (FP8 CUDA extension used by torchtitan)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/transformer_engine/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.13",
+          "libcudart.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt in NGC PyTorch container (pip dist-packages)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libcudart.so.13/libcublasLt.so.13/libcudnn.so.9 with .nv_fatbin device code",
+            "companion python ext transformer_engine_torch.cpython-312-x86_64-linux-gnu.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchtitan (Llama 3 8B) \u2014 PyTorch CUDA build",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libcurand.so.10",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libdl.so.2",
+          "librt.so.1",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NGC NVIDIA PyTorch container (prebuilt), torchtitan installed from git via setuptools/pip",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtorch_cuda.so: NEEDED libcudart.so.13 + .nv_fatbin device code",
+            "inspect_elf libtorch_cpu.so: NEEDED libmkl_*, libmpi.so.40, RUNPATH /opt/hpcx/ompi/lib",
+            "torch/version.py: __version__=2.11.0a0+...nv26.03, cuda='13.2', hip=None, rocm=None",
+            "torchtitan.egg-info/PKG-INFO: Version 0.2.1+git71517cf6",
+            "run_train.sh: torchrun --nproc_per_node=$NGPU, llama3_8b.toml config"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64",
+          "/opt/python/v/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/datadoc24/torchtitan-llama3-8b@sha256:a6d02606d51fb332748144b68878ca2d42555a75bf2e2eb9a31cf1674b92aba6",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/datadoc24/torchtitan-llama3-8b:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

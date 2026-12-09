@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rccl-tests",
+        "arch": "amd64",
+        "binary": "/workspace/rccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librccl.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librccl.so.1",
+          "libamdhip64.so.7",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "/opt/rocm/bin/amdclang++",
+          "compiler_version": "clang version 20.0.0 (ROCm 7.0.2)",
+          "evidence": [
+            "/workspace/rccl-tests/build/CMakeCache.txt",
+            "/workspace/rccl-tests/build/Makefile",
+            "strings: gfx942, clang version 20.0.0",
+            "ELF NEEDED/RUNPATH of all_reduce_perf and sendrecv_perf"
+          ],
+          "flags": [
+            "-O3",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [
+          "/opt/ompi/lib",
+          "/workspace/rccl/install/lib",
+          "/opt/rocm/lib",
+          "/opt/ompi/lib",
+          "/opt/rocm-7.0.2/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "maja/rccl-tests@sha256:8cb18414ae0cdfa4a3b088f37f29cc2cb6a8287eaf2b9cb95af2016c341c7eaa",
+      "pulled_by_us": false,
+      "reference": "docker.io/maja/rccl-tests:rocm-7.0.2-gfx942",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

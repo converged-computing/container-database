@@ -1,0 +1,182 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "magma-testing-dense",
+        "arch": "amd64",
+        "binary": "/opt/magma/magma-2.8.0/build/testing/testing_dgemm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtester.so",
+          "libmagma.so",
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/magma/magma-2.8.0/build/CMakeCache.txt",
+            "/opt/magma/magma-2.8.0/build/Makefile"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/magma/magma-2.8.0/build/lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "magma",
+        "arch": "amd64",
+        "binary": "/usr/local/magma/lib/libmagma.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "liblapack.so.3",
+          "libblas.so.3",
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcusparse.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/magma/magma-2.8.0/build/CMakeCache.txt",
+            "/opt/magma/magma-2.8.0/build/install_manifest.txt"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "magma-examples",
+        "arch": "amd64",
+        "binary": "/opt/magma/magma-2.8.0/example/example_v2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmagma.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (example/Makefile, separate from the cmake tree)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/magma/magma-2.8.0/example/Makefile",
+            "/opt/magma/magma-2.8.0/example/example_v2.o"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "magma-sparse-testing",
+        "arch": "amd64",
+        "binary": "/opt/magma/magma-2.8.0/build/sparse/testing/testing_dsolver",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmagma_sparse.so",
+          "libmagma.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (same tree/cache as dense testers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/magma/magma-2.8.0/build/CMakeCache.txt",
+            "/usr/local/magma/lib/libmagma_sparse.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/magma/magma-2.8.0/build/lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-magma@sha256:3238817071a2890e048b4f1ad1f26ac3806c64e36e5fa0618b7e70cdaaeb1448",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-magma:mnist",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

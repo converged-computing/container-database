@@ -1,0 +1,156 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C_stable_libtorch.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools wheel (CMake+nvcc kernels), installed into /usr/local/lib/python3.12/dist-packages",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED list read directly; scan_strings for sm_* and nvcc release",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm-flash-attn-fa3",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/vllm_flash_attn/_vllm_fa3_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bundled vllm_flash_attn CMake/nvcc build inside the vllm 0.27.1 wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED read directly; scan_strings sm_[0-9]+ returned only sm_90a",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mooncake-transfer-engine",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/mooncake/mooncake_client",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libasio-de9e6d14.so",
+          "libcudart.so.13",
+          "libetcd_wrapper-39d8c3e9.so",
+          "libcurl.so.4",
+          "libibverbs.so.1",
+          "libjsoncpp-7d699962.so.1.9.5",
+          "libnuma.so.1",
+          "libcuda.so.1",
+          "libglog-c040a6f3.so.0.4.0",
+          "libunwind-5d1f6f10.so.8.0.1",
+          "libgflags-f3c7dc50.so.2.2.2",
+          "liburing-22b5ca26.so.2.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "auditwheel-repaired Python wheel (vendored deps with hash-suffixed sonames in mooncake_transfer_engine.libs, $ORIGIN RPATH)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED and RPATH read directly; device_code section list empty",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../mooncake_transfer_engine.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "pietromarini/vllm-gptoss@sha256:2cc94d2b2728ed7e45d3598610107d1e149b9da98ead06e2b7b94367573f7079",
+      "pulled_by_us": false,
+      "reference": "docker.io/pietromarini/vllm-gptoss:20260812",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

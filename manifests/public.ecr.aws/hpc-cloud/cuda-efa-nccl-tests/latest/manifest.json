@@ -1,0 +1,211 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (MPI, in-tree build)",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) host compiler + nvcc from CUDA 12.9 (/usr/local/cuda-12.9 paths embedded)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/nccl-tests/Makefile",
+            "inspect_elf NEEDED",
+            "scan_strings hpcx+cuda paths",
+            "/opt/amazon/efa_installed_packages"
+          ],
+          "flags": [
+            "-O3",
+            "MPI=1"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (non-MPI, single-node, installed)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests), installed into /usr/local/bin with shared libverifiable",
+          "compiler": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) + nvcc CUDA 12.x",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH",
+            "scan_strings: no MPI strings",
+            "/usr/local/bin listing shows paired *_perf and *_perf_mpi binaries"
+          ],
+          "flags": [
+            "-O3",
+            "MPI=0 (no libmpi.so in NEEDED, no MPI_* symbols/strings)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HPC-X ncclnet_plugin_perf (NCCL net plugin benchmark)",
+        "arch": "amd64",
+        "binary": "/opt/hpcx/ncclnet_plugin/bin/ncclnet_plugin_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libnccl-net.so.0"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libnccl-net.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "vendor-prebuilt (NVIDIA HPC-X distribution tree under /opt/hpcx)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH ($ORIGIN/../../ompi/lib, $ORIGIN/../lib)",
+            "/opt/hpcx directory layout"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../ompi/lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (MPI, installed)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests MPI=1), installed into /usr/local/bin",
+          "compiler": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) + nvcc CUDA 12.x",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH",
+            "scan_strings (no /opt/hpcx build paths, unlike the in-tree build)",
+            "find libmpi.so.40 candidates"
+          ],
+          "flags": [
+            "-O3",
+            "MPI=1"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "public.ecr.aws/hpc-cloud/cuda-efa-nccl-tests@sha256:91446151c709fdd9dc7ceeb5d5260fee731f7b1089352cbeb3c0715136191144",
+      "pulled_by_us": false,
+      "reference": "public.ecr.aws/hpc-cloud/cuda-efa-nccl-tests:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

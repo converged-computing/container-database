@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblas.so.2",
+          "libamdhip64.so.6",
+          "libhipblaslt.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/setuptools (CMake+hipcc), built from source in-image",
+          "compiler": "AMD clang (hipcc)",
+          "compiler_version": "19.0.0git roc-6.4.1 (RadeonOpenCompute/llvm-project c87081d)",
+          "evidence": [
+            "needed libamdhip64.so.6/libtorch_hip.so/libhipblas/libhipblaslt",
+            ".hip_fatbin + .hipFatBinSegment sections",
+            "RUNPATH /opt/rocm-6.4.1/lib",
+            "strings: amdgcn-amd-amdhsa, gfx90a/gfx942/gfx1100/gfx1101/gfx1200/gfx1201",
+            "strings: /app/vllm/build/temp.linux-x86_64-cpython-312",
+            "sibling ROCm ext _rocm_C.abi3.so present (ROCm-only build)",
+            "librccl.so.1 available in /opt/rocm-6.4.1/lib for multi-GPU collectives"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-6.4.1/lib/llvm/bin/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/gkm/vllm-demo@sha256:cea55b54df9cc9029255b3db500a4df691cd49e201530fa159172171100e0cb5",
+      "pulled_by_us": false,
+      "reference": "quay.io/gkm/vllm-demo:rocm",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

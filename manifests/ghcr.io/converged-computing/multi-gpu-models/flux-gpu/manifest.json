@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "multi-gpu-programming-models (jacobi, MPI variant)",
+        "arch": "amd64",
+        "binary": "/opt/multi-gpu-programming-models/mpi/jacobi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libnvToolsExt.so.1",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc (CUDA 12.4, /usr/local/cuda-12.4) for device code; host via mpicxx -> GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "GCC 11.4.0 / CUDA 12.4",
+          "evidence": [
+            "/opt/multi-gpu-programming-models/mpi/Makefile (nvcc + mpicxx rule producing jacobi from jacobi.cpp + jacobi_kernels.o)",
+            "git checkout at /opt/multi-gpu-programming-models/.git (ref: refs/heads/master)",
+            "note comment in Makefile: NVIDIA CORPORATION multi-gpu-programming-models"
+          ],
+          "flags": [
+            "-std=c++14",
+            "-lineinfo",
+            "-DHAVE_CUB",
+            "-DUSE_NVTX",
+            "-gencode arch=compute_70,code=sm_70",
+            "-gencode arch=compute_80,code=sm_80",
+            "-gencode arch=compute_90,code=sm_90",
+            "-gencode arch=compute_90,code=compute_90 (PTX)",
+            "-L/usr/local/cuda/lib64 -lcudart -lnvToolsExt"
+          ]
+        },
+        "rpath": [
+          "/usr/local/pancakes/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/multi-gpu-models@sha256:56ea415ce79fb16c01c180471c7d23cb1b7e40de2586661c35daaf36479e973d",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/multi-gpu-models:flux-gpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

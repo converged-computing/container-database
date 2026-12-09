@@ -1,0 +1,155 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TensorRT-LLM (Triton tensorrtllm backend / executor worker)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/tensorrtllm/trtllmExecutorWorker",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer_plugin_tensorrt_llm.so.10",
+          "libtensorrt_llm.so",
+          "libmpi.so.40",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake, built in-container at /workspace/tensorrt_llm/cpp/build and /tmp/tritonbuild/tensorrtllm/build (paths left in RUNPATH)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf on trtllmExecutorWorker (NEEDED libmpi.so.40 + libtensorrt_llm.so); inspect_elf on /usr/local/lib/python3.10/dist-packages/tensorrt_llm/libs/libtensorrt_llm.so => NEEDED libcublas.so.12, libcublasLt.so.12, libnvinfer.so.10, libmpi.so.40, libnccl.so.2, libcuda.so.1 and device_code .nv_fatbin; scan_strings => sm_80 sm_86 sm_89 sm_90, version string 0.12.0",
+          "flags": []
+        },
+        "rpath": [
+          "/workspace/tensorrt_llm/cpp/build/tensorrt_llm/plugins",
+          "/workspace/tensorrt_llm/cpp/build/tensorrt_llm",
+          "/workspace/tensorrt_llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention",
+          "/workspace/tensorrt_llm/cpp/build/tensorrt_llm/kernels/decoderMaskedMultiheadAttention/decoderXQAImplJIT/nvrtcWrapper",
+          "/usr/local/cuda-12.5/targets/x86_64-linux/lib",
+          "/usr/local/tensorrt/targets/x86_64-linux-gnu/lib",
+          "/opt/hpcx/ompi/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton Inference Server",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/bin/tritonserver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libb64.so.0d",
+          "libz.so.1",
+          "libtritonserver.so",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (NVIDIA NGC container build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "/opt/tritonserver/TRITON_VERSION = 2.49.0; RUNPATH ${ORIGIN}/../lib; NEEDED libcudart.so.12 read via inspect_elf; CUDA 12.5 toolkit at /usr/local/cuda-12.5",
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCCL Tests (all_reduce_perf and 9 sibling benchmarks)",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (MPI=1 build); detect_provenance evidence /opt/nccl-tests/Makefile, git checkout present at /opt/nccl-tests/.git",
+          "compiler": "GCC 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": "inspect_elf: NEEDED libcudart.so.12 + libmpi.so.40 + libnccl.so.2, device_code .nv_fatbin/.nvFatBinSegment; scan_strings found GCC 11.4.0 and the sm_* list; no RPATH/RUNPATH so MPI/NCCL resolve via LD_LIBRARY_PATH",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "wenhant16/triton_trtllm_multinode@sha256:9f8f131a1990a9151eca7fe956193d6bcf795fe2caf61665598cedd4100e0c0e",
+      "pulled_by_us": false,
+      "reference": "docker.io/wenhant16/triton_trtllm_multinode:24.08.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

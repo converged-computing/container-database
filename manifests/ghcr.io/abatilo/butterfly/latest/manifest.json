@@ -1,0 +1,210 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "monarch (process_allocator / hyperactor launcher)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/process_allocator",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo install --path monarch_hyperactor (profile=release)",
+          "compiler": "rustc 1.88.0-nightly (50aa04180 2025-05-08), LLVM 20.1.4",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/.crates.toml: 'monarch_hyperactor 0.0.0 (path+file:///workspace/monarch/monarch_hyperactor)' = [\"process_allocator\"]",
+            "/usr/local/.crates2.json: profile release, target x86_64-unknown-linux-gnu, rustc 1.88.0-nightly, LLVM 20.1.4",
+            "/workspace/monarch/Dockerfile: 'RUN cargo install --path monarch_hyperactor'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "monarch (tensor engine native bindings)",
+        "arch": "amd64",
+        "binary": "/workspace/monarch/python/monarch/_rust_bindings.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libibverbs.so.1",
+          "libmlx5.so.1",
+          "libpython3.12.so.1.0",
+          "libc10_cuda.so",
+          "libnccl.so.2",
+          "libtorch_cpu.so",
+          "libtorch.so",
+          "libtorch_python.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libunwind.so.8",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo (release) + pip editable install (setuptools-rust/pyo3)",
+          "compiler": "rustc 1.88.0-nightly (50aa04180 2025-05-08), LLVM 20.1.4; C/C++ parts GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "monarch-0.0.1.dist-info/direct_url.json: editable install from file:///workspace/monarch",
+            "METADATA: 'Monarch: Single controller library', Author Meta, 'distributed execution engine for PyTorch' (Monarch 1f98 butterfly => image name)",
+            "Cargo workspace crates cuda-sys, nccl-sys, torch-sys-cuda, rdmaxcel-sys, monarch_rdma present => USE_TENSOR_ENGINE=1 build",
+            "build artifacts in /workspace/monarch/target/release",
+            "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) in .so strings"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib/python3.12/dist-packages/torch/lib",
+          "/usr/lib/x86_64-linux-gnu"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nccl-tests Makefile with MPI=1",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04) / nvcc CUDA 12.9.86",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libmpi.so.40 => Open MPI ABI 40",
+            "libmpi.so.40 resolves to /opt/hpcx/ompi/lib/libmpi.so.40 -> libmpi.so.40.30.7 (HPC-X Open MPI 4.1.x)",
+            "string 'nccl-tests' embedded; CUDA 12.9.86, GCC 13.3.0",
+            "RUNPATH $ORIGIN:$ORIGIN/verifiable with bundled libverifiable.so.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "nccl-tests Makefile (non-MPI, MPI=0)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04) / nvcc CUDA 12.9.86",
+          "compiler_version": "",
+          "evidence": [
+            "string 'nccl-tests' embedded in binary",
+            "strings: 12.9.86 (CUDA), 13.3.0 (GCC), GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)",
+            "RUNPATH $ORIGIN:$ORIGIN/verifiable with bundled /usr/local/bin/verifiable/libverifiable.so.0",
+            "no libmpi in NEEDED => non-MPI build; sibling *_mpi binaries are the MPI build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/abatilo/butterfly@sha256:f47ceb6833119e3cf5b60df0e9ef9c9e236dcd6903da9c0f583d16af5ae17506",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/abatilo/butterfly:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

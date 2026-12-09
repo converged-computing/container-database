@@ -1,0 +1,97 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "safety-checker (KServe/PyTorch Stable Diffusion safety-checker inference service)",
+        "arch": "amd64",
+        "binary": "/opt/app-root/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcusparseLt-f80c68d1.so.0",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "libnccl.so.2",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (upstream PyTorch manylinux binary; no local compile)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/app-root/src/Containerfile: FROM quay.io/modh/odh-pytorch-notebook@sha256:aaf5efde...; RUN pip install -r requirements.txt; ENTRYPOINT [\"python\", \"-m\", \"safety_checker\"]",
+            "dist-info dir: torch-2.4.1+cu121.dist-info",
+            "requirements.txt: kserve==0.12.1, diffusers==0.32.2, transformers==4.49.0, accelerate>=0.26.0",
+            "detect_provenance on torch/ returned build_system=unknown (prebuilt wheel, no CMakeCache/spack metadata)",
+            "pyvenv.cfg: python3.11 venv at /opt/app-root created from /usr/bin/python3.11"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.4"
+    },
+    "reproduce": {
+      "digest": "quay.io/telco-coe-emea/safety-checker@sha256:550199759ff8db87a733e91dcaf4ff0c6d0ebc3fd4a184e1b20925a91a7fe1ab",
+      "pulled_by_us": false,
+      "reference": "quay.io/telco-coe-emea/safety-checker:custom-0.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

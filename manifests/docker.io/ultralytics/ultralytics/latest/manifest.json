@@ -1,0 +1,139 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Ultralytics YOLO (PyTorch CUDA compute engine, torch 2.15.0+cu132)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libnvrtc.so.13",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream pip/uv wheel (PyTorch official cu132 build), installed into base image pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime",
+          "compiler": "GCC 13.3.1 20240611 (from .comment in libc10_cuda.so)",
+          "compiler_version": "",
+          "evidence": [
+            "/ultralytics/docker/Dockerfile: FROM pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime; uv pip install --system --no-cache -e . albumentations faster-coco-eval",
+            "/usr/local/lib/python3.12/dist-packages/torch-2.15.0+cu132.dist-info/METADATA requires nvidia-nccl-cu13==2.30.7, nvidia-cudnn-cu13==9.26.0.51, nvidia-nvshmem-cu13==3.7.2, cuda-toolkit==13.2.2",
+            "bundled CUDA libs resolved via $ORIGIN RPATH into dist-packages/nvidia/{cu13,cudnn,nccl,cusparselt,nvshmem}",
+            "torch/version.py __version__='2.15.0+cu132'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cu13/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "torchvision 0.29.2+cu132 CUDA ops extension (YOLO NMS/ops backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torchvision/_C_stable.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libcudart.so.13",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream pip wheel torchvision 0.29.2+cu132 (built in PyTorch CI conda env; stale RPATH /__w/_temp/conda_environment_40679574592/lib is GitHub-Actions runner path)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir /usr/local/lib/python3.12/dist-packages/torchvision-0.29.2+cu132.dist-info",
+            "inspect_elf NEEDED libcudart.so.13 + libtorch_cuda.so",
+            "inspect_elf device_code .nv_fatbin/.nvFatBinSegment"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/__w/_temp/conda_environment_40679574592/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ultralytics/ultralytics@sha256:1ae8894057a042471b650ac28ae32b5db985ee5e68728b67d68fbd8b2b976076",
+      "pulled_by_us": false,
+      "reference": "docker.io/ultralytics/ultralytics:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

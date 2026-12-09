@@ -1,0 +1,155 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm-rocm-ops (_rocm_C / _moe_C)",
+        "arch": "amd64",
+        "binary": "/app/vllm/vllm/_rocm_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake+ninja (same vllm_extensions configure as _C.abi3.so)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/vllm/build/temp.linux-x86_64-cpython-312/CMakeCache.txt"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-7.1.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aiter (AMD AI Tensor Engine kernels, vLLM backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/aiter/jit/module_attention.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".hipFatBinSegment (static)",
+            ".hip_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "aiter JIT (hipcc/setuptools), ~95 prebuilt modules under aiter/jit",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/lib/python3.12/dist-packages/aiter-0.1.6.post2.dev55+g59bd8ff2c.dist-info",
+            "/usr/local/lib/python3.12/dist-packages/aiter/jit/build/*",
+            "/app/versions.txt (AITER_BRANCH 59bd8ff2)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/app/vllm/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libhipblas.so.3",
+          "libhipblaslt.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake+ninja (setup.py build_ext, project vllm_extensions)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/vllm/build/temp.linux-x86_64-cpython-312/CMakeCache.txt",
+            "/app/vllm/build/temp.linux-x86_64-cpython-312/build.ninja",
+            "/app/versions.txt"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/rocm-7.1.0/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "vllm/vllm-omni-rocm@sha256:91fe55a212f546bb196433b39c8bd584e049f9c3ba1024986bb46e3a0afe4490",
+      "pulled_by_us": false,
+      "reference": "docker.io/vllm/vllm-omni-rocm:v0.12.0rc1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

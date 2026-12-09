@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/vllm-workspace/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libtorch_hip.so",
+          "libc10_hip.so",
+          "libamdhip64.so.6",
+          "libhipblas.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake 3.26.4 + Ninja (setup.py build_ext), VLLM_TARGET_DEVICE=cuda var but HIP/AMD backend active",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/vllm-workspace/build/temp.linux-x86_64-cpython-39/CMakeCache.txt",
+            "/vllm-workspace/vllm/version.py",
+            "/vllm-workspace/vllm/commit_id.py",
+            "inspect_elf on _C.abi3.so / _moe_C.abi3.so / _core_C.abi3.so",
+            "scan_strings gfx/clang targets"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/opt/conda/envs/py_3.9/lib/python3.9/site-packages/torch/lib",
+          "/opt/rocm-6.1.2/lib/llvm/bin/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "nirmalsenthil/vllm-rocm@sha256:f815da1c55ce598a572cfbdc792f0e445331d572d9854fadd97e9d6f375e78ed",
+      "pulled_by_us": false,
+      "reference": "docker.io/nirmalsenthil/vllm-rocm:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

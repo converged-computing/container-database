@@ -1,0 +1,227 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tf_cnn_benchmarks (TensorFlow 2.3.0 GPU wheel)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/dist-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so.2",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel (pip wheel tensorflow-2.3.0, manylinux2010)",
+          "compiler": "gcc",
+          "compiler_version": "7.3.1 20180303 (devtoolset-7)",
+          "evidence": [
+            "/usr/local/lib/python3.7/dist-packages/tensorflow-2.3.0.dist-info",
+            "strings in libtensorflow_framework.so.2: 'GCC: (GNU) 7.3.1 20180303', 'bazel', '2.3.0', '-march=x86'",
+            "benchmark source tree /tensorflow/benchmarks/scripts/tf_cnn_benchmarks/tf_cnn_benchmarks.py",
+            "fatbin sections .nv_fatbin/.nvFatBinSegment in _pywrap_tensorflow_internal.so; strings cudnn/nccl/tensorrt/XLA"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_local/_U_S_Stensorflow_Clibtensorflow_Uframework_Uimport_Ulib___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Horovod 0.20.0 - TensorFlow binding (MPI+CUDA)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/dist-packages/horovod/tensorflow/mpi_lib.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.10.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libcudart.so.10.1",
+          "libtensorflow_framework.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip (setup.py build_ext, horovod 0.20.0 source build in image)",
+          "compiler": "gcc/g++ (Ubuntu image toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "horovod/__init__.py __version__ = '0.20.0'",
+            "inspect_elf NEEDED libmpi.so.40 + libcudart.so.10.1",
+            "RUNPATH /usr/local/lib:/usr/local/cuda/lib64",
+            "/usr/local/bin/horovodrun launcher present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Horovod 0.20.0 - PyTorch binding (MPI+CUDA)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/dist-packages/horovod/torch/mpi_lib_v2.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.10.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libcudart.so.10.1",
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libc10_cuda.so",
+          "libtorch_cuda.so",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip (horovod 0.20.0 built against torch 1.6.0+cu101)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch-1.6.0+cu101.dist-info present",
+            "NEEDED libmpi.so.40, libcudart.so.10.1, libtorch_cuda.so",
+            "RUNPATH includes /usr/local/lib/python3.7/dist-packages/torch/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/usr/local/cuda/lib64",
+          "/usr/local/lib/python3.7/dist-packages/torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Horovod 0.20.0 - MXNet binding (MPI+CUDA)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/dist-packages/horovod/mxnet/mpi_lib.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.10.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmpi.so.40",
+          "libcudart.so.10.1",
+          "libmxnet.so",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip (horovod 0.20.0 built against mxnet-cu101 1.6.0.post0)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "mxnet_cu101-1.6.0.post0.dist-info present",
+            "NEEDED libmpi.so.40, libcudart.so.10.1, libmxnet.so",
+            "RUNPATH includes /usr/local/lib/python3.7/dist-packages/mxnet"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "/usr/local/cuda/lib64",
+          "/usr/local/lib/python3.7/dist-packages/mxnet"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "mpioperator/tensorflow-benchmarks@sha256:476eb9df7a348a722f3c4e5e15e6c6f3fe9ed29749e8be98ac9447df3b1b5a54",
+      "pulled_by_us": false,
+      "reference": "docker.io/mpioperator/tensorflow-benchmarks:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,130 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (collective perf tests: all_reduce/all_gather/broadcast/reduce_scatter/reduce/alltoall/alltoallv/scatter/gather/sendrecv/hypercube/comm_ops)",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gcc/g++ 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04.3) via nvcc -ccbin",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/opt/nccl-tests/Makefile",
+            "/opt/nccl-tests/src/Makefile (MPI=1 path: comm_ops_perf built, -DMPI_SUPPORT, -lmpi)",
+            "/opt/nccl-tests/src/common.mk",
+            "git HEAD b4d5beebca8a76cf01335f724d154b9b9d394d96"
+          ],
+          "flags": [
+            "-O3",
+            "-g",
+            "-std=c++17",
+            "--extended-lambda",
+            "-DNCCL_OS_LINUX",
+            "-DMPI_SUPPORT",
+            "-DNCCL_DEVICE_PERMIT_EXPERIMENTAL_CODE=1"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests GIN device-API point-to-point perf tests (ginPut/ginGet/ginSignal latency + throughput)",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/device_api/gin/throughput/ginPutBW_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "gcc/g++ 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04.3) via nvcc -ccbin",
+          "compiler_version": "11.4.0",
+          "evidence": [
+            "/opt/nccl-tests/src/Makefile DEVICE_API_GIN_CATEGORY rules (latency, throughput)",
+            "requires MPI=1 and NCCL >= 23007 (2.30.7) else build errors/skips",
+            "separate nvcc flags: -Xptxas -maxrregcount=60",
+            "binaries under /opt/nccl-tests/build/device_api/gin/{latency,throughput}"
+          ],
+          "flags": [
+            "-O3",
+            "-g",
+            "-std=c++17",
+            "--extended-lambda",
+            "-DNCCL_OS_LINUX",
+            "-DMPI_SUPPORT",
+            "-DNCCL_DEVICE_PERMIT_EXPERIMENTAL_CODE=1",
+            "-Xptxas -maxrregcount=60"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "public.ecr.aws/hpc-cloud/nccl-tests@sha256:d6e0dfcb291f8c931a7c38420a13667ae0d9b83a32e667a91ec768e96dc4a4bb",
+      "pulled_by_us": false,
+      "reference": "public.ecr.aws/hpc-cloud/nccl-tests:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

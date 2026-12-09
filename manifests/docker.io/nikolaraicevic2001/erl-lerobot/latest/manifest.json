@@ -1,0 +1,140 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MuJoCo 3.7.0 simulation engine (lerobot sim envs, CPU-only)",
+        "arch": "amd64",
+        "binary": "/lerobot/.venv/lib/python3.12/site-packages/mujoco/libmujoco.so.3.7.0",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "uv sync --locked (prebuilt PyPI manylinux wheel)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libmujoco.so.3.7.0: NEEDED only libc/libm/libdl/libpthread, device_code []",
+            "inspect_elf mujoco/_render...so: NEEDED libmujoco.so.3.7.0, no CUDA",
+            "ENV MUJOCO_GL=egl in Dockerfile.internal"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "lerobot (PyTorch 2.10.0+cu128 CUDA backend)",
+        "arch": "amd64",
+        "binary": "/lerobot/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "uv sync --locked (prebuilt PyPI wheels, not compiled in-image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf libtorch_cuda.so NEEDED libcudart.so.12/libcudnn.so.9/libnccl.so.2",
+            "device_code .nv_fatbin + .nvFatBinSegment",
+            "scan_strings sm_70..sm_120",
+            "torch/version.py __version__=2.10.0+cu128 cuda=12.8 hip=None",
+            "Dockerfile.internal: FROM nvidia/cuda:12.4.1-base-ubuntu22.04, uv sync --locked --extra all"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "nikolaraicevic2001/erl-lerobot@sha256:cb236bc03fa0137d637dae31689acd3776e53489021448838e30d4a4413e9678",
+      "pulled_by_us": false,
+      "reference": "docker.io/nikolaraicevic2001/erl-lerobot:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

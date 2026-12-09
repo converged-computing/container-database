@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pytorch-mnist (PyTorch FashionMNIST CNN training, Katib/Kubeflow trial image)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.9/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart-80664282.so.10.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart-80664282.so.10.2",
+          "libnvToolsExt-3965bdd0.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgomp-a34b3233.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bdist_wheel 0.34.2, cp39-cp39-linux_x86_64), upstream PyTorch manylinux build",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch-mnist/Dockerfile: FROM python:3.9-slim; RUN pip install --no-cache-dir -r requirements.txt; ENTRYPOINT [python3, /opt/pytorch-mnist/mnist.py]",
+            "/opt/pytorch-mnist/requirements.txt: torch==1.11.0, torchvision==0.12.0, cloudml-hypertune==0.1.0.dev6, Pillow>=9.1.1",
+            "/usr/local/lib/python3.9/site-packages/torch/version.py: __version__='1.11.0+cu102'",
+            "torch-1.11.0.dist-info/WHEEL: Root-Is-Purelib false, Tag cp39-cp39-linux_x86_64",
+            "inspect_elf libtorch_cuda.so: NEEDED libcudart-80664282.so.10.2 (CUDA 10.2 runtime vendored in wheel), RUNPATH $ORIGIN, device_code .nv_fatbin/.nvFatBinSegment/__nv_relfatbin",
+            "bundled wheel libs: libcudart-80664282.so.10.2, libnvrtc-08c4863f.so.10.2, libnvToolsExt-3965bdd0.so.1, libgomp-a34b3233.so.1 (cuDNN/cuBLAS statically linked into 1.04 GB libtorch_cuda.so)",
+            "no libcuda.so* anywhere in image -> NVIDIA driver stub must be injected by runtime (e.g. nvidia-container-toolkit)",
+            "find libmpi* over / returned [] and no libfabric/libefa: no MPI or high-speed-fabric linkage",
+            "mnist.py distributed backends limited to gloo/nccl/mpi via torch.distributed, default gloo (TCP); NCCL is static inside libtorch_cuda.so",
+            "torchvision 0.12.0 _C.so: NEEDED libcudart.so.10.2 + libtorch_cuda.so with .nv_fatbin, no RUNPATH (CUDA-enabled companion wheel)",
+            "/usr/local/bin/python3.9: amd64, NEEDED libpython3.9.so.1.0 only (interpreter carries no GPU linkage)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/pytorch-mnist@sha256:7260cff5cbe63e33637dc885b3d0d53e4b09ce8a3c8e8f51e113459527326787",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/pytorch-mnist:fashion",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

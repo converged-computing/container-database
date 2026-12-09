@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "gpu-burn",
+        "arch": "amd64",
+        "binary": "/app/gpu_burn",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcublas.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (upstream wili/gpu-burn Makefile), no build metadata retained in image",
+          "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04) for host code; nvcc CUDA 12.4 V12.4.131 (NVVM 7.0.1) for device code",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /app/gpu_burn: NEEDED libcuda.so.1 + libcublas.so.12 => dynamic CUDA driver API + cuBLAS 12",
+            "RUNPATH /usr/local/cuda/lib64:/usr/local/cuda/lib",
+            "no embedded fatbin/cubin (device_code empty); kernels ship as external /app/compare.ptx loaded/JIT-compiled at runtime via the driver API",
+            "/app/compare.ptx header: 'Cuda compilation tools, release 12.4, V12.4.131', .version 8.4, .target sm_50",
+            "strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)', 'gpu-burn', 'gpu_burn', 'compare.ptx'",
+            "no Dockerfile/CMakeCache/spack spec present; detect_provenance found no build system files"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda/lib64",
+          "/usr/local/cuda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "iankoulski/gpuburn@sha256:8be237e737d02155243d066248b1d11f91ceb492daff42f80a0214c24b463727",
+      "pulled_by_us": false,
+      "reference": "docker.io/iankoulski/gpuburn:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

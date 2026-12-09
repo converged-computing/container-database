@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/opt/vllm/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "setuptools + CMake/ninja (vLLM setup.py), editable install",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED on /opt/vllm/vllm/_C.abi3.so, _moe_C.abi3.so, _C_stable_libtorch.abi3.so, cumem_allocator.abi3.so, vllm_flash_attn/_vllm_fa{2,3}_C.abi3.so",
+            "scan_strings /opt/vllm/vllm/_C.abi3.so -> 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)', 'release 13.0', '/opt/vllm', sm_80/sm_90/sm_120a",
+            "/opt/venv/.../vllm-0.0.0+local.dist-info/direct_url.json -> editable file:///opt/vllm",
+            "find libfabric* under / -> none",
+            "site-packages listing: torch-2.11.0+cu130, nvidia_nccl_cu13-2.29.7, nvidia_nvshmem_cu13-3.6.5, cuda_toolkit-13.0.2",
+            "entrypoint /opt/venv/bin/vllm -> vllm.entrypoints.cli.main",
+            "base image markers: /NGC-DL-CONTAINER-LICENSE, /opt/nvidia/nvidia_entrypoint.sh (NVIDIA CUDA 13 Ubuntu 24.04 base)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "voipmonitor/vllm@sha256:dd1d4318f352cb5c1a892873bb7ea5e19e7c12db27a73bb4017e9f109aa821cc",
+      "pulled_by_us": false,
+      "reference": "docker.io/voipmonitor/vllm:kimi-k26-mtp-upstream-stack-pcie-env-test-20260424",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

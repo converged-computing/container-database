@@ -1,0 +1,205 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "graphlearn-torch 0.2.2 (GLT distributed graph sampling engine)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.9/site-packages/graphlearn_torch/py_graphlearn_torch.cpython-39-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch.so",
+          "libtorch_cpu.so",
+          "libtorch_python.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "Dockerfile: 'RUN pip install graphlearn-torch==0.2.2'; CPython 3.9 ABI tag in filename",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MLPerf Training GNN (R-GAT/IGBH) - PyTorch 1.13.0+cu117 core runtime",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.9/site-packages/torch/lib/libtorch_cuda_cu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcudart-e409450e.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart-e409450e.so.11.0",
+          "libtorch_cuda_cpp.so",
+          "libpthread.so.0",
+          "libc10_cuda.so",
+          "libnvToolsExt-847d78f2.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libdl.so.2",
+          "libcublas.so.11",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (PyPI manylinux, download.pytorch.org/whl/cu117)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "Dockerfile: 'FROM pytorch/pytorch:1.13.0-cuda11.6-cudnn8-devel' then 'pip install torch==1.13.0+cu117 torchvision==0.14.0+cu117 torchaudio==0.13.0 --extra-index-url https://download.pytorch.org/whl/cu117'; wheel-mangled bundled deps libcudart-e409450e.so.11.0 + libnvToolsExt-847d78f2.so.1 + libnvrtc-builtins.so.11.7 in torch/lib; RUNPATH=$ORIGIN (self-contained)",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 1.13.0 cuda11.6/cudnn8.3.2 conda build (INACTIVE - base-image package cache)",
+        "arch": "amd64",
+        "binary": "/opt/conda/pkgs/pytorch-1.13.0-py3.9_cuda11.6_cudnn8.3.2_0/lib/python3.9/site-packages/torch/lib/libtorch_cuda_cu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.11.0",
+          "libcusparse.so.11",
+          "libcurand.so.10",
+          "libtorch_cuda_cpp.so",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libc10_cuda.so",
+          "libnvToolsExt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libcublas.so.11",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda package (pytorch channel), build string py3.9_cuda11.6_cudnn8.3.2_0",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "resides under /opt/conda/pkgs (conda package cache) from base image pytorch/pytorch:1.13.0-cuda11.6-cudnn8-devel; distinct linkage from the active install - UNMANGLED libcudart.so.11.0 + libcusparse.so.11 + libcurand.so.10 + libnvToolsExt.so.1 and RPATH ['$ORIGIN','$ORIGIN/../../../..'] vs the active wheel's bundled libcudart-e409450e.so.11.0 and RUNPATH ['$ORIGIN']",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch Geometric CUDA extensions (torch_scatter 2.1.1 / torch_sparse 0.6.17, +pt113cu117)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.9/site-packages/torch_scatter/_segment_coo_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libcudart.so.11.0",
+          "libc10_cuda.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel from data.pyg.org (prebuilt by pyg-team GitHub Actions CI)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "Dockerfile: 'pip install --no-index torch_scatter==2.1.1 torch_sparse==0.6.17 -f https://data.pyg.org/whl/torch-1.13.0+cu117.html'; dist-info dirs torch_scatter-2.1.1+pt113cu117 and torch_sparse-0.6.17+pt113cu117; RUNPATH=/opt/hostedtoolcache/Python/3.9.16/x64/lib proves GitHub-Actions-hosted build runner",
+          "flags": []
+        },
+        "rpath": [
+          "/opt/hostedtoolcache/Python/3.9.16/x64/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "e8113/training_gnn@sha256:264d7300e089cb879c64d3e2d01ea0d87953f5a197b876c523d269a8a889366f",
+      "pulled_by_us": false,
+      "reference": "docker.io/e8113/training_gnn:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

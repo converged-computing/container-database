@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rccl-tests",
+        "arch": "amd64",
+        "binary": "/rccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "libhsa-runtime64.so.1",
+            "librccl.so.1"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhsa-runtime64.so.1",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libmpi.so.40",
+          "librccl.so.1",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (rccl-tests Makefile with hipify step)",
+          "compiler": "AMD clang (hipcc)",
+          "compiler_version": "22.0.0git (RadeonOpenCompute/llvm-project roc-7.2.1, commit f58b06dce1f9c15707c5f808fd002e18c2accf7e)",
+          "evidence": "inspect_elf NEEDED list; scan_strings clang/ROCm version banner, rocm-7.2.1, gfx target list, hipify source paths; find located libmpi.so.40.30.6 and librccl.so.1.0.70201",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/do-solutions/gpu-droplet-validation/rccl-tests-amd@sha256:d783f1a12384134e2f4fe19d2ebd8948256fc6fa70c68a1c592467c45d89b992",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/do-solutions/gpu-droplet-validation/rccl-tests-amd:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

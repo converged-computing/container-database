@@ -1,0 +1,186 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "InvokeAI (bitsandbytes CUDA 13 quantization kernels)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/bitsandbytes/libbitsandbytes_cuda130.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "python wheel (bitsandbytes 0.50.2) installed by uv into /opt/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH /usr/local/cuda-13.0/targets/x86_64-linux/lib",
+            "NEEDED libcudart.so.13, libcublas.so.13, libcublasLt.so.13",
+            "fatbin sections .nv_fatbin/__nv_relfatbin present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/cuda-13.0/targets/x86_64-linux/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "InvokeAI (PyTorch CUDA backend)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch_nvshmem.so",
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libnvrtc.so.13",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel (setuptools 81.0.0), installed by uv 0.11.28 into /opt/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: cuda='13.0', hip=None, rocm=None",
+            "libtorch_cuda.so NEEDED libcudart.so.13/libcublas.so.13/libcudnn.so.9/libnccl.so.2",
+            ".nv_fatbin + .nvFatBinSegment present",
+            "dist-info dir torch-2.13.0+cu130",
+            "no libamdhip64/libtorch_hip anywhere in site-packages"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/nvshmem/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../nvidia/cu13/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "InvokeAI (ONNX Runtime inference engine, CPU-only)",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "python wheel (onnxruntime 1.19.2, CPU distribution) installed by uv into /opt/venv",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "no libcudart/libcublas in NEEDED",
+            "no device_code sections (no .nv_fatbin)",
+            "only libonnxruntime.so.1.19.2 + libonnxruntime_providers_shared.so present; no libonnxruntime_providers_cuda.so / _rocm.so / _tensorrt.so",
+            "package is 'onnxruntime' not 'onnxruntime-gpu' (InvokeAI exposes onnx-cuda extra, which is NOT installed)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/invoke-ai/invokeai@sha256:3715d068f52e54c85bcb4e095ec69b5827108ed77d41689261bf88b065236be9",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/invoke-ai/invokeai:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

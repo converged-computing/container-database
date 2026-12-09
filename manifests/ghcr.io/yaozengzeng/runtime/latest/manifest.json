@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kthena-runtime (Kthena inference sidecar: metrics proxy / LoRA + model downloader)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.12 (entrypoint script /app/kthena/runtime/app.py)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.12.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Dockerfile multi-stage (runtime target) over python:3.12 Debian 13 trixie base; Python app installed from source + pip wheels",
+          "compiler": "GCC (Debian 14.2.0-19) [CPython interpreter build]",
+          "compiler_version": "",
+          "evidence": [
+            "/app/kthena/runtime/README.md documents 'Kthena Runtime' FastAPI sidecar and 'docker build --target runtime'",
+            "/app/kthena/{runtime,downloader}/*.py only - no compiled binaries or CMake/Make/Spack artifacts",
+            "/app/requirements.txt: huggingface-hub>=0.32.5, modelscope>=1.25.0",
+            "site-packages: fastapi 0.104.1, uvicorn 0.24.0, pyzmq 25.1.2, redis 6.4.0, prometheus_client 0.19.0, huggingface_hub 1.11.0, modelscope 1.36.1 (pip wheels)",
+            "scan_strings libpython3.12.so.1.0 -> 'GCC: (Debian 14.2.0-19)', version '3.12.13'",
+            "/etc/os-release -> Debian GNU/Linux 13 (trixie)",
+            "no CUDA/ROCm/MPI/libfabric: find for libcudart*, lib*mpi*, libfabric*, libamdhip64* over / returned empty",
+            "native wheel deps are CPU-only: zmq backend NEEDED libzmq-f468291a.so.5.2.4 (rpath $ORIGIN/../../../pyzmq.libs), libzmq -> libsodium/libstdc++/libc only",
+            "no embedded device code: device_code empty for python3.12, libpython3.12.so.1.0, zmq backend, bundled libzmq"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/yaozengzeng/runtime@sha256:d736d42bdfa96c9202f7cde85eb49064924d15e92bff78cfdfe85247790d14e2",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/yaozengzeng/runtime:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

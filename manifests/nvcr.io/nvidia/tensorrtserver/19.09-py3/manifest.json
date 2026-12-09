@@ -1,0 +1,300 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "TRTIS ONNX Runtime backend (libonnxruntime 0.4.0)",
+        "arch": "amd64",
+        "binary": "/opt/tensorrtserver/lib/libonnxruntime.so.0.4.0",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.10",
+            "libcudart.so.10.1",
+            "libcudnn.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.10",
+          "libcudnn.so.7",
+          "libdl.so.2",
+          "librt.so.1",
+          "libcudart.so.10.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (ONNX Runtime 0.4.0)",
+          "compiler": "GCC 7.4.0 (Ubuntu 18.04) + nvcc (CUDA 10.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code: .nv_fatbin + .nvFatBinSegment -> embedded CUDA device code",
+            "scan_strings -> 'compute_70' : device code targets Volta/compute capability 7.0 (PTX/SASS)",
+            "NEEDED libcudart.so.10.1, libcublas.so.10, libcudnn.so.7 -> CUDA 10.1 + cuDNN 7 execution provider",
+            "RUNPATH '/usr/local/cudnn-7.6/cuda/lib64' -> built against cuDNN 7.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cudnn-7.6/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TRTIS TensorFlow backend (libtensorflow_cc)",
+        "arch": "amd64",
+        "binary": "/opt/tensorrtserver/lib/libtensorflow_cc.so.1",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.10",
+            "libcudart.so.10.1",
+            "libcudnn.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnvinfer.so.6",
+          "libnvinfer_plugin.so.6",
+          "libcusparse.so.10",
+          "libcusolver.so.10",
+          "libnvToolsExt.so.1",
+          "libcublas.so.10",
+          "libcudnn.so.7",
+          "libcufft.so.10",
+          "libcurand.so.10",
+          "libcudart.so.10.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libgomp.so.1",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "GCC 7.4.0 (Ubuntu 18.04) + nvcc (CUDA 10.1)",
+          "compiler_version": "",
+          "evidence": [
+            "RUNPATH contains bazel artifacts '_solib_local/_U@local_Uconfig_Ucuda...' and '../local_config_cuda/cuda/lib64' -> TensorFlow built with bazel + local_config_cuda",
+            "inspect_elf device_code: .nv_fatbin + .nvFatBinSegment -> embedded CUDA device code",
+            "NEEDED libcudart.so.10.1, libcublas/libcufft/libcurand/libcusolver/libcusparse .so.10, libcudnn.so.7, libnvinfer.so.6 -> CUDA 10.1 + cuDNN 7 + TF-TRT"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../_solib_local/_U@local_Uconfig_Utensorrt_S_S_Ctensorrt___Uexternal_Slocal_Uconfig_Utensorrt_Stensorrt_Slib",
+          "$ORIGIN/../_solib_local/_U@local_Uconfig_Ucuda_S_Scuda_Ccudart___Uexternal_Slocal_Uconfig_Ucuda_Scuda_Scuda_Slib",
+          "$ORIGIN/",
+          "../local_config_cuda/cuda/lib64",
+          "../local_config_cuda/cuda/extras/CUPTI/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT Inference Server core library (libtrtserver)",
+        "arch": "amd64",
+        "binary": "/opt/tensorrtserver/lib/libtrtserver.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libnvinfer.so.6",
+          "libnvinfer_plugin.so.6",
+          "libnvonnxparser_runtime.so.6",
+          "libtensorflow_cc.so.1",
+          "libtorch.so",
+          "libc10.so",
+          "libc10_cuda.so",
+          "libmkl_rt.so",
+          "libonnxruntime.so.0.4.0",
+          "libnvidia-ml.so.1",
+          "libpthread.so.0",
+          "libcurl.so.4",
+          "libcrypto.so.1.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (NVIDIA NGC container build)",
+          "compiler": "GCC: (Ubuntu 7.4.0-1ubuntu1~18.04.1) 7.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libnvinfer.so.6 + libnvinfer_plugin.so.6 + libnvonnxparser_runtime.so.6 -> TensorRT 6 (/usr/lib/x86_64-linux-gnu/libnvinfer.so.6.0.1)",
+            "NEEDED libnvidia-ml.so.1 -> NVML, requires NVIDIA driver stack",
+            "NEEDED libc10_cuda.so / libtorch.so / libtensorflow_cc.so.1 / libonnxruntime.so.0.4.0 -> GPU inference backends",
+            "NEEDED libmkl_rt.so -> Intel MKL CPU math",
+            "scan_strings -> GCC 7.4.0 Ubuntu 18.04, onnxruntime 0.4.0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TRTIS PyTorch/LibTorch backend (libtorch)",
+        "arch": "amd64",
+        "binary": "/opt/tensorrtserver/lib/libtorch.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.10",
+            "libcudart.so.10.1",
+            "libcudnn.so.7"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.10.1",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libmkl_intel_lp64.so",
+          "libmkl_gnu_thread.so",
+          "libmkl_core.so",
+          "libm.so.6",
+          "libc10_cuda.so",
+          "libnvToolsExt.so.1",
+          "libcusparse.so.10",
+          "libcurand.so.10",
+          "libcudnn.so.7",
+          "libc10.so",
+          "libcufft.so.10",
+          "libcublas.so.10",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake/setup.py (PyTorch native build)",
+          "compiler": "GCC 7.4.0 (Ubuntu 18.04) + nvcc (CUDA 10.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf device_code: .nv_fatbin + .nvFatBinSegment -> embedded CUDA device code",
+            "NEEDED libcudart.so.10.1, libcublas/libcufft/libcurand/libcusparse .so.10, libcudnn.so.7, libc10_cuda.so -> CUDA 10.1 GPU build",
+            "RUNPATH '/usr/local/cuda/lib64' and '/opt/conda/lib' -> built against in-container CUDA + conda toolchain",
+            "NEEDED libmkl_intel_lp64/libmkl_gnu_thread/libmkl_core -> Intel MKL, GNU OpenMP threading",
+            "companion libcaffe2_detectron_ops_gpu.so / libcaffe2_nvrtc.so present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/usr/local/cuda/lib64",
+          "/opt/conda/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "TensorRT Inference Server (trtserver) 19.09",
+        "arch": "amd64",
+        "binary": "/opt/tensorrtserver/bin/trtserver",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libre2.so.4",
+          "libtrtserver.so",
+          "libpthread.so.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cmake (NVIDIA NGC container build)",
+          "compiler": "GCC: (Ubuntu 7.4.0-1ubuntu1~18.04.1) 7.4.0",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings /opt/tensorrtserver/bin/trtserver -> 'GCC: (Ubuntu 7.4.0-1ubuntu1~18.04.1)'",
+            "PIE executable (ET_DYN) with interp /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "thin front-end: all server logic in libtrtserver.so (GPU linkage lives there)",
+            "/opt/tensorrtserver/nvidia_entrypoint.sh prints 'TensorRT Inference Server', checks libcuda.so.1 + /dev/nvidiactl and falls back to TENSORRT_SERVER_CPU_ONLY=1",
+            "entrypoint requires AVX-capable CPU"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/tensorrtserver@sha256:d690b5d502d95da94d7b47d5b92bb80e7f43acbaaaea4669b588b3c4246aa745",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/tensorrtserver:19.09-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

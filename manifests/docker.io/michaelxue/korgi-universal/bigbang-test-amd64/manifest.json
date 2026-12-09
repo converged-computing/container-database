@@ -1,0 +1,55 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "korgi-soldier (KGB/korgi Kubernetes agent \u2014 Go service, not an HPC solver)",
+        "arch": "amd64",
+        "binary": "/app/korgi-soldier",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "go build (invoked from Dockerfile)",
+          "compiler": "gc (Go toolchain)",
+          "compiler_version": "go1.24.4",
+          "evidence": [
+            "/app/soldier/Dockerfile: FROM golang:1.24-alpine; RUN go build -o korgi-soldier ./soldier/main.go",
+            "/app/Makefile (make build targets, docker build)",
+            "inspect_elf /app/korgi-soldier: arch=amd64, type=ET_EXEC, interpreter='', needed=[], rpath=[], device_code=[]",
+            "scan_strings /app/korgi-soldier: go1.24.4, GOAMD64; no libmpi/cudart/amdhip/libfabric/nccl matches"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "",
+      "libc_version": "",
+      "os_codename": "",
+      "os_id": "alpine",
+      "os_version_id": "3.22.0"
+    },
+    "reproduce": {
+      "digest": "michaelxue/korgi-universal@sha256:4cf70d4083dad88b3a85e0915d6bc345242494a367849a4926bd9c9e5a7df48b",
+      "pulled_by_us": false,
+      "reference": "docker.io/michaelxue/korgi-universal:bigbang-test-amd64",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

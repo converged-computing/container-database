@@ -1,0 +1,117 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "whisper.cpp (whisper-cli) \u2014 CUDA backend",
+        "arch": "amd64",
+        "binary": "/opt/whisper/libggml-cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.0",
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcuda.so.1",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake -DGGML_CUDA=ON (whisper.cpp, GGML_BACKEND_DL plugin)",
+          "compiler": "GCC 13.3.0 host + NVCC",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libcudart.so.12, libcublas.so.12, libcuda.so.1, libnccl.so.2 -> dynamic CUDA runtime, needs host NVIDIA driver injected",
+            "inspect_elf: device_code sections .nvFatBinSegment + .nv_fatbin present (embedded GPU kernels)",
+            "scan_strings: 'sm_120', 'release 12.8', 'GGML_CUDA', '-arch'",
+            "305 MB plugin size consistent with embedded fatbin",
+            "loaded via dlopen by libggml-base backend registry, not linked into whisper-cli"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/src/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "whisper.cpp (whisper-cli) \u2014 CPU backend",
+        "arch": "amd64",
+        "binary": "/opt/whisper/whisper-cli",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libwhisper.so.1",
+          "libggml.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "cmake (whisper.cpp, GGML_BACKEND_DL dynamic backend registry)",
+          "compiler": "GCC",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "evidence": [
+            "inspect_elf: whisper-cli NEEDED has no libcudart/libamdhip64; links only libwhisper/libggml/libstdc++",
+            "inspect_elf: libggml.so.0.26.0 NEEDED is only libggml-base.so.0 -> backends are dlopened, not linked",
+            "14 dlopen-able CPU backend plugins present: libggml-cpu-{x64,sse42,sandybridge,ivybridge,haswell,skylakex,icelake,cascadelake,cooperlake,alderlake,sapphirerapids,cannonlake,zen4,piledriver}.so",
+            "inspect_elf: libggml-cpu-haswell.so NEEDED libgomp.so.1 (OpenMP threading), no device code",
+            "scan_strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)'",
+            "no MPI, libfabric or libefa linkage anywhere -> single-node only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/src/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "mccloud/subgen@sha256:ef98e8dc44054d7efcd89cf56e52e771a782885cd3a71573483e68e1dcf94dda",
+      "pulled_by_us": false,
+      "reference": "docker.io/mccloud/subgen:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,158 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Regression benchmark (Numba CUDA JIT variant, image default CMD) \u2014 /app/Regression_withGPU_Numba.py",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/numba/cuda/cudadrv/_extras.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (numba 0.58.1 + llvmlite 0.41.1) on nvidia/cuda:11.3.1-devel-ubuntu20.04, python3.8 from Ubuntu 20.04 apt",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: CMD [\"python3\", \"Regression_withGPU_Numba.py\"] -> this is the default entrypoint workload",
+            "/app/Regression_withGPU_Numba.py uses `from numba import cuda`, @cuda.jit, cuda.to_device, cuda.synchronize",
+            "inspect_elf of numba CUDA ext module: NO libcudart/libcuda in NEEDED and NO .nv_fatbin section",
+            "numba/cuda/cudadrv/driver.py references libcuda.so.1 / cuInit -> GPU driver loaded by dlopen/ctypes at runtime, not by ELF linkage",
+            "numba/cuda/cudadrv/nvvm.py references libnvvm + libdevice -> PTX is JIT-generated at runtime",
+            "/usr/local/cuda-11.3/nvvm/lib64/libnvvm.so.4 and nvvm/libdevice/libdevice.10.bc present, so the JIT toolchain is satisfied in-image",
+            "/app/numba_gpu.yaml sets NUMBA_CUDA_ARCH=84 and requests nvidia.com/gpu: 1",
+            "CPU threading layers also built: numba/np/ufunc/omppool.so (libgomp.so.1), tbbpool.so, workqueue.so"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Regression benchmark (CuPy GPU variant) \u2014 /app/Regression_withGPU_CuPY.py",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/cupy/_core/core.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcuda.so.1",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libcudart.so.11.0",
+          "libcublas.so.11",
+          "libcufft.so.10",
+          "libcurand.so.10",
+          "libcusparse.so.11",
+          "libnvrtc.so.11.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (cupy-cuda11x 12.3.0, bdist_wheel 0.42.0, Tag cp38-cp38-linux_x86_64) installed into /usr/local/lib/python3.8/dist-packages",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Dockerfile: FROM nvidia/cuda:11.3.1-devel-ubuntu20.04; pip3 install -r requirements.txt",
+            "/app/requirements.txt lists cupy-cuda11x",
+            "cupy_cuda11x-12.3.0.dist-info/WHEEL: Tag cp38-cp38-linux_x86_64",
+            "inspect_elf: dynamic linkage to libcudart.so.11.0 + libcuda.so.1 + cuBLAS/cuFFT/cuRAND/cuSPARSE/NVRTC",
+            "cupy/cuda/cub.so carries .nv_fatbin/.nvFatBinSegment with sm_90/compute_90 device code; built with GCC 7.3.1 (manylinux)",
+            "CUDA toolkit present at /usr/local/cuda-11.3 (lib64, nvrtc, nvvm)",
+            "/app/cupy_gpu.yaml K8s job requests nvidia.com/gpu: 1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/opt/pyenv/versions/3.8.11/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Regression benchmark (CPU-only variant) \u2014 /app/Regression_withoutGPU.py",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/dist-packages/numpy/core/_multiarray_umath.cpython-38-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libopenblas64_p-r0-15028c96.3.21.so",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip manylinux wheels: numpy 1.24.4, scipy 1.10.1, scikit-learn 1.3.2, pandas 2.0.3 into /usr/local/lib/python3.8/dist-packages",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app/Regression_withoutGPU.py imports only pandas/numpy/sklearn/psutil/ucimlrepo (no cuda imports)",
+            "inspect_elf: numpy links bundled OpenBLAS (libopenblas64_p-r0-...so) via RPATH $ORIGIN/../../numpy.libs; no CUDA/HIP libraries, no device code",
+            "bundled vendor dirs numpy.libs / scipy.libs / scikit_learn.libs present (manylinux wheels)",
+            "interpreter /usr/bin/python3.8 is distro Python (Ubuntu 20.04), no GPU linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../numpy.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "rahulkrish28/numba16_gpu@sha256:fec0634a43f14533cbc47489aa7b79bbd516af2786cc0f1619f7ee2e91aa9577",
+      "pulled_by_us": false,
+      "reference": "docker.io/rahulkrish28/numba16_gpu:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

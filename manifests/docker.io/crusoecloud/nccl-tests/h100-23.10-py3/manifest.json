@@ -1,0 +1,163 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (installed, MPI-enabled, H100-tuned)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests src/Makefile, MPI=1)",
+          "compiler": "nvcc (CUDA 12.2) with gcc 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH",
+            "scan_strings: sm_90, compute_90, MPI/NCCL_TESTS, /tmp/tmpxft_*-6_all_reduce.compute_90.cudafe1.cpp, /usr/local/cuda-12.2, gcc 11 include paths",
+            "find: libmpi.so.40 only under /opt/hpcx/ompi"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (installed, single-process/no-MPI, H100-tuned)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests src/Makefile, MPI=0)",
+          "compiler": "nvcc (CUDA 12.2) with gcc 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED/RUNPATH",
+            "scan_strings: sm_90, compute_90, no MPI match",
+            "sibling *_perf_mpi binaries prove a separate MPI-enabled link"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (source tree build, MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc (CUDA 12.2) with gcc 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04) as host compiler",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/nccl-tests/Makefile",
+            "/opt/nccl-tests/src/Makefile",
+            "strings: tmpxft_*_all_reduce.compute_80.cudafe1.cpp, cuda-12.2/targets/x86_64-linux/include, hpcx/ompi/include, -O3",
+            "inspect_elf NEEDED list"
+          ],
+          "flags": [
+            "-O3",
+            "-g",
+            "-std=c++11",
+            "-DMPI_SUPPORT"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "crusoecloud/nccl-tests@sha256:85c1926283aa8be346f42213d7cb1cb29ca718da33a509373dc3420028905e9e",
+      "pulled_by_us": false,
+      "reference": "docker.io/crusoecloud/nccl-tests:h100-23.10-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

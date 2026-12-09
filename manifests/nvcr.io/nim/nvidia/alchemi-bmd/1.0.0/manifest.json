@@ -1,0 +1,359 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "NVIDIA ALCHEMI BMD NIM (Batched Molecular Dynamics) - Triton inference server",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/bin/tritonserver",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libb64.so.0d",
+          "libcudart.so.13",
+          "libtritonserver.so",
+          "libz.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NGC Triton container build (prebuilt NVIDIA binary)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/tritonserver/TRITON_VERSION = 2.60.0",
+            "strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04)'",
+            "RUNPATH ${ORIGIN}/../lib, dynamic libcudart.so.13 (CUDA 13.0 at /usr/local/cuda-13.0)",
+            "/opt/nim/VERSION = 1.0.0, entrypoint /opt/nim/start_server.sh -> start_server",
+            "model repo /opt/nim/triton/BMD/config.pbtxt backend: python"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "${ORIGIN}/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA ALCHEMI BMD NIM - Triton Python backend (hosts the alchemistudio DynamicsEngine MD workers)",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/python/triton_python_backend_stub",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.13",
+          "libpython3.12.so.1.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "NGC Triton container build (prebuilt NVIDIA binary)",
+          "compiler": "GCC 13.3.0 (Ubuntu 24.04 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/nim/triton/BMD/1/model.py: TritonPythonModel -> alchemistudio.engine.dynamics.DynamicsEngine, torch.multiprocessing workers",
+            "companion /opt/tritonserver/backends/python/libtriton_python.so links libcudart.so.13 and carries .nv_fatbin",
+            "Triton 2.60.0"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ALCHEMI BMD MD/MLIP compute stack - PyTorch 2.8.0 (cu128 wheel) used by alchemistudio DynamicsEngine",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.9",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/uv-installed upstream PyPI wheel (torch 2.8.0)",
+          "compiler": "nvcc from CUDA 12.8 (strings: 'release 12.8')",
+          "compiler_version": "",
+          "evidence": [
+            "torch-2.8.0.dist-info present; nvidia_cuda_runtime_cu12-12.8.90, nvidia_cublas_cu12-12.8.4.1, nvidia_cudnn_cu12-9.10.2, nvidia_nccl_cu12-2.27.3 dist-infos",
+            "scan_strings: sm_70/75/80/86/90/100/120 + compute_* , 'release 12.8'",
+            "RPATH $ORIGIN/../../nvidia/*/lib (wheel-bundled CUDA libs)",
+            "alchemistudio METADATA Requires-Dist: torch==2.8",
+            "alchemistudio installed from local wheel: direct_url.json file:///opt/packages/alchemistudio-1.4.1-py3-none-any.whl"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/curand/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cusparselt/lib",
+          "$ORIGIN/../../cusparselt/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/nvtx/lib",
+          "$ORIGIN/../../nvidia/cufile/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ALCHEMI BMD MLIP GPU kernels - cuEquivariance ops (MACE/TensorNet equivariant kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/cuequivariance_ops/lib/libcue_ops.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libnvrtc.so.12",
+          "libcuda.so.1",
+          "libnvfatbin-130e77ed.so.12.8.90",
+          "libcublasLt.so.12",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/uv-installed wheel cuequivariance_ops_cu12 0.7.0 (+ cuequivariance_ops_torch_cu12 0.7.0, cuequivariance_torch 0.7.0)",
+          "compiler": "nvcc CUDA 12.8 (bundled libnvfatbin 12.8.90)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: cuequivariance_ops_cu12-0.7.0, cuequivariance_ops_torch_cu12-0.7.0",
+            "scan_strings: sm_100, sm_120 only",
+            "links libcuda.so.1 + libnvrtc.so.12 (runtime JIT for other archs)",
+            "RPATH $ORIGIN/../../cuequivariance_ops_cu12.libs",
+            "torch extension wrapper cuequivariance_ops_torch_ext...so -> libcue_ops.so"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../cuequivariance_ops_cu12.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Triton PyTorch backend (NGC libtorch, CUDA 13 + OpenMPI/UCX build) - present in image, not used by BMD model",
+        "arch": "amd64",
+        "binary": "/opt/tritonserver/backends/pytorch/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.13",
+            "libcublaslt.so.13",
+            "libcudart.so.13",
+            "libcudnn.so.9",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.13",
+          "libcusparse.so.12",
+          "libcufft.so.12",
+          "libcufile.so.0",
+          "libcusparseLt.so.0",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libcurand.so.10",
+          "libcublas.so.13",
+          "libcublasLt.so.13",
+          "libcudnn.so.9",
+          "libdl.so.2",
+          "librt.so.1",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "NGC PyTorch/Triton container build (NVIDIA source build of libtorch)",
+          "compiler": "nvcc CUDA 13.x, GCC 13 (Ubuntu 24.04)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libcudart.so.13 + libcublas.so.13 (CUDA 13) AND libmpi.so.40, libucp/libucs/libucc -> MPI/UCX-enabled",
+            "/opt/hpcx/ompi/lib/libmpi.so.40.30.8 (HPC-X OpenMPI 4.1.x) provides libmpi.so.40",
+            "scan_strings: sm_75..sm_120",
+            "RUNPATH $ORIGIN, MKL libs bundled alongside",
+            "BMD model repo uses backend: python, so this backend is dormant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ALCHEMI BMD neighbor-list / interaction kernels - NVIDIA Warp 1.12.0 runtime (nvalchemiops)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/warp/bin/warp.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip/uv-installed wheel warp_lang 1.12.0",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info warp_lang-1.12.0",
+            "nvalchemi_toolkit_ops-0.2.0 (nvalchemiops) is pure Python - no .so found, kernels are Warp/JIT",
+            "alchemistudio METADATA Requires-Dist: warp-lang, nvalchemi-toolkit-ops==0.2.0",
+            "ELF has .nv_fatbin but NO libcudart NEEDED -> static CUDA runtime / driver-API + NVRTC loading"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nim/nvidia/alchemi-bmd@sha256:76cd1e5a4a939eec93128411f4f364babdb925d0860de1ff761efff172d5df96",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nim/nvidia/alchemi-bmd:1.0.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

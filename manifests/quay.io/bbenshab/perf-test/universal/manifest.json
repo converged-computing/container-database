@@ -1,0 +1,255 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc (CUDA 12.x) with gcc host compiler",
+          "compiler_version": "gcc 11.x (Ubuntu 22.04 base)",
+          "evidence": [
+            "/opt/nccl-tests/src/Makefile DSO=1 rule emits -lverifiable and -rpath $ORIGIN:$ORIGIN/verifiable",
+            "ELF NEEDED libverifiable.so.0 and RUNPATH match that rule",
+            "no libmpi in NEEDED => MPI=0",
+            "/usr/local/bin/verifiable directory present"
+          ],
+          "flags": [
+            "-O3",
+            "-g",
+            "-std=c++14"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/opt/nccl-tests/build/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc (CUDA 12.3) with gcc host compiler",
+          "compiler_version": "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+          "evidence": [
+            "/opt/nccl-tests/Makefile",
+            "/opt/nccl-tests/src/Makefile (MPI/NAME_SUFFIX/DSO switches)",
+            "/opt/nccl-tests/src/common.mk (NVCC_GENCODE, -O3 -g)",
+            "ELF .nv_fatbin sm_* strings",
+            "GCC comment string in binary"
+          ],
+          "flags": [
+            "-O3",
+            "-g",
+            "-std=c++14"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "nvcc (CUDA 12.x) with gcc 11.x host compiler",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED libmpi.so.40 (Open MPI 4.1 ABI) => built MPI=1 -DMPI_SUPPORT per /opt/nccl-tests/src/Makefile",
+            "NAME_SUFFIX=_mpi matches Makefile comment",
+            "libmpi.so.40 resolves to /opt/hpcx/ompi/lib/libmpi.so.40.30.5",
+            "/opt/hpcx/VERSION: HPC-X v2.16, ompi gitclone, ucx 1.15.0, hcoll 4.8.3223, sharp 3.4.1, ucc 1.3.0, CUDA V12.1.105, ubuntu22.04, gcc 11.2.0",
+            "libmpi RUNPATH /build-result/hpcx-v2.16-gcc-inbox-ubuntu22.04-cuda12-gdrcopy2-nccl2.18-x86_64/ompi/lib",
+            "no libfabric present anywhere in image (find returned empty)"
+          ],
+          "flags": [
+            "-O3",
+            "-g",
+            "-std=c++14",
+            "-DMPI_SUPPORT"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "perftest (RDMA ib_* benchmarks)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ib_write_bw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": true,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libmlx5.so.1",
+          "libefa.so.1",
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libpci.so.3",
+          "libcudart.so.12",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools/distro package (no source tree or Makefile retained in image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/bin/ib_write_bw ELF NEEDED read directly",
+            "siblings: ib_read_bw, ib_read_lat, ib_write_lat, ib_send_bw, ib_send_lat, ib_atomic_bw, ib_atomic_lat",
+            "no perftest source tree or build log found under /opt or /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "gdrcopy benchmarks",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/gdrcopy_copybw",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcuda.so.1",
+          "libgdrapi.so.2",
+          "libstdc++.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (gdrcopy upstream); no source tree retained",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ELF NEEDED read directly from /usr/local/bin/gdrcopy_copybw",
+            "siblings gdrcopy_copylat, gdrcopy_apiperf, gdrcopy_pplat, gdrcopy_sanity (plus unprefixed copybw/copylat/apiperf/sanity aliases)",
+            "HPC-X build tag references gdrcopy2"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "quay.io/bbenshab/perf-test@sha256:0969bfbc681fe00f85df0f4a16edcc1d968b10b9a91dce0c07e74fec2d405521",
+      "pulled_by_us": false,
+      "reference": "quay.io/bbenshab/perf-test:universal",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

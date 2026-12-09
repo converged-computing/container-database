@@ -1,0 +1,228 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "jaxlib (XLA core, CPU backend)",
+        "arch": "amd64",
+        "binary": "/opt/jaxlibs/jaxlib/jaxlib/xla_extension.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "clang (bazel CLANG_COMPILER_PATH in .bazelrc)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/jax/.bazelrc + /opt/jax/.bazelversion + WORKSPACE (bazel source tree)",
+            "editable install: /usr/local/lib/python3.12/dist-packages/jaxlib.egg-link -> /opt/jaxlibs/jaxlib",
+            "jax 0.4.38.dev20250115+838500378 (dist-info)",
+            "/opt/manifest.d/manifest.yaml: jax @ 8f4658ecdbe40cde0c43a9ab127359347943c076, xla @ 6de79c2c931374dfa7e403c0626d8dd1ec0ed398",
+            "monolithic static link: only libstdc++/libm/libc NEEDED",
+            "sibling jaxlib/cpu/_lapack.so also CPU-only (no CUDA NEEDED, no fatbin)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "jax-cuda12-pjrt (XLA:GPU CUDA PJRT plugin)",
+        "arch": "amd64",
+        "binary": "/opt/jaxlibs/jax-cuda-pjrt/jax_plugins/xla_cuda12/xla_cuda_plugin.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "clang + nvcc (bazel)",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/jax/.local_cuda.bazelrc: LOCAL_CUDA_PATH=/usr/local/cuda, LOCAL_CUDNN_PATH=/opt/nvidia/cudnn, LOCAL_NCCL_PATH=/opt/nvidia/nccl (non-hermetic local CUDA build)",
+            "CUDA 12.8 toolkit at /usr/local/cuda-12.8",
+            "editable install jax_cuda12_pjrt-0.4.38.dev20250122",
+            "static CUDA/NCCL link: no libcudart/libcublas/libnccl in NEEDED, but ncclCommInitRank symbol present and only libcuda.so.1 / libcuda.so dlopened (driver)",
+            "embedded fatbin SASS/PTX: sm_50,52,53,60,61,62,70,72,75,80,86,87,89,90,100",
+            "/opt/manifest.d/manifest.yaml: xla @ 6de79c2c931374dfa7e403c0626d8dd1ec0ed398"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/nccl/lib",
+          "$ORIGIN/../nvidia/nccl/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cufft/lib",
+          "$ORIGIN/../nvidia/cufft/lib",
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../nvidia/cusparse/lib",
+          "$ORIGIN/../../tensorrt",
+          "$ORIGIN/../tensorrt"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "jax-cuda12-plugin (CUDA kernel extensions: linalg/blas/solver/sparse/prng/rnn/triton/mosaic)",
+        "arch": "amd64",
+        "binary": "/opt/jaxlibs/jax-cuda-plugin/jax_cuda12_plugin/_linalg.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "clang + nvcc (bazel)",
+          "compiler_version": "",
+          "evidence": [
+            "editable install __editable__.jax_cuda12_plugin-0.4.38.dev20250122.pth -> /opt/jaxlibs/jax-cuda-plugin",
+            "separate wheel from jax-cuda12-pjrt; 12 CUDA extension .so files (_blas,_solver,_sparse,_prng,_rnn,_hybrid,_triton,_mosaic_gpu_ext,libmosaic_gpu_runtime,_versions,_linalg,cuda_plugin_extension)",
+            "static CUDA link: no libcudart/libcusolver in NEEDED, resolved via $ORIGIN nvidia/* RPATH fallbacks",
+            "fatbin device code present in _linalg.so",
+            "built from /opt/jax tree with .local_cuda.bazelrc (CUDA 12.8)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cusolver/lib",
+          "$ORIGIN/../nvidia/cusolver/lib",
+          "$ORIGIN/../../nvidia/cusparse/lib",
+          "$ORIGIN/../nvidia/cusparse/lib",
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../nvidia/cuda_cupti/lib",
+          "$ORIGIN/../../nvidia/cuda_runtime/lib",
+          "$ORIGIN/../nvidia/cuda_runtime/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NVIDIA Transformer Engine (JAX bindings)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/transformer_engine/libtransformer_engine.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcudart.so.12",
+          "libcublasLt.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools + cmake/nvcc",
+          "compiler": "nvcc + g++ (-O3)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info: transformer_engine 1.14.0+87fbe812f",
+            "/opt/manifest.d/manifest.yaml: transformer-engine @ 1ec33ae1191ae6644365155f8e8f618145c44cd7 from github.com/NVIDIA/TransformerEngine.git",
+            "source tree /opt/transformer-engine present with no prebuilt .so (built and installed into dist-packages)",
+            "DYNAMIC CUDA linkage read from ELF: libcudart.so.12, libcublas.so.12, libcublasLt.so.12",
+            "fatbin targets: sm_70, sm_80, sm_89, sm_90, sm_100, sm_120",
+            "JAX binding: transformer_engine_jax.cpython-312-x86_64-linux-gnu.so (also carries .nv_fatbin)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/jax@sha256:f847f6b9db48612d7a98a4919c860ffc0acbe902fced207cb98b56dbbbc9d909",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/jax:25.01-py3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

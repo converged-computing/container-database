@@ -1,0 +1,137 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Ray Serve Stable Diffusion XL (torch-neuronx / optimum-neuron, AWS Neuron)",
+        "arch": "amd64",
+        "binary": "/home/ray/anaconda3/lib/python3.10/site-packages/libneuronxla/libtpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnrt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (bazel/TensorFlow-PJRT libtpu plugin), AWS-prebuilt",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/serve_app/ray_serve_stablediffusion.py uses optimum.neuron.NeuronStableDiffusionXLPipeline and requests ray_actor_options resources {'neuron_cores': 2} with NEURON_CC_FLAGS=-O1",
+            "libneuronxla/libtpu.so NEEDED libnrt.so.1 with RUNPATH /opt/aws/neuron/lib/ (bazel _solib_k8 path in RUNPATH => bazel build)",
+            "Neuron runtime present in image: /opt/aws/neuron/lib/libnrt.so.2.19.5.0 (SONAME libnrt.so.1, RUNPATH /opt/aws/neuron/lib)",
+            "dist-info: torch_neuronx-1.13.1.1.12.0, torch_xla-1.13.1+torchneuronc, libneuronxla-0.5.538, neuronx_cc-2.11.0.34+c5231f848, transformers_neuronx-0.8.268, optimum_neuron-0.0.13, neuronx_distributed-0.5.0",
+            "torch_neuronx METADATA Requires-Dist: torch-xla==1.13.1+torchneuronc, libneuronxla==0.5.538",
+            "_XLAC.cpython-310-x86_64-linux-gnu.so -> libxla_computation_client.so (torch_xla PJRT client, no CUDA/HIP NEEDED, no fatbin)",
+            "Neuron collectives: /opt/aws/neuron/lib/libnccom.so.2.19.7 -> libnrt.so.1; libnccom-net.so.0.0.0 NEEDED libfabric.so.1 (RPATH /local/p4clients/pkgbuild-zlUXO/.../KaenaNCCL/build/libfabric/lib) but no libfabric.so.1 exists in image -> EFA/libfabric must be injected from host",
+            "Neuron tools present: neuron-ls, neuron-monitor, neuron-profile, neuron-bench in /opt/aws/neuron/bin",
+            "diffusers 0.21.4, ray 2.7.1 (wheel in /home/ray/.whl), python 3.10 conda env at /home/ray/anaconda3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Slibtpu_Clibnrt___Utensorflow_Slibtpu",
+          "/opt/aws/neuron/lib/",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "PyTorch 1.13.1+cu117 CUDA runtime stack (inherited Ray ML base layer)",
+        "arch": "amd64",
+        "binary": "/home/ray/anaconda3/lib/python3.10/site-packages/torch/lib/libtorch_cuda_cu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcudart-e409450e.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart-e409450e.so.11.0",
+          "libtorch_cuda_cpp.so",
+          "libpthread.so.0",
+          "libc10_cuda.so",
+          "libnvToolsExt-847d78f2.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libm.so.6",
+          "libdl.so.2",
+          "libcublas.so.11",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream PyTorch manylinux wheel (bdist_wheel 0.34.2, Tag cp310-cp310-linux_x86_64)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "torch/version.py: __version__='1.13.1+cu117', cuda='11.7', hip=None, git_version=49444c3e546bf240bed24a101e747422d1f8a0ee",
+            "torch-1.13.1.dist-info/WHEEL: Generator bdist_wheel (0.34.2), Root-Is-Purelib: false",
+            "libtorch_cuda_cu.so NEEDED libcudart-e409450e.so.11.0 and libcublas.so.11 (vendored/mangled CUDA runtime)",
+            "device code sections present: .nv_fatbin + .nvFatBinSegment",
+            "embedded GPU targets from fatbin strings: sm_70, sm_75, sm_80",
+            "bundled CUDA math libs: /home/ray/anaconda3/lib/python3.10/site-packages/nvidia/cublas/lib/libcublas.so.11 (reachable via $ORIGIN/../../nvidia/cublas/lib RPATH)",
+            "libtorch_cuda.so / libtorch_cuda_cpp.so / libtorch_cuda_linalg.so / libc10_cuda.so all present",
+            "no system CUDA toolkit under /usr/local (no /usr/local/cuda); libcuda.so driver not in image -> needs host NVIDIA driver injection",
+            "no MPI (no libmpi*) and no libfabric linkage in this stack",
+            "compiled with -O2 (string in libtorch_python.so)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../nvidia/cublas/lib",
+          "$ORIGIN/../../nvidia/cudnn/lib",
+          "$ORIGIN/../../nvidia/cuda_nvrtc/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "public.ecr.aws/r8y1i9f8/ray-serve-stable-diffusion@sha256:cd16f0ac582a4202d319639b13b935b0e994272b523a6d81d779f1d39150ca56",
+      "pulled_by_us": false,
+      "reference": "public.ecr.aws/r8y1i9f8/ray-serve-stable-diffusion:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

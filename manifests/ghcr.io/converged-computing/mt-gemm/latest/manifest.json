@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mt-gemm (mt-dgemm xGEMM Level-3 BLAS benchmark)",
+        "arch": "amd64",
+        "binary": "/opt/gem/mt-dgemm.x",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcudart.so.12"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcublas.so.12",
+          "libcudart.so.12",
+          "libmpi.so.40",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "mpicc (Open MPI 4.1.2 wrapper over GCC 11.4.0 Ubuntu 22.04); Makefile BLAS=CUBLAS path nominally uses nvcc but CC is overridden to mpicc",
+          "compiler_version": "GCC 11.4.0-1ubuntu1~22.04",
+          "evidence": [
+            "/opt/gem/Makefile (BLAS=CUBLAS, CC=mpicc, -DUSE_MPI)",
+            "/opt/gem/mt-gemm.cpp",
+            "/opt/gem/mt-gemm-base.sh (mpirun -np 8, CUDA_VISIBLE_DEVICES=0,1,2,3)",
+            "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) in .comment",
+            "RUNPATH /usr/local/pancakes/lib -> /opt/openmpi-4.1.2 source tree",
+            "no sm_*/compute_* fatbin strings: device work is done inside cuBLAS, binary has no own kernels"
+          ],
+          "flags": [
+            "--std c++11",
+            "-O3",
+            "-DUSE_CUBLAS",
+            "-DUSE_MPI",
+            "-lcublas",
+            "-lcudart"
+          ]
+        },
+        "rpath": [
+          "/usr/local/pancakes/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/mt-gemm@sha256:cde3b8ccf663619e4036cb1add521f16d7c462e2c7a1c5fc6f87f300f5151dab",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/mt-gemm:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

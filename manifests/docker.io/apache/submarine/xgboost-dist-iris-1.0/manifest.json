@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "XGBoost (apache/submarine xgboost-dist-iris distributed training)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.6/site-packages/xgboost/lib/libxgboost.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown (no CMakeCache/spack metadata retained in image; upstream XGBoost uses CMake)",
+          "compiler": "gcc",
+          "compiler_version": "Debian 10.2.1-6",
+          "evidence": [
+            "inspect_elf NEEDED contains libgomp.so.1 -> OpenMP multithreaded CPU build",
+            "inspect_elf NEEDED has no libcudart/libamdhip64 and device_code is empty -> no GPU support",
+            "scan_strings matched 'CUDA'/'USE_CUDA' as diagnostic/config strings only, with no CUDA runtime linkage and no fatbin section",
+            "no libmpi* or libfabric/libefa anywhere under /usr -> no MPI/interconnect linkage; distribution uses XGBoost Rabit over TCP (xgboost/rabit.py, /opt/mlkube/train.py RabitTracker + DMLC_TRACKER_URI envs)",
+            "scan_strings: 'GCC: (Debian 10.2.1-6)'",
+            "find: only one libxgboost.so in the image; /usr/local/lib/python3.9/dist-packages is empty"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "bullseye",
+      "os_id": "debian",
+      "os_version_id": "11"
+    },
+    "reproduce": {
+      "digest": "apache/submarine@sha256:961f50944163eaeb3e70a5b6b18c6b8e1458cf0dfba1bae4529d935894ebadec",
+      "pulled_by_us": false,
+      "reference": "docker.io/apache/submarine:xgboost-dist-iris-1.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,120 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nccl-tests (MPI-enabled)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf_mpi",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.13",
+          "libmpi.so.40",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make with MPI=1 (separate _mpi binaries installed alongside non-MPI ones in /usr/local/bin)",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1) host compiler + nvcc from CUDA 13.2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/all_reduce_perf_mpi",
+            "inspect_elf /opt/hpcx/ompi4/lib/libmpi.so.40 (soname libmpi.so.40, file libmpi.so.40.30.8)",
+            "find mca_pml_ucx.so under /opt/hpcx",
+            "scan_strings MPI_Init / nccl-tests / GCC 13.3.0"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nccl-tests (non-MPI, single-process/multi-GPU)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/all_reduce_perf",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.13",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libverifiable.so.0",
+          "libcudart.so.13",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (nccl-tests upstream Makefile) into /usr/local/bin; detect_provenance found no build metadata in install dir",
+          "compiler": "GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1) host compiler + nvcc from CUDA 13.2",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/all_reduce_perf",
+            "scan_strings GCC 13.3.0 / -O3 / nccl-tests",
+            "find libnccl.so.2.29.7"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/verifiable"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/azure/ai-infrastructure-on-azure/nccl-test@sha256:b859804842bead193bfac990f6873e97e9d62ee5ec6f746c74f5d2ed2bcc3bfe",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/azure/ai-infrastructure-on-azure/nccl-test:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

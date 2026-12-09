@@ -1,0 +1,115 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "llama.cpp llama-server (CPU backend, runtime-dispatched microarch variants)",
+        "arch": "amd64",
+        "binary": "/app/llama-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libllama-server-impl.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake (GGML_BACKEND_DL), llama.cpp release libs libllama.so.1.1.0 / libggml.so.1.1.1",
+          "compiler": "GCC (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /app/llama-server NEEDED has no libcudart/libamdhip64",
+            "inspect_elf /app/libggml-cpu-haswell.so NEEDED: libggml-base.so.1, libgomp.so.1, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6; device_code []",
+            "inspect_elf /app/libggml-base.so.1.1.1 SONAME libggml-base.so.1, OpenMP via libgomp.so.1",
+            "GCC version string read from /app/libllama.so.1.1.0 and /app/libggml-base.so.1.1.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "llama.cpp llama-server (CUDA backend)",
+        "arch": "amd64",
+        "binary": "/app/libggml-cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12",
+            "libnccl.so.2"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.1",
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcuda.so.1",
+          "libnccl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (GGML_BACKEND_DL / dynamic backend registry)",
+          "compiler": "GCC (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0 + nvcc",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /app/libggml-cuda.so NEEDED: libcudart.so.12, libcublas.so.12, libcublasLt.so.12, libcuda.so.1, libnccl.so.2",
+            "device_code sections .nvFatBinSegment/.nv_fatbin",
+            "find libnccl.so* -> /usr/lib/x86_64-linux-gnu/libnccl.so.2.25.1",
+            "find libcudart.so* -> /usr/local/cuda-12.8/targets/x86_64-linux/lib/libcudart.so.12.8.90"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/app/build/bin"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/ggml-org/llama.cpp@sha256:266c27c0cb21c03bd2171d3d7ff5af7310131748b1b0c5502be3ac2f1cab388f",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/ggml-org/llama.cpp:server-cuda",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

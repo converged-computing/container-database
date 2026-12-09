@@ -1,0 +1,112 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Spark RAPIDS Accelerator 24.08.1 (GPU plugin, CUDA 11.8 / cuDF JNI)",
+        "arch": "amd64",
+        "binary": "/opt/spark/jars/rapids-4-spark_2.12-24.08.1.jar",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.11.0",
+          "libcuda.so.1",
+          "libcudf (bundled inside jar, extracted at runtime)"
+        ],
+        "provenance": {
+          "build_system": "NVIDIA spark-rapids release jar (maven, cuda11 classifier) dropped into Spark classpath on nvidia/cuda:11.8 base image",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/spark/jars/rapids-4-spark_2.12-24.08.1.jar (534,895,760 bytes) - fat jar; scan_strings matched 'libcudf', 'nvcomp', 'ucx'",
+            "scan_strings matched Spark shim set spark320..spark351, confirming shim for Spark 3.5.1 in this image",
+            "CUDA toolkit 11.8 installed: /usr/local/cuda-11.8 with libcudart.so.11.8.89 (soname libcudart.so.11.0), libnvrtc.so.11.8.89, libcublas/libcufft/libcurand",
+            "Driver compat layer present: /usr/local/cuda-11.8/compat/libcuda.so.520.61.05 (soname libcuda.so.1) + libnvidia-ptxjitcompiler.so.520.61.05",
+            "/opt/nvidia/nvidia_entrypoint.sh and /opt/nvidia/nsight-compute => nvidia/cuda base image",
+            "/opt/sparkRapidsPlugin/getGpusResources.sh uses 'nvidia-smi --query-gpu=index' as spark.executor.resource.gpu.discoveryScript",
+            "/opt/sparkRapidsPlugin/gpu_rapids_performance_test.py and test.py GPU smoke tests",
+            "No libamdhip64/ROCm present; GPU path is NVIDIA CUDA only"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Apache Spark 3.5.1 (JVM runtime, CPU execution path)",
+        "arch": "amd64",
+        "binary": "/usr/lib/jvm/java-8-openjdk-amd64/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Apache Spark binary distribution (maven build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/spark/RELEASE: 'Spark 3.5.1 (git revision fd86f85e181) built for Hadoop 3.3.4'",
+            "/opt/spark/RELEASE build flags: -B -Pmesos -Pyarn -Pkubernetes -Psparkr -Pscala-2.12 -Phadoop-3 -Phive -Phive-thriftserver",
+            "/opt/spark/jars contains spark-*_2.12-3.5.1.jar, scala-library-2.12.18.jar, hadoop-client-api-3.3.4.jar",
+            "JVM: /usr/lib/jvm/java-8-openjdk-amd64 (OpenJDK 8), ELF runpath $ORIGIN/../lib/amd64 (libjvm.so needs only libstdc++/libm/libdl/libpthread/libc)",
+            "/opt/entrypoint.sh: Spark-on-Kubernetes driver/executor entrypoint invoking $JAVA_HOME/bin/java ... KubernetesExecutorBackend",
+            "/opt/spark/jars/spark-kubernetes_2.12-3.5.1.jar present; /opt/spark-3.5.1-bin-hadoop3 is empty (single Spark tree at /opt/spark)",
+            "No MPI (libmpi*), no libfabric/libefa anywhere in image: scale-out is via Spark/K8s TCP networking only",
+            "Base OS: Ubuntu 20.04 glibc 2.31 (/usr/lib/x86_64-linux-gnu/libc-2.31.so); python3.8 available for PySpark"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.31",
+      "os_codename": "focal",
+      "os_id": "ubuntu",
+      "os_version_id": "20.04"
+    },
+    "reproduce": {
+      "digest": "kubedai/spark-rapids-k8s-cuda@sha256:444973e6cd247ee1f60cb0938f282d91253e5a44f7847f725ae41610f7bab30c",
+      "pulled_by_us": false,
+      "reference": "docker.io/kubedai/spark-rapids-k8s-cuda:spark-3.5.1_rapids-24.08.1_cuda-11.8_java-8",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,151 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "nixl",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/.nixl_cu13.mesonpy.libs/libnixl.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_build.so",
+          "libserdes.so",
+          "libstream.so",
+          "libnixl_common.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libetcd-cpp-api-core-cac80504.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson-python wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf on libnixl.so and plugin .so files; libplugin_LIBFABRIC.so NEEDED libfabric.so.1 + libcudart.so.13; WHEEL Generator=meson",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN/../nixl_cu13.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "nixl",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/.nixl_cu12.mesonpy.libs/libnixl.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnixl_build.so",
+          "libserdes.so",
+          "libstream.so",
+          "libnixl_common.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libetcd-cpp-api-core-cac80504.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "meson-python wheel",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf libplugin_LIBFABRIC.so NEEDED libcudart.so.12 (vs .13 in cu13 variant); separate $ORIGIN/../nixl_cu12.libs RPATH and separate nixl_cu12-0.10.1.dist-info",
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.",
+          "$ORIGIN/../nixl_cu12.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "vllm",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/dist-packages/vllm/_C.abi3.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1",
+            "libcudart.so.13"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libcudart.so.13",
+          "libcuda.so.1",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libc10_cuda.so",
+          "libc10.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "setuptools/CMake wheel (cp38-abi3)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "inspect_elf NEEDED libcudart.so.13 + .nv_fatbin; dist-info WHEEL Root-Is-Purelib=false Tag=cp38-abi3-linux_x86_64; scan_strings sm_* and 'release 13.0'",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "vllm/vllm-omni@sha256:7a7476ec4abdde014385e6fffb25112ec3da32a9c81fdd07a8738d5439b44262",
+      "pulled_by_us": false,
+      "reference": "docker.io/vllm/vllm-omni:v0.20.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

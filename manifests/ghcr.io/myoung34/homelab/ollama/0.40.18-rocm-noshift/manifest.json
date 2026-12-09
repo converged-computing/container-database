@@ -1,0 +1,151 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ollama llama.cpp runner - CPU backend",
+        "arch": "amd64",
+        "binary": "/usr/lib/ollama/llama-server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libllama-server-impl.so",
+          "libllama-common.so.1",
+          "libmtmd.so.1",
+          "libllama.so.1",
+          "libggml.so.1",
+          "libggml-base.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "CMake out-of-tree build, build dir /build/llama-server-cpu",
+          "compiler": "gcc/g++ (libstdc++/libgcc_s linkage, bundled libgomp.so.1)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/lib/ollama/llama-server: RUNPATH=$ORIGIN, no GPU libs in NEEDED, no device code sections",
+            "inspect_elf libggml-cpu-haswell.so: RUNPATH=['$ORIGIN','/build/llama-server-cpu/bin'] -> original CMake build tree",
+            "scan_strings: GGML_* CPU symbols only (GGML_CPU_TILED_MM, GGML_CPU_DISABLE_FUSION); no fatbin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama (Go server/CLI driver)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ollama",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (cgo-minimal, dynamic only vs libc)",
+          "compiler": "go",
+          "compiler_version": "go1.27.4 (also go1.26.x strings)",
+          "evidence": [
+            "inspect_elf: ET_DYN PIE, interp /lib64/ld-linux-x86-64.so.2, NEEDED=[libc.so.6], no RPATH/RUNPATH",
+            "scan_strings /usr/bin/ollama: go1.27.4, 0.40.18, rocm, ROCR_VISIBLE, HSA_OVERRIDE_GFX_VERSION",
+            "Backends loaded at runtime from /usr/lib/ollama (dlopen), not linked"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama llama.cpp runner - ROCm/HIP GPU backend",
+        "arch": "amd64",
+        "binary": "/usr/lib/ollama/rocm_v7_2/libggml-hip.so",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.7",
+            "librocblas.so.5"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml-base.so.1",
+          "libhipblas.so.3",
+          "librocblas.so.5",
+          "libamdhip64.so.7",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake + HIP (hipcc/clang offload)",
+          "compiler": "AMD ROCm clang version 22.0.0, target amdgcn-amd-amdhsa",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED includes libamdhip64.so.7 + librocblas.so.5 + libhipblas.so.3 -> HIP/ROCm linkage read directly",
+            "inspect_elf device_code: .hip_fatbin + .hipFatBinSegment present -> embedded AMD GPU device code",
+            "RUNPATH ['$ORIGIN','/opt/rocm-7.2.1/lib'] -> built against ROCm 7.2.1 install prefix",
+            "scan_strings: amdgcn-amd-amdhsa, clang version 22.0.0, rocm-7.2.1, gfx9xx/gfx10xx/gfx11xx/gfx12xx target list"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/opt/rocm-7.2.1/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.39",
+      "os_codename": "noble",
+      "os_id": "ubuntu",
+      "os_version_id": "24.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/myoung34/homelab/ollama@sha256:d7dbc9665c802b72487a2e35a90f95f7c2f981c395954492fb8598dd44764a15",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/myoung34/homelab/ollama:0.40.18-rocm-noshift",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

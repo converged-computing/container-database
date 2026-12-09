@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "CPython interpreter (ancestry-pipeline runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.13",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.13.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autoconf + make (CPython source build, official python:3.13 image layer)",
+          "compiler": "gcc",
+          "compiler_version": "Debian 14.2.0-19",
+          "evidence": [
+            "/usr/local/lib/python3.13/config-3.13-x86_64-linux-gnu/Makefile: CC=gcc, OPT=-DNDEBUG -g -O3 -Wall, CONFIG_ARGS='--enable-optimizations --with-lto --enable-shared', abs_srcdir=/usr/src/python, all: profile-opt",
+            "strings(libpython3.13.so.1.0): 'GCC: (Debian 14.2.0-19)'",
+            "inspect_elf: NEEDED=[libpython3.13.so.1.0, libc.so.6], RUNPATH=$ORIGIN/../lib"
+          ],
+          "flags": [
+            "-DNDEBUG",
+            "-g",
+            "-O3",
+            "-Wall",
+            "-fno-strict-overflow",
+            "-fno-semantic-interposition",
+            "-flto",
+            "-fuse-linker-plugin",
+            "-ffat-lto-objects",
+            "-flto-partition=none",
+            "-fprofile-use (PGO, make profile-opt)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "uv (Python package/environment manager used to materialize the pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/uv",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "prebuilt upstream release binary (Rust/cargo), copied into image",
+          "compiler": "rustc (not recorded in binary metadata)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: type=ET_EXEC, interpreter='' (none), needed=[], rpath=[], 57.6 MB single-file binary",
+            "Referenced by /entrypoint.sh: 'uv sync --frozen --no-dev'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "julianbht/ancestry-pipeline@sha256:bd8e8369cdf0ff485b77bc67534074ddca91cf49c9cc41848eeb0d627fb7e9fc",
+      "pulled_by_us": false,
+      "reference": "docker.io/julianbht/ancestry-pipeline:ssh",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

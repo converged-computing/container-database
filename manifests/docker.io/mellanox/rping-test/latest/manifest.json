@@ -1,0 +1,89 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perftest (RDMA bandwidth/latency benchmarks)",
+        "arch": "amd64",
+        "binary": "/usr/bin/ib_write_bw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "librdmacm.so.1",
+          "libibverbs.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (rpm/yum)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "scan_strings on /usr/bin/ib_write_bw shows no GCC comment/compiler record (stripped), version strings only; suite siblings ib_read_bw, ib_send_bw, ib_atomic_bw, ib_*_lat, raw_ethernet_bw/lat all in /usr/bin; ib_send_bw additionally NEEDs libibumad.so.3 (IB MAD path) - same package build, variant linkage",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rping (librdmacm-utils / rdma-core RDMA CM test)",
+        "arch": "amd64",
+        "binary": "/usr/bin/rping",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": true,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librdmacm.so.1",
+          "libpthread.so.0",
+          "libibverbs.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "distro package (rpm/yum)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": "detect_provenance on /usr/bin found no build system/compiler metadata (stripped distro binaries, no CMake/Spack files, no Dockerfile in image); /etc/os-release = CentOS 7; companion rdma-core CM tools in same prefix: rdma_client, rdma_server, rdma_xclient, rdma_xserver, ucmatose, udaddy, mckey, rcopy, riostream, rstream, udpong, cmtime",
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.17",
+      "os_codename": "",
+      "os_id": "centos",
+      "os_version_id": "7"
+    },
+    "reproduce": {
+      "digest": "mellanox/rping-test@sha256:edf077477f2ca293e349d8682b4c8e8cce4463a5df5e7a08e71cdbd7dd18bd03",
+      "pulled_by_us": false,
+      "reference": "docker.io/mellanox/rping-test:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

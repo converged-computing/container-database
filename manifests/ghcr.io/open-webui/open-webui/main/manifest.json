@@ -1,0 +1,163 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "open-webui (ONNX Runtime CPU inference / RapidOCR + chromadb embeddings)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (prebuilt manylinux)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "package name is 'onnxruntime' pinned as onnxruntime==1.26.0 in /app/backend/requirements.txt and requirements.lock, not onnxruntime-gpu",
+            "capi/ contains only libonnxruntime.so.1.26.0 + libonnxruntime_providers_shared.so; no libonnxruntime_providers_cuda.so or _rocm.so",
+            "pybind state NEEDED contains no libcudart/libcublas/libcudnn/libamdhip64",
+            "inspect_elf device_code empty: no .nv_fatbin section"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "open-webui (PyTorch CPU inference backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10.so",
+          "librt.so.1",
+          "libgcc_s.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux_2_28_x86_64, setuptools 79.0.1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info dir named torch-2.9.1+cpu.dist-info -> '+cpu' local version tag = CPU-only PyTorch build channel",
+            "torch/lib contains NO libtorch_cuda.so / libcudart / libcublas / libcudnn",
+            "libtorch_cpu.so NEEDED has no CUDA or ROCm libraries; only libgomp OpenMP",
+            "inspect_elf device_code empty: no .nv_fatbin section",
+            "image-wide find for libcudart*/libcublas*/libcudnn*/libamdhip64* returned zero results",
+            "companion torchaudio 2.11.0+cpu RPATH /__w/_temp/conda_environment_23408961945/lib = PyTorch GitHub Actions CI conda builder"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "open-webui (CTranslate2 / faster-whisper speech-to-text engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.12/site-packages/ctranslate2.libs/libctranslate2-a7a60d30.so.4.8.5",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            ".nvFatBinSegment (static)",
+            ".nv_fatbin (static)"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libgomp-e985bcbb.so.1.0.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel (manylinux_2_27/2_28_x86_64, setuptools 84.2.1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf reports .nvFatBinSegment and .nv_fatbin sections = embedded CUDA device code",
+            "NEEDED list contains NO libcudart -> CUDA runtime is statically linked, so fatbin is the only linkage evidence of GPU capability",
+            "scan_strings found device target sm_86 plus 'cudart','cublas','CUDA' symbols",
+            "auditwheel-mangled soname libctranslate2-a7a60d30.so.4.8.5 with RPATH $ORIGIN = repaired manylinux wheel",
+            "bundled private OpenMP libgomp-e985bcbb.so.1.0.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/open-webui/open-webui@sha256:ff7f7cbb4545aacec2c22d085b2bc406b299c119bd98747421124a1a6c03795f",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/open-webui/open-webui:main",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

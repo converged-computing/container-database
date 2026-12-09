@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PENNANT",
+        "arch": "amd64",
+        "binary": "/usr/bin/pennant",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.12",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make",
+          "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04) + nvcc",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pennant/Makefile (BUILDDIR=build, PRODUCT=pennant, CUDA_INSTALL_PATH=/usr/local/cuda-12.4/targets/x86_64-linux)",
+            "/opt/pennant/build/*.o incl. HydroGPU.o from HydroGPU.cu",
+            "binary strings: 'GCC: (Ubuntu 11.4.0-1ubuntu1~22.04)', 'sm_80'"
+          ],
+          "flags": [
+            "-O3",
+            "-I.",
+            "nvcc -arch=sm_80 --ptxas-options=-v -O3",
+            "-L/usr/local/cuda-12.4/targets/x86_64-linux/lib -lcudart"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/converged-computing/metric-pennant@sha256:04f49d5b3d2a3daa7b867329e16fab68bc4560355e045168c7f4acc819b6eba4",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/converged-computing/metric-pennant:flux-gpu",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

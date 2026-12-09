@@ -1,0 +1,124 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "XGBoost 1.5.0 (CPU-only build, used via xgboost/dask-xgboost)",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/libxgboost.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/conda/pkgs/libxgboost-1.5.0-h295c915_1/lib/libxgboost.so (conda package dir)",
+            "/opt/conda/lib/python3.8/site-packages/xgboost-1.5.0-py3.8.egg-info",
+            "/src/Dockerfile: conda install -c conda-forge dask-xgboost; pip install xgboost"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SIMS (single-cell RNA-seq classifier) \u2014 PyTorch 1.11.0 CUDA 11.3 runtime",
+        "arch": "amd64",
+        "binary": "/opt/conda/lib/python3.8/site-packages/torch/lib/libtorch_cuda_cu.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libcudart.so.11.0",
+          "libcusparse.so.11",
+          "libcurand.so.10",
+          "libcusolver.so.11",
+          "libtorch_cuda_cpp.so",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc10_cuda.so",
+          "libnvToolsExt.so.1",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libmkl_intel_lp64.so",
+          "libm.so.6",
+          "libcublas.so.11",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/src/Dockerfile: FROM pytorch/pytorch, COPY . . into /src",
+            "/opt/conda/conda-meta (conda install root)",
+            "/opt/conda/lib/python3.8/site-packages/torch/version.py: __version__=1.11.0, cuda=11.3, hip=None, git_version=bc2c6edaf163b1a1330e37a6e34caf8c553e4755",
+            "/opt/conda/pkgs/cudatoolkit-11.3.1-ha36c431_9 bundled; /opt/conda/lib/libcudart.so.11.3.109",
+            "app code /src (SIMS, TabNet-based) + pytorch_lightning 1.6.2, pytorch_tabnet 3.1.1, scanpy 1.9.1, anndata 0.8.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.27",
+      "os_codename": "bionic",
+      "os_id": "ubuntu",
+      "os_version_id": "18.04"
+    },
+    "reproduce": {
+      "digest": "jmlehrer/cell-exploration@sha256:28b64593b46ab8e1564be29a9695659815dd29921328a9093103c4f0f4139fdc",
+      "pulled_by_us": false,
+      "reference": "docker.io/jmlehrer/cell-exploration:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

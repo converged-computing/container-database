@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tensorflow-serving (tensorflow_model_server 1.11.1)",
+        "arch": "amd64",
+        "binary": "/usr/bin/tensorflow_model_server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "bazel",
+          "compiler": "gcc",
+          "compiler_version": "5.4.0",
+          "evidence": [
+            "bazel-out/k8-opt/genfiles/tensorflow_serving/* paths embedded in binary (Bazel opt build, k8/x86_64 CPU config)",
+            "GCC: (Ubuntu 5.4.0-6ubuntu1~16.04.10) 5.4.0 comment section",
+            "ET_EXEC, 102 MB mostly-static monolith: TensorFlow/Eigen/gRPC linked in statically, only base glibc+libstdc++ left dynamic",
+            "no libcudart/libcuda/libcudnn in NEEDED and no fatbin/device code sections",
+            "no CUDA shared libraries anywhere in image (find for *cud* ELF returned empty)",
+            "no libmpi/libfabric/libefa linkage",
+            "no -march/-mavx strings: generic x86-64 baseline codegen",
+            "entrypoint /usr/bin/tf_serving_entrypoint.sh serves gRPC :8500 / REST :8501"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.23",
+      "os_codename": "xenial",
+      "os_id": "ubuntu",
+      "os_version_id": "16.04"
+    },
+    "reproduce": {
+      "digest": "tensorflow/serving@sha256:a01c6475c69055c583aeda185a274942ced458d178aaeb84b4b842ae6917a0bc",
+      "pulled_by_us": false,
+      "reference": "docker.io/tensorflow/serving:1.11.1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

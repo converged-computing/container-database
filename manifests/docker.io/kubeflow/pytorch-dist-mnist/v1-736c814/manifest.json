@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "torchvision (compiled C++/CUDA ops used by mnist.py datasets/transforms)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libtorchvision.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtorch.so",
+          "libc10.so",
+          "libcudart.so.12",
+          "libc10_cuda.so",
+          "libpng16.so.16",
+          "libjpeg.so.8",
+          "libtorch_cpu.so",
+          "libtorch_cuda.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "source build in container (/opt/pytorch/vision), installed to /usr/local/lib",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch/vision source tree present",
+            "runpath points at the in-image torch lib dir /usr/local/lib/python3.10/dist-packages/torch/lib",
+            "NEEDED libtorch_cuda.so + libcudart.so.12 => built against the same CUDA 12.3 torch build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "/usr/local/lib/python3.10/dist-packages/torch/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pytorch (libtorch runtime for pytorch-dist-mnist / mnist.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.10/dist-packages/torch/lib/libtorch_cuda.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcudart.so.12",
+            "libcudnn.so.8",
+            "libnccl.so.2"
+          ],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc10_cuda.so",
+          "libcudart.so.12",
+          "libcusparse.so.12",
+          "libcufft.so.11",
+          "libnccl.so.2",
+          "libucs.so.0",
+          "libucp.so.0",
+          "libucc.so.1",
+          "libnvToolsExt.so.1",
+          "libcurand.so.10",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libcudnn.so.8",
+          "libdl.so.2",
+          "librt.so.1",
+          "libmpi.so.40",
+          "libpthread.so.0",
+          "libc10.so",
+          "libtorch_cpu.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "make (PyTorch source tree /opt/pytorch/pytorch, NGC-style container build)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/pytorch/pytorch/Makefile",
+            "torch/version.py: __version__='2.2.0a0+81ea7a4', cuda='12.3', hip=None, debug=False",
+            "/opt/nvidia/nvidia_entrypoint.sh + /opt/pytorch/NVREADME.md => NVIDIA NGC PyTorch container",
+            "/usr/local/cuda-12.3 toolkit present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN",
+          "/lib/intel64",
+          "/lib/intel64_win",
+          "/lib/win-x64",
+          "/usr/local/cuda/lib64/stubs",
+          "/usr/local/cuda/lib64"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.35",
+      "os_codename": "jammy",
+      "os_id": "ubuntu",
+      "os_version_id": "22.04"
+    },
+    "reproduce": {
+      "digest": "kubeflow/pytorch-dist-mnist@sha256:eb6d1bbc1f38c53a6e7daf521d7893ab972dde1666147c8eabccbcc4598329dc",
+      "pulled_by_us": false,
+      "reference": "docker.io/kubeflow/pytorch-dist-mnist:v1-736c814",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

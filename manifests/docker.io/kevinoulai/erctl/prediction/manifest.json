@@ -1,0 +1,203 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "faiss (vector similarity index, CPU baseline build) - erctl dependency",
+        "arch": "amd64",
+        "binary": "/opt/venv/lib/python3.10/site-packages/faiss/_swigfaiss.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libgfortran-93980b03.so.5.0.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp-24e2ab19.so.1.0.0",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel faiss_cpu-1.10.0 (manylinux_2_28_x86_64)",
+          "compiler": "gcc (Red Hat manylinux toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "dist-info/WHEEL: Generator: setuptools (75.8.0), Tag: cp310-cp310-manylinux_2_28_x86_64, Root-Is-Purelib: false",
+            "package name faiss_cpu (not faiss-gpu); no CUDA strings, no libcudart in NEEDED",
+            "OpenMP via vendored libgomp-24e2ab19.so.1.0.0 resolved through RPATH $ORIGIN/../faiss_cpu.libs",
+            "BLAS/LAPACK via vendored libgfortran-93980b03.so.5.0.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../faiss_cpu.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "erctl entity-resolution pipeline (prediction stage)",
+        "arch": "amd64",
+        "binary": "/opt/venv/bin/python3.10",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.10.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "pip/virtualenv (PyPI manylinux wheels)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/app contains pure-Python pipeline: models/embedding_model.py, models/similarity_graph.py, pipeline/decision_making.py, pipeline/evaluation.py, utils/, config/examples/config-bert.yaml (mode: bert-inference)",
+            "/opt/venv/pyvenv.cfg: home=/usr/local/bin, version=3.10.20, include-system-site-packages=false",
+            "site-packages: gensim 4.3.3, faiss-cpu 1.10.0, scikit-learn 1.5.1, numpy 1.26.4, scipy 1.13.1, transformers 4.30.2, tokenizers 0.13.3, igraph 0.11.8, confluent_kafka 2.11.1, codecarbon 3.0.2, pynvml 12.0.0, triton 3.4.0",
+            "no torch/tensorflow present (find for *torch* ELF returned [])",
+            "find for *cud* ELF over / returned [] -> no libcudart/libcuda/libamdhip64 anywhere",
+            "find for *mpi* and *fabric* ELF over / returned [] -> no MPI, no libfabric/EFA",
+            "interpreter runpath $ORIGIN/../lib, only libpython+libc linked"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "faiss (vector similarity index, AVX2 build) - erctl dependency",
+        "arch": "amd64 (requires AVX2)",
+        "binary": "/opt/venv/lib/python3.10/site-packages/faiss/_swigfaiss_avx2.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libgfortran-93980b03.so.5.0.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp-24e2ab19.so.1.0.0",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel faiss_cpu-1.10.0 (manylinux_2_28_x86_64)",
+          "compiler": "gcc (Red Hat manylinux toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "second ISA-specialized copy of the same extension shipped in the same wheel (_swigfaiss_avx2)",
+            "scan_strings matched 'avx2'; no 'cuda'/'GPU' strings",
+            "identical NEEDED/RPATH as baseline build: vendored libgomp + libgfortran in $ORIGIN/../faiss_cpu.libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../faiss_cpu.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "faiss (vector similarity index, AVX512 build) - erctl dependency",
+        "arch": "amd64 (requires AVX512)",
+        "binary": "/opt/venv/lib/python3.10/site-packages/faiss/_swigfaiss_avx512.cpython-310-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libgfortran-93980b03.so.5.0.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp-24e2ab19.so.1.0.0",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "pip wheel faiss_cpu-1.10.0 (manylinux_2_28_x86_64)",
+          "compiler": "GCC (GNU) 13.3.1 20240611 (Red Hat 13.3.1-2) / GCC (GNU) 12.2.1 20221121 (Red Hat 12.2.1-7), annobin gcc 12.1.1",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings on the .so: GCC Red Hat 13.3.1/12.2.1 comment strings and annobin notes (manylinux build container)",
+            "scan_strings matched 'avx512' and 'openmp'; no 'cuda' match",
+            "RPATH $ORIGIN/../faiss_cpu.libs with vendored libgomp-24e2ab19.so.1.0.0 (OpenMP threading)"
+          ],
+          "flags": [
+            "openmp",
+            "FORTIFY",
+            "stack_clash",
+            "cf_protection",
+            "GLIBCXX_ASSERTIONS",
+            "omit_frame_pointer"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../faiss_cpu.libs"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "trixie",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "kevinoulai/erctl@sha256:abb576f8535a73907c8e80cdbb15d5e0c4e48e72242f867d5735302deb727026",
+      "pulled_by_us": false,
+      "reference": "docker.io/kevinoulai/erctl:prediction",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

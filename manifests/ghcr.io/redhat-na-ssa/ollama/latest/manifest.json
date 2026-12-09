@@ -1,0 +1,304 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ollama llama.cpp runner (CPU, AVX)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/ollama/runners/cpu_avx/ollama_llama_server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libresolv.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (llama.cpp/ggml vendored in ollama)",
+          "compiler": "gcc",
+          "compiler_version": "10.2.1 20210130 (Red Hat 10.2.1-11)",
+          "evidence": [
+            "path variant name 'cpu_avx' => ggml built with AVX only, no AVX2/FMA",
+            "inspect_elf: no CUDA/HIP/MPI/libfabric in NEEDED => pure CPU",
+            "scan_strings sibling cpu_avx2 binary: 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)' (devtoolset-10 on RHEL/UBI)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama (server/CLI, Go)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ollama",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libresolv.so.2",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "Go toolchain (cgo-enabled)",
+          "compiler": "go",
+          "compiler_version": "go1.23.4",
+          "evidence": [
+            "scan_strings /usr/local/bin/ollama: 'go1.23.4', 'ollama/ollama', 'GOAMD64'",
+            "inspect_elf: dynamic PIE, libstdc++ present => cgo build",
+            "no GPU libs in NEEDED: orchestrator only, dispatches to runners in /usr/local/lib/ollama/runners"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama llama.cpp runner (CPU, AVX2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/ollama/runners/cpu_avx2/ollama_llama_server",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libresolv.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake (llama.cpp/ggml vendored in ollama)",
+          "compiler": "gcc",
+          "compiler_version": "10.2.1 20210130 (Red Hat 10.2.1-11)",
+          "evidence": [
+            "path variant name 'cpu_avx2' => ggml built with AVX2/FMA ISA baseline",
+            "scan_strings: 'GCC: (GNU) 10.2.1 20210130 (Red Hat 10.2.1-11)' plus legacy 'GCC: (GNU) 4.8.5 (Red Hat 4.8.5-44)' objects",
+            "inspect_elf: no CUDA/HIP in NEEDED => pure CPU"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama llama.cpp runner (CUDA 11, AVX)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/ollama/runners/cuda_v11_avx/ollama_llama_server",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.11",
+            "libcublaslt.so.11",
+            "libcuda.so.1",
+            "libcudart.so.11.0"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml_cuda_v11.so",
+          "libdl.so.2",
+          "libcuda.so.1",
+          "libcudart.so.11.0",
+          "libcublas.so.11",
+          "libcublasLt.so.11",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libresolv.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake + nvcc (GGML_CUDA backend)",
+          "compiler": "nvcc/gcc",
+          "compiler_version": "CUDA 11.3 (libcudart.so.11.3.109, libcublas 11.5.1.109 shipped)",
+          "evidence": [
+            "inspect_elf runner: NEEDED libcuda.so.1, libcudart.so.11.0, libcublas.so.11, libcublasLt.so.11 => dynamic CUDA 11 linkage",
+            "inspect_elf libggml_cuda_v11.so: device_code sections .nv_fatbin/.nvFatBinSegment => embedded GPU kernels",
+            "scan_strings libggml_cuda_v11.so: sm_50,52,53,60,61,62,70,72,75,80,86 and 'GGML_CUDA'",
+            "CUDA 11 redistributables bundled at /usr/local/lib/ollama (libcudart.so.11.3.109, libcublas.so.11.5.1.109, libcublasLt.so.11.5.1.109)",
+            "libcuda.so.1 (driver) NOT in image except /usr/local/cuda-12.6/compat; requires host NVIDIA driver injection"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama llama.cpp runner (CUDA 12, AVX)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/ollama/runners/cuda_v12_avx/ollama_llama_server",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcublas.so.12",
+            "libcublaslt.so.12",
+            "libcuda.so.1",
+            "libcudart.so.12"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libggml_cuda_v12.so",
+          "libdl.so.2",
+          "libcuda.so.1",
+          "libcudart.so.12",
+          "libcublas.so.12",
+          "libcublasLt.so.12",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libresolv.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake + nvcc (GGML_CUDA backend)",
+          "compiler": "nvcc/gcc",
+          "compiler_version": "CUDA 12.4 (libcudart.so.12.4.127, libcublas 12.4.5.8 shipped); image also has /usr/local/cuda-12.6",
+          "evidence": [
+            "inspect_elf runner: NEEDED libcuda.so.1, libcudart.so.12, libcublas.so.12, libcublasLt.so.12 => dynamic CUDA 12 linkage",
+            "inspect_elf libggml_cuda_v12.so: device_code sections .nv_fatbin/.nvFatBinSegment => embedded GPU kernels",
+            "scan_strings libggml_cuda_v12.so: sm_60,61,62,70,72,75,80,86,87,89,90 and 'GGML_CUDA'",
+            "CUDA 12 redistributables bundled at /usr/local/lib/ollama (libcudart.so.12.4.127, libcublas.so.12.4.5.8)",
+            "/usr/local/cuda-12.6/compat/libcuda.so.560.35.05 present (forward-compat driver layer)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ollama llama.cpp runner (ROCm/HIP, AVX)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/ollama/runners/rocm_avx/ollama_llama_server",
+        "capability": {
+          "accelerator": "rocm",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libamdhip64.so.6",
+            "librocblas.so.4"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libresolv.so.2",
+          "libggml_rocm.so",
+          "libhipblas.so.2",
+          "libamdhip64.so.6",
+          "librocblas.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "CMake + hipcc (GGML_HIPBLAS backend)",
+          "compiler": "AMD ROCm clang (hipcc)",
+          "compiler_version": "clang version 17.0.0, ROCm 6.1.2",
+          "evidence": [
+            "inspect_elf runner: NEEDED libamdhip64.so.6, libhipblas.so.2, librocblas.so.4 => dynamic HIP/ROCm linkage",
+            "inspect_elf libggml_rocm.so: device_code .hip_fatbin/.hipFatBinSegment; RUNPATH /opt/rocm-6.1.2/lib/llvm/bin/../../../lib",
+            "scan_strings libggml_rocm.so: 'rocm-6.1.2', 'clang version 17.0.0', 'amdgcn', targets gfx900/906/908/90a/940/941/942/1010/1012/1030/1100/1101/1102",
+            "find / libamdhip64.so*: NO MATCH => ROCm runtime absent from image; this runner is non-functional unless host ROCm libs are mounted"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.34",
+      "os_codename": "",
+      "os_id": "rhel",
+      "os_version_id": "9.5"
+    },
+    "reproduce": {
+      "digest": "ghcr.io/redhat-na-ssa/ollama@sha256:238876f6102f0e15632bca127f6c1ab66ff257d8df6850594c672cd5137e1f19",
+      "pulled_by_us": false,
+      "reference": "ghcr.io/redhat-na-ssa/ollama:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}
