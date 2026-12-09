@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-risa (R 3.2.2 interpreter runtime; Risa 1.18.0 is pure-R, NeedsCompilation: no)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "GNU autotools (configure) inside conda-build recipe (BioContainers/Bioconda)",
+          "compiler": "gcc/gfortran",
+          "compiler_version": "4.8.5 (plus 4.1.2 Red Hat objects)",
+          "evidence": [
+            "/usr/local/lib/R/etc/Makeconf records the configure line: '--with-x --with-pic --with-cairo --prefix=/usr/local --enable-shared --enable-R-shlib --enable-BLAS-shlib ... CFLAGS=-I/usr/local/include'",
+            "Makeconf: CC = gcc -std=gnu99, FC = gfortran, SHLIB_OPENMP_CFLAGS = -fopenmp, MAIN_LDFLAGS = -Wl,--export-dynamic -fopenmp",
+            "scan_strings on /usr/local/lib/R/lib/libR.so: 'GCC: (GNU) 4.8.5', '-O2', 'march=x86-64' (generic x86-64 baseline, no AVX tuning)",
+            "/usr/local/conda-meta/bioconductor-risa-1.18.0-0.json: name bioconductor-risa 1.18.0 build 0, channel file://anaconda/conda-bld/linux-64, depends r-base >=2.0.9, bioconductor-xcms, r-rcpp; file list contains only lib/R/library/Risa/** R code, no .so",
+            "/usr/local/conda-meta/r-base-3.2.2-0.json present; /usr/local/lib/R/SVN-REVISION = Revision 69053, 2015-08-14 (R 3.2.2)",
+            "/usr/local/lib/R/library/Risa/DESCRIPTION: 'NeedsCompilation: no', 'Built: R 3.3.2'",
+            "inspect_elf on /usr/local/lib/R/bin/exec/R, /usr/local/bin/Rscript, libR.so, libRblas.so: no libcudart/libamdhip64, no libmpi/libmpich/libopen-pal, no libfabric/libefa; device_code empty",
+            "find for '*mpi*' ELFs under /usr returned only glib-compile-schemas/resources (false positives); find for 'libcud*' returned nothing",
+            "Only one libR.so exists image-wide (find / libR.so) -> single build variant; /opt is empty"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-fopenmp",
+            "-fpic",
+            "--enable-shared",
+            "--enable-R-shlib",
+            "--enable-BLAS-shlib",
+            "--with-cairo",
+            "--with-x",
+            "--prefix=/usr/local"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-risa@sha256:0976190d48a95702682c6b1def9944a9f34ac1968ffe1ce771c93142e08313ef",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-risa:1.18.0--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

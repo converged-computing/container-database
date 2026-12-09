@@ -1,0 +1,238 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Prodigal (gene finder, REPARATION -pg 1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prodigal",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 4.4.7 / 4.8.2 (Red Hat)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/prodigal-2.6.3-1.json",
+            "inspect_elf: only libm/libc NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SAMtools (SAM/BAM handling for p-site step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libdeflate.so",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libncursesw.so.5",
+          "libc.so.6",
+          "libtinfow.so.5"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "reparation_blast conda-meta depends: samtools",
+            "inspect_elf: htslib deps (libdeflate, libcurl, libcrypto, liblzma, libbz2) + libpthread"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastp, used by REPARATION positive-set step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libmlacli.so",
+          "libmla.so",
+          "libmedlars.so",
+          "libpubmed.so",
+          "libvalid.so",
+          "libtaxon3.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 4.4.7 / 4.8.2 (Red Hat) per .comment",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.7.1-h96bfa4b_5.json",
+            "inspect_elf: NCBI C++ toolkit shared libs via $ORIGIN relative RPATH",
+            "scan_strings: GCC: (GNU) 4.4.7 / 4.8.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Glimmer3 (alternative gene finder, REPARATION -pg 2)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/glimmer3",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "reparation_blast conda-meta depends: glimmer",
+            "inspect_elf: plain libstdc++/libm/libc, $ORIGIN/../lib RPATH"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "reparation_blast (REPARATION pipeline driver)",
+        "arch": "noarch (Perl script, runs via /usr/local/bin/perl, amd64 ELF)",
+        "binary": "/usr/local/bin/reparation.pl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/reparation_blast-v1.0.1-pl526_0.json lists only bin/reparation.pl + bin/scripts/*.pl,*.R,*.py (no compiled files)",
+            "channel file:///home/circleci/project/miniconda/conda-bld/linux-64",
+            "depends: blast >=2.7.1, glimmer, prodigal, samtools, plastid, perl-bioperl, r-randomforest"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/reparation_blast@sha256:f2cbd77a747a0e8962bc3b338b42c05434de7f5b3a4f2f516ddb528d255aea04",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/reparation_blast:v1.0.1--pl526_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

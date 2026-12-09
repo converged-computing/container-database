@@ -1,0 +1,97 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "moFF 1.1 - txic XIC extractor (bundled native helper)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/moff-1.1-0/txic",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "prebuilt binary vendored in conda package (not compiled in-image)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "listed in moff-1.1-py27_0.json files as share/moff-1.1-0/txic and share/moff-1.1-0/txic.exe",
+            "conda_build.sh does 'cp -r * $outdir' only - no compiler invoked",
+            "inspect_elf: ET_EXEC amd64, interpreter empty, NEEDED empty -> fully static, no dynamic deps",
+            "scan_strings matched 'static'; no mono/.NET runtime strings in the ELF (txic.exe is the companion Windows PE build)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "moFF 1.1 (Python entry points: moff.py, moff_mbr.py, moff_all.py via CPython 2.7)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda env rooted at /usr/local)",
+            "/usr/local/conda-meta/moff-1.1-py27_0.json: build=py27_0, arch=x86_64, channel=file:///anaconda/conda-bld",
+            "conda_build.sh only copies .py files and symlinks into $PREFIX/bin - no compilation of moFF itself",
+            "package files list is pure Python (.py/.pyc) plus prebuilt txic/txic.exe"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/moff@sha256:ddccdfee93a719caba012e940a3e5f7172299db1a273c8b2fd4dce12ebeaef9d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/moff:1.1--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mmvc 1.0.2 (same Julia script, debug-build Julia 0.6.1 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/julia-debug",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjulia-debug.so.0.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers) - julia 0.6.1 dependency package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "second, distinct runtime ELF shipped alongside julia: /usr/local/bin/julia-debug links libjulia-debug.so.0.6 (soname of /usr/local/lib/libjulia-debug.so.0.6.1) instead of libjulia.so.0.6",
+            "separate debug system image /usr/local/lib/julia/sys-debug.so (42963816 B) vs sys.so (39918790 B)",
+            "pulled in by mmvc's conda dependency 'julia 0.6.1' (/usr/local/conda-meta/mmvc-1.0.2-0.json depends)",
+            "libjulia-debug.so.0.6.1 NEEDED=[librt, libdl, libpthread, libz, libstdc++, libm, libgcc_s, libc, ld-linux-x86-64.so.2]; rpath [$ORIGIN, $ORIGIN/julia, $ORIGIN/.]"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mmvc 1.0.2 (multinomial model variant caller, Julia script run by Julia 0.6.1 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/julia",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjulia.so.0.6",
+          "libdl.so.2",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> detect_provenance reports build_system=conda",
+            "/usr/local/conda-meta/mmvc-1.0.2-0.json: name=mmvc, version=1.0.2, build=0, arch=x86_64, subdir=linux-64, depends=['julia 0.6.1'], license=MIT, fn=mmvc-1.0.2-0.tar.bz2, channel=file:///home/circleci/project/miniconda/conda-bld (CircleCI conda-bld)",
+            "package file list contains only bin/mmvc + share/julia/site/v0.6 pure-Julia deps (ArgParse, FastaIO, JSON, GZip, Compat, Nullables, TextWrap) -> no compiled component of its own",
+            "/usr/local/bin/mmvc is a text file (25114 B) with shebang '#!/usr/bin/env julia'; prints v1.0.2 for --version; pure Julia source (mcmc.jl)",
+            "libjulia.so.0.6.1 strings: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-18)', 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)', optimization strings -O0/-O3 -> prebuilt generic-x86_64 Julia tarball repackaged by conda, not tuned with -march",
+            "system image /usr/local/lib/julia/sys.so NEEDED=[libjulia.so.0.6, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6]"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mmvc@sha256:f3546304f683ddccedce35793d10b4f9835cfcd2b8d98b449640088bbec70ec0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mmvc:1.0.2--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bamsnap",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (crosstool-NG conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda prefix at /usr/local",
+            "/usr/local/conda-meta/bamsnap-0.2.19-py_0.json: noarch=python, package_type=noarch_python, subdir=noarch -> bamsnap itself is pure Python, no compiled bamsnap objects",
+            "/usr/local/bin/bamsnap is a 215-byte python entry-point script with shebang #!/usr/local/bin/python3.7",
+            "python3.7 ELF: NEEDED pthread/dl/util/rt/m/c only; RPATH $ORIGIN/../lib; no libcudart/libamdhip64/libmpi/libfabric",
+            "python3.7 strings: GCC (crosstool-NG 1.24.0.133_b0863d8_dirty), -O3, -march=nocona -mtune=haswell (conda generic x86-64 baseline)",
+            "native extensions carrying the compute: pysam libchtslib NEEDED libz/libdeflate/liblzma/libbz2/libm/libpthread, RPATH includes /opt/conda/conda-bld/pysam_1565847562080/_build_env/lib (conda-build leftover) + /usr/local/lib + $ORIGIN",
+            "pysam libchtslib strings: GCC (crosstool-NG 1.23.0.449-a04d0), -O2, -march=x86-64 -mtune=generic",
+            "PIL/_imaging.so NEEDED libjpeg.so.9/libz/libtiff.so.5/libpthread/libc; tabix.so NEEDED libz/libpthread/libc",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* over / returned zero results -> no GPU runtime, no MPI, no high-speed fabric libs in image",
+            "no fatbin/device code sections in any inspected ELF"
+          ],
+          "flags": [
+            "-O3 (CPython)",
+            "-O2 (pysam/htslib)",
+            "-march=x86-64 / -march=nocona -mtune=haswell"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bamsnap@sha256:54a4ca9802065fd5a856c01b5e8729d1740f13ce7ee2cc43d2dc9d708c38ec41",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bamsnap:0.2.19--py_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

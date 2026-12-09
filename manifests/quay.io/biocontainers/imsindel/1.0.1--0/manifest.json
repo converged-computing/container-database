@@ -1,0 +1,215 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ruby (imsindel interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ruby",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libruby.so.2.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ruby-2.6.5-h305c5c1_0.json",
+            "inspect_elf: no MPI/CUDA/HIP/libfabric in NEEDED"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "imsindel",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/imsindel",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "ruby (/usr/local/bin/ruby -> libruby.so.2.6)",
+          "rb-bio (ruby gem)",
+          "samtools",
+          "mafft",
+          "fasta3/glsearch36"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/imsindel-1.0.1-0.json",
+            "/usr/local/bin/imsindel is a #!/usr/bin/env ruby script requiring ../lib/ims_indel",
+            "depends: fasta3, mafft, rb-bio, ruby, samtools"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (imsindel dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.10-h9402c20_2.json",
+            "/usr/local/conda-meta/htslib-1.10.2-h78d89cc_0.json",
+            "inspect_elf: pthread only, no MPI/GPU libs"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mafft (imsindel dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/mafft/disttbfast",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mafft-7.455-h516909a_0.json",
+            "/usr/local/bin/mafft is a shell driver dispatching to /usr/local/libexec/mafft/*",
+            "inspect_elf: pthread only, no MPI/GPU"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "fasta3 glsearch36 (imsindel dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/glsearch36",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.2 / 4.4.7 (RedHat devtoolset-era, per .comment)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fasta3-36.3.8-h470a237_4.json",
+            "scan_strings: 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)'",
+            "inspect_elf: ET_EXEC, pthread-threaded, no MPI/GPU"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/imsindel@sha256:b5019ebd4047c045ff7dc0312d5644c2b449328e3013bd9d46f22350f0d37af2",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/imsindel:1.0.1--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

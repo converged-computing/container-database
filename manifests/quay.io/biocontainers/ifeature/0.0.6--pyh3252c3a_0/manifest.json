@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "iFeature",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.8/site-packages/ifeature/__init__.py (pure-Python; executed by /usr/local/bin/python3.8, native kernel /usr/local/lib/python3.8/site-packages/lightgbm/lib_lightgbm.so)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ifeature-0.0.6-pyh3252c3a_0.json: noarch=python, package_type=noarch_python, subdir=noarch -> no compiled code in the ifeature package itself",
+            "conda-meta file list contains only .py/.pyc under lib/python3.8/site-packages -> no ELF, no console_scripts entry point in /usr/local/bin",
+            "detect_provenance(/usr/local) -> build_system=conda, evidence /usr/local/conda-meta",
+            "depends: jieba, lightgbm 3.0.0, numpy >=1.10.4, pandas >=0.18.1, six 1.15.0, tqdm 4.49.0, wrapt 1.12.1",
+            "inspect_elf lib_lightgbm.so NEEDED includes libgomp.so.1 (OpenMP) and NO libOpenCL/libcudart/libamdhip64; device_code empty",
+            "scan_strings lib_lightgbm.so: 'USE_GPU' present only as a LightGBM config-parameter name; no OpenCL/cuda strings matched -> CPU-only build, not USE_GPU=ON",
+            "lib_lightgbm.so compiler strings: GCC (crosstool-NG 1.24.0.131_87df0e6_dirty) = conda-forge/anaconda toolchain",
+            "inspect_elf python3.8: amd64, interp /lib64/ld-linux-x86-64.so.2, rpath $ORIGIN/../lib, no GPU libs",
+            "numpy _multiarray_umath NEEDED libcblas.so.3 (generic CBLAS/OpenBLAS), no GPU",
+            "find under /usr/local/lib for lib{mpi,fabric,efa,cudart,amdhip64,OpenCL}* -> empty: no MPI, no libfabric/EFA interconnect",
+            "ifeature/models/baseline.py wraps lightgbm with 'num_threads': 32 -> shared-memory thread parallelism"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ifeature@sha256:38543581856b4525250fabfe5d6abb1f31f9308e41c7fd7ff11010d823c9c191",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ifeature:0.0.6--pyh3252c3a_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

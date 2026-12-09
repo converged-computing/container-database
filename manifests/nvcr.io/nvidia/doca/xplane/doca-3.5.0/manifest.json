@@ -1,0 +1,133 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "DOCA XPlane Client (CLI)",
+        "arch": "amd64",
+        "binary": "/usr/bin/doca-xplane-client",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go build), prebuilt NVIDIA DOCA 3.5.0 package",
+          "compiler": "gc (Go)",
+          "compiler_version": "go1.26.6",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interpreter='', needed=[], rpath=[], device_code=[]",
+            "strings: 'go1.26.6' build/toolchain tag",
+            "no GCC/rustc version string => not a C/C++/Rust build",
+            "no CUDA/HIP: no libcudart/libamdhip64 and no fatbin/device code section",
+            "no DOCA/verbs symbols found in this binary"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DOCA XPlane Transport (dataplane)",
+        "arch": "amd64",
+        "binary": "/usr/bin/doca-xplane-transport",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "unknown (prebuilt NVIDIA DOCA 3.5.0 package, distroless image)",
+          "compiler": "gcc/g++",
+          "compiler_version": "13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interpreter='', needed=[], rpath=[], device_code=[]",
+            "strings: 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0'",
+            "stapsdt probes for 'libstdcxx' and 'libc' => statically linked libstdc++ and glibc",
+            "statically embedded DOCA SDK: doca_flow_init, doca_flow_port_cfg_create, doca_flow_definitions_create, doca_dev_open, doca_devinfo_rep_get_pci_func_type, doca_argp_*, symbol 'doca_xplane_transport'",
+            "statically embedded rdma-core/verbs: ibv_get_device_list, ibv_open_device, ibv_create_qp, rdma_connect, 'mlx5', MLX5_/RDMAV env prefixes",
+            "doca_argp_set_dpdk_program => DPDK-based dataplane",
+            "no CUDA/HIP: no libcudart/libamdhip64 and no fatbin/device code section"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DOCA XPlane Agent / Control Plane",
+        "arch": "amd64",
+        "binary": "/usr/bin/xplane",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "cargo / rustc, prebuilt NVIDIA DOCA 3.5.0 package",
+          "compiler": "rustc (with GCC 13.3.0 for C shims / linking)",
+          "compiler_version": "rustc 1.98.0 (88d9e12ae), GCC (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "evidence": [
+            "inspect_elf: ET_DYN (PIE), interpreter=/lib64/ld-linux-x86-64.so.2, needed=[libgcc_s.so.1, libm.so.6, libc.so.6, ld-linux-x86-64.so.2], rpath=[], runpath=[]",
+            "strings: 'rustc version 1.98.0 (88d9e12ae 2026-08-18)' and 'GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0'",
+            "strings: 'cargo', 'rustc'",
+            "crate evidence: tokio, axum, clap => async HTTP/gRPC service + CLI",
+            "app strings: xplane-agent, xplane-transport, xplane-uplink, xplane-downlink, xplane_telemetry_server, xplane_maintenance_server, xplane_plane_failure_service_server, br-xplane",
+            "no libibverbs/librdmacm/libfabric in DT_NEEDED and no ibv_*/doca_* symbols => control plane only, no direct RDMA",
+            "no CUDA/HIP: no libcudart/libamdhip64 and no fatbin/device code section"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/doca/xplane@sha256:9355a6806b8cf4f616672a36033227eff56d35bb06f38637f33411fa24c3608e",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/doca/xplane:doca-3.5.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

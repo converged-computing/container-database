@@ -1,0 +1,283 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "HMMER (hmmsearch) - FGMP profile-HMM search engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmsearch",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC",
+          "compiler_version": "4.4.7 / 4.8.2 (Red Hat; CentOS6 conda toolchain)",
+          "evidence": [
+            "inspect_elf: NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-23), GCC: (GNU) 4.8.2 20140120",
+            "strings 'sse' and '--cpu'/'threads' => SSE2 SIMD + POSIX-thread parallelism",
+            "'MPI' string present but NO libmpi in NEEDED => MPI support not linked in",
+            "conda dep hmmer>=3.0"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "FGMP (pipeline driver, Perl - interpreted)",
+        "arch": "noarch (Perl script; interpreter /usr/local/bin/perl is amd64)",
+        "binary": "/usr/local/src/fgmp.pl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/fgmp-1.0.1-pl526_0.json",
+            "package fgmp 1.0.1 build pl526_0, channel conda-bld (biocontainers/bioconda)",
+            "depends: augustus>=3.0, blast 2.2.31, emboss>=6.5.7, exonerate>=2.2.0, hmmer>=3.0, perl 5.26.2, perl-bioperl, perl-ipc-run",
+            "/usr/local/fgmp.config maps BLASTX/TBLASTN/MAKEBLASTDB/EXONERATE/SIXPACK/HMMER/AUGUSTUSPATH to external tools"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Exonerate - FGMP spliced protein-to-genome aligner",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/exonerate",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgthread-2.0.so.0",
+          "librt.so.1",
+          "libglib-2.0.so.0",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: glib/gthread + libpthread only; no libcudart/libamdhip64/libmpi/libfabric",
+            "RPATH $ORIGIN/../lib",
+            "conda dep exonerate>=2.2.0",
+            "fgmp.config EXONERATE=exonerate; src/run_exonerate.pl, src/exonerate2proteins.pl"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.2.31 (blastx/tblastn/makeblastdb) - FGMP homology search engine",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastx",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1",
+          "libdl.so.2",
+          "libnsl.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf blastx: libgomp.so.1 => OpenMP runtime linked",
+            "inspect_elf tblastn: identical NEEDED set (same build family)",
+            "no libcudart / libamdhip64 / libmpi / libfabric in NEEDED",
+            "RUNPATH $ORIGIN/../lib (relocatable conda install)",
+            "conda dep 'blast 2.2.31' in fgmp-1.0.1-pl526_0.json",
+            "fgmp.config: BLASTX=blastx, TBLASTN=tblastn, MAKEBLASTDB=makeblastdb"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib (RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "EMBOSS 6.x (sixpack) - FGMP six-frame translation",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/_sixpack",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libnucleus.so.6",
+          "libacd.so.6",
+          "libajaxdb.so.6",
+          "libensembl.so.6",
+          "libajaxg.so.6",
+          "libajax.so.6",
+          "libezlib.so.1",
+          "libeexpat.so.1",
+          "libepcre.so.7",
+          "libeplplot.so.3",
+          "libgd.so.3",
+          "libpng16.so.16",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: EMBOSS ajax/acd/nucleus shared libs (soname .6), no libcudart/libamdhip64/libmpi/libfabric, not even libpthread",
+            "RPATH $ORIGIN/../lib",
+            "conda dep emboss>=6.5.7",
+            "fgmp.config SIXPACK=sixpack; /usr/local/bin/sixpack is a 207-byte wrapper script invoking _sixpack"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AUGUSTUS 3.2.2 - FGMP gene predictor",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/augustus",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libboost_iostreams.so.1.60.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC",
+          "compiler_version": "4.8.5 (plus 4.1.2 legacy objects)",
+          "evidence": [
+            "scan_strings: 'AUGUSTUS (3.2.2', 'version 3.2.2'",
+            "scan_strings GCC: (GNU) 4.8.5 and GCC: (GNU) 4.1.2 20080704",
+            "inspect_elf: libboost_iostreams 1.60.0, no libcudart/libamdhip64/libmpi/libfabric",
+            "RPATH $ORIGIN/../lib",
+            "conda dep augustus>=3.0; /usr/local/utils/config holds AUGUSTUS species/model config",
+            "fgmp.config AUGUSTUSPATH=augustus-3.0.3"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/fgmp@sha256:7e0ac0a4b694ba2d3dc12a5f92112a4cb950d701b95ad80041fdc201e875fbd2",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/fgmp:1.0.1--pl526_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools (bundled dependency of phantompeakqualtools)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2, no GPU/MPI/fabric NEEDED entries",
+            "libpthread only -> threads, no MPI",
+            "/usr/local/conda-meta present; conda-style $ORIGIN/../lib rpath"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "phantompeakqualtools",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/spp/libs/spp.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5 (legacy bioconda x86_64-conda_cos6 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/phantompeakqualtools-1.2-0.json lists files=[bin/run_spp.R], depends=[bioconductor-rsamtools, boost, r-base>=3.1, r-bitops, r-catools, r-snow, r-snowfall, r-spp>=1.13, samtools]",
+            "detect_provenance: build_system=conda, evidence /usr/local/conda-meta",
+            "inspect_elf spp.so NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings spp.so: GCC 4.8.5",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned []"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/phantompeakqualtools@sha256:1375e5c5f803f6c4e1ed7b197b5c1f7187679c1dffd1db7a675150dcac1afde2",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/phantompeakqualtools:1.2--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

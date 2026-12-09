@@ -1,0 +1,224 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "IQ-TREE (phylogeny stage of pipelign)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/iqtree",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/iqtree-1.6.10-he860b03_0.json: channel https://conda.anaconda.org/bioconda/linux-64, depends libgcc-ng>=7.3.0, libstdcxx-ng>=7.3.0, zlib",
+            "strings: 'GCC: (crosstool-NG 1.23.0.449-a04d0)' (conda-forge GCC 7 toolchain)",
+            "NEEDED libgomp.so.1 => OpenMP threaded build; no libmpi* NEEDED (MPI/AVX strings present but not linked)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pipelign (driver, Python 3.6 script executed by CPython)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pipelign",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pipelign-0.2-py36_0.json: name=pipelign version=0.2 build=py36_0, channel file:///home/circleci/project/miniconda/conda-bld/linux-64 (bioconda CI)",
+            "depends: biopython, cd-hit, ete3, hmmer, iqtree, joblib, mafft, python >=3.6,<3.7",
+            "/usr/local/bin/pipelign is a text script with shebang #!/usr/local/bin/python; compute is delegated via subprocess to cd-hit, mafft, hmmer, iqtree",
+            "interpreter ELF read: /usr/local/bin/python3.6 (python-3.6.7-hd21baee_1002)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "HMMER (HMM build/search stage of pipelign)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/hmmbuild",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/hmmer-3.2.1-hf484d3e_1.json present (bioconda hmmer 3.2.1)",
+            "inspect_elf hmmbuild and hmmalign: NEEDED librt/libm/libpthread/libc only, RPATH $ORIGIN/../lib",
+            "no libmpi* NEEDED => MPI support not linked (threads-only HMMER build)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "CD-HIT (clustering stage of pipelign)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cd-hit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/cd-hit-4.8.1-hdbcaa40_0.json present (bioconda cd-hit 4.8.1)",
+            "inspect_elf cd-hit: ET_EXEC, NEEDED libz/libstdc++/libm/libgcc_s/libc, RPATH $ORIGIN/../lib",
+            "strings show 'OpenMP'/'omp_' text but libgomp.so.1 is NOT in NEEDED => OpenMP not linked in this build (serial)",
+            "strings: GCC (GNU) 4.4.7 / 4.8.2 (RedHat devtoolset-era objects)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MAFFT (alignment stage of pipelign)",
+        "arch": "amd64",
+        "binary": "/usr/local/libexec/mafft/tbfast",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mafft-7.407-1.json present (bioconda mafft 7.407 build 1)",
+            "/usr/local/bin/mafft* are wrapper shell scripts; real engines are ELFs in /usr/local/libexec/mafft (tbfast, disttbfast, dvtditr, pairlocalalign, ...)",
+            "inspect_elf tbfast and disttbfast: NEEDED libm, libpthread, libc only; RPATH $ORIGIN/../../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pipelign@sha256:35c2345556732ab87350eb042600843d384892a1fcc8a13fa39183ee3faff107",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pipelign:0.2--py36_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

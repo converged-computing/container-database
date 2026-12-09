@@ -1,0 +1,328 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Trinity (Chrysalis stage: Chrysalis/GraphFromFasta/QuantifyGraph/ReadsToTranscripts)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/trinity-2.4.0/Chrysalis/Chrysalis",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (Chrysalis Spines-style Makefile + Makefile_g++_x86_64), driven by conda_build.sh 'make chrysalis_target'",
+          "compiler": "GCC/g++ 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/opt/trinity-2.4.0/conda_build.sh",
+            "/usr/local/opt/trinity-2.4.0/Chrysalis/Makefile (OPEN_MP = yes, COMPILER = g++)",
+            "inspect_elf NEEDED contains libgomp.so.1, no libmpi/libmpich/libopen-pal",
+            "/usr/local/conda-meta/trinity-2.4.0-5.json"
+          ],
+          "flags": [
+            "-O3",
+            "-fopenmp",
+            "-pthread"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Trinity (inchworm assembler stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/trinity-2.4.0/Inchworm/bin/inchworm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools+make (Inchworm configure/Makefile), driven by conda_build.sh 'make inchworm_target'",
+          "compiler": "GCC/g++ 4.8.5 (GCC note strings in binary; also 4.4.7 from glibc startup objects)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/opt/trinity-2.4.0/conda_build.sh",
+            "/usr/local/conda-meta/trinity-2.4.0-5.json",
+            "/usr/local/opt/trinity-2.4.0/Inchworm/config.log",
+            "inspect_elf NEEDED contains libgomp.so.1, no libmpi*",
+            "scan_strings: -O3, -fopenmp, GOMP_, GCC 4.8.5"
+          ],
+          "flags": [
+            "-O3",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Trinity (Chrysalis *_MPI-named variants, built WITHOUT MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/trinity-2.4.0/Chrysalis/ReadsToTranscripts_MPI",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (Chrysalis Makefile_targets), conda_build.sh 'make chrysalis_target'",
+          "compiler": "GCC/g++ 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED: no libmpi/libmpich/libmpi_cxx/libopen-rte present; only libgomp+pthread",
+            "scan_strings found no MPI_Init/MPI_Comm symbols, only -fopenmp/-O3/openmp strings",
+            "sibling binaries GraphFromFasta_MPI and ReadsToTranscripts_MPI_chang have identical linkage",
+            "Makefile_g++_x86_64_mpi exists in source tree but was not the build config used"
+          ],
+          "flags": [
+            "-O3",
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ParaFly (Trinity parallel command dispatcher)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ParaFly",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools (parafly-code configure/Makefile.am)",
+          "compiler": "GCC/g++ (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/parafly-r2013_01_21-0.json",
+            "/usr/local/opt/trinity-2.4.0/trinity-plugins/parafly-code/configure.ac",
+            "inspect_elf NEEDED contains libgomp.so.1"
+          ],
+          "flags": [
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SAMtools (Trinity dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools/make (htslib+samtools), conda recipe",
+          "compiler": "GCC (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.5-2.json",
+            "inspect_elf: libcurl/libcrypto (htslib with network+crypto), pthreads only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Bowtie2 (read aligner, Trinity dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (upstream bowtie2 Makefile), conda recipe",
+          "compiler": "GCC/g++ (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bowtie2-2.3.2-py27pl5.22.0_1.json",
+            "inspect_elf: libtbb.so.2 + libtbbmalloc_proxy.so.2 => WITH_TBB thread build",
+            "no libcudart/libamdhip64, no libmpi"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Jellyfish (k-mer counter, Trinity dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/jellyfish",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjellyfish-2.0.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "autotools/make (upstream jellyfish), conda recipe",
+          "compiler": "GCC/g++ (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/jellyfish-2.2.6-0.json",
+            "/usr/local/opt/trinity-2.4.0/trinity-plugins/jellyfish-2.2.6.tar.gz",
+            "inspect_elf: dynamic link to libjellyfish-2.0.so.2, pthreads only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-f28912445c51f6e1f3a8395b01424fb1a080370e@sha256:694267724e14d4dda43c8d6ae9d1d677c9b0d7d9d0ad8945acb6fe9251810a50",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-f28912445c51f6e1f3a8395b01424fb1a080370e:373e36f12b9ecc5ff0c4a9d4965c841ccff6b3cc-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

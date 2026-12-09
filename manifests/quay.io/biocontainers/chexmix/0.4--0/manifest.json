@@ -1,0 +1,111 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ChExMix",
+        "arch": "noarch (Java bytecode; executed by amd64 OpenJDK /usr/local/bin/java)",
+        "binary": "/usr/local/share/chexmix-0.4-0/chexmix_v0.4.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe), noarch/generic package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/chexmix-0.4-0.json: name=chexmix version=0.4 build=0, noarch=generic, package_type=noarch_generic, subdir=noarch",
+            "channel=file:///home/circleci/project/miniconda/conda-bld/noarch (bioconda CircleCI build), timestamp 1569865765527",
+            "depends: ['meme >=4.11.2', 'openjdk >=8'] -> delegates motif finding to the MEME suite",
+            "/usr/local/bin/chexmix is a bash wrapper: 'eval $java $jvm_mem_opts -jar $JAR_DIR/chexmix_v0.4.jar' with default -Xms512m -Xmx1g",
+            "No ELF/native component in the package file list (only bin/chexmix, share/chexmix-0.4-0/chexmix, chexmix_v0.4.jar)",
+            "NEEDED/rpath shown are those of the JVM launcher /usr/local/bin/java actually read with inspect_elf (amd64, interp /lib64/ld-linux-x86-64.so.2)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MEME Suite (meme) - bundled ChExMix motif-finding dependency",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/meme",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.40"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libxml2.so.2",
+          "libpthread.so.0",
+          "libmpi.so.40",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda), linux-64 binary package",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0) conda x86_64-conda_cos6-linux-gnu toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /usr/local/bin/meme: ET_DYN (PIE) amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED includes libmpi.so.40 -> MPI-parallel build",
+            "scan_strings /usr/local/bin/meme: 'MEME version 5.0.5', 'GCC: (crosstool-NG 1.23.0.449-a04d0)', 'conda_cos6', 'mpirun'",
+            "/usr/local/conda-meta/meme-5.0.5-py37pl526h19b89cf_0.json: channel=https://conda.anaconda.org/bioconda/linux-64, depends includes 'openmpi >=4.0.1,<4.1.0a0'",
+            "conda prefix_placeholder /opt/conda/conda-bld/meme_1565077516365/_h_env_placehold... confirms conda-build",
+            "MPI flavor: Open MPI - /usr/local/lib/libmpi.so.40.20.1 (SONAME libmpi.so.40, i.e. OpenMPI 4.0.x) NEEDED libopen-rte.so.40 + libopen-pal.so.40; strings matched 'ompi_mpi'",
+            "Launchers present: mpirun/mpiexec/orterun/orted/ompi_info in /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/chexmix@sha256:b838ddbf185b9e2411a2b82f1f05ac2e915229f3226e735b4d3473c31f2377f5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/chexmix:0.4--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

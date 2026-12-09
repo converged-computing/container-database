@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GBSX 1.3 (Java/JVM; launched via /usr/local/bin/gbsx -> GBSX_v1.3.jar, executed by /usr/local/bin/java)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe), noarch/generic package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gbsx-1.3-0.json: name=gbsx version=1.3 build=0, noarch=generic, subdir=noarch, depends=[openjdk >=6, python], license GPL-3.0, channel conda-bld (bioconda CI)",
+            "/usr/local/share/gbsx-1.3-0/conda_build.sh: PKG_NAME=gbsx, PKG_VERSION=1.3, PREFIX=/usr/local, SRC_DIR=/opt/conda/conda-bld/gbsx_1530644214728/work; install step only copies prebuilt jar + wrapper (no compilation)",
+            "/usr/local/bin/gbsx: bioconda python wrapper invoking java -jar GBSX_v1.3.jar with default -Xms512m -Xmx1g",
+            "payload is a prebuilt Java archive /usr/local/share/gbsx-1.3-0/GBSX_v1.3.jar (303785 bytes), architecture-independent bytecode",
+            "runtime: OpenJDK JRE at /usr/local/jre; launcher /usr/local/bin/java is ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2",
+            "/usr/local/jre/lib/amd64/server/libjvm.so NEEDED = libm, libdl, libpthread, libc only (no GPU/MPI/fabric)",
+            "find for lib{cudart,amdhip64,mpi,fabric}* under /usr returned nothing -> no CUDA/ROCm/MPI/libfabric in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gbsx@sha256:772f4d2c6ebee7edd8a9f92475a29d1d1046e4fdc77cbfef87bdbc0ccb629ae0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gbsx:1.3--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

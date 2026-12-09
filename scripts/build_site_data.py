@@ -74,35 +74,41 @@ def group_reason(reason):
     return "other"
 
 
-def build_coverage(status_path, catalog_path):
-    """Summarize profiling coverage from the status JSONL and catalog size."""
-    if not os.path.exists(status_path):
+def build_coverage(status_paths, catalog_path):
+    """Summarize profiling coverage: the latest status record of each image, against the catalog."""
+    latest = {}
+    for status_path in status_paths:
+        if not os.path.exists(status_path):
+            continue
+        with open(status_path) as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                prev = latest.get(rec["ref"])
+                if prev is None or rec.get("finished", 0) >= prev.get("finished", 0):
+                    latest[rec["ref"]] = rec
+    if not latest:
         return None
     counts = {"ok": 0, "skipped": 0, "failed": 0}
     reasons = {}
-    rows = 0
-    with open(status_path) as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            rec = json.loads(line)
-            rows += 1
-            status = rec.get("status", "")
-            if status == "ok":
-                counts["ok"] += 1
-            elif status.startswith("skipped"):
-                counts["skipped"] += 1
-                g = group_reason(rec.get("reason"))
-                reasons[g] = reasons.get(g, 0) + 1
-            else:
-                counts["failed"] += 1
-    catalog = 0
+    for rec in latest.values():
+        status = rec.get("status", "")
+        if status == "ok":
+            counts["ok"] += 1
+        elif status.startswith("skipped"):
+            counts["skipped"] += 1
+            g = group_reason(rec.get("reason"))
+            reasons[g] = reasons.get(g, 0) + 1
+        else:
+            counts["failed"] += 1
+    catalog = set()
     if os.path.exists(catalog_path):
         with open(catalog_path) as f:
-            catalog = sum(1 for line in f if line.strip())
-    counts["pending"] = max(0, catalog - rows)
-    counts["catalog"] = max(catalog, rows)
+            catalog = {json.loads(line).get("ref") for line in f if line.strip()}
+    counts["pending"] = len(catalog - set(latest))
+    counts["catalog"] = len(catalog | set(latest))
     counts["skip_reasons"] = sorted(
         reasons.items(), key=lambda kv: -kv[1]
     )
@@ -112,7 +118,9 @@ def build_coverage(status_path, catalog_path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifests", default="manifests")
-    ap.add_argument("--status", default="status/profile.all.jsonl")
+    ap.add_argument("--status", nargs="+",
+                    default=["status/profile.all.jsonl", "status/profile.k8s.jsonl"],
+                    help="status files; an image's latest record across them counts")
     ap.add_argument("--catalog", default="catalog/candidates.jsonl")
     ap.add_argument("--out", default="docs/data/containers.json")
     args = ap.parse_args()

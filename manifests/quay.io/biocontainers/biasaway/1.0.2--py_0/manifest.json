@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "biasaway",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/biasaway",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda install tree",
+            "/usr/local/conda-meta/biasaway-1.0.2-py_0.json: \"noarch\":\"python\", \"package_type\":\"noarch_python\", build \"py_0\", all listed files are .py/.pyc/dist-info -> no compiled objects shipped by the package",
+            "/usr/local/bin/biasaway is a 14940-byte text file with shebang #!/usr/local/bin/python (pure-Python entry point, not an ELF)",
+            "inspect_elf /usr/local/bin/python2.7: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpython2.7.so.1.0 + libc/libm/libpthread/libdl/libutil, RPATH $ORIGIN/../lib, device_code []",
+            "inspect_elf numpy/core/_multiarray_umath.so: NEEDED libcblas.so.3 (BLAS via /usr/local/lib/libcblas.so.3), no GPU libs, device_code []",
+            "find libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* over / -> no matches: no GPU runtime, no MPI, no high-speed fabric"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/biasaway@sha256:16dd852c03d2ea9e0f24d8d48faaccc887b6e2c5a9d4c20c1063e46accb486f3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/biasaway:1.0.2--py_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

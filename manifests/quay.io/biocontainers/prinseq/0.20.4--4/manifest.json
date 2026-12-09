@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "prinseq",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/prinseq-lite.pl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libcrypt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda install tree",
+            "/usr/local/conda-meta/prinseq-0.20.4-4.json: noarch=generic, package_type=noarch_generic, files = bin/prinseq-graphs-noPCA.pl, bin/prinseq-graphs.pl, bin/prinseq-lite.pl (all pure Perl, no ELF)",
+            "prinseq payload contains no compiled objects; arch comes from the perl interpreter it runs under",
+            "inspect_elf /usr/local/bin/perl: NEEDED libpthread/libdl/libm/libcrypt/libc only; rpath $ORIGIN/../lib; device_code empty",
+            "find -kind elf over /usr/local: only perl, perl5.26.2, Perl XS .so modules, and GCC runtime libs (libgomp/libasan/libquadmath) - no libcudart, libamdhip64, libmpi, libfabric, or libefa"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/prinseq@sha256:708d1a9be625ddc2f3ede9205cdaf2c32b816310f052d5d6d8bc16e9f4481e43",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/prinseq:0.20.4--4",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

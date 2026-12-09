@@ -1,0 +1,138 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ragout (ragout-overlap native module)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ragout/overlap/cpp_impl/overlap.o",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda, build py27_0) + plain GNU make",
+          "compiler": "GCC (g++)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ragout-2.0-py27_0.json lists only .o objects under bin/ragout/overlap/cpp_impl, no linked ragout-overlap executable",
+            "Makefile: OUT_BIN := ${BIN_DIR}/ragout-overlap, all: CXXFLAGS += -O2 -DNDEBUG -Wall",
+            "ELF type ET_REL (relocatable object, never linked); strings show GCC, pthread",
+            "find for ragout-* ELF executables across / returned nothing"
+          ],
+          "flags": [
+            "-Wall",
+            "-O2",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ragout (ragout-maf2synteny native module)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ragout/maf2synteny/cpp_impl/breakpoint_graph.o",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda, build py27_0) + plain GNU make",
+          "compiler": "GCC (g++)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/ragout-2.0-py27_0.json lists main.o, permutation.o, maf_tools.o, breakpoint_graph.o, compress_algorithms.o only",
+            "Makefile: OUT_BIN := ${BIN_DIR}/ragout-maf2synteny, all: CXXFLAGS += -O2 -DNDEBUG -Wall",
+            "ELF type ET_REL (relocatable object); strings show GCC",
+            "no ragout-maf2synteny executable anywhere on the filesystem"
+          ],
+          "flags": [
+            "-Wall",
+            "-O2",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ragout 2.0 (Python driver / CPython 2.7 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (biocontainers image, /usr/local is the conda prefix)",
+          "compiler": "GCC (conda-built CPython)",
+          "compiler_version": "",
+          "evidence": [
+            "detect_provenance: build_system=conda, evidence /usr/local/conda-meta",
+            "/usr/local/conda-meta/ragout-2.0-py27_0.json: arch x86_64, build py27_0, depends networkx, python 2.7*, python-mailund-newick",
+            "/usr/local/bin/ragout.py shebang #!/usr/local/bin/python, enforces Python 2.7",
+            "python2.7 ELF: dynamic, interpreter /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ragout@sha256:3534f17bef7927fb791c2962e541e3be4f62bc41bc6baf5b7efadf272561da56",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ragout:2.0--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MHAP",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mhap-2.0-0/mhap-2.0.jar (launched via /usr/local/bin/mhap wrapper + /usr/local/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mhap-2.0-0.json lists exactly 3 files: bin/mhap, share/mhap-2.0-0/mhap, share/mhap-2.0-0/mhap-2.0.jar",
+            "/usr/local/bin/mhap is a bash wrapper that execs: java -jar $JAR_DIR/mhap-2.0.jar",
+            "detect_provenance on /usr/local/share/mhap-2.0-0 found no compiler/build-system evidence (consistent with prebuilt JAR)",
+            "inspect_elf /usr/local/bin/java -> NEEDED libpthread/libjli/libdl/libc only; no libcudart, no libamdhip64, no libmpi, no libfabric",
+            "inspect_elf /usr/local/jre/lib/amd64/server/libjvm.so -> NEEDED libm/libdl/libpthread/libc/ld-linux only; device_code empty",
+            "scan_strings on mhap-2.0.jar matched no cuda/hip/mpi/libfabric/openmp patterns",
+            "find *.jar under /usr/local returned only one mhap JAR -> single build variant"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mhap@sha256:ff73036e977d66962835789f81541f234a6ee585661b34e11dc8a27b8ca9eba2",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mhap:2.0--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

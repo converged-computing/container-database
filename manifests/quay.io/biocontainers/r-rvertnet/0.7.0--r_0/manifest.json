@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-rvertnet (R 3.3.2 interpreter hosting pure-R rvertnet 0.7.0)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda install prefix",
+            "/usr/local/conda-meta/r-rvertnet-0.7.0-r_0.json: noarch=generic, subdir=noarch, arch=null, depends=[r-base, r-crul, r-dplyr, r-ggplot2, r-jsonlite, r-maps]; file list contains only .R/.rdb/.rdx/docs, no .so",
+            "DESCRIPTION: NeedsCompilation: no; Built: R 3.3.2; unix",
+            "find *.so under rvertnet library -> empty (no compiled extension)",
+            "inspect_elf exec/R + libR.so: no libcudart/libamdhip64, no device_code/fatbin",
+            "image-wide find for libcudart/libamdhip64/libfabric/libmpi/libefa -> empty",
+            "libRblas.so NEEDED only libgfortran/libquadmath/libgomp/libm/libc -> R reference BLAS, no MKL/OpenBLAS",
+            "strings libR.so: gcc, -O2, -march=x86, conda"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-rvertnet@sha256:f62568b4b0d3efc21318ff73d558c1cf41664119c29631e5eb8df106d8024256",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-rvertnet:0.7.0--r_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

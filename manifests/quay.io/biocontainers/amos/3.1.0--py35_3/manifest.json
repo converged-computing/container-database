@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MUMmer 3.23 (bundled AMOS dependency: nucmer/promer alignment backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/mummer-3.23/show-coords",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (upstream Makefile), packaged via conda/bioconda mummer-3.23-3",
+          "compiler": "GCC (GNU toolchain, conda-forge/bioconda legacy)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mummer-3.23-3.json present",
+            "detect_provenance(/usr/local/opt/mummer-3.23) -> build_system=make, evidence=/usr/local/opt/mummer-3.23/Makefile",
+            "inspect_elf show-coords: ET_EXEC amd64, libstdc++/libm/libgcc/libc only",
+            "inspect_elf mummer: needs only libc.so.6",
+            "no GPU runtime, no MPI, no libfabric, device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Jellyfish 2.2.3 (bundled AMOS dependency: k-mer counting)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/jellyfish",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjellyfish-2.0.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) package jellyfish-2.2.3-0, upstream autotools",
+          "compiler": "GCC 4.8.2 (Red Hat 4.8.2-15)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/jellyfish-2.2.3-0.json present",
+            "strings jellyfish: 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)'",
+            "inspect_elf: NEEDED libjellyfish-2.0.so.2 (shared lib from own package) + libpthread.so.0",
+            "no libcudart/libamdhip64, no MPI, no libfabric, device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AMOS (A Modular Open-Source Assembler) 3.1.0",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bank-transact",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) package amos-3.1.0-py35_3, upstream autotools/make",
+          "compiler": "GCC 4.8.5 (vendored objects also from GCC 4.1.2)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/amos-3.1.0-py35_3.json: name=amos version=3.1.0 build=py35_3, channel=https://conda.anaconda.org/bioconda/linux-64/, subdir=linux-64, arch=x86_64",
+            "depends: jellyfish, mummer, perl-dbi, perl-statistics-descriptive, perl-threaded, perl-xml-parser, python 3.5*",
+            "package ships static libs lib/AMOS/libAMOS.a, libAMOSFoundation.a, libAlign.a, libBundler.a, libGraph.a, libSlice.a -> AMOS code statically linked into each tool",
+            "strings bank-transact: 'GCC: (GNU) 4.8.5', '-O2'",
+            "inspect_elf: no libcudart/libamdhip64, no libmpi/libmpich/libopen-pal, no libfabric/libefa, no device_code (no fatbin)"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/amos@sha256:28d17a46f4eeb4a403c5e8159e4068a8116d873561474bc70e7d795a528fb433",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/amos:3.1.0--py35_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

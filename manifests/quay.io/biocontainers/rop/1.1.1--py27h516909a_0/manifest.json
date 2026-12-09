@@ -1,0 +1,368 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rop engine: bwa (reference/microbiome remapping)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings GCC: (crosstool-NG 1.23.0.449-a04d0) 7.3.0",
+            "-march=x86-64 generic baseline"
+          ],
+          "flags": [
+            "-O2",
+            "-O1",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rop engine: bowtie2 (small index, rDNA step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: libtbb.so.2 + libtbbmalloc.so.2 => Intel TBB threading, no GPU/MPI libs",
+            "scan_strings: GCC 7.3.0 crosstool-NG, -O3 -msse2 -march=nocona"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-msse2",
+            "-march=nocona",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rop (Read Origin Protocol) \u2014 pipeline driver",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/rop",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/metadata_conda_debug.yaml: name rop, version 1.1.1, url github.com/smangul1/rop/archive/v1.1.1.tar.gz",
+            "/usr/local/conda-meta",
+            "run deps: python, biopython, numpy, scipy, scikit-learn, pandas, blast, bowtie2, bwa, fastx_toolkit, intervaltree, jellyfish, pysam, samtools, tophat",
+            "script invokes bowtie2, bwa, blastn, samtools, fastq_to_fasta, tophat2, helper.py"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rop engine: NCBI BLAST+ blastn (repeat profiling)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libmlacli.so",
+          "libvalid.so",
+          "libxobjedit.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: 22 NCBI C++ toolkit shared libs via rpath $ORIGIN/../lib/ncbi-blast+; no libcudart/libamdhip64/libmpi",
+            "scan_strings: GCC 7.3.0 crosstool-NG"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rop engine: samtools/htslib (BAM sort+index)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: dynamic libhts.so.2, no GPU/MPI/libfabric",
+            "scan_strings: GCC 7.3.0 crosstool-NG, -O2, -march=x86-64"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rop engine: bowtie2 (large index variant)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: identical linkage to bowtie2-align-s (TBB), separate 64-bit-index build selected at runtime by bowtie2 wrapper",
+            "no GPU/MPI libraries"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rop engine: fastx_toolkit (fastq_to_fasta)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fastq_to_fasta",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda) repackaging of an older prebuilt binary",
+          "compiler": "GCC 4.4.7 / 4.8.2 (GNU) \u2014 NOT the crosstool-NG 7.3.0 toolchain used for the other engines",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, only libc.so.6 (near-static)",
+            "scan_strings: GCC: (GNU) 4.4.7 and GCC: (GNU) 4.8.2, -O1, -march=x86-64"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rop engine: tophat2 (circRNA/fusion step, disabled by default)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tophat_reports",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libz.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, statically bundled Boost/SAM libs (no libboost_*.so NEEDED), no GPU/MPI/libfabric",
+            "driven by /usr/local/bin/tophat (python2 script) via tophat2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rop@sha256:619a1db44982357d18a26762a846a4dfd4fa4dff5f748eee3b60b0a5bbe8860b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rop:1.1.1--py27h516909a_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

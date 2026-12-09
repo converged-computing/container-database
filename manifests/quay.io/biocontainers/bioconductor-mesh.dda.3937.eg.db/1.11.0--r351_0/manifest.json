@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-mesh.dda.3937.eg.db (R 3.5.1 runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "7.3.0 (crosstool-NG 1.23.0.449-a04d0, conda x86_64-conda_cos6-linux-gnu toolchain)",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda-based BioContainer image",
+            "/usr/local/conda-meta/bioconductor-mesh.dda.3937.eg.db-1.11.0-r351_0.json: noarch generic, files list contains only bin/.*-post-link.sh and pre-unlink.sh -> pure R/data package (SQLite annotation db under library/MeSH.Dda.3937.eg.db/extdata), no libs/ dir, no .so",
+            "inspect_elf /usr/local/lib/R/bin/exec/R -> NEEDED libR.so, libpthread.so.0, libc.so.6; interp /lib64/ld-linux-x86-64.so.2; no device code",
+            "inspect_elf /usr/local/lib/R/lib/libR.so -> NEEDED libRblas.so, libgomp.so.1, libreadline, libpcre, liblzma, libbz2, libz, libiconv, libicuuc/libicui18n (no libcudart, no libamdhip64, no libmpi, no libfabric)",
+            "inspect_elf /usr/local/lib/R/lib/libRblas.so -> NEEDED libgfortran.so.4; strings show OpenBLAS with Prescott/Nehalem/Haswell/SkylakeX kernels -> runtime CPU dispatch, portable x86-64",
+            "scan_strings libRblas.so -> 'GCC: (crosstool-NG 1.23.0.449-a04d0) 7.3.0', '-march=x86-64', '-mtune=generic'",
+            "inspect_elf RSQLite.so (the compiled dep actually used to read the annotation db) -> libR.so, libstdc++, libm, libgcc_s, libc only",
+            "/usr/local/bin/Rscript -> NEEDED libc.so.6, rpath $ORIGIN/../lib/R/lib (same build, launcher)"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-mesh.dda.3937.eg.db@sha256:574b57187fa38feae517adb58fdac479764c905694ab7cfaebe8a867a7e9c697",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-mesh.dda.3937.eg.db:1.11.0--r351_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

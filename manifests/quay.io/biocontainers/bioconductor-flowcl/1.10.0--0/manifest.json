@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-flowCL 1.10.0 (R/Bioconductor, pure-R package on R interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "4.8.5 (plus some objects from GCC 4.1.2 / Red Hat 4.1.2-55)",
+          "evidence": [
+            "/usr/local/conda-meta (conda install root)",
+            "/usr/local/conda-meta/bioconductor-flowcl-1.10.0-0.json: name=bioconductor-flowcl, version=1.10.0, build=0, subdir=linux-64, arch=x86_64, depends=[bioconductor-rgraphviz, r>=3.0.2, r-sparql], link.source=/opt/conda/pkgs/bioconductor-flowcl-1.10.0-0",
+            "flowCL file list contains only DESCRIPTION/NAMESPACE/R/*.rdb/data/help - no src/ or libs/*.so, i.e. interpreted R, no compiled kernel",
+            "inspect_elf /usr/local/bin/Rscript -> amd64 ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libgfortran.so.3/libgomp.so.1/libpthread/libc, rpath $ORIGIN/../lib/R/lib",
+            "inspect_elf /usr/local/lib/R/lib/libR.so -> NEEDED libRblas.so, libgfortran.so.3, libquadmath.so.0, libgomp.so.1, libreadline.so.6, libncurses.so.5 (reference libRblas, not OpenBLAS/MKL)",
+            "inspect_elf /usr/local/lib/R/library/Rgraphviz/libs/Rgraphviz.so (compiled dependency) -> NEEDED libgfortran.so.3, libz.so.1, libR.so, libc.so.6 - no GPU/MPI",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local -> no matches: no CUDA/HIP runtime, no MPI, no libfabric/EFA",
+            "no device_code / fatbin sections in any inspected ELF",
+            "/opt is empty - single conda prefix at /usr/local"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib/R/lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-flowcl@sha256:c2e394c32904e8746e40b3edc32f8617d9f231487b600a1b9571a8dba6134202",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-flowcl:1.10.0--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

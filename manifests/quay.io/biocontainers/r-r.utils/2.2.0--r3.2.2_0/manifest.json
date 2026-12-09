@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R / R.utils 2.2.0 (r-base 3.2.2)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "GCC",
+          "compiler_version": "4.8.5 (some objects GCC 4.1.2 Red Hat 4.1.2-55)",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda install tree",
+            "/usr/local/conda-meta/r-r.utils-2.2.0-r3.2.2_0.json: name=r-r.utils, version=2.2.0, build=r3.2.2_0, arch=x86_64, channel=bioconda, depends=[r 3.2.2*, r-r.methodss3>=1.7.0, r-r.oo>=1.19.0]",
+            "R.utils/DESCRIPTION: NeedsCompilation: no; Built: R 3.2.2 -> package is pure R, no compiled shared object, no libs/ dir",
+            "inspect_elf /usr/local/bin/Rscript: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libgfortran.so.3 libgomp.so.1 libpthread libc; RPATH $ORIGIN/../lib/R/lib",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED libgfortran.so.3 libRblas.so libm libquadmath libreadline.so.6 libncurses.so.5 libz librt libdl libgomp.so.1 libpthread libc -> no libcudart/libamdhip64, no libmpi/libfabric",
+            "inspect_elf /usr/local/lib/R/lib/libRblas.so: R-internal reference BLAS (no MKL/OpenBLAS), NEEDED libgfortran/libquadmath/libgomp",
+            "scan_strings libR.so: GCC 4.8.5, -O2, -march=x86-64; no cuda matches",
+            "find / for libR.so returned exactly one hit -> single build variant"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib/R/lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-r.utils@sha256:09684d34df6080e87669098e816c6e349374c9b541c2c5d2e64c43747474a480",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-r.utils:2.2.0--r3.2.2_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

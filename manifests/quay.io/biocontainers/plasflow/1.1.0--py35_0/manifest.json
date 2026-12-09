@@ -1,0 +1,123 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "plasflow (rpy2/R Biostrings k-mer backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.5/site-packages/rpy2/rinterface/_rinterface.cpython-35m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpcre.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libiconv.so.2",
+          "libicuuc.so.58",
+          "libicui18n.so.58",
+          "libpython3.5m.so.1.0",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "conda x86_64-conda_cos6-linux-gnu gcc toolchain (/usr/local/x86_64-conda_cos6-linux-gnu present)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta conda install root (biocontainers layout)",
+            "PlasFlow.py imports rpy2.robjects and importr('Biostrings') for oligonucleotideFrequency k-mer counting",
+            "/usr/local/bin/Rscript links libgfortran.so.3 with RPATH $ORIGIN/../lib/R/lib (conda R)",
+            "_rinterface NEEDED libR.so + libgomp.so.1 -> OpenMP threaded, no MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../../R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "plasflow (TensorFlow inference backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.5/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 4.8.5 (Ubuntu 14.04)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda install root",
+            "/usr/local/conda-meta/plasflow-1.1.0-py35_0.json: channel file:///home/circleci/project/miniconda/conda-bld/linux-64, subdir linux-64, arch x86_64, build py35_0",
+            "/usr/local/conda-meta/tensorflow-1.9.0-py35_0.json",
+            "libtensorflow_framework.so strings: GCC: (Ubuntu 4.8.5-2ubuntu1~14.04.1) 4.8.5; AVX2/SSE4 CPU feature strings (runtime dispatch warnings)",
+            "Bazel-style RUNPATH _solib_k8/... confirms upstream TF bazel build repackaged by conda"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/plasflow@sha256:e69acee3233010dbf5a5245620252bf5b9bde930ad5546473ec496992995a7da",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/plasflow:1.1.0--py35_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,129 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "clairvoyante (TensorFlow 1.10.0 CPython inference/training engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge binary packages)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/clairvoyante-1.0-py27h1341992_0.json: name=clairvoyante version=1.0 build=py27h1341992_0, depends=[numpy, pypy2.7, python 2.7.*, tensorflow, zlib]; channel=file:///home/circleci/project/miniconda/conda-bld/linux-64 (bioconda CI)",
+            "/usr/local/conda-meta/tensorflow-1.10.0-py27_0.json: channel=https://conda.anaconda.org/conda-forge/linux-64, build=py27_0, depends list has NO cudatoolkit/cudnn -> CPU-only 'tensorflow' package, not 'tensorflow-gpu'",
+            "/usr/local/conda_build.sh: 'source /opt/conda/bin/activate /usr/local' + 'cp -r * $PREFIX' (pure-Python copy install, no compilation of clairvoyante itself)",
+            "clairvoyante itself is pure Python (/usr/local/bin/clairvoyante.py submodule invocator + .py/.pyc only); all compiled compute is in TensorFlow",
+            "inspect_elf on _pywrap_tensorflow_internal.so and libtensorflow_framework.so: no libcudart/libcublas/libcudnn/libamdhip64 in NEEDED, device_code empty (no fatbin)",
+            "Bazel-built wheel evidence: RUNPATH contains $ORIGIN/../../_solib_k8/... (Bazel _solib layout)",
+            "Whole-image find for lib{cudart,amdhip64,mpi,fabric}* returned zero matches -> no GPU runtime, no MPI, no interconnect libs",
+            "libtensorflow_framework.so contains generic 'cuda'/'cudnn'/'StreamExecutor'/'GPU' strings (always present in TF framework) but has no GPU library linkage -> strings are not evidence of GPU capability",
+            "numpy-1.14.3 + libopenblas-0.2.20 (libopenblasp-r0.2.20.so, pthread/OpenMP variant) provide CPU BLAS"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "clairvoyante (PyPy 2.7 runtime for dataPrepScripts preprocessing)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/libpypy-c.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libutil.so.1",
+          "libdl.so.2",
+          "libbz2.so.1",
+          "libz.so.1",
+          "libssl.so.1.1",
+          "libcrypto.so.1.1",
+          "libm.so.6",
+          "libexpat.so.1",
+          "librt.so.1",
+          "libcrypt.so.1",
+          "libffi.so.6",
+          "libncursesw.so.6",
+          "libtinfow.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (pypy2.7-5.10.0-0 binary package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pypy2.7-5.10.0-0.json present; clairvoyante package explicitly depends on 'pypy2.7'",
+            "/usr/local/bin/clairvoyante/../dataPrepScripts/PrepDataBeforeDemo.pypy.sh listed in clairvoyante package files -> PyPy is the intended fast path for the CPU-bound data-prep stage (CreateTensor/ExtractVariantCandidates)",
+            "PyPy prefix layout at /usr/local: lib-python/, lib_pypy/, bin/libpypy-c.so (69MB JIT runtime), bin/pypy launcher",
+            "/usr/local/site-packages (PyPy's site-packages) contains only a README -> no TensorFlow for PyPy; PyPy path is preprocessing only",
+            "inspect_elf: no libcudart/libamdhip64/libmpi/libfabric in NEEDED, device_code empty -> pure CPU, single-node"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/clairvoyante@sha256:b7f8324ab2b9548992298e4522f9f6a8ef7207b7c1426a944f59616cee056002",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/clairvoyante:1.0--py27h1341992_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,377 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kmc (k-mer counter; primary compute kernel of RKP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kmc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.450-d54ae) + GCC (Debian 5.4.0-6) 5.4.0 objects",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: type ET_EXEC, interpreter empty, needed [], rpath []",
+            "scan_strings: 'GCC: (crosstool-NG 1.23.0.450-d54ae) 7.3.0', 'GCC: (Debian 5.4.0-6) 5.4.0 20160609'",
+            "scan_strings matched 'pthread' and 'omp' -> CPU thread parallelism",
+            "driven as 'kmc -k$kmerlength -t$threads' in /usr/local/bin/create_kmers.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "rkp (RKP pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/RKP.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rkp-0.1.0-py_0.json: \"noarch\": \"python\", \"package_type\": \"noarch_python\", build py_0",
+            "interpreter shebang #!/usr/local/bin/python (CPython 3.6)",
+            "depends: kmc>=3.1.1, bowtie2>=2.3.5, bedtools>=2.29.2, samtools>=1.10, blast>=2.9.0, bedops>=2.4.37, seqkit>=0.11.0, r>=3.6, numpy, pandas, matplotlib-base, biopython, tqdm"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie2 (k-mer alignment stage of RKP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED includes libtbb.so.2 + libtbbmalloc.so.2 + libpthread.so.0",
+            "rpath $ORIGIN/../lib (relocatable conda prefix layout)",
+            "conda-meta rkp dependency 'bowtie2 >=2.3.5'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "kmc_tools (k-mer set operations: intersect/subtract/dump)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kmc_tools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: type ET_EXEC, interpreter empty, needed [], rpath []",
+            "invoked as 'kmc_tools simple ... intersect / kmers_subtract / transform ... dump' in create_kmers.sh"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools (genome coverage / interval stage of RKP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: compression libs + libpthread only; rpath $ORIGIN/../lib",
+            "conda-meta rkp dependency 'bedtools >=2.29.2'",
+            "called as 'bedtools genomecov -ibam' from RKP.py"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (BAM sort/index stage of RKP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.3",
+          "libtinfow.so.6",
+          "libncursesw.so.6",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: links libhts.so.3 (conda htslib), libpthread.so.0; rpath $ORIGIN/../lib",
+            "conda-meta rkp dependency 'samtools >=1.10'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedops/bedmap (interval mapping stage of RKP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedmap",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: minimal C++ runtime only, no libpthread; rpath $ORIGIN/../lib",
+            "conda-meta rkp dependency 'bedops >=2.4.37'",
+            "image ships typical/megarow/float128 ISA-independent precision flavours of the same build (bedmap-typical/-megarow/-float128)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "seqkit (FASTA/FASTQ toolkit stage of RKP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/seqkit",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (Go toolchain)",
+          "compiler": "go1.13",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED -> static",
+            "scan_strings: 'go1.13', 'GOMAXPROCS'",
+            "conda-meta rkp dependency 'seqkit >=0.11.0'"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (blastn; locus annotation stage of RKP)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblastinput.so",
+          "libncbi_xloader_blastdb_rmt.so",
+          "libncbi_xloader_blastdb.so",
+          "libxblastformat.so",
+          "libalign_format.so",
+          "libxformat.so",
+          "libxcleanup.so",
+          "libgbseq.so",
+          "libmlacli.so",
+          "libvalid.so",
+          "libxobjedit.so",
+          "libxblast.so",
+          "libxalgoblastdbindex.so",
+          "libseqdb.so",
+          "libxobjutil.so",
+          "libxnetblast.so",
+          "libscoremat.so",
+          "libxobjmgr.so",
+          "libseq.so",
+          "libxser.so",
+          "libxutil.so",
+          "libxncbi.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NCBI C++ toolkit shared libs, rpath $ORIGIN/../lib and $ORIGIN/../lib/ncbi-blast+",
+            "conda-meta rkp dependency 'blast >=2.9.0'",
+            "BLAST db artifacts (*.nin/*.nsq/...) cleaned up by RKP.py remove_files()"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/ncbi-blast+"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rkp@sha256:97620022a7ee1bfe1a1b474e21918dbdeb7ce19daca52e1bcfc2ed5428fb305f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rkp:0.1.0--py_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

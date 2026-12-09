@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ffmpeg/ffprobe (bundled media helper for AIPerf audio/video payload generation)",
+        "arch": "amd64",
+        "binary": "/opt/ffmpeg/bin/ffmpeg",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libavdevice.so.62",
+          "libavfilter.so.11",
+          "libavformat.so.62",
+          "libavcodec.so.62",
+          "libswresample.so.6",
+          "libswscale.so.9",
+          "libavutil.so.60",
+          "libm.so.6",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "unknown (detect_provenance on /opt/ffmpeg found no build metadata; private FFmpeg install tree bin/include/lib/share)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf /opt/ffmpeg/bin/ffmpeg: amd64 ET_DYN (PIE), interpreter /lib64/ld-linux-x86-64.so.2, no RPATH/RUNPATH",
+            "Links only FFmpeg libav* + libm/libz/libc: no libcuda/libnpp/libnvenc -> no NVENC/CUDA hwaccel",
+            "device_code [] (no embedded fatbin)",
+            "Python-side wrapper ffmpeg_python-0.2.0 shells out to this binary"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "aiperf (NVIDIA AI Dynamo AIPerf LLM benchmarking harness) 0.13.0",
+        "arch": "amd64",
+        "binary": "/opt/aiperf/venv/bin/python3.13 (entrypoint /opt/aiperf/venv/bin/aiperf)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.13.so.1.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "python wheel (hatchling 1.32.4), installed into venv by uv 0.12.18",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/opt/aiperf/venv/lib/python3.13/site-packages/aiperf-0.13.0.dist-info/WHEEL: Root-Is-Purelib: true, Tag: py3-none-any -> aiperf itself is pure Python, no compiled extension",
+            "direct_url.json: file:///dist/aiperf-0.13.0-py3-none-any.whl (locally built wheel)",
+            "pyvenv.cfg: CPython 3.13.13, uv = 0.12.18, home = /usr/local/bin, include-system-site-packages = false",
+            "interpreter ELF /usr/local/bin/python3.13: amd64, NEEDED libpython3.13.so.1.0 + libc.so.6, RUNPATH $ORIGIN/../lib, no device code",
+            "native deps are manylinux wheels: numpy 2.5.2, scipy 1.18.1, pyarrow 25.0.1, pydantic_core (Rust), orjson, uvloop, tokenizers, pyzmq 26.4.0 with bundled libzmq-56587b1b.so.5.2.5 (RPATH $ORIGIN/../../../pyzmq.libs)",
+            "torch-2.13.0+cpu.dist-info -> CPU-only PyTorch; torch/lib has libtorch_cpu.so/libtorch_python.so only, no libtorch_cuda.so",
+            "inspect_elf libtorch_cpu.so: NEEDED libc10, librt, libgomp, libstdc++ (OpenMP threading); device_code [] (no fatbin)",
+            "image-wide find for libcudart*, libcuda*, libamdhip64*, libmpi*, libfabric* returned nothing -> no GPU runtime, no MPI, no high-speed-fabric linkage",
+            "GPU telemetry is via pynvml.py / nvidia_ml_py 13.610.43 (ctypes dlopen of host libnvidia-ml, optional)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/ai-dynamo/aiperf@sha256:514349de4fc72f62f15580dbe044219c5c4b113bd1c0c20082d1fc741a336721",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/ai-dynamo/aiperf:0.13.0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

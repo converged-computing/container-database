@@ -1,0 +1,193 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ditasic (mason_simulator read simulator, conda-built static, PATH-active)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mason_simulator",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "GCC 4.9.1 20140922 (Red Hat 4.9.1-10), with GCC 4.4.7 objects",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: interpreter empty, needed [] -> static binary",
+            "scan_strings: 'SeqAn' (SeqAn library), 'GOMP_' -> libgomp statically linked (OpenMP capable)",
+            "scan_strings: GCC: (GNU) 4.9.1 20140922 (Red Hat 4.9.1-10)",
+            "core/ditasic_utils.py run_mason_illumina invokes bare 'mason_simulator' via shell -> PATH /usr/local/bin",
+            "sibling conda mason_* tools present (mason_genome, mason_variator, ...)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ditasic (kallisto pseudoalignment engine, conda-built, PATH-active)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kallisto",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libhdf5.so.101",
+          "librt.so.1",
+          "libz.so.1",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "GCC 4.8.2 20140120 (Red Hat 4.8.2-15), with GCC 4.4.7 objects",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda prefix",
+            "/usr/local/conda-meta/ditasic-0.2-py37h470a237_0.json depends: kallisto >=0.43.1, mason >=2.0.7, numpy, biopython, python 3.7",
+            "inspect_elf: NEEDED libhdf5.so.101, rpath $ORIGIN/../lib (conda relocatable prefix)",
+            "scan_strings: GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)",
+            "core/ditasic_utils.py invokes bare 'kallisto pseudo -t 32' via subprocess shell -> resolved on PATH to /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ditasic (vendored upstream kallisto, bundled in package payload)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/ditasic/bin/kallisto",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "librt.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream binary vendored into conda package (not compiled by the recipe)",
+          "compiler": "not recorded in binary (upstream-shipped); no conda toolchain comment",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes opt/ditasic/bin/kallisto and opt/ditasic/bin/kallisto_license.txt -> shipped inside source tree",
+            "/usr/local/opt/ditasic/conda_build.sh does only 'cp -r * $PREFIX/opt/ditasic/' plus ln -s of scripts -> no compilation step, binaries copied verbatim",
+            "conda_build.sh symlinks only ditasic, ditasic_mapping.py, ditasic_matrix.py, core into bin/ -> these vendored ELFs are NOT placed on PATH",
+            "inspect_elf: no libhdf5 and no libstdc++.so.6 (unlike the conda kallisto) -> distinct build, C++ runtime linked statically",
+            "rpath $ORIGIN/../../../lib/R/lib + $ORIGIN/../../../lib -> rewritten by conda-build relocation"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib/R/lib",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ditasic (vendored upstream mason_simulator, bundled in package payload)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/ditasic/bin/mason_simulator",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libbz2.so.1.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt upstream binary vendored into conda package (not compiled by the recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes opt/ditasic/bin/mason_simulator -> shipped inside upstream source tree",
+            "/usr/local/opt/ditasic/conda_build.sh is copy-only ('cp -r * $PREFIX/opt/ditasic/'), no compiler invocation",
+            "inspect_elf: DYNAMIC with explicit NEEDED libgomp.so.1 -> OpenMP via shared libgomp, in contrast to the fully static /usr/local/bin/mason_simulator (empty NEEDED) -> genuinely distinct build",
+            "also dynamically needs libz.so.1 and libbz2.so.1.0 (conda-provided)",
+            "rpath $ORIGIN/../../../lib/R/lib + $ORIGIN/../../../lib -> conda-build relocation rewrite"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib/R/lib",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/ditasic@sha256:32b35125c371db99b0b5a63192c069710e23f59420a76346571a01f6d5108e76",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/ditasic:0.2--py37h470a237_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

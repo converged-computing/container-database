@@ -1,0 +1,197 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes (itero assembly engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/spades-3.11.1-1/bin/spades",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libdl.so.2",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/spades -> /usr/local/share/spades-3.11.1-1/bin/spades",
+            "conda-meta itero depends on spades",
+            "driver scripts spades.py/metaspades.py/dipspades.py in /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "itero",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/itero (Python driver; MPI via /usr/local/lib/python2.7/site-packages/mpi4py/MPI.so)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.12"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libpython2.7.so.1.0",
+          "libmpi.so.12",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5 (MPICH objects)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/itero-1.0.0-py27_0.json",
+            "depends: mpi4py, bwa, samtools, spades, bedtools, numpy, schwimmbad, python 2.7*",
+            "/usr/local/bin/itero is a python2.7 shebang script calling itero.cli:main",
+            "site-packages/itero/cli/sub_assemble_mpi.py and sub_assemble_local.py = MPI and local run modes",
+            "mpi4py 3.0.0 dist-info present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SAMtools (itero BAM engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libdl.so.2",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libdeflate.so",
+          "libncursesw.so.5",
+          "libcrypto.so.1.0.0",
+          "libcurl.so.4",
+          "libc.so.6",
+          "libtinfow.so.5"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta itero depends on samtools",
+            "site-packages/itero/samtools.py shells out to samtools",
+            "htslib deps libdeflate/libcurl/libcrypto indicate conda htslib build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BWA (itero mapping engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta itero depends on bwa",
+            "site-packages/itero/bwa.py shells out to bwa",
+            "ET_EXEC with $ORIGIN/../lib rpath typical of conda bioconda build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/itero@sha256:ed03ce92a8c7d4a9ec5855a4ce6aaea05eb18f9181ada0b9974a7815f271a8da",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/itero:1.0.0--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-lsd (LSD 3.0 R package on R 3.2.2 interpreter)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-build), packaged as BioContainer",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-lsd-3.0-r3.2.2_0.json: name=r-lsd, version=3.0, build=r3.2.2_0, channel=bioconda/linux-64, arch=x86_64, depends=['r 3.2.2*'], link.source=/opt/conda/pkgs/r-lsd-3.0-r3.2.2_0",
+            "r-lsd file list contains ONLY lib/R/library/LSD/{DESCRIPTION,NAMESPACE,R/*.rdb,data/*.RData,help,html} - no src/ or libs/*.so, so the package is pure interpreted R with no compiled extension",
+            "/usr/local/lib/R/library/LSD/ listing confirms no libs/ directory",
+            "/usr/local/conda-meta/r-base-3.2.2-0.json provides bin/R, bin/Rscript, lib/R/bin/exec/R, lib/R/lib/libR.so, libRblas.so, libRlapack.so",
+            "scan_strings on lib/R/bin/exec/R: .comment shows 'GCC: (GNU) 4.8.5' (plus GCC 4.1.2 Red Hat 4.1.2-55 CRT stubs from the CentOS-era Anaconda toolchain)",
+            "No -march/-mtune/-O flags found in binary strings -> generic x86-64 baseline, portable across any amd64 host",
+            "Only GLIBC_2.2 symbol version referenced -> very low glibc floor",
+            "detect_provenance on /usr/local/lib/R returned no CMake/Make/Spack artifacts (prebuilt conda binary, no in-image compile)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-lsd@sha256:f306bb4a2b1c707207fea5decf3e1c632b2fa07d7f1d15d92545bb6bcb87f418",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-lsd:3.0--r3.2.2_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

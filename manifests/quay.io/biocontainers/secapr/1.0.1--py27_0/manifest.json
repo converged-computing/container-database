@@ -1,0 +1,201 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ABySS 2.0.1 (serial/threaded assembler, used by secapr assembly step)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ABYSS",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/abyss-2.0.1-boost1.60_2.json lists bin/ABYSS and bin/ABYSS-P",
+            "scan_strings: GCC: (GNU) 4.8.5, -O2, -mtune=generic",
+            "inspect_elf shows no libmpi in NEEDED"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "secapr (pipeline driver, Python 2.7)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/secapr",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/secapr-1.0.1-py27_0.json",
+            "/usr/local/bin/secapr is a setuptools console_script with shebang /usr/local/bin/python",
+            "interpreter ELF /usr/local/bin/python2.7 linkage read via inspect_elf"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ABySS 2.0.1 (MPI-parallel assembler: ABYSS-P / abyss-paired-dbg-mpi)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ABYSS-P",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "openmpi",
+          "mpi_libs": [
+            "libmpi.so.20"
+          ]
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libsqlite3.so.0",
+          "libdl.so.2",
+          "libmpi.so.20",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "libpthread.so.0"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED contains libmpi.so.20",
+            "/usr/local/conda-meta/openmpi-2.0.2-0.json",
+            "abyss conda package depends on openmpi",
+            "/usr/local/bin/ompi_info, orterun present",
+            "abyss-paired-dbg-mpi has identical NEEDED set"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Trinity assembly helpers (ParaFly, OpenMP) \u2014 secapr assemble_reads trinity path",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ParaFly",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED contains libgomp.so.1 (OpenMP)",
+            "secapr conda package depends on trinity",
+            "/usr/local/bin/Trinity perl driver + jellyfish/bowtie2 present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/secapr@sha256:fe6b43e9fcc84bab6eb03d3191b457f6c81b41c95e5b3c09c4134177baf65eca",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/secapr:1.0.1--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

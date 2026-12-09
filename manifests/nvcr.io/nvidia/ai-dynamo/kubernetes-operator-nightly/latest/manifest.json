@@ -1,0 +1,168 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ai-dynamo Operator CRD applier (crd-apply)",
+        "arch": "amd64",
+        "binary": "/crd-apply",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go build)",
+          "compiler": "gc (go)",
+          "compiler_version": "go1.27.4",
+          "evidence": [
+            "ET_EXEC, no interpreter, empty DT_NEEDED -> static Go binary",
+            "Go buildinfo: go1.27.4, CGO_ENABLED=0, GOAMD64=v1",
+            "embedded package path cmd/crd-apply"
+          ],
+          "flags": [
+            "CGO_ENABLED=0",
+            "GOAMD64=v1",
+            "GOARCH=amd64"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ai-dynamo Kubernetes Operator (manager)",
+        "arch": "amd64",
+        "binary": "/manager",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go build)",
+          "compiler": "gc (go)",
+          "compiler_version": "go1.27.4",
+          "evidence": [
+            "ET_EXEC with no PT_INTERP and empty DT_NEEDED -> fully static Go binary",
+            "Go buildinfo strings: go1.27.4, CGO_ENABLED=0, GOOS=linux, GOARCH=amd64, GOAMD64=v1",
+            "embedded package paths github.com/ai-dynamo/dynamo/deploy/operator/api/config/v1alpha1, .../api/v1beta1",
+            "CRD manifests at /opt/dynamo-operator/crds/nvidia.com_*.yaml",
+            "no libcudart/libamdhip64 anywhere in image (find returned nothing)"
+          ],
+          "flags": [
+            "CGO_ENABLED=0",
+            "GOOS=linux",
+            "GOARCH=amd64",
+            "GOAMD64=v1"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ai-dynamo Operator DGD override applier (dgd-apply-overrides)",
+        "arch": "amd64",
+        "binary": "/dgd-apply-overrides",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go build)",
+          "compiler": "gc (go)",
+          "compiler_version": "go1.27.4",
+          "evidence": [
+            "ET_EXEC, no interpreter, empty DT_NEEDED -> static Go binary",
+            "buildinfo: mod github.com/ai-dynamo/dynamo/deploy/operator (devel), go1.27.4, CGO_ENABLED=0",
+            "embedded package path cmd/dgd-apply-overrides"
+          ],
+          "flags": [
+            "CGO_ENABLED=0",
+            "GOAMD64=v1"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ai-dynamo Operator DGDR run publisher (dgdr-run-publisher)",
+        "arch": "amd64",
+        "binary": "/dgdr-run-publisher",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "Go toolchain (go build)",
+          "compiler": "gc (go)",
+          "compiler_version": "go1.27.4",
+          "evidence": [
+            "ET_EXEC, no interpreter, empty DT_NEEDED -> static Go binary",
+            "buildinfo: mod github.com/ai-dynamo/dynamo/deploy/operator (devel)",
+            "embedded package path cmd/dgdr-run-publisher, api/v1beta1 types"
+          ],
+          "flags": [
+            "CGO_ENABLED=0",
+            "GOAMD64=v1",
+            "GOARCH=amd64"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.41",
+      "os_codename": "",
+      "os_id": "debian",
+      "os_version_id": "13"
+    },
+    "reproduce": {
+      "digest": "nvcr.io/nvidia/ai-dynamo/kubernetes-operator-nightly@sha256:2e6edc3824b37c856aa5dbf31ffd6990f864043c0a06114d69dbb8c94a6d0f11",
+      "pulled_by_us": false,
+      "reference": "nvcr.io/nvidia/ai-dynamo/kubernetes-operator-nightly:latest",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

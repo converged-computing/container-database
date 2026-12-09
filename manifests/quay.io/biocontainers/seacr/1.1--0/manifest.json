@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SEACR 1.1 (Sparse Enrichment Analysis for CUT&RUN)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/SEACR.sh",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libblas.so.3",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libreadline.so.8",
+          "libpcre.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.64",
+          "libicui18n.so.64",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0) for the R runtime",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/seacr-1.1-0.json lists only bin/SEACR.R and bin/SEACR.sh, noarch:generic => no compiled code in the app itself",
+            "/usr/local/conda-meta/r-base-3.6.1-hba50c9b_4.json",
+            "inspect_elf /usr/local/bin/Rscript: amd64, NEEDED=[libc.so.6], RPATH=$ORIGIN/../lib:$ORIGIN/../lib/R/lib",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: NEEDED=[libR.so, libpthread, libc]",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: generic libblas.so.3, libgomp.so.1, no accelerator libs",
+            "scan_strings libR.so: GCC (crosstool-NG 1.23.0.449-a04d0), -O2, -mtune=generic",
+            "find / for libcudart*, lib*mpi*, libfabric* => all empty (no GPU, no MPI, no high-speed fabric)",
+            "find / for bedtools* => empty: SEACR.sh calls bedtools intersect in control-file mode, which is NOT installed in this image",
+            "SEACR.sh invokes Rscript $path/SEACR_1.1.R but the installed script is SEACR.R (name mismatch)"
+          ],
+          "flags": [
+            "-O2",
+            "-mtune=generic",
+            "-march=x86"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib",
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/seacr@sha256:b96483eac758691ade0a92fc430a9b1329f71d4246f9837fccbd742fbb06a8d8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/seacr:1.1--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

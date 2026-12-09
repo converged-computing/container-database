@@ -1,0 +1,236 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "idba_subasm (Athena barcode sub-assembler)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/idba_subasm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0, conda x86_64-conda_cos6-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED includes libgomp.so.1 -> OpenMP shared-memory threading",
+            "scan_strings: 'GCC: (crosstool-NG 1.23.0.449-a04d0) 7.3.0', '-O2', '-march=x86-64', 'conda_cos6'",
+            "/usr/local/conda-meta lists idba_subasm as an athena_meta dependency"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "athena_meta (athena-meta driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/athena-meta",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/athena_meta-1.2-py27_0.json",
+            "/usr/local/bin/athena-meta is a setuptools EASY-INSTALL-ENTRY-SCRIPT for athena==1.2 run by /usr/local/bin/python",
+            "package file list contains only .py/.pyc - no compiled extension of its own"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "SAMtools/HTSlib (BAM handling stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libdeflate.so",
+          "libcurl.so.4",
+          "libcrypto.so.1.1",
+          "libncursesw.so.6",
+          "libtinfow.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED read directly: compression + libcurl/libcrypto (network-capable htslib), no GPU/MPI libs, device_code empty",
+            "conda dependency list in /usr/local/conda-meta/athena_meta-1.2-py27_0.json"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "BWA (read alignment stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bwa",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "librt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED read directly; no GPU or MPI libraries, device_code empty",
+            "scan_strings: 'GCC: (crosstool-NG 1.23.0.449-a04d0) 7.3.0', '-march=x86-64'"
+          ],
+          "flags": [
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Flye (OLC assembly stage: flye-assemble/contigger/repeat/polish/minimap2)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/flye-assemble",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf on flye-assemble, flye-polish, flye-minimap2: only libz/libstdc++/libm/libgcc_s/libpthread/libc, no libcudart or libamdhip64, device_code empty",
+            "scan_strings: 'GCC: (crosstool-NG 1.23.0.449-a04d0) 7.3.0', '-march=x86-64', '-msse', 'conda_cos6'"
+          ],
+          "flags": [
+            "-march=x86-64",
+            "-msse"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/athena_meta@sha256:ad77fc61d7050e7f3e9e775403ee2ffdfaec0e5c555443f515de82d2ffbafde5",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/athena_meta:1.2--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

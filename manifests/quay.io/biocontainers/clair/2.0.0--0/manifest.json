@@ -1,0 +1,124 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "clair (PyPy3 data-prep path)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/libpypy3-c.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libutil.so.1",
+          "libdl.so.2",
+          "libexpat.so.1",
+          "libbz2.so.1.0",
+          "libm.so.6",
+          "libz.so.1",
+          "librt.so.1",
+          "libffi.so.6",
+          "libncursesw.so.6",
+          "libtinfow.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/clair-2.0.0-0.json depends: 'pypy3.6 7.2.0'",
+            "/usr/local/bin/pypy3 -> NEEDED libpypy3-c.so, rpath $ORIGIN/../lib",
+            "/usr/local/lib/libpypy3-c.so linkage read: no GPU, no MPI libraries",
+            "/usr/local/bin/dataPrepScripts/*.py (ExtractVariantCandidates, CreateTensor) are the pure-Python stages Clair runs under PyPy for speed",
+            "/usr/local/lib-python and /usr/local/lib_pypy present alongside CPython /usr/local/lib/python3.7"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "clair",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG fa8859cb) via Bazel",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/clair-2.0.0-0.json: noarch_generic, depends tensorflow >=1.12,<1.14, numpy, pysam 0.15.3, pypy3.6 7.2.0, pigz",
+            "/usr/local/conda-meta/tensorflow-1.13.1-py37h90a7d86_1.json: channel conda-forge/linux-64, no cuda/cudnn in depends",
+            "inspect_elf of _pywrap_tensorflow_internal.so and libtensorflow_framework.so: no libcudart/libcuda/libamdhip64 NEEDED, no fatbin device code",
+            "find libcud* under /usr/local returned no results",
+            "find libmpi* under /usr returned no results",
+            "entrypoint /usr/local/bin/clair.py (submodule invocator) + /usr/local/bin/clair/*.py",
+            "interpreter /usr/local/bin/python3.7 (CPython, rpath $ORIGIN/../lib)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/clair@sha256:99a12418701ac1d9f5d3e6ac1aba0a2b8cbe08fa1705d6e48257aeac4e6e2b5f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/clair:2.0.0--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

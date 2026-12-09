@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "rdptools 2.0.2 (RDP Tools: classifier, Clustering, FrameBot, SeqFilters, AbundanceStats, AlignmentTools, KmerFilter, ProbeMatch, ReadSeq, SequenceMatch, hmmgs)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java (JVM launcher executing /usr/local/share/rdptools-2.0.2-0/*.jar via /usr/local/bin/<tool> python wrappers)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers package build)",
+          "compiler": "gcc 4.4.7 (JRE/JVM native layer); application itself javac-compiled bytecode",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/rdptools-2.0.2-py34_0.json: name=rdptools, version=2.0.2, build=py34_0, arch=x86_64, platform=linux, depends=[openjdk, python 3.4*], channel=file://anaconda/conda-bld/linux-64, license=GPL",
+            "Application payload is pure Java bytecode: share/rdptools-2.0.2-0/*.jar (classifier.jar 549MB with training data) plus lib/*.jar (commons-cli, commons-io, jfreechart, hadoop-0.18.3-core, jaxb, junit)",
+            "/usr/local/bin/classifier etc. are generated Python wrapper scripts ('Wrapper script for Java Conda packages') that exec java -jar <tool>.jar with -Xms512m -Xmx1g defaults",
+            "JRE bundled at /usr/local/jre (OpenJDK 1.8.0); /usr/local/jre/lib/amd64/server/libjvm.so built with GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-3)",
+            "libjvm.so NEEDED = libm, libdl, libpthread, libc only - no GPU, MPI or fabric libraries",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned no results",
+            "No native compiled HPC objects shipped with rdptools; no CUDA/HIP fatbin sections (device_code empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/rdptools@sha256:1bcb4e572caff6841d3805669bb69f589293ec49325504465eca0c65a7e95953",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/rdptools:2.0.2--py34_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "dca (Deep Count Autoencoder)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dca",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda install tree rooted at /usr/local (biocontainers convention)",
+            "/usr/local/conda-meta/dca-0.2.2-py_0.json: noarch=python, build=py_0, arch=null, platform=null -> dca itself is a pure-Python noarch package, no compiled code of its own",
+            "dca depends on: h5py, keras>=2.0.8, kopt, numpy>=1.7, pandas, scanpy, scikit-learn, six",
+            "/usr/local/bin/dca is a 6-line Python shebang script (#!/usr/local/bin/python3.6) calling dca.__main__:main",
+            "compute engine = tensorflow 1.10.0 (/usr/local/conda-meta/tensorflow-1.10.0-py36_0.json, build py36_0, channel conda-forge/linux-64)",
+            "tensorflow conda deps list contains NO cudatoolkit/cudnn -> CPU-only conda-forge TF build",
+            "inspect_elf on tensorflow/python/_pywrap_tensorflow_internal.so: NEEDED has no libcudart/libcudnn/libamdhip64; device_code empty (no fatbin/embedded PTX)",
+            "inspect_elf on tensorflow/libtensorflow_framework.so: NEEDED only libdl/libm/libpthread/libstdc++/libgcc_s/libc; device_code empty",
+            "scan_strings on _pywrap_tensorflow_internal.so for libcudart|libcudnn|cuda|XLA|device:GPU returned NO matches -> no CUDA code paths compiled in",
+            "find lib{cudart,cuda,amdhip64,mpi,fabric}* under /usr -> empty: no GPU runtime, no MPI, no libfabric/libefa anywhere in image",
+            "RUNPATH on _pywrap uses bazel $ORIGIN/_solib_k8 layout -> upstream Bazel-built TF wheel repackaged by conda-forge",
+            "python3.6 interpreter: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, rpath $ORIGIN/../lib",
+            "latent-only GPU path: /usr/local/lib/libgpuarray.so.3.0 (pygpu) links ONLY libdl+libc and dlopens libcuda.so/libnvrtc/libcublas at runtime (strings), device_code empty, and no Theano package is installed -> unreachable, not a GPU build variant",
+            "no second (CUDA/ROCm) build of dca or tensorflow present in the image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/dca@sha256:3ca06fd34a396f0ae4cce93925f0270e17436775afda55948878e7fa87f0768c",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/dca:0.2.2--py_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

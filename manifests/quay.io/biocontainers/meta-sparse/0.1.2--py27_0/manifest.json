@@ -1,0 +1,292 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "meta-sparse (bundled bowtie2 aligner, small index)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/SPARSE/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt bowtie2 binary vendored inside conda package meta-sparse-0.1.2-py27_0",
+          "compiler": "GCC 4.8.2 20140120 (Red Hat 4.8.2-15) with GCC 4.1.2 RedHat static components",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libm/libgcc_s/libc only",
+            "RPATH $ORIGIN/../../../.. points back at /usr/local/lib (conda relocation)",
+            "scan_strings: GCC 4.8.2 20140120 (Red Hat 4.8.2-15), -O3/-O2",
+            "scan_strings: no libmpi, no libcudart, no NO_TBB/libtbb => CPU-only, thread-parallel",
+            "listed in conda-meta files as lib/python2.7/site-packages/SPARSE/bin/bowtie2-align-s"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "pthread-based threading (no libtbb linkage)",
+            "SSE/popcnt code paths present"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "meta-sparse (bundled bowtie2 aligner, large index)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/SPARSE/bin/bowtie2-align-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt bowtie2 binary vendored inside conda package meta-sparse-0.1.2-py27_0",
+          "compiler": "GCC (Red Hat 4.x series, same toolchain as bowtie2-align-s)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libm/libgcc_s/libc only",
+            "RPATH $ORIGIN/../../../..",
+            "separate 17.9MB ELF from -s variant => distinct compile-time index-width build",
+            "no libmpi/libcudart/libamdhip64 in NEEDED, no device code"
+          ],
+          "flags": [
+            "64-bit index build (BOWTIE2_64BIT_INDEX) - distinct compile of same sources",
+            "pthread-based threading"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "meta-sparse (SPARSE EM solver: solve-model)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/SPARSE/EM/solve-model",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers), package meta-sparse-0.1.2-py27_0; inner component built by hand-written Makefile",
+          "compiler": "g++ (GNU) via GCC 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.9); static libs carry GCC 4.7.2 SUSE / 4.1.2 RedHat",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/meta-sparse-0.1.2-py27_0.json lists bin/sparse + SPARSE/EM/solve-model",
+            "/usr/local/lib/python2.7/site-packages/SPARSE/EM/Makefile: CC=g++, OMPFLAG=-fopenmp, STFLAG=-static, LDFLAGS=-lipopt -llapack -lcoinmumps -lfblas",
+            "inspect_elf: ET_EXEC, no interpreter, empty NEEDED/RPATH => fully static",
+            "scan_strings: GOMP_parallel, omp_get_max_threads, omp_set_num_threads => OpenMP runtime linked in",
+            "scan_strings: Ipopt, MUMPS present; MPI_Init/MPI_Comm_rank are MUMPS libmpiseq serial stubs (no libmpi/mpich/ompi strings, no MPI NEEDED)",
+            "scan_strings: no libcudart/libamdhip64, no fatbin/device code",
+            "static Ipopt archives shipped: Ipopt/lib64/libipopt.a, libcoinmumps.a, libfblas.a, liblapack.a",
+            "channel file:///home/circleci/project/miniconda/conda-bld (CI-built conda package)"
+          ],
+          "flags": [
+            "-c",
+            "-Wall",
+            "-std=c++0x",
+            "-fopenmp",
+            "-static",
+            "-I./Ipopt/include",
+            "-lipopt",
+            "-llapack",
+            "-lcoinmumps",
+            "-lfblas",
+            "-lgfortran",
+            "-lquadmath",
+            "-lpthread"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "meta-sparse (bundled mash MinHash sketcher)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/SPARSE/bin/mash",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "prebuilt mash binary vendored inside conda package meta-sparse-0.1.2-py27_0",
+          "compiler": "GCC/g++ (C++ toolchain; Capnproto-based, paired with pycapnp 0.6.3 dependency)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libz/libpthread/libm/libgcc_s/libc",
+            "RPATH $ORIGIN/../../../.. resolves to /usr/local/lib for conda libz",
+            "mash-license shipped alongside; conda-meta lists SPARSE/bin/mash",
+            "no libcudart/libamdhip64 and no libmpi in NEEDED; device_code empty => CPU-only",
+            "SPARSE/modules/minihash.capnp confirms Cap'n Proto sketch format"
+          ],
+          "flags": [
+            "CPU-only, pthread threading; dynamically linked against conda zlib"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "meta-sparse (bundled bowtie2-build indexer, small index)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/SPARSE/bin/bowtie2-build-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt bowtie2 binary vendored inside conda package meta-sparse-0.1.2-py27_0",
+          "compiler": "GCC (Red Hat 4.x toolchain, same as bowtie2-align)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libm/libgcc_s/libc only",
+            "RPATH $ORIGIN/../../../..",
+            "no GPU (libcudart/libamdhip64) and no MPI (libmpi) linkage; device_code empty",
+            "driver script bin/bowtie2-build selects -s/-l at runtime"
+          ],
+          "flags": [
+            "CPU-only, pthread-based threading"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "meta-sparse (bundled bowtie2-build indexer, large index)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/SPARSE/bin/bowtie2-build-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt bowtie2 binary vendored inside conda package meta-sparse-0.1.2-py27_0",
+          "compiler": "GCC (Red Hat 4.x toolchain, same as bowtie2-align)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libm/libgcc_s/libc only",
+            "RPATH $ORIGIN/../../../..",
+            "separate 10.2MB ELF from -s variant => distinct 64-bit-index compile",
+            "no GPU or MPI linkage; device_code empty"
+          ],
+          "flags": [
+            "64-bit index build (BOWTIE2_64BIT_INDEX)",
+            "CPU-only, pthread-based threading"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/meta-sparse@sha256:0e15f241e28cbf5b91957f4ed91cf785b8fa910374f97f9722e362399c123509",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/meta-sparse:0.1.2--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

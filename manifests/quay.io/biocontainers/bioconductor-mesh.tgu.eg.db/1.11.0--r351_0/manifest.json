@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (R 3.5.1 runtime hosting bioconductor-mesh.tgu.eg.db 1.11.0)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda / conda-build (bioconda-recipes, BioContainers)",
+          "compiler": "gcc (conda crosstool-NG toolchain, x86_64-conda_cos6-linux-gnu)",
+          "compiler_version": "GCC: (crosstool-NG 1.23.0.449-a04d0)",
+          "evidence": [
+            "inspect_elf /usr/local/lib/R/bin/exec/R -> NEEDED [libR.so, libpthread.so.0, libc.so.6], RPATH $ORIGIN relative, device_code []",
+            "inspect_elf /usr/local/lib/R/lib/libR.so -> NEEDED [libRblas.so, libm, libgomp.so.1, libpthread, libreadline.so.7, libpcre.so.1, liblzma, libbz2, libz, librt, libdl, libiconv, libicuuc.so.58, libicui18n.so.58, libc], device_code []",
+            "inspect_elf /usr/local/bin/Rscript -> NEEDED [libc.so.6] only",
+            "find libcudart*/libamdhip64*/libmpi*/libfabric*/libefa*/libnccl* under /usr/local -> [] (empty)",
+            "scan_strings libR.so -> 'GCC: (crosstool-NG 1.23.0.449-a04d0)', '-march=x86-64', '-mtune=generic', '-O2', 'conda_cos6'",
+            "/usr/local/lib/R/library/MeSH.Tgu.eg.db has no libs/ dir; DESCRIPTION: 'NeedsCompilation: no', 'Built: R 3.5.1'",
+            "conda-meta/bioconductor-mesh.tgu.eg.db-1.11.0-r351_0.json: noarch generic, files = only two post-link/pre-unlink scripts",
+            "post-link.sh downloads MeSH.Tgu.eg.db_1.11.0.tar.gz from bioconductor.org and runs 'R CMD INSTALL'"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-mesh.tgu.eg.db@sha256:4ef88f8c6de41c8e34c40772f911e9b59a311fe7fcb431f60393afefbed9ee39",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-mesh.tgu.eg.db:1.11.0--r351_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

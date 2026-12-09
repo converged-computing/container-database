@@ -1,0 +1,198 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools (bundled dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present (conda install prefix)",
+            "ET_EXEC with glibc interpreter /lib64/ld-linux-x86-64.so.2",
+            "$ORIGIN/../lib rpath typical of bioconda relocatable builds"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "quasitools (pysam/htslib extension engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/pysam/libchtslib.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libhts.so.2",
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/quasitools-0.1.0-py27_0.json lists only .py/.pyc files -> quasitools itself is pure Python",
+            "entry point /usr/local/bin/quasitools is an easy-install console script for quasitools==0.1.0",
+            "compiled work done by pysam C extensions linked to /usr/local/lib/libhts.so.2 (htslib 1.5)",
+            "GCC 4.8.5 (with embedded 4.4.7 CentOS-6 toolchain strings), -O2/-O3"
+          ],
+          "flags": [
+            "-O2",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bcftools (bundled dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bcftools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta install prefix",
+            "ET_EXEC dynamically linked against glibc, no accelerator or fabric libraries",
+            "libdl present for bcftools plugin dlopen support"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "numpy/scipy numerics stack (MKL-threaded, quasitools dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/numpy/core/multiarray.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libmkl_intel_lp64.so",
+          "libmkl_intel_thread.so",
+          "libmkl_core.so",
+          "libiomp5.so",
+          "libpthread.so.0",
+          "libm.so.6",
+          "libpython2.7.so.1.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta install prefix",
+            "linked against Intel MKL (libmkl_intel_lp64/libmkl_intel_thread/libmkl_core) and libiomp5 OpenMP runtime",
+            "rpath $ORIGIN/../../../.. resolves to /usr/local/lib where MKL libs are shipped"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/quasitools@sha256:4adb113e9a89b08b07a88976b1e6bf6395474021e18032ce7cbc7f126cefd6e4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/quasitools:0.1.0--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

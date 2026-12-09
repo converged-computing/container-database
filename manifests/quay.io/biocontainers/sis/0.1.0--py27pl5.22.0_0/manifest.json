@@ -1,0 +1,148 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "sis 0.1.0 (Scaffolding with Inversions and Syntenic blocks) \u2014 pure-Python driver",
+        "arch": "noarch (CPython 2.7 script; interpreter /usr/local/bin/python2.7 is ELF amd64)",
+        "binary": "/usr/local/bin/sis.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/sis-0.1.0-py27pl5.22.0_0.json lists files: bin/multifasta.py, bin/sis.py (no compiled objects)",
+            "depends: [mummer, perl 5.22.0*, python 2.7*]",
+            "channel file:///anaconda/conda-bld/linux-64, build py27pl5.22.0_0",
+            "/usr/local/conda-meta present -> detect_provenance build_system=conda",
+            "sis.py source read: pure Python, parses show-coords output from MUMmer"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MUMmer 3.23 \u2014 'mummer' (Kurtz suffix-tree matcher, C build; required dependency of sis)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/mummer-3.23/mummer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (GNU Makefile, 'make kurtz' target) packaged by conda",
+          "compiler": "GCC",
+          "compiler_version": "4.8.2 20140120 (Red Hat 4.8.2-15) with 4.1.2 CRT objects",
+          "evidence": [
+            "detect_provenance /usr/local/opt/mummer-3.23 -> build_system=make, evidence Makefile",
+            "Makefile: CFLAGS = -O3, CXXFLAGS = -O3, CC/CXX resolved to gcc/g++",
+            "scan_strings: 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)'",
+            "/usr/local/conda-meta/mummer-3.23-4.json (conda package, build 4)",
+            "/usr/local/bin/mummer resolves to /usr/local/opt/mummer-3.23/mummer"
+          ],
+          "flags": [
+            "-O3 (CFLAGS/CXXFLAGS from /usr/local/opt/mummer-3.23/Makefile)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MUMmer 3.23 \u2014 TIGR C++ toolkit (nucmer pipeline: show-coords, delta-filter, show-aligns/snps/tiling, aux_bin/prenuc, postnuc)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/mummer-3.23/show-coords",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "make (GNU Makefile, 'make tigr' target) packaged by conda",
+          "compiler": "GNU g++",
+          "compiler_version": "GCC 4.8.2 20140120 (Red Hat 4.8.2-15)",
+          "evidence": [
+            "inspect_elf show-coords: NEEDED libstdc++/libm/libgcc_s/libc, RPATH $ORIGIN/../../lib",
+            "inspect_elf delta-filter: identical C++ linkage",
+            "inspect_elf aux_bin/postnuc: same linkage, RPATH $ORIGIN/../../../lib",
+            "scan_strings show-coords: 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)'; no matches for openmp/libgomp/mpi/cudart/hip",
+            "Makefile tigr target; /usr/local/conda-meta/mummer-3.23-4.json"
+          ],
+          "flags": [
+            "-O3 (CXXFLAGS from /usr/local/opt/mummer-3.23/Makefile)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/sis@sha256:38353b204dd7516e2eb5c5a7704c8fe00e690631928fe969eb6ef43dcb90b921",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/sis:0.1.0--py27pl5.22.0_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

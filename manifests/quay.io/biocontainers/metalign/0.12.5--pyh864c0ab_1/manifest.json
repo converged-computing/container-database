@@ -1,0 +1,177 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "minimap2 (metalign mapping stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC crosstool-NG 1.24.0.123_1667d2b (conda-forge toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/minimap2-2.17-hed695b0_3.json",
+            "inspect_elf: ET_DYN, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib",
+            "scan_strings: GCC: (crosstool-NG 1.24.0.123_1667d2b), -O2, msse"
+          ],
+          "flags": [
+            "-O2",
+            "SSE/-msse strings present (x86-64 SIMD)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "metalign (pipeline driver)",
+        "arch": "noarch (python3.7)",
+        "binary": "/usr/local/bin/metalign.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/metalign-0.12.5-pyh864c0ab_1.json",
+            "shebang #!/usr/local/bin/python in metalign.py",
+            "scripts: metalign.py, select_db.py, map_and_profile.py"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "khmer/CMash native extension (metalign database-selection stage)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/site-packages/khmer/_khmer.cpython-37m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/khmer-3.0.0a3-py37hf484d3e_0.json",
+            "inspect_elf: NEEDED includes libgomp.so.1, RPATH $ORIGIN/../../..",
+            "scan_strings: GCC crosstool-NG 7.3.0, -O2"
+          ],
+          "flags": [
+            "-O2",
+            "OpenMP (libgomp)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "KMC (metalign k-mer counting stage; kmc, kmc_tools, kmc_dump)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kmc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.450-d54ae); also GCC 5.4.0 objects",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/kmc-3.1.2rc1-h2d02072_0.json",
+            "inspect_elf: ET_EXEC with no interpreter and empty NEEDED => fully static link",
+            "scan_strings: omp_ symbols, avx strings, 'static'",
+            "sibling binaries kmc_tools, kmc_dump are the same static build"
+          ],
+          "flags": [
+            "statically linked",
+            "OpenMP runtime linked in statically (omp_ symbols)",
+            "AVX code paths present"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/metalign@sha256:42c649b328c0d98d8f6436c7d9071fa4a60191fb094afb4c628e19ba01b54a46",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/metalign:0.12.5--pyh864c0ab_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

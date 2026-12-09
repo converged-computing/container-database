@@ -1,0 +1,181 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "mpa-portable (MetaProteomeAnalyzer Portable 1.4.1, Java/JVM entrypoint)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mpa-portable-1.4.1-py27_0.json (name=mpa-portable, version=1.4.1, build=py27_0, subdir=linux-64, depends=[openjdk >=6, python 2.7*])",
+            "/usr/local/share/mpa-portable-1.4.1-0/conda_build.sh sources /opt/conda/bin/activate and copies prebuilt tree to $PREFIX/share",
+            "/usr/local/bin/mpa-portable is the BioContainers python JVM wrapper launching mpa-portable-1.4.1.jar (default -Xms512m -Xmx1g)",
+            "payload is Java bytecode: mpa-portable-1.4.1.jar (17 MB) + ~160 jars in lib/"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Comet (bundled MS/MS search engine, version 2016.01)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mpa-portable-1.4.1-0/built/Comet/linux/comet.exe",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream prebuilt binary vendored into conda package",
+          "compiler": "GCC",
+          "compiler_version": "4.4.7",
+          "evidence": [
+            "inspect_elf: ET_EXEC, no interpreter, no NEEDED entries -> fully static link",
+            "scan_strings: 'GCC: (GNU) 4.4.7'",
+            "scan_strings: 'Comet version %s', '2016.01', '2015.02'",
+            "scan_strings: 'pthread_create', 'num_threads' -> pthread thread-parallel, no GOMP/OpenMP symbols, no libmpi/MPI_* symbols",
+            "conda_build.sh chmods $outdir/built/Comet/linux/comet.exe (binary shipped, not compiled in recipe)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem (bundled MS/MS search engine, linux_64bit)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/mpa-portable-1.4.1-0/built/X!Tandem/linux/linux_64bit/tandem",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary vendored into conda package",
+          "compiler": "GCC (g++)",
+          "compiler_version": "4.4.7 / 4.4.6 (Red Hat 4.4.7-16, 4.4.6-3)",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libstdc++/libm/libgcc_s/libc, RPATH $ORIGIN/../../../../../../lib",
+            "scan_strings: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-16)', 'GCC: (GNU) 4.4.6 20110731 (Red Hat 4.4.6-3)'",
+            "scan_strings: '-O9' optimization flag, 'X! Tandem', .cpp sources",
+            "no libmpi / MPI_* symbols and no GOMP -> non-MPI, pthread-threaded build (not tandem-mpi)",
+            "conda_build.sh chmods built/X!Tandem/linux/linux_64bit/tandem"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "X!Tandem (bundled MS/MS search engine, linux_32bit)",
+        "arch": "386",
+        "binary": "/usr/local/share/mpa-portable-1.4.1-0/built/X!Tandem/linux/linux_32bit/tandem",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux.so.2"
+        ],
+        "provenance": {
+          "build_system": "upstream prebuilt binary vendored into conda package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC arch=386 (32-bit x86), interp /lib/ld-linux.so.2, NEEDED libpthread/libm/libgcc_s/libc/ld-linux.so.2, RPATH $ORIGIN/../../../../../../lib",
+            "conda-meta file list includes share/mpa-portable-1.4.1-0/built/X!Tandem/linux/linux_32bit/tandem",
+            "conda_build.sh chmods the 32-bit tandem as well",
+            "no libmpi / MPI_* and no OpenMP runtime linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mpa-portable@sha256:b1f3d166aea15dd082356418799bb4d30a67c3b025344cc4122601b65103fe4e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mpa-portable:1.4.1--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-canopy (Canopy 1.2.0 on R 3.4.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "4.8.5",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda/BioContainers install rooted at /usr/local",
+            "/usr/local/conda-meta/r-canopy-1.2.0-r3.4.1_0.json: name=r-canopy, version=1.2.0, build=r3.4.1_0, arch=x86_64, built in conda-bld at file:///tmp/workspace/miniconda/conda-bld/linux-64",
+            "/usr/local/lib/R/library/Canopy/DESCRIPTION: 'NeedsCompilation: no', Built: R 3.4.1 -> package is pure R, no compiled libs/ dir, so the executable artifact is the R interpreter",
+            "/usr/local/conda-meta/r-base-3.4.1-3.json: r-base 3.4.1 build 3 from conda-forge/linux-64 provides lib/R/bin/exec/R, libR.so, libRblas.so, libRlapack.so",
+            "inspect_elf on /usr/local/lib/R/bin/exec/R: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf on libR.so and libRblas.so: no GPU/MPI deps; BLAS is R's bundled reference libRblas.so (needs only libgfortran/libquadmath/libgomp), not OpenBLAS or MKL",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa,open-pal,openblas,mkl_rt}* under /usr/local returned [] -> no GPU, MPI, or high-perf interconnect libraries in image",
+            "scan_strings on exec/R: .comment shows GCC (GNU) 4.8.5 with CentOS6-era 4.4.7 bits (conda x86_64-conda_cos6-linux-gnu toolchain); no -march/-O flags embedded"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-canopy@sha256:96b76c95600e9c9af74143c0d289e20496cbc10162bef57f0c4d668f6803479a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-canopy:1.2.0--r3.4.1_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

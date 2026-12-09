@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "wgs2ncbi",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/wgs2ncbi",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libcrypt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/wgs2ncbi-1.0.1-pl526_0.json lists only bin/wgs2ncbi + lib/site_perl/5.26.2/Bio/WGS2NCBI*.pm + man pages (no compiled XS objects)",
+            "/usr/local/conda-meta/history: conda install -c conda-forge -c bioconda wgs2ncbi=1.0.1=pl526_0 -p /usr/local --copy",
+            "/usr/local/bin/wgs2ncbi is a #!/usr/bin/env perl script using Bio::WGS2NCBI",
+            "inspect_elf on /usr/local/bin/perl: ET_DYN amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpthread/libdl/libm/libcrypt/libc, RPATH $ORIGIN/../lib",
+            "declared deps: perl >=5.26.2,<5.26.3, perl-uri, tbl2asn"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "tbl2asn",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/tbl2asn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libidn.so.11",
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (repackaged NCBI prebuilt static-ish binary)",
+          "compiler": "GCC (GNU) 4.4.7 20120313 (Red Hat 4.4.7-18), with objects from GCC 4.9.3 / 4.4.2 / 4.0.1",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tbl2asn-25.6-3.json: name tbl2asn, version 25.6, build 3, channel conda.anaconda.org/bioconda/linux-64, files=[bin/tbl2asn], depends=[libidn11, zlib], license Public Domain",
+            "inspect_elf: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libidn.so.11 libz.so.1 libm.so.6 libc.so.6, RPATH $ORIGIN/../lib",
+            "scan_strings found .comment GCC 4.4.7/4.9.3/4.0.1 and -O2; 'ncbi' strings present",
+            "scan_strings 'cuda' -> no match; 'hip'/'mpi' matched only as substrings inside unrelated words, no libcudart/libamdhip64/libmpi in NEEDED"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/wgs2ncbi@sha256:ffc0bbf572474af9821198975c66adf1274b7eb102d20fbd264f911b3f04f11d",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/wgs2ncbi:1.0.1--pl526_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

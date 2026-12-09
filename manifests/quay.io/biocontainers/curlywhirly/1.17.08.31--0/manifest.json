@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "curlywhirly",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/curlywhirly",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, conda_build.sh)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/share/curlywhirly-1.17.08.31-0/conda_build.sh: cp -R * $outdir/ (no compiler invoked)",
+            "/usr/local/conda-meta/curlywhirly-1.17.08.31-0.json: depends=[openjdk >=8,<9], arch x86_64, license BSD-2-Clause",
+            "/usr/local/conda-meta/history: conda install line",
+            "inspect_elf /usr/local/bin/java: NEEDED libjli/libpthread/libdl/libc, no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf libjvm.so: device_code empty, no GPU runtime NEEDED",
+            "find lib{cudart,amdhip64,GL,mpi}* under /usr: no matches",
+            "jar bundles JOGL/gluegen OpenGL natives (jogl-all-natives-linux-amd64.jar) -> graphics/OpenGL display, not GPU compute"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/curlywhirly@sha256:9328c710298c27ee6e1b501e335ab7f0108bb21d78491e281f82a95b4e981167",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/curlywhirly:1.17.08.31--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}
