@@ -1,0 +1,173 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "ViennaRNA (RNAfold, compute engine for MIRfix)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/RNAfold",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: NEEDED libgomp.so.1 + libpthread -> OpenMP shared-memory threading; no libcudart/libamdhip64, no libmpi/libfabric",
+            "scan_strings RNAfold: 'GCC: (crosstool-NG 1.23.0.449-a04d0)', '-O2'",
+            "/usr/local/conda-meta/viennarna-2.4.11-py27hdbcaa40_2.json: depends libgcc-ng>=7.3.0, libstdcxx-ng>=7.3.0, zlib; ships 28 RNA* binaries + lib/libRNA.a",
+            "no -march= target value embedded -> generic x86-64 baseline"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ClustalW (alignment engine for MIRfix)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/clustalw2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: C++ build (libstdc++), no libgomp -> single-threaded; no GPU runtime, no MPI",
+            "/usr/local/conda-meta/clustalw-2.1-h6bb024c_3.json: depends libgcc-ng>=7.3.0, libstdcxx-ng>=7.3.0; files bin/clustalw, bin/clustalw2",
+            "/usr/local/bin/clustalw is the identical 847720-byte build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "MIRfix (driver script)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/MIRfix.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mirfix-1.0.1-py_0.json: noarch=python, arch=null, files=bin/MIRfix.py,bin/MIRfix_GUI.py,bin/runMIRfix.sh,bin/testMIRfix.sh",
+            "depends: biopython, clustalw, dialign2, matplotlib, numpy, python<3, tk, viennarna",
+            "runMIRfix.sh invokes: python2 MIRfix.py <cores> ...",
+            "interpreter /usr/local/bin/python2.7 is ELF amd64, NEEDED libpython2.7.so.1.0, no MPI/CUDA"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DIALIGN2 (alignment engine for MIRfix)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/dialign2-2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC (non-PIE) plain C binary, only libm+libc; no OpenMP, no GPU runtime, no MPI",
+            "mirfix conda-meta depends list includes 'dialign2'"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mirfix@sha256:871e6723bbe7013122ae67fc4b10a4367c9b7745e4d1537afc61ff8807bd7753",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mirfix:1.0.1--py_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "kmc (k-mer counter, MALVA pipeline dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/kmc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda-build (bioconda kmc package, dependency of malva)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0); also GCC 5.4.0 (Debian) objects embedded",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: type ET_EXEC, interpreter empty, needed [] => static binary",
+            "strings: pthread, sse4, avx; no libcudart/libamdhip64 and device_code empty",
+            "invoked as KMC_BIN=kmc by /usr/local/bin/MALVA",
+            "shared variant /usr/local/lib/libkmc.so links only libstdc++/libm/libgcc_s/libc (rpath $ORIGIN/.) and is used by malva-geno"
+          ],
+          "flags": [
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "malva",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/malva-geno",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhts.so.2",
+          "libz.so.1",
+          "libkmc.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/malva-1.0.1-h5707e2c_0.json lists files bin/MALVA, bin/malva-geno",
+            "inspect_elf NEEDED has no libcudart/libamdhip64/libmpi/libfabric",
+            "strings: GCC: (crosstool-NG 1.23.0.449-a04d0), -O2, -march=x86-64"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/malva@sha256:e109b4cded4249f387206e80cac365ea3302d1f68980669ab852073e085773df",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/malva:1.0.1--h5707e2c_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-build / anaconda.org 'r' channel package r-base-3.3.1-3, repackaged by BioContainers)",
+          "compiler": "GCC 4.8.5 (gcc -std=gnu99 / gfortran), some objects from RH 4.1.2/4.4.7 toolchain libs",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/r-base-3.3.1-3.json (channel, build, link source, file manifest)",
+            "/usr/local/lib/R/etc/Makeconf (configure line, CC/FC, flags, -fopenmp, -lRblas/-lRlapack)",
+            "inspect_elf of /usr/local/lib/R/bin/exec/R, libR.so, libRblas.so, Rscript",
+            "scan_strings libR.so -> 'GCC: (GNU) 4.8.5', '-O2'"
+          ],
+          "flags": [
+            "-O2",
+            "-fpic",
+            "-fopenmp",
+            "-I/usr/local/include",
+            "-L/usr/local/lib -lgfortran",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r@sha256:47362897d355157d0de160af7f48434d15b71c7114cb6bfc92f2438d324f8259",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r:3.3.1--r3.3.1_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

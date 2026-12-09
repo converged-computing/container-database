@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Plasmidprofiler 0.1.6 (R pipeline, entry point plasmidprofile.R via Rscript/R 3.3.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-forge/r channels, mulled-v2 multi-package image)",
+          "compiler": "GCC 4.8.5 (plus GCC 4.1.2/4.4.7 objects from the old conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present; detect_provenance -> build_system=conda",
+            "/usr/local/conda-meta/history: 'conda install -c bioconda -c conda-forge -c r curl=7.45.0 r=3.3.1 r-optparse=1.3.2 r-plasmidprofiler=0.1.6 -p /usr/local --copy --yes --quiet'",
+            "/usr/local/conda-meta/r-plasmidprofiler-0.1.6-r3.3.1_3.json: bioconda linux-64, arch x86_64, build r3.3.1_3; file list is pure-R (rdb/rdx + exec/plasmidprofile.R, no compiled libs/*.so)",
+            "App entry point read: /usr/local/lib/R/library/Plasmidprofiler/exec/plasmidprofile.R (loads optparse + Plasmidprofiler, consumes BLAST/SRST2 TSVs)",
+            "inspect_elf /usr/local/bin/Rscript: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libgfortran.so.3 libc.so.6, RPATH $ORIGIN/../lib:$ORIGIN/../lib/R/lib, device_code=[]",
+            "inspect_elf /usr/local/lib/R/lib/libR.so (actual compute runtime): NEEDED libgfortran.so.3, libRblas.so, libm, libquadmath, libreadline, libncursesw, libpcre, liblzma, libz, librt, libdl, libiconv, libicuuc/libicui18n.54, libgomp.so.1, libpthread, libc - no libcudart/libamdhip64, no libmpi*/libfabric/libefa",
+            "inspect_elf /usr/local/lib/R/lib/libRblas.so: R's bundled reference BLAS (libgfortran, libgomp) - no OpenBLAS/MKL, no GPU BLAS",
+            "inspect_elf /usr/local/lib/R/library/dplyr/libs/dplyr.so: NEEDED libR.so, libstdc++, libgcc_s, libm, libc - CPU only, representative of the 45 compiled R package .so files",
+            "scan_strings libR.so: 'GCC: (GNU) 4.8.5', '-O2', '-march=x86-64'; no libcudart match",
+            "find / for conda-meta -> only /usr/local/conda-meta (single environment, single build variant); find / for *plasmid* -> only the conda record and the R package exec script"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-81f90fba5b1c38c2c72c5053cc306b620955098a@sha256:aa1f412f35d3ebdaf319210f532ce32021089b54c9adf669485af566fba639f8",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-81f90fba5b1c38c2c72c5053cc306b620955098a:12fc7f885d90e946aa65b1ddf2b8559626911270-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "scvis",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.6/site-packages/tensorflow/python/_pywrap_tensorflow_internal.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libtensorflow_framework.so",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libm.so.6",
+          "librt.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "unknown",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/scvis-0.1.0-scvis.json: noarch=python, depends=[tensorflow >=1.12, nomkl, numpy, pandas, matplotlib, pyyaml]",
+            "/usr/local/conda-meta/tensorflow-1.13.1-py36_0.json: build=py36_0, channel=conda-forge/linux-64, arch=x86_64",
+            "inspect_elf of _pywrap_tensorflow_internal.so: no libcudart/libcublas/libcudnn/libamdhip64 in NEEDED; device_code empty (no fatbin)",
+            "inspect_elf of libtensorflow_framework.so: no GPU runtime in NEEDED; device_code empty",
+            "find libcud* under /usr/local => no results (no CUDA runtime shipped)",
+            "contrib/tensorrt/_trt_engine_op.so and contrib/fused_conv/_fused_conv2d_bias_activation_op.so link only libtensorflow_framework.so + libc/libstdc++ (CUDA-free stubs)",
+            "find lib{mpi,fabric,efa}* under /usr/local => no results (no MPI, no libfabric/EFA)",
+            "nomkl dependency + /usr/local/lib/libopenblasp-r0.3.5.so => OpenBLAS, not MKL",
+            "runpath uses Bazel $ORIGIN/_solib_k8 layout, typical of upstream Bazel-built TF repackaged by conda"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../_solib_k8/_U_S_Stensorflow_Spython_C_Upywrap_Utensorflow_Uinternal.so___Utensorflow",
+          "$ORIGIN/",
+          "$ORIGIN/..",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/scvis@sha256:fbdfda8182a0a46e3194052b974dbfd252817948fa2e3ccda256329d574e8038",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/scvis:0.1.0--scvis_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

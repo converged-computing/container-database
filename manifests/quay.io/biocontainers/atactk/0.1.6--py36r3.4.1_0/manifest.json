@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "atactk BAM/alignment compute core (pysam native extension on htslib)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.6/site-packages/pysam/libchtslib.cpython-36m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libhts.so.2",
+          "libpython3.6m.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda pysam)",
+          "compiler": "GCC 4.8.5 / 4.4.7 (Red Hat 4.4.7-18)",
+          "compiler_version": "",
+          "evidence": [
+            "scan_strings on libchtslib: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-18)', 'GCC: (GNU) 4.8.5', '-O3', '-march=x86', 'conda'",
+            "atactk.metrics imports pysam to read the indexed BAM -> this .so is the hot native path",
+            "no libcudart*/libamdhip64 found under /usr; no libfabric/libefa; no libmpi*"
+          ],
+          "flags": [
+            "-O3",
+            "generic x86 (-march=x86...), no AVX/arch-specific tuning observed"
+          ]
+        },
+        "rpath": [
+          "/usr/local/lib",
+          "$ORIGIN"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "atactk plotting helper (plot_aggregate_matrix.R via R 3.4.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (r-base 3.4.1)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/bin/plot_aggregate_matrix.R shipped by the atactk conda package",
+            "conda deps include r-base 3.4.1*, r-ggplot2, r-gtools, r-rcolorbrewer",
+            "/usr/local/bin/.r-base-post-link.sh present",
+            "Rscript links only libgfortran.so.3 + libc -> serial CPU, no GPU/MPI"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "atactk (make_cut_matrix / trim_adapters, Python 3.6 CPU runtime)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.6",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.6m.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/atactk-0.1.6-py36r3.4.1_0.json lists only .py/.pyc files -> pure-Python package, no compiled objects of its own",
+            "entry points /usr/local/bin/make_cut_matrix and /usr/local/bin/trim_adapters are #!/usr/local/bin/python scripts",
+            "conda deps: pysam, python 3.6*, python-levenshtein, r-base 3.4.1*, r-ggplot2, r-gtools, r-rcolorbrewer, sexpdata",
+            "detect_provenance(/usr/local) -> conda (/usr/local/conda-meta)",
+            "toolchain dir /usr/local/x86_64-conda_cos6-linux-gnu (CentOS6 sysroot)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/atactk@sha256:eb505f48f7f93fb0644c0ac884ed3f7aeaa9340b88afab5b1c52ea20d8c3c7cb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/atactk:0.1.6--py36r3.4.1_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "google-cloud-sdk",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda install tree",
+            "/usr/local/conda-meta/google-cloud-sdk-120.0.0-py27_0.json lists ONLY .py/.json/.html/man files - no .so, no compiled objects",
+            "find kind=elf under /usr/local/share/google-cloud-sdk-120.0.0-0 returned [] (zero ELF in the application tree)",
+            "/usr/local/bin/gcloud, bq, gsutil are /bin/sh wrapper scripts that exec \"$CLOUDSDK_PYTHON\" ${CLOUDSDK_ROOT_DIR}/lib/gcloud.py",
+            "gcloud wrapper hardcodes export CLOUDSDK_PYTHON=/usr/local/bin/python",
+            "libpython2.7.so.1.0 build id strings: GCC (GNU) 4.4.7 / 4.8.2 (Red Hat) - conda-forge style toolchain",
+            "find for lib{cudart,amdhip64,fabric,efa,mpi}* under /usr returned [] - no GPU runtime, no libfabric/EFA, no MPI in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/google-cloud-sdk@sha256:492028c9af6923b293ea2b0a333bd6a5311324d99716ea7091e6bdfb997bd239",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/google-cloud-sdk:120.0.0--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

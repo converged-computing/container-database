@@ -1,0 +1,204 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bowtie2",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "distinct ELF from bowtie2-align-s (13264112 vs 13312032 bytes)",
+            "identical NEEDED set, no GPU/MPI libraries",
+            "device_code empty: no embedded GPU kernels",
+            "companion index builders bowtie2-build-s/-l share the same linkage"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "panphlan",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/panphlan_map.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/panphlan-1.2-py37h24bf2e0_3.json lists bin/panphlan_map.py, bin/panphlan_profile.py, bin/panphlan_pangenome_generation.py, bin/roary2panphlan.py as the only package files",
+            "pure-Python driver: scripts invoke external 'bowtie2' and 'samtools' executables",
+            "script strings show multiprocessing + nproc + '-p ' thread fan-out"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie2",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED has no libcudart/libamdhip64 -> CPU only",
+            "no libmpi/libfabric/libefa in NEEDED -> no MPI, no high-speed interconnect",
+            "device_code empty: no embedded fatbin/CUDA kernels",
+            "baseline -march=nocona + SSE2 -> portable on any x86-64"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "-march=nocona",
+            "-msse2",
+            "POPCNT"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libdeflate.so",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libncursesw.so.6",
+          "libtinfow.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0, conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf NEEDED contains no libcudart/libamdhip64 -> CPU only",
+            "no libmpi/libfabric/libefa -> no MPI or fabric offload",
+            "device_code empty: no embedded GPU kernels",
+            "pthread-based intra-node threading only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/panphlan@sha256:9fc7bfb228c0c5cf0f3c85f8b56abf04af0eb58eef55e3c84615ecd8aebf04e7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/panphlan:1.2--py37h24bf2e0_3",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

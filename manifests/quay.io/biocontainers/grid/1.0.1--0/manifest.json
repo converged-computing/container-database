@@ -1,0 +1,352 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "GRiD (Growth Rate InDex) 1.0.1 \u2014 pipeline driver",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/grid.sh",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/grid-1.0.1-0.json: \"noarch\": \"generic\", \"subdir\": \"noarch\"",
+            "/usr/local/bin/grid.sh is a bash script (#!/bin/bash), not an ELF",
+            "depends: bamtools, bedtools, blast, bowtie2, python, r-dplyr, r-getopt, r-ggplot2, r-gplots, r-gsubfn, samtools, seqtk",
+            "payload in /usr/local/share/grid-1.0.1-0 (GRiD.R, GRiD_multiplex*.R, PathoScope, blast_database)"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie2 2.3.4.1 (GRiD read aligner, large index)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-l",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bowtie2-2.3.4.1-py36h2d50403_1.json",
+            "same NEEDED set and TBB linkage as bowtie2-align-s",
+            "selected at runtime by the /usr/local/bin/bowtie2 perl/python wrapper"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools 1.7 (GRiD SAM/BAM processing)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.7-0.json",
+            "RPATH $ORIGIN/../lib resolves to conda libs (libcurl 7.54.1, openssl 1.0.2o)",
+            "htslib with libcurl/libcrypto => network/CRAM support"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bamtools 2.4.1 (GRiD BAM split by reference)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bamtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libbamtools.so.2.4.1",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bamtools-2.4.1-0.json",
+            "dynamic link to in-image libbamtools.so.2.4.1 via RPATH $ORIGIN/../lib",
+            "identical binary also installed as bamtools-2.4.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ 2.5.0 blastn (GRiD dnaA/dif search)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libnsl.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.2 (Red Hat 4.8.2-15)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.5.0-h3727419_3.json",
+            "strings: 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)'",
+            "NEEDED libgomp.so.1 => OpenMP-enabled",
+            "grid.sh calls: blastn ... -num_threads 60"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bedtools 2.27.1 (GRiD genomeCoverageBed)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bedtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bedtools-2.27.1-0.json",
+            "called via genomeCoverageBed wrapper script (41-byte shim in /usr/local/bin)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie2 2.3.4.1 (GRiD read aligner, small index)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.2 (Red Hat 4.8.2-15) / devtoolset on CentOS6 conda sysroot",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bowtie2-2.3.4.1-py36h2d50403_1.json",
+            "strings: 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-18)', 'GCC: (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15)'",
+            "strings: Built on Mon Jun 25 23:07:08 UTC 2018",
+            "interpreter /lib64/ld-linux-x86-64.so.2; x86_64-conda_cos6-linux-gnu toolchain present"
+          ],
+          "flags": [
+            "-O3",
+            "-msse2",
+            "-march=x86 (generic baseline)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "seqtk 1.2 (GRiD read subsampling)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/seqtk",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/seqtk-1.2-0.json",
+            "grid.sh: seqtk sample -s100 ... 0.85"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/grid@sha256:1aca51a040caeba7dc5e5712b144507fba248dd275f1ae8ee00ed037423410b0",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/grid:1.0.1--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

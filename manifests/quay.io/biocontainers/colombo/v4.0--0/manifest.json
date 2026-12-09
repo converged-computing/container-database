@@ -1,0 +1,104 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "Colombo bundled helper: gawk 3.0.6 (for gff2ps plotting)",
+        "arch": "386",
+        "binary": "/usr/local/Colombo/Colombo/external/gff2ps/gawk-306",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "prebuilt legacy vendor binary, copied in by the conda recipe (not compiled in-image)",
+          "compiler": "GCC 3.3.3 (SuSE Linux)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf: ET_EXEC, arch=386, interpreter=/lib/ld-linux.so.2 (32-bit)",
+            "strings: 'GCC: (GNU) 3.3.3 (SuSE Linux)' repeated, 'gawk', '3.0.6'",
+            "/usr/local/conda-meta/colombo-v4.0-0.json lists Colombo/Colombo/external/gff2ps/gawk-306 as a shipped file (sha256 be1760a4...)",
+            "/usr/local/Colombo/conda_build.sh does only cp -r of the upstream tree"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Colombo (SigiHMM / SigiCRF / mSigiHMM) v4.0 \u2014 JVM runtime",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe colombo_1558119985452)",
+          "compiler": "javac (bytecode, class files); JVM native parts built with GCC 4.9.2/4.4.6 (Red Hat)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/colombo-v4.0-0.json: name=colombo version=v4.0 build=0, depends=[openjdk], subdir=linux-64",
+            "/usr/local/Colombo/conda_build.sh: install-only recipe (mkdir $PREFIX/Colombo; cp -r .) - no compilation step, prebuilt .class/.jar files shipped",
+            "/usr/local/Colombo/Colombo/version.txt: 'Colombo v4.0'",
+            "/usr/local/Colombo/Colombo/Colombo launcher: java -cp .:./libs/biojava.jar:./libs/bytecode.jar:./libs/commons-math.jar -Xms256m -Xmx1024m Colombo",
+            "/usr/local/bin/{Colombo,SigiHMM,SigiCRF,mSigiHMM} are bash wrappers that cd /usr/local/Colombo/Colombo and invoke the java launcher",
+            "libjvm.so strings: HotSpot, 11.0.x, GCC (GNU) 4.9.2 / 4.4.6 (Red Hat) -> conda openjdk 11 build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/colombo@sha256:f6f6148aeed27cf151871b42d9017b01c4f904cb799bd16d4be80dd7e02a2495",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/colombo:v4.0--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

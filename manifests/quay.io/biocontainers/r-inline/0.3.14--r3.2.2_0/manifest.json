@@ -1,0 +1,82 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-inline (R 3.2.2 interpreter + inline 0.3.14)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/r channels, anaconda build)",
+          "compiler": "gcc",
+          "compiler_version": "4.8.5 (some objects GCC 4.1.2 Red Hat 4.1.2-55, vendored f2c/BLAS)",
+          "evidence": [
+            "/usr/local/conda-meta/r-inline-0.3.14-r3.2.2_0.json: name=r-inline version=0.3.14 build=r3.2.2_0, channel=https://conda.anaconda.org/bioconda/linux-64/, depends=['r-base 3.2.2*'], subdir=linux-64, arch=x86_64, link.source=/opt/conda/pkgs/r-inline-0.3.14-r3.2.2_0 (type=copy)",
+            "/usr/local/lib/R/library/inline/DESCRIPTION: NeedsCompilation: no; Built: R 3.2.2; 2016-08-02 unix -> package is pure R, ships no .so (no libs/ dir present)",
+            "/usr/local/conda-meta/r-base-3.2.2-0.json: name=r-base 3.2.2 build=0, channel=https://conda.anaconda.org/r/linux-64/, provides lib/R/bin/exec/R, lib/R/lib/libR.so, libRblas.so, libRlapack.so",
+            "/usr/local/lib/R/SVN-REVISION: Revision 69053, 2015-08-14",
+            "/usr/local/lib/R/etc/Makeconf: configure '--with-x' '--with-pic' '--with-cairo' '--prefix=/usr/local' '--enable-shared' '--enable-R-shlib' '--enable-BLAS-shlib' '--disable-R-profiling'; CC=gcc -std=gnu99; CXX=g++; FC=gfortran; SHLIB_OPENMP_CFLAGS=-fopenmp",
+            "/usr/local/lib/R/etc/Makeconf: BLAS_LIBS=-L$(R_HOME)/lib -lRblas, LAPACK_LIBS=-L$(R_HOME)/lib -lRlapack -> R's bundled reference BLAS/LAPACK, not OpenBLAS/MKL",
+            "scan_strings libR.so: 'GCC: (GNU) 4.8.5' (dominant), '-O2', '-march=x86', 'mtune=generic'",
+            "scan_strings libRblas.so for openblas|OpenBLAS|mkl_|cublas: no matches -> reference BLAS, no accelerated/GPU BLAS",
+            "inspect_elf /usr/local/lib/R/lib/libR.so NEEDED: libgfortran.so.3, libRblas.so, libm, libquadmath, libreadline.so.6, libncurses.so.5, libz, librt, libdl, libgomp.so.1, libpthread, libc",
+            "inspect_elf /usr/local/bin/Rscript (= lib/R/bin/Rscript, same build) NEEDED: libgfortran.so.3, libgomp.so.1, libpthread, libc; RPATH $ORIGIN/../lib/R/lib",
+            "find /usr for lib{cudart,amdhip64,mpi,fabric,efa}*: no matches -> no GPU runtime, no MPI, no libfabric/EFA in image",
+            "device_code empty on exec/R, libR.so, libRblas.so -> no embedded CUDA/HIP fatbin",
+            "detect_provenance /usr/local -> build_system=conda, evidence=/usr/local/conda-meta",
+            "CAVEAT: find /usr for {gcc,cc,g++,gfortran,make,ld,as} returned no ELF -> no compiler toolchain installed (only libgcc_s/libgfortran runtimes). inline's runtime cfunction()/cxxfunction() compilation will FAIL in this image as shipped."
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic",
+            "-fopenmp",
+            "-fpic",
+            "-DNDEBUG"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-inline@sha256:8b849b239b0c0e7b5a04a1ae2c5a55d3893c89332aa8212c001e39ed1f0ee9d6",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-inline:0.3.14--r3.2.2_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

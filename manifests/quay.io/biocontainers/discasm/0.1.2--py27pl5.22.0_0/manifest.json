@@ -1,0 +1,365 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "STAR (RNA-seq aligner, DISCASM dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/STAR",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda prebuilt static binary)",
+          "compiler": "GCC 4.4.7 / 4.7.0 (RedHat) objects",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/star-2.5.3a-0.json lists only bin/STAR, bin/STARlong",
+            "inspect_elf: interpreter empty, needed []",
+            "strings: STAR_2.5, -O3, pthread"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "DISCASM (pipeline driver, Python 2.7)",
+        "arch": "noarch (interpreted)",
+        "binary": "/usr/local/share/discasm-0.1.2-0/DISCASM",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda biocontainer)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/discasm-0.1.2-py27pl5.22.0_0.json",
+            "/usr/local/bin/DISCASM is a bash shim exec'ing /usr/local/share/discasm-0.1.2-0/DISCASM",
+            "script uses SciEDPipeR, shells out to STAR-derived junctions + Trinity/Oases"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "STARlong (long-read variant of STAR)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/STARlong",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (bioconda prebuilt static binary)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "same conda package star-2.5.3a-0 as /usr/local/bin/STAR",
+            "inspect_elf: interpreter empty, needed []"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Trinity Inchworm (de novo assembler stage, OpenMP)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/trinity-2.4.0/Inchworm/bin/inchworm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, conda_build.sh: make inchworm_target with CC/CXX=$PREFIX/bin/gcc)",
+          "compiler": "GCC 4.8.5 (conda x86_64-conda_cos6-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/opt/trinity-2.4.0/conda_build.sh",
+            "/usr/local/conda-meta/trinity-2.4.0-5.json",
+            "inspect_elf NEEDED includes libgomp.so.1",
+            "strings: GCC 4.8.5, GOMP_"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Trinity Chrysalis (clustering/graph stage, OpenMP; *_MPI binaries built WITHOUT MPI)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/trinity-2.4.0/Chrysalis/Chrysalis",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda recipe, conda_build.sh: make chrysalis_target)",
+          "compiler": "GCC 4.8.5 (conda toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/opt/trinity-2.4.0/conda_build.sh",
+            "inspect_elf NEEDED: libgomp.so.1, no libmpi/libmpi_cxx",
+            "ReadsToTranscripts_MPI and GraphFromFasta_MPI have identical NEEDED with no MPI lib and no MPI_Init string",
+            "find libmpi* under /usr/local/lib returned nothing"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "ParaFly (Trinity shared-memory task parallelizer)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/ParaFly",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/parafly-r2013_01_21-0.json",
+            "inspect_elf NEEDED includes libgomp.so.1",
+            "RPATH $ORIGIN/../lib (conda relocatable)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Jellyfish (k-mer counter used by Trinity)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/jellyfish",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjellyfish-2.0.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/jellyfish-2.2.6-0.json",
+            "inspect_elf: dynamic link to libjellyfish-2.0.so.2 resolved via RPATH $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Oases (alternative de novo assembler path of DISCASM)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/oases",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/oases-0.2.09-0.json",
+            "/usr/local/conda-meta/velvet-1.2.10-1.json (velvetg/velveth, same libgomp linkage)",
+            "inspect_elf NEEDED includes libgomp.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (BAM I/O used by DISCASM read-extraction utilities)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libcurl.so.4",
+          "libcrypto.so.1.0.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/samtools-1.6-0.json",
+            "inspect_elf NEEDED: libcurl/libcrypto/liblzma from conda prefix via RPATH $ORIGIN/../lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/discasm@sha256:364fce67dc3de662eae256dd6b8e2461aa495f7ad84733f64ecdbe30f42f98b4",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/discasm:0.1.2--py27pl5.22.0_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

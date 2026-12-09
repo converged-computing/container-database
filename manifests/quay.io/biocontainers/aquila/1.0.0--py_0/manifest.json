@@ -1,0 +1,185 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "SPAdes 3.13.0 (assembly engine vendored inside Aquila)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.7/site-packages/bin/SPAdes-3.13.0-Linux/bin/spades-core",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "upstream prebuilt static tarball (SPAdes-3.13.0-Linux), vendored into the aquila noarch package",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC with NO interpreter and NO NEEDED entries -> fully statically linked",
+            "detect_provenance on SPAdes-3.13.0-Linux returned build_system=unknown (no CMakeCache/spack metadata; it is a shipped binary release)",
+            "embedded comments: GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-18) and GCC: (GNU) 5.3.1 20160406 (Red Hat 5.3.1-6) -> built on an old RHEL/CentOS toolchain, not by the conda build",
+            "listed in aquila-1.0.0-py_0.json files as site-packages/bin/SPAdes-3.13.0-Linux/bin/spades-core (7683200 bytes)",
+            "sibling static binaries same shape: spades-hammer, spades-bwa, spades-gbuilder, spades-gmapper, spades-ionhammer, spades-corrector-core, spades-kmercount, spades-truseq-scfcorrection"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "Aquila (diploid assembly / variant calling driver)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Aquila_step1",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/aquila-1.0.0-py_0.json declares \"noarch\": \"python\", \"package_type\": \"noarch_python\" -> no compiled code of its own",
+            "entry points are /bin/sh+python shim scripts, e.g. /usr/local/bin/Aquila_step1 execs /usr/local/bin/python and imports bin.Aquila_step1",
+            "executed by ELF interpreter /usr/local/bin/python3.7 (amd64, ET_DYN, interp /lib64/ld-linux-x86-64.so.2)",
+            "declared depends: minimap2, numpy, pysam>=0.15.2, python>=3, samtools, scipy",
+            "compute-relevant extensions: numpy _multiarray_umath -> libcblas.so.3; pysam libchtslib rpath leaks /opt/conda/conda-bld/pysam_1565847562080/_build_env/lib"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (BAM sort/index used by Aquila step0)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libz.so.1",
+          "libm.so.6",
+          "libbz2.so.1.0",
+          "liblzma.so.5",
+          "libdeflate.so",
+          "libcurl.so.4",
+          "libcrypto.so.1.1",
+          "libncursesw.so.6",
+          "libtinfow.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ET_DYN, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib -> conda relocatable prefix",
+            "htslib stack linked dynamically (libdeflate, liblzma, libbz2, libcurl, libcrypto)",
+            "matching pysam build in site-packages has rpath /opt/conda/conda-bld/pysam_1565847562080/_build_env/lib confirming conda-bld provenance",
+            "declared as an aquila runtime dependency"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "minimap2 (aligner used by Aquila pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/minimap2",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "ET_DYN, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib -> relocatable conda prefix layout",
+            "/usr/local/conda-meta present; declared as an aquila runtime dependency",
+            "dynamically linked, only libc/libm/libz/libpthread -> plain CPU build"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/aquila@sha256:dfe74525dc96abf41f4574aa6559a521412d96a767da01dc8dabac26312c9876",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/aquila:1.0.0--py_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

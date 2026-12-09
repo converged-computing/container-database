@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "R (r-base 3.3.1) runtime hosting r-gamlss.data 5.0_0",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/anaconda package, BioContainers image)",
+          "compiler": "gcc",
+          "compiler_version": "4.8.5 (libR.so .comment; some objects 4.1.2/4.4.7 Red Hat)",
+          "evidence": [
+            "/usr/local/conda-meta/r-gamlss.data-5.0_0-r3.3.1_0.json lists only lib/R/library/gamlss.data/* R data files (DESCRIPTION, *.rdb/.rdx, data/Rdata.*) - no compiled objects, has_prefix=false",
+            "inspect_elf on /usr/local/lib/R/bin/exec/R, libR.so, libRblas.so, /usr/local/bin/Rscript: no libcudart/libamdhip64, no MPI, no libfabric/libefa",
+            "find for *cudart* across / returned nothing; *mpi* matched only glib-compile-schemas/resources (substring)",
+            "libRblas.so is R's bundled reference BLAS (needs only libgfortran/libquadmath/libgomp/libm) - no OpenBLAS/MKL",
+            "scan_strings libR.so: -O2 -march=x86-64 -mtune=generic, GCC 4.8.5"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-gamlss.data@sha256:97c89ff6b2783144e79e392efa5369ae0511760bfccb6be1ed7e7aeca7687c07",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-gamlss.data:5.0_0--r3.3.1_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

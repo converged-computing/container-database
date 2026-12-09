@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "flapjack",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/flapjack (bash wrapper -> java -jar /usr/local/share/flapjack-1.16.10.31-0/flapjack.jar; native launcher /usr/local/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/flapjack-1.16.10.31-0.json: name=flapjack, version=1.16.10.31, build=0, subdir=linux-64, depends=[\"openjdk >=8,<9\"], license BSD-2-Clause",
+            "/usr/local/share/flapjack-1.16.10.31-0/conda_build.sh: no compilation - only copies prebuilt jars to $PREFIX/share and symlinks launcher script into $PREFIX/bin",
+            "/usr/local/bin/flapjack is a bash script invoking 'java -Xmx4G -jar $DIR/flapjack.jar'",
+            "Payload is pure Java bytecode: flapjack.jar plus ~30 third-party jars (jfreechart, jackson, restlet, castor, sqlite-jdbc, sis-jhdf5)",
+            "Java runtime from conda package openjdk-8.0.121-1 (repo.continuum.io/pkgs/free/linux-64, 2017-05-01); inspect_elf of /usr/local/bin/java and /usr/local/jre/bin/java shows only libpthread/libjli/libdl/libc",
+            "find for libcudart*/libamdhip64*/libmpi*/libfabric* under /usr returned no matches",
+            "No fatbin/device code sections in any ELF (device_code empty)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/flapjack@sha256:28a9825e122315516e0989abc59c577ed6e90e4e3b73a101ded50da1d09a31c3",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/flapjack:1.16.10.31--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

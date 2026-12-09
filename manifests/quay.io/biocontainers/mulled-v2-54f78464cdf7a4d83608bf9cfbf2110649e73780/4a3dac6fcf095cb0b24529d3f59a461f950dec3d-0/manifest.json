@@ -1,0 +1,238 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "AmberTools (cpptraj trajectory analysis)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cpptraj",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libbz2.so.1",
+          "libz.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC/gfortran (conda toolchain, x86_64-conda_cos6-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "ET_EXEC, no libmpi.so.12 / no libcudart in NEEDED => serial CPU-only",
+            "no cpptraj.MPI or cpptraj.OMP variant found under /usr/local/bin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "AmberTools (sander MD engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/sander",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libdl.so.2",
+          "libgfortran.so.3",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gfortran / GCC (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15), legacy 4.1.2 objects present",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/README.AmberTools reports AmberTools18",
+            "libgfortran.so.3 => GCC 7 era conda libgfortran-ng",
+            "no *.MPI binaries, no libmpi in NEEDED => serial build"
+          ],
+          "flags": [
+            "-O9"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMM 7.4.1 (CPU platform plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMCPU.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libOpenMM.so",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "no libcuda/libcudart/libOpenCL in NEEDED => pure CPU platform, threaded via libpthread",
+            "core /usr/local/lib/libOpenMM.so is likewise CPU-only (no GPU libs in NEEDED)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMM 7.4.1 (CUDA platform plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMCUDA.so",
+        "capability": {
+          "accelerator": "cuda",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [
+            "libcuda.so.1"
+          ],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libOpenMM.so",
+          "libcuda.so.1",
+          "libcufft.so.10",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda package build string 'py37_cuda101_rc_1' => built against CUDA 10.1",
+            "NEEDED libcuda.so.1 => requires host NVIDIA driver injection (nvidia-container-runtime)",
+            "companion /usr/local/lib/plugins/libOpenMMCudaCompiler.so NEEDED libnvrtc.so.10.1, but image only ships libnvrtc.so.10.2 => soname mismatch for the nvcc/nvrtc compiler plugin"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "OpenMM 7.4.1 (OpenCL platform plugin)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/plugins/libOpenMMOpenCL.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "librt.so.1",
+          "libOpenMM.so",
+          "libOpenCL.so.1",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "NEEDED libOpenCL.so.1 but no libOpenCL* found anywhere under /usr/local => ICD/loader must come from the host",
+            "OpenCL kernels are JIT-compiled at runtime, hence no embedded device code"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-54f78464cdf7a4d83608bf9cfbf2110649e73780@sha256:3a380ef16ebb9c91ebf492166229aeba29d977ec86b5215681e29bd772f38526",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-54f78464cdf7a4d83608bf9cfbf2110649e73780:4a3dac6fcf095cb0b24529d3f59a461f950dec3d-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

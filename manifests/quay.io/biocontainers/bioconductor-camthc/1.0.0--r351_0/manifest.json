@@ -1,0 +1,123 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-camthc (CAMTHC 1.0.0) \u2014 rJava/JVM compute path",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/rJava/libs/rJava.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libjvm.so",
+          "libR.so",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda r-rjava) against bundled conda OpenJDK JRE",
+          "compiler": "GCC (conda gcc 7.3.0 / crosstool-NG toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "inspect_elf rJava.so: NEEDED libjvm.so, RPATH $ORIGIN/../../../../../jre/lib/amd64/server",
+            "find libjvm.so -> /usr/local/jre/lib/amd64/server/libjvm.so (present, resolves via RPATH)",
+            "inspect_elf libjvm.so: amd64, NEEDED libm/libdl/libpthread/libc only - no CUDA/HIP/MPI",
+            "CAMTHC conda file list ships lib/R/library/CAMTHC/java/CornerDetect.jar and java/lib/pj20150107.jar (Parallel Java 2 library)",
+            "bioconductor-camthc depends on r-rjava"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib",
+          "$ORIGIN/../../../../../jre/lib/amd64/server"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bioconductor-camthc (CAMTHC 1.0.0) \u2014 R engine",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libreadline.so.7",
+          "libpcre.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "libiconv.so.2",
+          "libicuuc.so.58",
+          "libicui18n.so.58",
+          "libgfortran.so.4"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-forge r-base 3.5.1 he45234b_1005) + bioconda noarch package",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0, conda gcc 7.3.0 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-camthc-1.0.0-r351_0.json: noarch=generic, subdir=noarch, depends r-base >=3.5.1,<3.5.2",
+            "CAMTHC package has no libs/ dir -> pure R; only R/*.rdb and java/*.jar shipped",
+            "/usr/local/conda-meta/r-base-3.5.1-he45234b_1005.json: channel conda-forge/linux-64, deps gcc_linux-64/gfortran_linux-64/libgcc-ng>=7.3.0",
+            "scan_strings libR.so -> 'GCC: (crosstool-NG 1.23.0.449-a04d0)', -O2, -march=x86, -mtune=generic",
+            "inspect_elf libR.so NEEDED has libgomp.so.1 (OpenMP) and no MPI/CUDA/HIP/fabric",
+            "r-base file list contains libRblas.so.reference and libRlapack.so.reference -> R reference BLAS/LAPACK, no OpenBLAS/MKL",
+            "find libcudart*/libamdhip64*/libmpi*/libfabric*/libefa* under /usr -> [] (none present)"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-camthc@sha256:ef76c53977c8bef5f90afcedcd1fb8a9db94af191c78c6b7560dce4d780be87b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-camthc:1.0.0--r351_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

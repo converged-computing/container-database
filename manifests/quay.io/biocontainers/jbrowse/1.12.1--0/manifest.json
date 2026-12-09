@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "jbrowse",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libnsl.so.1",
+          "libdl.so.2",
+          "libm.so.6",
+          "libcrypt.so.1",
+          "libutil.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda)",
+          "compiler": "gcc 4.8.5 (interpreter/XS deps only; jbrowse itself not compiled)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/jbrowse-1.12.1-0.json lists only .pl/.pm/.js/.css/.html files - no compiled objects in the package",
+            "/usr/local/opt/jbrowse/conda_build.sh is a pure copy recipe (cp bin/* $PREFIX/bin; cp -r * $PREFIX/opt/jbrowse) - no compiler invoked",
+            "src/wig2png C/C++ sources + configure shipped but never built (no wig2png ELF found under /usr/local)",
+            "runtime interpreter /usr/local/bin/perl from conda package perl-threaded-5.22.0-10, ELF strings show GCC: (GNU) 4.8.5 (conda libgcc-4.8.5-1)",
+            "RPATH $ORIGIN/../lib = relocatable conda prefix layout"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/jbrowse@sha256:e4d0eb8251f43d8dd21de85e1749a0867862cedb9a5aa712e23645191b02aa8a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/jbrowse:1.12.1--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

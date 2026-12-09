@@ -1,0 +1,87 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-mesh.bta.eg.db (R 3.5.1 runtime + MeSH.Bta.eg.db 1.11.0 annotation data package)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6",
+          "libRblas.so",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libreadline.so.7",
+          "libpcre.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.58",
+          "libicui18n.so.58",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/BioContainers)",
+          "compiler": "gcc (conda x86_64-conda_cos6-linux-gnu crosstool-NG toolchain)",
+          "compiler_version": "crosstool-NG 1.23.0.449-a04d0",
+          "evidence": [
+            "/usr/local/conda-meta present -> detect_provenance reports build_system=conda",
+            "/usr/local/conda-meta/r-base-3.5.1-he45234b_1005.json pins the R runtime build",
+            "/usr/local/bin/.bioconductor-mesh.bta.eg.db-post-link.sh is a bioconda post-link recipe that wgets MeSH.Bta.eg.db_1.11.0.tar.gz (bioconductor.org 3.8 / bioarchive / depot.galaxyproject.org, md5 8ed09310cb68d0b8ea7e075c669c69cf) and runs 'R CMD INSTALL --library=$PREFIX/lib/R/library'",
+            "DESCRIPTION: 'NeedsCompilation: no', 'Built: R 3.5.1; ; 2018-12-25' -> package is pure R + SQLite data, no compiled code; no libs/ dir in /usr/local/lib/R/library/MeSH.Bta.eg.db",
+            "scan_strings libR.so -> 'GCC: (crosstool-NG 1.23.0.449-a04d0)', -O2, -mtune=generic, -march=x86 (generic x86-64 baseline, no ISA specialization)",
+            "inspect_elf libR.so NEEDED has no libcudart/libamdhip64 -> no GPU; no libmpi/libmpich/libopen-pal -> no MPI; no libfabric/libefa -> no high-speed interconnect",
+            "find for libcudart*, lib*mpi* under /usr returned empty",
+            "find for libR.so under /usr returns exactly one path -> single build variant, no CPU/CUDA split",
+            "Parallelism limited to shared-memory OpenMP via libgomp.so.1; BLAS/LAPACK are R's bundled reference libRblas.so/libRlapack.so (not OpenBLAS or MKL)"
+          ],
+          "flags": [
+            "-O2",
+            "-mtune=generic",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-mesh.bta.eg.db@sha256:a604f5cc8bfab3def5b71bc93f10591c5d14677bd1ffd07fc0af66ad9ee1c175",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-mesh.bta.eg.db:1.11.0--r351_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

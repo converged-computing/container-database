@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MaxQuant 1.6.2.10 (CLI, MaxQuantCmd.exe on Mono)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/MaxQuantCmd.exe (executed via /usr/local/bin/mono -> mono-sgen)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "librt.so.1",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgomp.so.1 (via bundled native readers libtimsdata.so / libbaf2sql_c.so)",
+          "libstdc++.so.6 (via bundled native readers)"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe), no compilation of app code",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/maxquant-1.6.2.10-0.json: name=maxquant, version=1.6.2.10, build=0, subdir=linux-64, depends=['mono >=5.0.0'], channel=conda-bld (bioconda CircleCI)",
+            "/usr/local/conda_build.sh: recipe body is 'cp -r * $PREFIX' + install of bin/maxquant wrapper -> prebuilt .NET assemblies repackaged, not compiled in image",
+            "/usr/local/bin/maxquant wrapper: 'mono $DIR/MaxQuantCmd.exe $@'",
+            "MaxQuantCmd.exe strings: mscorlib, .NET runtime targets v4.0/v4.5 (CIL managed assembly, not ELF)",
+            "inspect_elf /usr/local/bin/mono -> mono-sgen, ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, RPATH $ORIGIN/../lib, no device code",
+            "Bundled vendor native readers /usr/local/bin/libtimsdata.so and libbaf2sql_c.so: NEEDED libgomp.so.1, libstdc++.so.6 (OpenMP threading only)",
+            "No libcudart/libamdhip64/libOpenCL in any linkage -> no GPU",
+            "No libmpi/libmpich/libopen-pal and no libfabric/libefa -> no MPI, no high-speed interconnect; MaxQuant scales via its own thread/process pool on a single node"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/maxquant@sha256:dbedc26f6cfabadbd6fcd1386a904c2d8c4dbe9d05df776a587e19c288f5e041",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/maxquant:1.6.2.10--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

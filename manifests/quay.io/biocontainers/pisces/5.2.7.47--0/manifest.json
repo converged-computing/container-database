@@ -1,0 +1,101 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pisces-variantqualityrecalibration",
+        "arch": "amd64",
+        "binary": "/usr/local/share/pisces-5.2.7.47-0/pisces_vqr/libFileCompression.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6",
+          "libz.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/share/pisces-5.2.7.47-0/conda_build.sh: wget https://github.com/Illumina/Pisces/releases/download/v5.2.7.47/VariantQualityRecalibration_5.2.7.47.tar.gz, untarred into $TGT/pisces_vqr, pisces_vqr.sh wrapper linked into $PREFIX/bin",
+            "/usr/local/bin/pisces_vqr wrapper launches 'dotnet .../VariantQualityRecalibration.dll'",
+            "pisces_vqr/VariantQualityRecalibration.runtimeconfig.json: netcoreapp2.0 / Microsoft.NETCore.App 2.0.0",
+            "Separate native shim copy pisces_vqr/libFileCompression.so with distinct RPATH $ORIGIN/../../../lib (own install tree depth)",
+            "conda-meta file list enumerates pisces_vqr/* as part of the same pisces-5.2.7.47-0 package"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "pisces",
+        "arch": "amd64",
+        "binary": "/usr/local/share/pisces-5.2.7.47-0/libFileCompression.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6",
+          "libz.so.1"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/pisces-5.2.7.47-0.json: name=pisces version=5.2.7.47 build=0, subdir=linux-64, channel file:///home/circleci/project/miniconda/conda-bld",
+            "/usr/local/conda-meta/history: conda install -c bioconda ... pisces=5.2.7.47=0 -p /usr/local --copy",
+            "/usr/local/share/pisces-5.2.7.47-0/conda_build.sh: recipe only copies prebuilt release payload + installs pisces.sh wrapper (no compilation)",
+            "/usr/local/bin/pisces wrapper: 'dotnet $DIR/Pisces.dll' -- managed .NET assembly, requires EXTERNAL dotnet install (no dotnet runtime found anywhere under /usr)",
+            "Pisces.runtimeconfig.json: tfm=netcoreapp2.0, Microsoft.NETCore.App 2.0.0",
+            "Only native ELF is libFileCompression.so (zlib P/Invoke shim), GCC-built, soname libFileCompression.so.1"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pisces@sha256:20ff1f5d16eefdd6cc04160764908c1bfa98c760e5e1f14b4b47b5745b9f3edc",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pisces:5.2.7.47--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

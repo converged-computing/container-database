@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "goenrichment",
+        "arch": "amd64",
+        "binary": "/usr/local/share/goenrichment-2.0.1-0/GOEnrichment.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/goenrichment-2.0.1-0.json: noarch=generic, arch=null, platform=null, depends=[openjdk >=8, python]",
+            "/usr/local/share/goenrichment-2.0.1-0/conda_build.sh: recipe only does cp -R + symlink, no compiler invocation",
+            "inspect_elf /usr/local/bin/java: NEEDED libz/libpthread/libjli/libdl/libc, no libcudart/libamdhip64/libmpi/libfabric",
+            "inspect_elf /usr/local/lib/server/libjvm.so: NEEDED libdl/libpthread/libm/libc only, device_code empty",
+            "find for lib{cudart,amdhip64,mpi,fabric}* under /usr returned no matches",
+            "scan_strings of JAR shows no cuda/mpi references"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/goenrichment@sha256:fbdce1eb6a43c26a70a36f114db4bc00abad6b622887f9b1e32e452b92e9ead7",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/goenrichment:2.0.1--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

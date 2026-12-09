@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "monovar",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/monovar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6",
+          "libhts.so.2",
+          "libz.so.1",
+          "libmkl_intel_lp64.so",
+          "libmkl_intel_thread.so",
+          "libmkl_core.so",
+          "libiomp5.so"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15); interpreter also carries GCC 4.4.7",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda install root)",
+            "/usr/local/conda-meta/monovar-v0.0.1-py27_0.json lists only .py/.pyc files -> pure-Python application, no compiled monovar binary",
+            "/usr/local/bin/monovar is a #!/usr/bin/env python script (12978 bytes, not ELF)",
+            "inspect_elf /usr/local/bin/python2.7: amd64 ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, no GPU/MPI libs",
+            "inspect_elf pysam/libchtslib.so: amd64 ET_DYN NEEDED libhts.so.2, libz.so.1, libpython2.7.so.1.0",
+            "inspect_elf numpy/core/multiarray.so: NEEDED libmkl_intel_lp64/libmkl_intel_thread/libmkl_core/libiomp5 -> Intel MKL threaded BLAS",
+            "find / for lib{cudart,amdhip64,mpi,fabric,efa,nccl,cuda}* returned [] -> no GPU, no MPI, no high-speed interconnect",
+            "device_code empty on all inspected ELFs -> no embedded fatbin/CUDA/HIP device code"
+          ],
+          "flags": [
+            "-O2",
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "/usr/local/lib",
+          "$ORIGIN",
+          "$ORIGIN/../../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/monovar@sha256:12645fd39717fba45ec4582743901c7cd9a61952e2fbd1e49d380acf77017158",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/monovar:v0.0.1--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,83 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-lineagepulse (LineagePulse 1.2.0 on R 3.5.1)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/lib/libR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libRblas.so",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libreadline.so.7",
+          "libpcre.so.1",
+          "liblzma.so.5",
+          "libbz2.so.1.0",
+          "libz.so.1",
+          "librt.so.1",
+          "libdl.so.2",
+          "libiconv.so.2",
+          "libicuuc.so.58",
+          "libicui18n.so.58",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda (conda-build, bioconda/BioContainers)",
+          "compiler": "gcc (crosstool-NG 1.23.0.449-a04d0, conda x86_64-conda_cos6-linux-gnu toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-lineagepulse-1.2.0-r351_0.json declares noarch=generic and a file list containing ONLY R/*.rdb/*.rdx/DESCRIPTION/NAMESPACE/docs - no libs/ directory and no .so, so LineagePulse itself ships zero compiled code",
+            "/usr/local/lib/R/library/LineagePulse/ listing confirms absence of a libs/ subdirectory",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED has no libcudart/libamdhip64/libmpi*/libfabric/libefa; device_code empty (no .nv_fatbin / embedded HIP)",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: NEEDED=[libR.so, libpthread.so.0, libc.so.6], rpath $ORIGIN/../../.., $ORIGIN/../../lib",
+            "inspect_elf /usr/local/bin/Rscript: NEEDED=[libc.so.6], rpath $ORIGIN/../lib, $ORIGIN/../lib/R/lib",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr/local returned [] - no GPU runtime, no MPI, no OpenFabrics/EFA provider anywhere in the image",
+            "inspect_elf /usr/local/lib/R/lib/libRblas.so: reference R BLAS (SONAME libRblas.so, NEEDED libgfortran.so.4) - no OpenBLAS/MKL threaded BLAS substituted",
+            "scan_strings libR.so: 'GCC: (crosstool-NG 1.23.0.449-a04d0)', '-O2', '-mtune=generic', '-march=x86', 'conda_cos6'"
+          ],
+          "flags": [
+            "-O2",
+            "-mtune=generic",
+            "-march=x86-64"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../..",
+          "$ORIGIN/."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-lineagepulse@sha256:d5f6c6c6fc1d4d10c338edc1165ad026be1ec58cb130726da121a3973d434efa",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-lineagepulse:1.2.0--r351_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,109 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "chicagotools (R pipeline: runChicago.R / makePeakMatrix.R / fitDistCurve.R via Rscript + Chicago R package)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/chicagotools-1.2.0-py27r3.3.1_0.json lists only bin/*.R, bin/*.py, bin/*.sh scripts (no compiled payload)",
+            "detect_provenance: build_system=conda via /usr/local/conda-meta",
+            "compute engine libR.so NEEDED: libRblas.so, libgfortran.so.3, libgomp.so.1, libpcre, libicuuc.so.54 (reference BLAS, no MKL/OpenBLAS)",
+            "strings in libR.so: GCC 4.8.5, -O2, -mtune=generic",
+            "R package Chicago present at /usr/local/lib/R/library/Chicago (pure R, no .so)",
+            "data.table/libs/datatable.so NEEDED libgomp.so.1 -> OpenMP shared-memory threading",
+            "no libcudart/libamdhip64/libmpi/libfabric found anywhere under /usr"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib",
+          "$ORIGIN/../lib/R/lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "chicagotools (Python design-file utilities: makeDesignFiles.py / makeNBaitsPerBinFile.py / makeNPerBinFile.py / makeProxOEFile.py)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python2.7",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (conda CentOS-6 era toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/chicagotools-1.2.0-py27r3.3.1_0.json depends on 'python 2.7*'; ships bin/makeDesignFiles.py etc.",
+            "inspect_elf /usr/local/bin/python2.7: dynamic CPython 2.7, interpreter /lib64/ld-linux-x86-64.so.2, rpath $ORIGIN/../lib",
+            "no GPU (libcudart/libamdhip64), no MPI (libmpi), no interconnect (libfabric/libefa) in NEEDED or in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/chicagotools@sha256:4e1b7274a512bf1122f369e3731b5c764c0e6c109709aaade68ed4bd3b59065a",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/chicagotools:1.2.0--py27r3.3.1_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

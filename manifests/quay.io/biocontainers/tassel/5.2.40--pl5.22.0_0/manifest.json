@@ -1,0 +1,64 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "tassel",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java (JVM launcher for /usr/local/share/tassel-5.2.40-0/sTASSEL.jar via run_pipeline.pl)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/tassel-5.2.40-pl5.22.0_0.json lists only .jar/.pl/.bat/data files - no compiled Linux objects",
+            "/usr/local/share/tassel-5.2.40-0/conda_build.sh merely copies prebuilt jars and symlinks perl wrappers (no compile step)",
+            "java launcher ELF string: GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-3) - from the upstream OpenJDK/JRE package, not from tassel",
+            "lib/ contains only libTasselBlas.dylib (macOS Mach-O), so no native BLAS JNI is usable on Linux"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/tassel@sha256:8ee8fa8a5ae3680190dc1c2f091b53975d4f87e02c32260f8eacdd84bce21046",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/tassel:5.2.40--pl5.22.0_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

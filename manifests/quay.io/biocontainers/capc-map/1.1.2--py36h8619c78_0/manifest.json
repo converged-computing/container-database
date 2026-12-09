@@ -1,0 +1,107 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "capC-MAP",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/capCmain",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0) conda toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda prefix",
+            "conda-meta json lists bin/capCmain, capCdigestfastq, capClocation2fragment, capCpair2bg, capCpileup2binned",
+            "GCC: (crosstool-NG 1.23.0.449-a04d0) in .comment",
+            "no pthread/MPI/cuda/hip strings"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie (bundled capC-MAP aligner dependency)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libtbb.so.2",
+          "libtbbmalloc_proxy.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC conda toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda prefix",
+            "linked against libtbb.so.2 + libpthread -> intra-node thread parallelism (bowtie -p)",
+            "no libcudart/libamdhip64, no libmpi/libfabric",
+            "ET_EXEC, interpreter /lib64/ld-linux-x86-64.so.2"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/capc-map@sha256:c10ef51f55ffe7422f379e8bc2503f9d171bcbde1641d652b0f2bf0ea60e1512",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/capc-map:1.1.2--py36h8619c78_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

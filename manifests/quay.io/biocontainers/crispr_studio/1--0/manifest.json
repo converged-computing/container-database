@@ -1,0 +1,96 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "fasta3 (fasta36 aligner, compute engine for crispr_studio)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/fasta36",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC",
+          "compiler_version": "4.4.7 20120313 (Red Hat 4.4.7-23) / 4.8.2 20140120 (Red Hat 4.8.2-15)",
+          "evidence": [
+            "inspect_elf: ET_EXEC amd64, NEEDED libm/libpthread/libc, no libcudart/libamdhip64/libmpi/libfabric",
+            "scan_strings: GCC 4.4.7/4.8.2 Red Hat build strings, 'sse2', 'pthread', 'THR'",
+            "/usr/local/conda-meta/fasta3-36.3.8-h470a237_4.json (depends: libgcc-ng >=4.9)",
+            "device_code: [] -> no embedded fatbin/CUDA/HIP device code",
+            "find for lib{cudart,amdhip64,fabric,mpi}* under /usr returned nothing"
+          ],
+          "flags": [
+            "sse2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "crispr_studio",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/CRISPR_Studio",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/crispr_studio-1-0.json lists files: bin/CRISPR_Studio",
+            "inspect_elf: is_elf=false -> pure Python driver script",
+            "script shells out to fasta36 via subprocess for spacer alignment"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/crispr_studio@sha256:21b0db608d783915b242b6afa614670aa37fc000b92ccb89ce8d726e00bdfafb",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/crispr_studio:1--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

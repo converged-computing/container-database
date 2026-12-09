@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "perl-math-matrix",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/perl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libm.so.6",
+          "libcrypt.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc (conda toolchain, x86_64-conda_cos6-linux-gnu)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda install tree",
+            "/usr/local/conda-meta/perl-math-matrix-0.8-pl526_0.json: noarch=generic, package_type=noarch_generic, files = Math/Matrix.pm + .packlist + man page only (no .so)",
+            "depends: perl >=5.26.2,<5.26.3.0a0",
+            "find *.so under /usr/local/lib/site_perl -> empty (no XS extension)",
+            "inspect_elf /usr/local/bin/perl: libc/libm/libpthread/libdl/libcrypt only",
+            "scan_strings perl: gcc, -O2",
+            "find lib{cudart,amdhip64,mpi,fabric}* over / -> empty"
+          ],
+          "flags": [
+            "-O2"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/perl-math-matrix@sha256:93d9e137efe23dfceffcf03bb93ade2b1f15e39eaad2ba3a2ad071a91576d0bd",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/perl-math-matrix:0.8--pl526_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

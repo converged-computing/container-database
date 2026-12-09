@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "hdf5-tools",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/h5dump",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libhdf5.so.103",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda package hdf5-1.10.5-nompi_h3c11f04_1104 (build string 'nompi' = serial HDF5, no parallel MPI-IO)",
+            "/usr/local/lib/libhdf5.so.103.1.0 NEEDED librt.so.1, libpthread.so.0, libz.so.1, libdl.so.2, libm.so.6, libc.so.6 -> no libmpi, confirms serial build",
+            "h5py-2.9.0-nompi_py36h513d04c_1104; h5py/defs.so NEEDED libhdf5.so.103, libhdf5_hl.so.100 (no MPI)",
+            "CLI tools present: h5dump, h5ls, h5repack, h5diff, h5perf_serial (serial-only perf tool, no h5perf parallel)",
+            "no device_code sections; no CUDA/HIP libs in image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "scanpy",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.6",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda env rooted at /usr/local",
+            "/usr/local/conda-meta/history: 'conda install -c conda-forge -c bioconda scanpy=1.4.4.post1 h5py=2.9.0 anndata=0.6.22.post1 loompy=2.0.17 -p /usr/local --copy --yes --quiet' (conda 4.7.12, 2019-12-14)",
+            "bioconda::scanpy-1.4.4.post1-py_0 (noarch, pure Python) -> CLI /usr/local/bin/scanpy execs /usr/local/bin/python",
+            "compiled extensions: numpy/core/_multiarray_umath.so NEEDED libcblas.so.3; scipy/linalg/_fblas.so NEEDED libblas.so.3, libcblas.so.3, liblapack.so.3",
+            "BLAS resolves to /usr/local/lib/libopenblasp-r0.3.7.so (SONAME libopenblas.so.0, NEEDED libpthread.so.0, libgfortran.so.4) = pthreaded OpenBLAS, conda libblas-3.8.0-14_openblas",
+            "JIT stack: numba-0.46.0, llvmlite/binding/libllvmlite.so NEEDED libLLVM-8.so (CPU JIT only)",
+            "graph clustering: louvain/_c_louvain.so NEEDED libigraph.so.0, libstdc++.so.6",
+            "no libcudart* anywhere under /usr (find = empty); no libamdhip64*; no device_code/fatbin in any inspected ELF",
+            "no libmpi* and no libfabric* under /usr (find = empty) -> single-node only",
+            "interpreter /lib64/ld-linux-x86-64.so.2, glibc dynamic; RPATH $ORIGIN/../lib keeps env self-contained"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/mulled-v2-328166d8c04711e4ab58554434ca4a89dab19e94@sha256:3614f565c05f724a69a5bc5813b69e3c9cbe69541c25690cd0286ab6d21bacbe",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/mulled-v2-328166d8c04711e4ab58554434ca4a89dab19e94:a4c4d8573f8c8315f24ef9edd64f4a0a176f60ef-0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "flask-script",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.5",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.5m.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "4.8.2 (interpreter); 4.4.7 units also present",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda install tree",
+            "/usr/local/conda-meta/flask-script-2.0.5-py35_0.json: name=flask-script, version=2.0.5, build=py35_0, arch=x86_64, channel=bioconda, depends=[flask, python 3.5*]",
+            "package file list contains only .py/.pyc -> flask-script is pure Python, no compiled extension of its own",
+            "/usr/local/bin/flask is a #!/usr/local/bin/python text shim calling flask.cli.main()",
+            "inspect_elf /usr/local/bin/python3.5: NEEDED libpython3.5m.so.1.0 + libc/libm/libpthread/libdl/libutil/librt only; RPATH $ORIGIN/../lib; no device_code",
+            "inspect_elf libpython3.5m.so.1.0: no GPU/MPI/fabric NEEDED entries",
+            "only compiled extension in site-packages is markupsafe/_speedups.so -> NEEDED libpython3.5m.so.1.0, libpthread, libc",
+            "scan_strings libpython: GCC 4.8.2 / 4.4.7, -O3, -march=x86"
+          ],
+          "flags": [
+            "-O3",
+            "-march=x86 (generic x86-64)"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/flask-script@sha256:3ef0b2e2125945d1eb5654d5378aaaea6a03cb8fdf81453623e794691eaa75cc",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/flask-script:2.0.5--py35_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

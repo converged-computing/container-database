@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "yapc (yet another peak caller) 0.1",
+        "arch": "amd64 (x86-64 baseline, -march=x86-64 -mtune=generic)",
+        "binary": "/usr/local/bin/yapc",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libc.so.6",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libcblas.so.3 (-> libopenblas.so.0 / libopenblasp-r0.3.7.so, pthread OpenBLAS, via numpy/_multiarray_umath)",
+          "libz.so.1 (via pyBigWig)",
+          "libcurl.so.4 (via pyBigWig)",
+          "libgfortran.so.4 (via OpenBLAS)"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers)",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.450-d54ae / 1.23.0.449-a04d0) - conda-forge x86_64-conda_cos6-linux-gnu toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/yapc-0.1-py_0.json",
+            "inspect_elf on python3.7 and all extension modules: no libcudart/libamdhip64/libmpi/libfabric/libefa in any NEEDED",
+            "find for lib{mpi,cudart,amdhip64,fabric}* under /usr returned []",
+            "no .nv_fatbin/device code sections in any inspected ELF"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib (python3.7)",
+          "$ORIGIN/../.. (pyBigWig)",
+          "$ORIGIN/../../../.. (numpy, pandas)",
+          "$ORIGIN/../../.. (idr/inv_cdf)",
+          "$ORIGIN/. (libopenblas)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/yapc@sha256:a54aa26b953a9773f40cb8663606c732f77e1eaffe16e718f6f01d3621ded196",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/yapc:0.1--py_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

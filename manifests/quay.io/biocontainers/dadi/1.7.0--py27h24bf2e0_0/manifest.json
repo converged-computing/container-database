@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "dadi",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/dadi/integration_c.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/biocontainers) python2.7 setuptools C extension",
+          "compiler": "GCC",
+          "compiler_version": "4.8.2 20140120 (also GCC 4.4.7 objects present)",
+          "evidence": [
+            "/usr/local/conda-meta/dadi-1.7.0-py27h24bf2e0_0.json lists integration_c.so and tridiag.so as package files",
+            "ELF DT_NEEDED read via inspect_elf: only libpython2.7/libpthread/libc - no libcudart, no libamdhip64, no MPI, no libfabric",
+            "DT_RPATH $ORIGIN/../../.. = conda prefix lib (typical conda relocatable build)",
+            "strings: 'GCC: (GNU) 4.8.2', 'GNU C 4.8.2 20140120', CPython CFLAGS -fno-strict-aliasing -fwrapv",
+            "no PT_INTERP: shared-object Python extension, driven by /usr/local/bin/python2.7",
+            "second extension tridiag.so has identical arch/linkage/compiler => same single build, not a separate variant",
+            "no mpi4py/pypar in site-packages; dadi.RunInParallel is pure-Python multiprocessing"
+          ],
+          "flags": [
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/dadi@sha256:4092d04d989fd3e37973a913f0d8d20e41fbb2062041146a8b4c4bc4e3c36362",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/dadi:1.7.0--py27h24bf2e0_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

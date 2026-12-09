@@ -1,0 +1,104 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "samtools 0.1.19 (bundled runtime dependency of the erds pipeline)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libncursesw.so.5",
+          "libm.so.6",
+          "libz.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda prebuilt dependency package)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/erds-1.1-pl5.22.0_0.json depends list",
+            "inspect_elf /usr/local/bin/samtools"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "erds 1.1 (HMM/pHMM CNV-detection kernels)",
+        "arch": "amd64",
+        "binary": "/usr/local/share/erds-1.1-0/hmm/hmm",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda build, conda-meta + conda_build.sh) wrapping upstream GNU make",
+          "compiler": "gcc (GNU) 4.8.5; .comment also shows 4.4.7 20120313 (Red Hat 4.4.7-18) from CentOS6 sysroot/crt",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/erds-1.1-pl5.22.0_0.json",
+            "/usr/local/share/erds-1.1-0/conda_build.sh (pushd hmm; make; pushd phmm; make)",
+            "/usr/local/share/erds-1.1-0/hmm/Makefile",
+            "/usr/local/share/erds-1.1-0/phmm/Makefile",
+            "inspect_elf on hmm/phmm/em/logpoisdiff - identical NEEDED [libm, libc] and RPATH"
+          ],
+          "flags": [
+            "CFLAGS=-g",
+            "no -O optimization flag",
+            "-lm"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/erds@sha256:63296cf5f85ee73a91c62b47694b29087ab6ac967281c29ab3f72cb0fe8a4267",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/erds:1.1--pl5.22.0_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

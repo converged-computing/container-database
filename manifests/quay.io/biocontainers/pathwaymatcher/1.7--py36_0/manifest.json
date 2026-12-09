@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "pathwaymatcher",
+        "arch": "amd64",
+        "binary": "/usr/local/jre/bin/java (executes /usr/local/share/pathwaymatcher-1.7-0/PathwayMatcher.jar)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/share/pathwaymatcher-1.7-0/conda_build.sh only copies ./* and installs a python wrapper (cp/ln -s, no compiler invocation)",
+            "/usr/local/conda-meta/pathwaymatcher-1.7-py36_0.json lists only the JAR + wrapper scripts as files",
+            "/usr/local/bin/pathwaymatcher is the python wrapper that runs `java -jar PathwayMatcher.jar` with -Xms512m -Xmx1g defaults",
+            "inspect_elf on /usr/local/jre/bin/java and libjvm.so: no libcudart/libamdhip64/libmpi/libfabric, no device_code",
+            "scan_strings of PathwayMatcher.jar: no cuda/hip/openmpi/libfabric/jcuda matches"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pathwaymatcher@sha256:422065e4f41f46e57743cc65d42dc66ebb9ba8f0087ac71896538d66ad7a1f33",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pathwaymatcher:1.7--py36_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "stream_atac (R/chromVAR compute backend)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/library/chromVAR/libs/chromVAR.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libRlapack.so",
+          "libRblas.so",
+          "libgfortran.so.3",
+          "libquadmath.so.0",
+          "libR.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda bioconductor-chromvar 1.4.0)",
+          "compiler": "GCC 4.8.2 (libR.so build strings; also GCC 4.4.7 objects)",
+          "compiler_version": "",
+          "evidence": [
+            "loaded by stream_atac core.py via rpy2 importr('chromVAR') / addGCBias / matchKmers / computeDeviations",
+            "/usr/local/lib/R/lib/libR.so NEEDED [libRblas.so, libgfortran.so.3, libgomp.so.1, libicuuc.so.58, ...]",
+            "/usr/local/bin/Rscript rpath [$ORIGIN/../lib, $ORIGIN/../lib/R/lib]"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../../..",
+          "$ORIGIN/../../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "stream_atac (Python driver + rpy2 bridge)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/python3.5",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython3.5m.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/conda-bld)",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0) 7.3.0 for rpy2 extension",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/stream_atac-0.1.0-py35pl526h26a2512_0.json",
+            "package files are pure Python: stream_atac/core.py + __init__.py only, no compiled extension",
+            "depends: python >=3.5,<3.6.0a0, rpy2, scikit-learn, anndata, bioconductor-chromvar 1.4.0.*, r-essentials"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/stream_atac@sha256:f28375267beec5556749d06f2895d9522772a1c02501f7504ecb2b8f9566f831",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/stream_atac:0.1.0--py35pl526h26a2512_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

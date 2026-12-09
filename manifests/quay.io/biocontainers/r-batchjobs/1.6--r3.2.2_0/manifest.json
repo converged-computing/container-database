@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-batchjobs (BatchJobs 1.6 on R 3.2.2)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda channel, biocontainers image)",
+          "compiler": "gcc",
+          "compiler_version": "4.8.5 (plus some objects from gcc 4.1.2 Red Hat 4.1.2-55)",
+          "evidence": [
+            "/usr/local/conda-meta/r-batchjobs-1.6-r3.2.2_0.json records channel bioconda/linux-64, arch x86_64, link source /opt/conda/pkgs/r-batchjobs-1.6-r3.2.2_0, type copy",
+            "/usr/local/lib/R/library/BatchJobs/DESCRIPTION: Version 1.6, NeedsCompilation: no, Built: R 3.2.2 (BatchJobs is pure R - no compiled objects)",
+            "inspect_elf of /usr/local/lib/R/bin/exec/R: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libR.so libRblas.so libgfortran.so.3 libgomp.so.1, RPATH $ORIGIN-relative (relocatable conda layout)",
+            "inspect_elf of /usr/local/lib/R/lib/libR.so: NEEDED libRblas.so, libgfortran, libquadmath, libreadline, libncurses, libz, libgomp - no MPI/CUDA/HIP/libfabric",
+            "scan_strings of libR.so: 'GCC: (GNU) 4.8.5', -O2, -march=x86, -mtune=generic",
+            "BLAS/LAPACK are R's own reference libRblas.so / libRlapack.so in /usr/local/lib/R/lib - no OpenBLAS or MKL present",
+            "find for lib{cudart,amdhip64,mpi,fabric}* across / returned [] - no GPU, no MPI, no high-speed interconnect libraries",
+            "find for libR.so across / returned exactly one path - only a single R build in the image"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-batchjobs@sha256:4d46831ab25722b1ef191cc4e8e788a0a55599ed2bcf081b82d3a3c6673c257e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-batchjobs:1.6--r3.2.2_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

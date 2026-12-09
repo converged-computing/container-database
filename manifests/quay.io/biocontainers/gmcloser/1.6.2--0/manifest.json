@@ -1,0 +1,184 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "MUMmer/nucmer (default GMcloser alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/opt/mummer-3.23/mummer",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/mummer-3.23-pl526_8.json",
+            "/usr/local/bin/mummer resolves to /usr/local/opt/mummer-3.23/mummer",
+            "inspect_elf: only libc.so.6"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "GMcloser (gmcloser 1.6.2 Perl pipeline driver)",
+        "arch": "noarch",
+        "binary": "/usr/local/bin/gmcloser",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/gmcloser-1.6.2-0.json lists bin/gmcloser + 15 .pl files, noarch=generic",
+            "driver dispatches to gmcloser-nucmer.pl / gmcloser-blast.pl / gmcloser-blast-LR-MT.pl via system()",
+            "no ELF for gmcloser itself"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "NCBI BLAST+ (alignment engine used by GMcloser --blast / long-read mode)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastn",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libnsl.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.4.7 / 4.8.2 (Red Hat) - prebuilt NCBI binaries repackaged",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/blast-2.5.0-hc0b0e79_3.json",
+            "inspect_elf NEEDED shows libgomp, no libmpi/libcudart",
+            "strings: GCC: (GNU) 4.4.7 / 4.8.2 Red Hat"
+          ],
+          "flags": [
+            "-O6"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "bowtie2 (read-alignment engine used by GMcloser)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/bowtie2-align-s",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libtbb.so.2",
+          "libtbbmalloc.so.2",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 7.3.0 (crosstool-NG 1.23.0.449-a04d0, conda cos6 toolchain)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bowtie2-2.3.4.3-py36he860b03_1.json depends tbb>=2019.3, libgcc-ng>=7.3.0",
+            "GCC: (crosstool-NG 1.23.0.449-a04d0) 7.3.0 in .comment",
+            "large-index twin /usr/local/bin/bowtie2-align-l has identical linkage"
+          ],
+          "flags": [
+            "-O3",
+            "-O2",
+            "msse"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/gmcloser@sha256:534b57375be2989130f45b7db7132b2e6d2949a0b8c81ba2dd98b751d08b5a21",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/gmcloser:1.6.2--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

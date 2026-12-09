@@ -1,0 +1,169 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "wgs-assembler (Celera Assembler) 8.3 - core assembler (OpenMP CPU build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/cgw",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5 (objects also from GCC 4.4.7 RedHat)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/wgs-assembler-8.3-pl5.22.0_0.json lists bin/cgw, bin/bogart, bin/overlapInCore, lib/libCA.a",
+            "inspect_elf: NEEDED libgomp.so.1 => OpenMP threading, no MPI, no CUDA/HIP",
+            "scan_strings cgw: 'GCC: (GNU) 4.8.5', 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-17)'",
+            "static CA libs shipped: lib/libAS_*.a, lib/libCA.a"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "wgs-assembler 8.3 - bundled blasr (PBcR PacBio read mapper, fully static)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blasr",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (vendored prebuilt PacBio binary)",
+          "compiler": "GCC 4.4.7 (gcc-4.4.7-pacbiobootstrap-0.1), objects from GCC 4.1.2",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes bin/blasr",
+            "inspect_elf: no interpreter and empty NEEDED => statically linked ET_EXEC",
+            "scan_strings: 'GCC: (gcc-4.4.7-pacbiobootstrap-0.1) 4.4.7', '-O3', 'HDF5'/'hdf5' (HDF5 linked statically)"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "wgs-assembler 8.3 - bundled pbdagcon/pbutgcns consensus (fully static)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/pbdagcon",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [],
+        "provenance": {
+          "build_system": "conda (vendored prebuilt PacBio binary)",
+          "compiler": "mixed static objects: GCC 4.4.7 pacbiobootstrap, GCC 4.4.4, GCC 4.2.4, GCC 4.1.2",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes bin/pbdagcon and bin/pbutgcns",
+            "inspect_elf pbdagcon: no interpreter, empty NEEDED => static",
+            "inspect_elf pbutgcns: no interpreter, empty NEEDED => static",
+            "scan_strings: 'boost' statically linked, multiple GCC version tags"
+          ],
+          "flags": []
+        },
+        "rpath": [],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "wgs-assembler 8.3 - bundled falcon_sense (FALCON consensus, dynamic C build)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/falcon_sense",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libdl.so.2",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda-meta file list includes bin/falcon_sense; conda depends includes 'falcon'",
+            "inspect_elf: dynamic, NEEDED libdl/libz/libc only - no libgomp, no MPI, no libcudart/libamdhip64",
+            "RPATH $ORIGIN/../lib resolves into /usr/local/lib (conda prefix)"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/wgs-assembler@sha256:916143b81e1def4da93ecc308ec3781bdb0affa6c3d8fd101b55e84c620bbf3e",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/wgs-assembler:8.3--pl5.22.0_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

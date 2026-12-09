@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bazam 1.0.1 (Java/JVM; jar at /usr/local/share/bazam-1.0.1-0/bazam.jar, launched via /usr/local/bin/bazam)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/java",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bazam-1.0.1-0.json: name=bazam version=1.0.1 build=0, subdir=noarch, noarch=generic, depends=[openjdk], channel=file:///home/circleci/project/miniconda/conda-bld/noarch",
+            "package files are only bin/bazam (bash launcher) + share/bazam-1.0.1-0/bazam.jar (67.9 MB fat jar) - no compiled native bazam ELF exists anywhere in image (find '*bazam*' kind=elf over / returned [])",
+            "/usr/local/bin/bazam is a bash wrapper that execs `java -jar $JAR_DIR/bazam.jar` with default -Xms512m -Xmx1g",
+            "runtime is conda openjdk 8 JRE: /usr/local/jre/lib/amd64/server/libjvm.so, strings show 'GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-16)'",
+            "libjvm.so NEEDED = libm/libdl/libpthread/libc only; no libcudart, libamdhip64, libfabric or any MPI library",
+            "detect_provenance(/usr/local) -> build_system=conda (evidence /usr/local/conda-meta); BioContainers image"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bazam@sha256:00593ded78793a1b09ee390da358d658e454506c3d0703f8d683b682d9240837",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bazam:1.0.1--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

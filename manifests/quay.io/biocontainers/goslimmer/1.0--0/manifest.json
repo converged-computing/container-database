@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "goslimmer",
+        "arch": "amd64",
+        "binary": "/usr/local/share/goslimmer-1.0-0/GOSlimmer.jar (entrypoint /usr/local/bin/goslimmer -> JVM /usr/local/bin/java)",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda-build (bioconda recipe)",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/goslimmer-1.0-0.json: name=goslimmer, version=1.0, build=0, noarch=generic, subdir=noarch, depends=[openjdk >=8, python], license=Apache License 2.0",
+            "/usr/local/share/goslimmer-1.0-0/conda_build.sh: no compiler invocation - install script only does 'cp -R * $outdir/' and symlinks the python wrapper into $PREFIX/bin",
+            "conda_build.sh env: PKG_NAME=goslimmer, PKG_VERSION=1.0, BUILD=x86_64-conda_cos6-linux-gnu, target_platform=linux-64, docker_image=condaforge/linux-anvil (generic bioconda build env vars; mpi=mpich is an unused global pin, no MPI dependency in the package)",
+            "/usr/local/bin/goslimmer is a Python wrapper (not ELF) that execs 'java -jar .../GOSlimmer.jar' with default -Xms512m -Xmx1g",
+            "inspect_elf /usr/local/bin/java: ET_EXEC amd64, interp /lib64/ld-linux-x86-64.so.2, NEEDED libz/libpthread/libjli/libdl/libc, RPATH $ORIGIN/../lib{,/jli}, device_code empty",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* under /usr returned no results",
+            "/opt is empty; the only install prefix is the conda prefix /usr/local"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/jli",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/goslimmer@sha256:a56cea8e9fcc0b9a38f84916816fe209cb357f7040db8ede933780887d12ea0b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/goslimmer:1.0--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "PePr 1.0.9 (CPU, pure-Python on CPython 2.7 + MKL-backed NumPy/SciPy)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/PePr.py",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta (conda prefix)",
+            "/usr/local/conda-meta/pepr-1.0.9-py27_0.json: name=pepr version=1.0.9 build=py27_0, files=[bin/PePr.py, lib/python2.7/site-packages/PePr-1.0.9-py2.7.egg, PePr.pth], depends=[numpy>=1.6.0, pysam, python 2.7*, scipy>=0.14.0]",
+            "/usr/local/bin/PePr.py is a 119-byte #!/usr/local/bin/python launcher calling pepr.PePr.main(); no compiled PePr objects -> pure Python in egg",
+            "inspect_elf /usr/local/bin/python2.7: amd64 ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libpython2.7.so.1.0/libpthread/libdl/libutil/libm/libc, RPATH $ORIGIN/../lib",
+            "inspect_elf numpy/core/multiarray.so: NEEDED libmkl_intel_lp64.so, libmkl_intel_thread.so, libmkl_core.so, libiomp5.so (Intel MKL + OpenMP threading), RPATH $ORIGIN/../../../..",
+            "inspect_elf scipy/linalg/_flapack.so: NEEDED libmkl_intel_lp64/thread/core, libiomp5, libgfortran.so.3",
+            "inspect_elf pysam/calignmentfile.so: NEEDED libz.so.1, libhts.so.1, libcurl.so.4, libcrypto.so.1.0.0 (htslib I/O)",
+            "scan_strings multiarray.so: GCC (GNU) 4.4.7 20120313 (Red Hat 4.4.7-1) / 4.1.2 -- legacy Anaconda toolchain; 'mkl' present, no 'cuda'",
+            "find for lib{cudart,amdhip64,mpi,fabric}* under /usr/local/lib: no matches -> no GPU runtime, no MPI, no libfabric/EFA"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/pepr@sha256:4073c05c4031a5ed7d0cc0c1e66d1295653ed776a0dc55ae683dd08a8c15eb3f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/pepr:1.0.9--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

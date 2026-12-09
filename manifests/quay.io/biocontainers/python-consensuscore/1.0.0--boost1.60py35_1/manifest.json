@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "python-consensuscore (ConsensusCore 1.0.0 SWIG/Python extension)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.5/site-packages/_ConsensusCore.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda channel) / setuptools+SWIG",
+          "compiler": "GCC 4.8.5 (some objects GCC 4.1.2 / RHEL devtoolset-era)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/python-consensuscore-1.0.0-boost1.60py35_1.json lists lib/python3.5/site-packages/_ConsensusCore.so as the only compiled file",
+            "inspect_elf NEEDED shows only libstdc++/libm/libgcc_s/libpthread/libc - no libboost_python, so Boost 1.60 used header-only/static",
+            "no libcudart/libamdhip64 and empty fatbin/device_code section -> CPU-only",
+            "no libmpi/libmpich/libopen-pal and no libfabric/libefa -> single-node, no interconnect",
+            "scan_strings: 'SWIG', 'swig', 'boost', '-O3', GCC 4.8.5",
+            "libpython not in NEEDED (normal for a Python ext module; symbols resolved by the interpreter)"
+          ],
+          "flags": [
+            "-O3"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/python-consensuscore@sha256:4cab571cf755989e8b7890e15c29b02ab8d642bbe681cbe4875510fdc0026309",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/python-consensuscore:1.0.0--boost1.60py35_1",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

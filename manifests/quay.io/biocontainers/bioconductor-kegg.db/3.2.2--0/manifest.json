@@ -1,0 +1,75 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "bioconductor-kegg.db 3.2.2 (R 3.2.2 runtime hosting KEGG.db annotation package)",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libR.so",
+          "libRblas.so",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda (bioconda/r channels, pre-built binary packages)",
+          "compiler": "GCC 4.8.5 (some objects GCC 4.1.2 / Red Hat 4.1.2-55)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/bioconductor-kegg.db-3.2.2-0.json: name=bioconductor-kegg.db, version=3.2.2, build=0, channel=https://conda.anaconda.org/bioconda/linux-64/, subdir=linux-64, arch=x86_64, depends=[bioconductor-annotationdbi >=1.31.18, r >=2.7.0]",
+            "/usr/local/conda-meta/r-base-3.2.2-0.json: name=r-base, version=3.2.2, build=0, channel=https://conda.anaconda.org/r/linux-64/, provides bin/R, bin/Rscript, lib/R/bin/exec/R, lib/R/lib/libR.so, libRblas.so, libRlapack.so",
+            "KEGG.db package dir contains only DESCRIPTION/NAMESPACE/R/.rdb/.rdx/extdata/KEGG.sqlite - no libs/ dir and no .so; absent from the list of 28 compiled R package .so files -> pure R + SQLite data package, zero native code of its own",
+            "inspect_elf /usr/local/lib/R/bin/exec/R: NEEDED libgfortran.so.3, libR.so, libRblas.so, libgomp.so.1, libpthread.so.0, libc.so.6; interp /lib64/ld-linux-x86-64.so.2",
+            "inspect_elf /usr/local/lib/R/lib/libR.so: NEEDED libgfortran, libRblas, libm, libquadmath, libreadline.so.6, libncurses.so.5, libz, librt, libdl, libgomp.so.1, libpthread, libc - no GPU/MPI/fabric libs",
+            "inspect_elf /usr/local/bin/Rscript: NEEDED libgfortran.so.3, libgomp.so.1, libpthread.so.0, libc.so.6; RPATH $ORIGIN/../lib/R/lib, $ORIGIN/../lib",
+            "libRblas.so is R's own reference BLAS (273 KB) - no OpenBLAS/MKL/ATLAS vendor BLAS linked",
+            "scan_strings libR.so: 'GCC: (GNU) 4.8.5' (dominant), 'GCC: (GNU) 4.1.2 20080704 (Red Hat 4.1.2-55)'; flags -O2 -march=x86-64 -mtune=generic",
+            "find for lib{cudart,amdhip64,mpi,fabric,efa}* across / returned [] -> no CUDA, no ROCm/HIP, no MPI, no libfabric/EFA anywhere in image",
+            "device_code empty on R, libR.so, libRblas.so -> no embedded fatbin/PTX"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../lib",
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/bioconductor-kegg.db@sha256:e60d9ce34d0843e277bdd9e202bcf7c350d08d8f94a3874f54c93cc8d20459ee",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/bioconductor-kegg.db:3.2.2--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

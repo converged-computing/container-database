@@ -1,0 +1,70 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-xgr",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/R/bin/exec/R",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libR.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC (crosstool-NG 1.23.0.449-a04d0) conda x86_64-conda_cos6-linux-gnu toolchain",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta present -> conda install root",
+            "/usr/local/conda-meta/r-xgr-1.1.4-r351h6115d3f_0.json: noarch=generic, pure-R package, no compiled objects in file list",
+            "/usr/local/lib/R/library/XGR has no libs/ subdir -> no native extension",
+            "inspect_elf /usr/local/lib/R/bin/exec/R -> NEEDED libR.so,libpthread,libc only",
+            "inspect_elf libR.so -> libRblas, libgomp.so.1, libreadline, libpcre, libicuuc/icui18n, no GPU/MPI libs",
+            "inspect_elf libRblas.so -> reference BLAS + libgfortran.so.4 (no OpenBLAS/MKL)",
+            "find lib{cudart,amdhip64,mpi,fabric,efa}* under /usr -> empty",
+            "scan_strings libR.so -> GCC crosstool-NG 1.23.0.449, -O2, -march=x86, -mtune=generic"
+          ],
+          "flags": [
+            "-O2",
+            "-march=x86-64",
+            "-mtune=generic"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../..",
+          "$ORIGIN/../../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-xgr@sha256:ecf0b39d4e7421db6081078ed6d3a0980f6220d42367d707a8f7789960c9191b",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-xgr:1.1.4--r351h6115d3f_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

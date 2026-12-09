@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "indelfixer",
+        "arch": "amd64",
+        "binary": "/usr/local/share/indelfixer-1.1-0/InDelFixer.jar",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libpthread.so.0",
+          "libjli.so",
+          "libdl.so.2",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/indelfixer-1.1-0.json lists files bin/InDelFixer, share/indelfixer-1.1-0/InDelFixer{,.jar}",
+            "detect_provenance(/usr/local) -> build_system=conda, evidence /usr/local/conda-meta",
+            "/usr/local/bin/InDelFixer is a bash wrapper invoking $ENV_PREFIX/bin/java -jar $JAR_DIR/InDelFixer.jar",
+            "payload is architecture-independent Java bytecode; no compiled native app binary exists",
+            "native runtime read from inspect_elf(/usr/local/bin/java): amd64 ET_EXEC, interp /lib64/ld-linux-x86-64.so.2, NEEDED libjli/libpthread/libdl/libc, RPATH $ORIGIN/../lib/amd64*",
+            "inspect_elf(/usr/local/jre/lib/amd64/server/libjvm.so): NEEDED libm/libdl/libpthread/libc only, device_code empty",
+            "scan_strings(/usr/local/bin/java): 'openjdk', '1.8.0', built with GCC (GNU) 4.4.7 (Red Hat)",
+            "find for lib{cudart,amdhip64,mpi,fabric}* under /usr returned no matches"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/amd64/jli",
+          "$ORIGIN/../lib/amd64",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/indelfixer@sha256:32962a2b722260d430fe6bc5c27faf24e758b42d7d0c4a4eaf5e1f2d8f8da6ec",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/indelfixer:1.1--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

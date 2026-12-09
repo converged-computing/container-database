@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "genonets",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python3.5/site-packages/igraph/_igraph.cpython-35m-x86_64-linux-gnu.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libigraph.so.0",
+          "libpython3.5m.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "gcc",
+          "compiler_version": "4.8.2 / 4.4.7 (Red Hat devtoolset, per libigraph strings)",
+          "evidence": [
+            "/usr/local/conda-meta/genonets-1.1.6-py35_0.json: name=genonets, version=1.1.6, build=py35_0, subdir=linux-64, arch=x86_64, channel=file://anaconda/conda-bld (biocontainers/bioconda recipe)",
+            "detect_provenance(/usr/local) -> build_system=conda, evidence=/usr/local/conda-meta",
+            "genonets package itself is pure Python (all 20 listed files are .py/.pyc, no compiled extension in site-packages/genonets)",
+            "conda depends: numpy>=1.8.2, python 3.5*, python-igraph>=0.6 (matches egg-info/requires.txt)",
+            "compute core = compiled python-igraph extension _igraph.cpython-35m-x86_64-linux-gnu.so -> libigraph.so.0",
+            "libigraph.so.0.0.0 NEEDED: libxml2, libz, liblzma, librt, libiconv, libicui18n/icuuc/icudata.58, libdl, libstdc++, libm, libc, libgcc_s; soname=libigraph.so.0; rpath=$ORIGIN/.",
+            "libigraph compiler strings: GCC (GNU) 4.4.7 20120313 (Red Hat 4.4.7-18) and GCC (GNU) 4.8.2 20140120 (Red Hat 4.8.2-15) -- classic conda/CentOS6 devtoolset toolchain",
+            "numpy multiarray.cpython-35m NEEDED: libmkl_intel_lp64.so, libmkl_intel_thread.so, libmkl_core.so, libiomp5.so (Intel MKL present at /usr/local/lib/libmkl_core.so) -> threaded BLAS on CPU",
+            "interpreter /usr/local/bin/python3.5: ET_EXEC, amd64, interp=/lib64/ld-linux-x86-64.so.2, NEEDED libpython3.5m.so.1.0, rpath=$ORIGIN/../lib",
+            "no GPU runtime anywhere: find for lib{cudart,amdhip64}* under /usr returned []; device_code empty on all inspected ELFs",
+            "no MPI or interconnect libs: find for lib{mpi,fabric,efa,open-pal}* under /usr returned [] -> single-node only",
+            "parallelism is Python multiprocessing (genonets/sample/genonets_exmpl_parallel.py uses gn.create(parallel=True)/gn.analyze(parallel=True)), plus MKL/libiomp5 threads",
+            "no scheduler/console entrypoint installed in /usr/local/bin (invoked as python script importing genonets.genonets_interface)",
+            "/opt is empty; single conda prefix at /usr/local -> only one build present"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/genonets@sha256:15f104b706b5c82942f0b4cec5101a689086db91ecd2c21b385539246d096f76",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/genonets:1.1.6--py35_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

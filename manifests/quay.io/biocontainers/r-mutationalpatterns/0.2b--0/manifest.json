@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "r-mutationalpatterns (R 3.2.2 / Bioconductor MutationalPatterns 0.2b)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/Rscript",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgfortran.so.3",
+          "libgomp.so.1",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta exists -> conda install tree",
+            "/usr/local/conda-meta/r-mutationalpatterns-0.2b-0.json: url=bioconda/linux-64/r-mutationalpatterns-0.2b-0.tar.bz2, arch=x86_64, subdir=linux-64",
+            "conda record file list contains only lib/R/library/MutationalPatterns/{DESCRIPTION,NAMESPACE,R/*.rdb,help,html} -> pure-R package, ships NO compiled .so",
+            "MutationalPatterns/DESCRIPTION: Built: R 3.2.2; ; 2016-09-02 06:59:57 UTC; unix",
+            "ls /usr/local/lib/R/library/MutationalPatterns shows no libs/ directory",
+            "libR.so strings: -O2, x86_64-pc-linux-gnu / x86_64-unknown-linux-gnu, GCC/gfortran-3 ABI",
+            "libR.so NEEDED: libgfortran.so.3, libRblas.so, libquadmath.so.0, libreadline.so.6, libncurses.so.5, libz.so.1, libgomp.so.1",
+            "BLAS/LAPACK = bundled reference libRblas.so / libRlapack.so (no OpenBLAS/MKL)",
+            "find /usr for lib{cudart,amdhip64,mpi,fabric,efa}* -> empty (no GPU, no MPI, no high-perf interconnect)",
+            "inspect_elf on NMF.so and Rsamtools.so (heaviest compute deps): device_code empty, no CUDA/HIP linkage; OpenMP via libgomp only"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib/R/lib",
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/r-mutationalpatterns@sha256:fc6dbdf38522dc8a141e5d9c19760e437983bc90534bba816e611315105aa5c2",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/r-mutationalpatterns:0.2b--0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}

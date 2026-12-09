@@ -1,0 +1,242 @@
+{
+  "entry": {
+    "artifacts": [
+      {
+        "application": "diamond (anvi'o alignment engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/diamond",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5",
+          "compiler_version": "",
+          "evidence": [
+            "conda dependency of anvio-2.1.0-py27_0 (depends: diamond)",
+            "driver anvio/drivers/diamond.py shells out to this binary",
+            "inspect_elf: libpthread only -> pthread-threaded CPU; no libgomp, no libcudart, no device_code/fatbin",
+            "scan_strings found 'sse' but no avx/popcnt markers"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "mcl (anvi'o pangenome clustering engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/mcl",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "conda dependency of anvio-2.1.0-py27_0 (depends: mcl)",
+            "driver anvio/drivers/mcl.py; used by anvi-pan-genome",
+            "inspect_elf: minimal libc/libm/libpthread linkage -> pthread CPU only, no MPI despite MCL's optional MPI support",
+            "no GPU libraries, device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "samtools (anvi'o BAM I/O engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/samtools",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libm.so.6",
+          "libz.so.1",
+          "libdl.so.2",
+          "libcrypto.so.1.0.0",
+          "libcurl.so.4",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "",
+          "compiler_version": "",
+          "evidence": [
+            "paired with pysam==0.9.1 conda dependency of anvio-2.1.0-py27_0; anvi-init-bam/anvi-profile consume BAMs",
+            "inspect_elf: libcurl+libcrypto -> htslib built with network/remote-URL support",
+            "libpthread only; no libgomp, no GPU libs, device_code empty"
+          ],
+          "flags": []
+        },
+        "rpath": [
+          "$ORIGIN/../lib"
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "anvio",
+        "arch": "amd64",
+        "binary": "/usr/local/lib/python2.7/site-packages/anvio/vbgmm.so",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libgsl.so.19",
+          "libgslcblas.so.0",
+          "libpython2.7.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC 4.8.5 (Cython extension; GCC 4.4.7 runtime objects present)",
+          "compiler_version": "",
+          "evidence": [
+            "/usr/local/conda-meta/anvio-2.1.0-py27_0.json: name=anvio version=2.1.0 build=py27_0 channel=https://conda.anaconda.org/bioconda/linux-64 subdir=linux-64 arch=x86_64",
+            "only anvi'o-native compiled object; CONCOCT variational-Bayes GMM from anvio/extensions/concoct/{c_vbgmm_fit.c,vbgmm.pyx}",
+            "all 84 anvi-* entries in /usr/local/bin are Python 2.7 scripts, not ELF",
+            "inspect_elf NEEDED shows libgsl/libgslcblas only: serial CPU math, no libgomp, no libcudart, no libamdhip64, no MPI",
+            "image-wide find for lib{cudart,amdhip64,fabric,efa,mpi}* under /usr returned zero results"
+          ],
+          "flags": [
+            "-O3",
+            "-mtune=generic",
+            "-march=x86"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../../.."
+        ],
+        "runpath": [],
+        "variants": []
+      },
+      {
+        "application": "blast+ (anvi'o homology search engine)",
+        "arch": "amd64",
+        "binary": "/usr/local/bin/blastp",
+        "capability": {
+          "accelerator": "none",
+          "fabric_efa": false,
+          "fabric_libfabric": false,
+          "fabric_verbs": false,
+          "gpu_libs": [],
+          "mpi": "none",
+          "mpi_libs": []
+        },
+        "confidence": "high",
+        "evidence": {},
+        "interpreter": "",
+        "needed": [
+          "libz.so.1",
+          "libbz2.so.1",
+          "libdl.so.2",
+          "libnsl.so.1",
+          "librt.so.1",
+          "libpthread.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgomp.so.1",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "provenance": {
+          "build_system": "conda",
+          "compiler": "GCC",
+          "compiler_version": "",
+          "evidence": [
+            "conda dependency of anvio-2.1.0-py27_0 (depends: blast)",
+            "driver anvio/drivers/blast.py and anvi-run-ncbi-cogs invoke blastp/blastn",
+            "inspect_elf NEEDED includes libgomp.so.1 -> OpenMP shared-memory threading, single node",
+            "no libcudart/libamdhip64; device_code empty",
+            "uses DT_RUNPATH rather than DT_RPATH, unlike the other conda binaries"
+          ],
+          "flags": [
+            "-fopenmp"
+          ]
+        },
+        "rpath": [
+          "$ORIGIN/../lib (DT_RUNPATH)"
+        ],
+        "runpath": [],
+        "variants": []
+      }
+    ],
+    "notes": "",
+    "platform": {
+      "libc_flavor": "glibc",
+      "libc_version": "2.18",
+      "os_codename": "",
+      "os_id": "buildroot",
+      "os_version_id": "2014.02"
+    },
+    "reproduce": {
+      "digest": "quay.io/biocontainers/anvio@sha256:13b6ee977bcc141b7bf184d91746e74a212bfdc6975ec787e67457173aeb275f",
+      "pulled_by_us": false,
+      "reference": "quay.io/biocontainers/anvio:2.1.0--py27_0",
+      "registry": ""
+    },
+    "skipped": ""
+  },
+  "version": "artifact-lookup/v1"
+}
