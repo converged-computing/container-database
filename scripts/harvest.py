@@ -264,6 +264,9 @@ def main():
                    help="limit on each docker pull (default 0 = none); --timeout covers only "
                         "the profiling step")
     args = p.parse_args()
+    if not args.model and not args.dry_run:
+        p.error("no model: set SECRETARY_MODEL or pass --model "
+                "(earlier runs used us.anthropic.claude-opus-5)")
 
     for d in (args.out_dir, args.status_dir, args.log_dir):
         os.makedirs(d, exist_ok=True)
