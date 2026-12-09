@@ -1,5 +1,7 @@
 # Container Manifest Database
 
+[![DOI](https://zenodo.org/badge/github/1443884526.svg)](https://doi.org/10.5281/zenodo.25024166)
+
 This is a database of build and runtime manifests for pre-built HPC and scientific containers. We have 17,989 image references, 16,753 collected from public registry namespaces and 1,236 named by Kubernetes GPU workloads, and manifests for 16,931 of them. We profile them with the [artifact-secretary](https://github.com/converged-computing/artifact-secretary) to generate manifests. Each `manifest.json` describes the application binaries it contains, what they link against (GPU runtime, MPI, fabric), their provenance, and the image's OS and libc. The goal of this database and manifest set is oriented toward scheduling experiments.
 
 ## Catalog sources
