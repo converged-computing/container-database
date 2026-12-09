@@ -1,6 +1,6 @@
 # Container Manifest Database
 
-This is a database of build and runtime manifests for pre-built HPC and scientific containers. We have approximately 16.7k image references, collected from public registry namespaces, and we profile them with the [artifact-secretary](https://github.com/converged-computing/artifact-secretary) to generate manifests. Each `manifest.json` describes the application binaries it contains, what they link against (GPU runtime, MPI, fabric), their provenance, and the image's OS and libc. The goal of this database and manifest set is oriented toward scheduling experiments.
+This is a database of build and runtime manifests for pre-built HPC and scientific containers. We have 17,989 image references, 16,753 collected from public registry namespaces and 1,236 named by Kubernetes GPU workloads, and manifests for 16,931 of them. We profile them with the [artifact-secretary](https://github.com/converged-computing/artifact-secretary) to generate manifests. Each `manifest.json` describes the application binaries it contains, what they link against (GPU runtime, MPI, fabric), their provenance, and the image's OS and libc. The goal of this database and manifest set is oriented toward scheduling experiments.
 
 ## Catalog sources
 
@@ -17,6 +17,28 @@ The following sources were used as a starting set.
 | `dockerhub/amdih` | 36 | AMD Infinity Hub |
 | `quay/pawsey` | 30 | |
 | `ngc/hpc` | 22 | |
+| `k8s/gpu` | 1,236 | Images named by Kubernetes workloads that request a GPU, found with `catalog/discover_k8s_images.py` |
+
+The NGC counts leave out 17 images that refused anonymous pulls at discovery time (see Notes).
+
+## What is here
+
+| Source | Refs | Manifests | Skipped | Other |
+|---|---|---|---|---|
+| `quay/biocontainers` | 14,743 | 14,553 | 179 | 11 failed |
+| `dockerhub/biocontainers` | 1,064 | 1,044 | 19 | 1 failed |
+| `dockerhub/intel` | 461 | 349 | 112 | |
+| `dockerhub/ecpe4s` | 235 | 164 | | 71 not amd64 |
+| `dockerhub/rocm` | 96 | 91 | 5 | |
+| `ngc/nvidia-hpc-label` | 56 | 40 | 9 | 7 excluded |
+| `dockerhub/amdih` | 36 | 35 | 1 | |
+| `ngc/hpc` | 30 | 22 | | 8 excluded |
+| `quay/pawsey` | 30 | 26 | 4 | |
+| `ngc/nvidia-hpcvis` | 2 | | | 2 excluded |
+| `k8s/gpu` | 1,236 | 607 | 627 | 2 failed |
+| Total | 17,989 | 16,931 | 956 | 14 failed, 71 not amd64, 17 excluded |
+
+The registry sources have 16,324 manifests for 16,753 references (97%), and the manifests record 29,138 binaries. These counts come from `db/summary.json`. An earlier run skipped 3,478 images that have no `sleep` binary. The list is in `catalog/refs-by-source/_retry-sleep.txt`, and the retry produced manifests for 3,456 of them.
 
 Each repository contributes one tag. On Docker Hub this is the newest tag that includes `linux/amd64` (the newest tag overall is kept as `newest_tag` in `candidates.jsonl`). On Quay it is the newest active tag, and on NGC it is the catalog's `latestTag`. The `digest` field records what the tag pointed to at discovery time.
 
